@@ -44,6 +44,7 @@ file(GLOB_RECURSE TEST_SOURCES
     "google/test_matrix_view.cpp"
     "google/test_vector_view.cpp"
     "google/test_compiler_features.cpp"
+    "google/test_optional_features.cpp"
     "google/test_simd_helpers.cpp"
     "google/test_vec_quat_factories.cpp"
     "google/test_traits_and_constexpr.cpp"
@@ -106,9 +107,41 @@ endif()
 
 gtest_discover_tests(microla_embedded_contract_gtests)
 
+# Compile optional language-feature tests in newer modes when the compiler and
+# standard library advertise the required features.
+set(MICROLA_OPTIONAL_FEATURE_TEST_TARGETS "")
+if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.20")
+    include(CheckCXXSourceCompiles)
+    set(MICROLA_SAVED_CXX_STANDARD "${CMAKE_CXX_STANDARD}")
+    set(CMAKE_CXX_STANDARD 23)
+    check_cxx_source_compiles("
+        #if !defined(__cpp_if_consteval) || __cpp_if_consteval < 202106L
+        #error C++23 if consteval is unavailable
+        #endif
+        int main() { return 0; }
+    " MICROLA_COMPILER_HAS_CXX23_IF_CONSTEVAL)
+    set(CMAKE_CXX_STANDARD "${MICROLA_SAVED_CXX_STANDARD}")
+
+    if(MICROLA_COMPILER_HAS_CXX23_IF_CONSTEVAL)
+        add_executable(microla_cpp23_feature_gtests google/test_optional_features.cpp)
+        list(APPEND MICROLA_OPTIONAL_FEATURE_TEST_TARGETS microla_cpp23_feature_gtests)
+        target_link_libraries(microla_cpp23_feature_gtests PRIVATE GTest::gtest GTest::gtest_main)
+        set_target_properties(microla_cpp23_feature_gtests PROPERTIES
+            CXX_STANDARD 23
+            CXX_STANDARD_REQUIRED ON
+            CXX_EXTENSIONS OFF
+        )
+        if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+            target_compile_options(microla_cpp23_feature_gtests PRIVATE -fno-fast-math)
+        endif()
+        gtest_discover_tests(microla_cpp23_feature_gtests)
+    endif()
+
+endif()
+
 # Add custom test target
 add_custom_target(run_tests
     COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure
-    DEPENDS microla_gtests microla_embedded_contract_gtests
+    DEPENDS microla_gtests microla_embedded_contract_gtests ${MICROLA_OPTIONAL_FEATURE_TEST_TARGETS}
     WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
 )

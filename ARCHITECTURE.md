@@ -798,14 +798,15 @@ auto block = matrix.block<2, 2>(0, 0);
 block = Mat2f::identity();  // Modifies original matrix
 ```
 
-### Constexpr Everything (C++26)
+### Selected constexpr math (C++26, library-dependent)
 
 ```cpp
-// Full compile-time linear algebra
-constexpr Mat4f view = lookAt(eye, center, up);
-constexpr Mat4f proj = perspective(fov, aspect, near, far);
-constexpr Mat4f mvp = proj * view * model;
+// Enabled when __cpp_lib_constexpr_cmath >= 202306L
+constexpr auto rotation = microla::Mat<float, 3, 3>::rotation_z(0.25F);
 ```
+
+This gate enables selected trigonometric APIs at compile time. It does not make
+the entire matrix, geometry, or sensor-fusion API constexpr.
 
 ### SIMD Abstraction Layer
 

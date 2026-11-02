@@ -18,6 +18,9 @@
 #if __has_include(<utility>)
 #include <utility>
 #endif
+#if __has_include(<version>)
+#include <version>
+#endif
 #endif
 
 // ==================== Library Configuration ====================
@@ -112,11 +115,13 @@
 
 // ==================== C++23 Features ====================
 #if defined(__cpp_if_consteval) && (__cpp_if_consteval >= 202106L)
+#define MICROLA_HAS_IF_CONSTEVAL 1
 #define MICROLA_CONSTEXPR23 constexpr
 #define MICROLA_IF_CONSTEVAL if consteval
 #else
+#define MICROLA_HAS_IF_CONSTEVAL 0
 #define MICROLA_CONSTEXPR23
-#define MICROLA_IF_CONSTEVAL if (false)
+#define MICROLA_IF_CONSTEVAL if (std::is_constant_evaluated())
 #endif
 
 #if defined(__cpp_lib_unreachable) && (__cpp_lib_unreachable >= 202202L)
@@ -136,12 +141,13 @@
 #endif
 
 // ==================== C++26 Features ====================
-// C++26 brings constexpr <cmath> functions
-#if __cplusplus >= 202600L
+// P1383 constexpr math support is library-specific, even in a C++26 language mode.
+#if defined(__cpp_lib_constexpr_cmath) && (__cpp_lib_constexpr_cmath >= 202306L)
+#define MICROLA_HAS_CONSTEXPR_CMATH 1
 #define MICROLA_CONSTEXPR26 constexpr
-// C++26 makes std::sin, std::cos, std::sqrt, etc. constexpr
 #define MICROLA_CONSTEXPR_TRIG constexpr
 #else
+#define MICROLA_HAS_CONSTEXPR_CMATH 0
 #define MICROLA_CONSTEXPR26
 #define MICROLA_CONSTEXPR_TRIG
 #endif

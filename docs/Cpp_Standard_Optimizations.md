@@ -44,11 +44,11 @@ constexpr microla::Mat<float, 3, 3> quarter_turn_x{
 const auto arbitrary_turn = microla::Mat<float, 3, 3>::rotation_z(1.234F);
 ```
 
-`MICROLA_CONSTEXPR_TRIG` currently follows the C++26 language-version gate in
-`compiler_features.hpp`. Actual constant evaluation of `std::sin`, `std::cos`,
-`std::hypot`, and other math functions also requires the selected standard library
-to implement them as constexpr. Do not infer that support from a compiler version
-or preview-language switch alone; compile the exact expression with the toolchain.
+`MICROLA_CONSTEXPR_TRIG` is enabled only when the standard library advertises
+`__cpp_lib_constexpr_cmath >= 202306L`. This tests library support for constexpr
+math instead of assuming it from a C++26 language-mode switch. Without that
+feature-test macro, these methods remain runtime-only. Compilers that support
+`if consteval` also build the optional C++23 feature tests.
 
 The C++26 form, on a supporting compiler and library, is:
 
@@ -60,12 +60,18 @@ constexpr auto arbitrary_turn = microla::Mat<float, 3, 3>::rotation_z(1.234F);
 
 The current header defines `MICROLA_CONSTEXPR20`, `MICROLA_CONSTEXPR23`,
 `MICROLA_CONSTEXPR26`, `MICROLA_CONSTEXPR_TRIG`, `MICROLA_CONSTEVAL`,
-`MICROLA_IF_CONSTEVAL`, `MICROLA_UNREACHABLE`, `MICROLA_ASSUME`,
+`MICROLA_IF_CONSTEVAL`, `MICROLA_HAS_IF_CONSTEVAL`,
+`MICROLA_HAS_CONSTEXPR_CMATH`, `MICROLA_UNREACHABLE`, `MICROLA_ASSUME`,
 `MICROLA_FORCEINLINE`, and `MICROLA_BIT_CAST`.
 
 - `MICROLA_CONSTEVAL` selects consteval where supported and constexpr otherwise.
+- `MICROLA_HAS_IF_CONSTEVAL` indicates whether the C++23 feature-test macro is
+  available.
 - `MICROLA_IF_CONSTEVAL` selects `if consteval` when its feature-test macro is
-  available; its fallback is `if (false)`, not a general compile-time detector.
+  available; its C++20 fallback uses `std::is_constant_evaluated()` to preserve
+  compile-time/runtime branch behavior.
+- `MICROLA_HAS_CONSTEXPR_CMATH` reports whether the standard library advertises
+  the C++26 constexpr math feature-test level used by MicroLA's trig APIs.
 - `MICROLA_UNREACHABLE` and `MICROLA_ASSUME` are optimization contracts, not runtime
   validation. Violating their assumptions can invoke undefined behavior.
 - `MICROLA_BIT_CAST` uses `std::bit_cast` with compatible object representations.
@@ -92,6 +98,11 @@ cmake --preset constexpr-cxx20
 cmake --build --preset constexpr-cxx20
 ctest --preset constexpr-cxx20 --output-on-failure
 ```
+
+The test configuration adds a C++23 feature target when `if consteval` is
+supported. On a CMake/compiler/library combination supporting C++26 constexpr
+math, set `-DCMAKE_CXX_STANDARD=26` when configuring the preset to run the
+constexpr math assertions as well.
 
 Compile the documented expression in the actual supported profile, including
 embedded definitions and the selected standard library. Benchmark the compiled

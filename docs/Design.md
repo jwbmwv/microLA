@@ -1679,7 +1679,8 @@ Provide `MICROLA_CONSTEXPR20`, `MICROLA_CONSTEVAL`,
 `MICROLA_CONSTEXPR_TRIG`, force-inline, assumption, unreachable, bit-cast,
 cache/DMA alignment, ROM/flash-placement, and barrier macros.
 Use standard feature-test macros where the inspected implementation does;
-current C++26/trigonometry gates use `__cplusplus>=202600L`.
+constexpr trigonometry is enabled only when
+`__cpp_lib_constexpr_cmath >= 202306L`.
 
 Fallback bit-cast uses `memcpy` with size/trivial-copyability assertions.
 False optimization assumptions are undefined-behavior precondition violations,

@@ -250,8 +250,8 @@ TEST(CompilerFeatures, Cpp20Features)
     EXPECT_LT(sqrt_result, 2.1F);
 }
 
-// Test C++26 trig constexpr features (if available)
-#if __cplusplus >= 202600L
+// Test C++26 trig constexpr features when the standard library implements them.
+#if MICROLA_HAS_CONSTEXPR_CMATH
 TEST(CompilerFeatures, Cpp26ConstexprTrig)
 {
     constexpr Vec<float, 2> v(3.0F, 4.0F);
@@ -281,18 +281,6 @@ TEST(CompilerFeatures, UnreachableBackedSafeMathPaths)
     EXPECT_FALSE(microla::safe::is_nan(1.0F));
     EXPECT_FALSE(microla::safe::is_nan(1.0));
 }
-
-// Test C++23 features (if available)
-#if defined(__cpp_if_consteval) && (__cpp_if_consteval >= 202106L)
-TEST(CompilerFeatures, Cpp23Features)
-{
-    // Test MICROLA_CONSTEXPR23
-    constexpr auto test_constexpr23 = []() MICROLA_CONSTEXPR23 { return "C++23 constexpr"; };
-
-    constexpr const char* result = test_constexpr23();
-    EXPECT_STREQ(result, "C++23 constexpr");
-}
-#endif
 
 // Test standard layout guarantees
 TEST(CompilerFeatures, StandardLayoutGuarantees)
