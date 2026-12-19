@@ -29,11 +29,14 @@ var searchData=
   ['microla_5fstack_5fsize_5flimit_26',['MICROLA_STACK_SIZE_LIMIT',['../compiler__features_8hpp.html#a75175b11b474180dbe366e39412ecbf0',1,'compiler_features.hpp']]],
   ['microla_5ftiming_5fcritical_27',['MICROLA_TIMING_CRITICAL',['../compiler__features_8hpp.html#ab4d8fed0d18fffb80ad73d6e83fc7ae1',1,'compiler_features.hpp']]],
   ['microla_5funreachable_28',['MICROLA_UNREACHABLE',['../compiler__features_8hpp.html#a38df81f38e7d03bdecb48565f6c904e1',1,'compiler_features.hpp']]],
-  ['microla_5fversion_5fmajor_29',['MICROLA_VERSION_MAJOR',['../version_8hpp.html#a6671e3444ff5e749ad526f1faf7e7a0c',1,'version.hpp']]],
-  ['microla_5fversion_5fminor_30',['MICROLA_VERSION_MINOR',['../version_8hpp.html#adbd08d6da2f4b72351aac8205404a5ab',1,'version.hpp']]],
-  ['microla_5fversion_5fnumber_31',['MICROLA_VERSION_NUMBER',['../version_8hpp.html#ac8fd5a7b2b6e2978d7b4534a323719af',1,'version.hpp']]],
-  ['microla_5fversion_5fpatch_32',['MICROLA_VERSION_PATCH',['../version_8hpp.html#a6a7149e2c8288d62a7f69f9b6c857b3c',1,'version.hpp']]],
-  ['microla_5fversion_5fstring_33',['MICROLA_VERSION_STRING',['../version_8hpp.html#a0691634b796ccb62d107652a40e7df31',1,'version.hpp']]],
-  ['microla_5fversion_5fstringify_34',['MICROLA_VERSION_STRINGIFY',['../version_8hpp.html#a750d45079b27bf2ec36ccf477375a7ca',1,'version.hpp']]],
-  ['microla_5fversion_5fstringify_5fimpl_35',['MICROLA_VERSION_STRINGIFY_IMPL',['../version_8hpp.html#acb2151441cc8d4fd662932d436f50b47',1,'version.hpp']]]
+  ['microla_5fversion_5fis_5fprerelease_29',['MICROLA_VERSION_IS_PRERELEASE',['../version_8hpp.html#a852dfdc14ab88d420fb85642e347e541',1,'version.hpp']]],
+  ['microla_5fversion_5fmajor_30',['MICROLA_VERSION_MAJOR',['../version_8hpp.html#a6671e3444ff5e749ad526f1faf7e7a0c',1,'version.hpp']]],
+  ['microla_5fversion_5fminor_31',['MICROLA_VERSION_MINOR',['../version_8hpp.html#adbd08d6da2f4b72351aac8205404a5ab',1,'version.hpp']]],
+  ['microla_5fversion_5fnumber_32',['MICROLA_VERSION_NUMBER',['../version_8hpp.html#ac8fd5a7b2b6e2978d7b4534a323719af',1,'version.hpp']]],
+  ['microla_5fversion_5fpatch_33',['MICROLA_VERSION_PATCH',['../version_8hpp.html#a6a7149e2c8288d62a7f69f9b6c857b3c',1,'version.hpp']]],
+  ['microla_5fversion_5fprerelease_34',['MICROLA_VERSION_PRERELEASE',['../version_8hpp.html#a9e23bb0205f614d38db89bef7a4c6804',1,'version.hpp']]],
+  ['microla_5fversion_5fstring_35',['MICROLA_VERSION_STRING',['../version_8hpp.html#a0691634b796ccb62d107652a40e7df31',1,'version.hpp']]],
+  ['microla_5fversion_5fstringify_36',['MICROLA_VERSION_STRINGIFY',['../version_8hpp.html#a750d45079b27bf2ec36ccf477375a7ca',1,'version.hpp']]],
+  ['microla_5fversion_5fstringify_5fimpl_37',['MICROLA_VERSION_STRINGIFY_IMPL',['../version_8hpp.html#acb2151441cc8d4fd662932d436f50b47',1,'version.hpp']]],
+  ['microla_5fversion_5fsuffix_38',['MICROLA_VERSION_SUFFIX',['../version_8hpp.html#a351431e87bee2ec9a3c5c14fc6b389dd',1,'version.hpp']]]
 ];

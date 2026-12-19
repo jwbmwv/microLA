@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">MicroLA<span id="projectnumber">&#160;0.0.6</span>
+   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0-rc.1</span>
    </div>
    <div id="projectbrief">Header-only C++20 linear algebra library for embedded systems</div>
   </td>
@@ -95,7 +95,7 @@ $(function(){initNavTree('md__2home_2runner_2work_2microLA_2microLA_2docs_2Desig
 <div class="textblock"><p><a class="anchor" id="autotoc_md208"></a></p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md209"></a>
 1. Purpose and interpretation</h1>
-<p>This document specifies how to recreate MicroLA as a new, independently implemented, header-only C++ library. It describes the observable design of version <b>0.0.4</b>, inspected at commit <span class="tt">303c9965500e23d05d04c621e876e23e7b308b10</span>, rather than assuming that every claim in older documentation is implemented.</p>
+<p>This document specifies MicroLA's design as a header-only C++ library. It describes observable behavior grounded in the source rather than assuming that every documented claim is implemented.</p>
 <p>The deliverable is a portable fixed-size mathematics library, not a wrapper around Eigen, GLM, CMSIS-DSP, or an operating system. A replacement must provide the value types, numerical operations, geometry, non-owning views, filtering, sensor fusion, build integration, and validation strategy specified below.</p>
 <p>Three labels distinguish requirements from possible improvements:</p>
 <ul>
@@ -1194,14 +1194,14 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <p><span class="tt"><a class="el" href="namespacemicrola_1_1resource__checks.html">microla::resource_checks</a></span> provides layout and DMA checks for vector, matrix, and quaternion; common float aliases; and <span class="tt">VecSizeInfo</span>, <span class="tt">MatSizeInfo</span>, <span class="tt">QuaternionSizeInfo</span> with element/theoretical/actual size, alignment, and padding. Vectors add dimension; matrices add rows/cols.</p>
 <p>Vector/quaternion layout checks bound complete object size, while the inspected matrix check bounds payload size and verifies actual size is at least payload. DMA checks require trivial copying and scalar-compatible alignment, not device-specific DMA certification. Merely declaring an alias need not instantiate all assertions.</p>
 <p>Umbrella <span class="tt"><a class="el" href="namespacememory__info.html" title="Compile-time memory footprint information for embedded systems.">memory_info</a></span> additionally supplies actual matrix/vector/quaternion size queries, matrix alignment, stack-limit comparison, and validation predicates. Umbrella concepts are <span class="tt">Arithmetic</span>, <span class="tt">FloatingPoint</span>, and <span class="tt">Integral</span>. Angle helpers are <span class="tt">deg_to_rad</span>, <span class="tt">rad_to_deg</span>, <span class="tt">wrap_pi</span>, <span class="tt">wrap_two_pi</span>, <span class="tt">angle_distance</span>, <span class="tt">clamp</span>, and <span class="tt">saturate</span>. Runtime wrapping uses fmod; constexpr wrapping performs bounded scaled remainder reduction without an integral quotient cast. Non-finite floating inputs produce NaN. <span class="tt">wrap_pi</span> retains endpoints in <span class="tt">[-pi,pi]</span>; <span class="tt">wrap_two_pi</span> produces <span class="tt">[0,2*pi)</span>; angular distance is wrapped <span class="tt">to-from</span>.</p>
-<p><span class="tt"><a class="el" href="version_8hpp.html" title="MicroLA version information and API.">version.hpp</a></span> defines <span class="tt">MICROLA_VERSION_MAJOR/MINOR/PATCH/STRING/NUMBER</span>. Numeric packing is <span class="tt">major*10000+minor*100+patch</span>. <span class="tt">Version</span> has public component fields but static <span class="tt">string</span>, <span class="tt">number</span>, and component getters return the library macros, not instance fields. Free functions are <span class="tt">get_version_string</span>, <span class="tt">get_version_number</span>, and <span class="tt">version_at_least(major,minor,patch)</span>. The latter compares packed numbers without validating component ranges.</p>
+<p><span class="tt"><a class="el" href="version_8hpp.html" title="MicroLA version information and API.">version.hpp</a></span> defines <span class="tt">MICROLA_VERSION_MAJOR/MINOR/PATCH/PRERELEASE/STRING/NUMBER</span> and <span class="tt"><a class="el" href="version_8hpp.html#a852dfdc14ab88d420fb85642e347e541" title="Whether this build is a prerelease.">MICROLA_VERSION_IS_PRERELEASE</a></span>. Numeric packing is <span class="tt">major*10000+minor*100+patch</span> and does not encode prerelease status. <span class="tt">Version</span> has public component fields but static <span class="tt">string</span>, <span class="tt">number</span>, and component getters return the library macros, not instance fields. Free functions are <span class="tt">get_version_string</span>, <span class="tt">get_version_number</span>, and <span class="tt">version_at_least(major,minor,patch)</span>. The latter compares the numeric base version and does not treat an RC as the corresponding stable release.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md280"></a>
 10. Packaging and build integration</h1>
 <p>Evidence: <a href="../CMakeLists.txt">CMake configuration</a>, <a href="../CMakePresets.json">presets</a>, and <a href="../zephyr/CMakeLists.txt">Zephyr integration</a>.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md281"></a>
 10.1 CMake interface</h2>
 <p>Create an <span class="tt">INTERFACE</span> library named <span class="tt"><a class="el" href="namespacemicrola.html">microla</a></span> and alias <span class="tt">microla::microla</span>. Propagate the build/install include directories and <span class="tt">cxx_std_20</span>. No compiled library artifact is needed.</p>
-<p>Read version from <span class="tt">VERSION</span>. Install the complete header directory, exported interface target, package config, and same-major compatible version config under the standard GNU installation directories.</p>
+<p>Read the canonical SemVer from <span class="tt">VERSION</span>. CMake uses the numeric base version for <span class="tt">project()</span>; prerelease package configs reject numeric version-qualified <span class="tt">find_package</span> calls because CMake cannot express an RC request. Consumers of an RC use unversioned package discovery and check <span class="tt">microla_VERSION</span>. Install the complete header directory, exported interface target, package config, and version config under the standard GNU installation directories.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Option  </th><th class="markdownTableHeadNone">Default / effect  </th></tr>

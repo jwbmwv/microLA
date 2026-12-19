@@ -328,111 +328,113 @@ var NAVTREE =
     ] ],
     [ "MicroLA Release Contract", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html", [
       [ "Language and Configuration", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md302", null ],
-      [ "Package Consumers", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md303", null ],
-      [ "Ownership, Timing, and ISR Use", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md304", null ],
-      [ "Validation Scope", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md305", null ],
-      [ "Resource and Backend Selection", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md306", null ],
-      [ "SIMD Scope", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md307", null ],
-      [ "Release Evidence", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md308", null ]
+      [ "1.x API and Compatibility", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md303", null ],
+      [ "1.0.0-rc.1 Qualification Gates", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md304", null ],
+      [ "Package Consumers", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md305", null ],
+      [ "Ownership, Timing, and ISR Use", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md306", null ],
+      [ "Validation Scope", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md307", null ],
+      [ "Resource and Backend Selection", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md308", null ],
+      [ "SIMD Scope", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md309", null ],
+      [ "Release Evidence", "md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md310", null ]
     ] ],
     [ "Sensor Fusion and Relative Angle Estimation", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html", [
-      [ "Overview", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md310", null ],
-      [ "Main Types", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md311", null ],
-      [ "Units Policy", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md312", null ],
-      [ "Maintained Example", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md313", null ],
-      [ "Compile-Checked Orientation Smoke Test", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md314", null ],
-      [ "Backend Choices", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md315", [
-        [ "Measurement-only recovery", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md316", null ]
+      [ "Overview", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md312", null ],
+      [ "Main Types", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md313", null ],
+      [ "Units Policy", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md314", null ],
+      [ "Maintained Example", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md315", null ],
+      [ "Compile-Checked Orientation Smoke Test", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md316", null ],
+      [ "Backend Choices", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md317", [
+        [ "Measurement-only recovery", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md318", null ]
       ] ],
-      [ "Scalar Outputs", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md317", null ],
-      [ "Observability Model", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md318", null ],
-      [ "High-Dynamics Configs", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md319", [
-        [ "<span class=\"tt\">held_orientation_confidence</span>", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md320", null ],
-        [ "<span class=\"tt\">timestamp_needs_reset()</span>", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md321", null ]
+      [ "Scalar Outputs", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md319", null ],
+      [ "Observability Model", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md320", null ],
+      [ "High-Dynamics Configs", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md321", [
+        [ "<span class=\"tt\">held_orientation_confidence</span>", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md322", null ],
+        [ "<span class=\"tt\">timestamp_needs_reset()</span>", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md323", null ]
       ] ],
-      [ "Compile-Time Policy Model", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md322", null ],
-      [ "Tuning Knobs", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md323", [
-        [ "Timing and freshness", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md324", null ],
-        [ "Validity gates", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md325", null ],
-        [ "Mahony backend gains", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md326", null ],
-        [ "MEKF backend noise model", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md327", null ],
-        [ "Frame conventions", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md328", null ],
-        [ "Relative-output policy", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md329", null ]
+      [ "Compile-Time Policy Model", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md324", null ],
+      [ "Tuning Knobs", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md325", [
+        [ "Timing and freshness", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md326", null ],
+        [ "Validity gates", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md327", null ],
+        [ "Mahony backend gains", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md328", null ],
+        [ "MEKF backend noise model", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md329", null ],
+        [ "Frame conventions", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md330", null ],
+        [ "Relative-output policy", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md331", null ]
       ] ],
-      [ "Runtime Calibration", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md330", null ],
-      [ "Typical Usage", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md331", null ],
-      [ "Filtering Strategies for Improved Performance", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md332", [
-        [ "Built-In Filtering", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md333", null ],
-        [ "Pre-Filtering Raw Sensor Data", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md334", null ],
-        [ "Application-Specific Strategies", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md335", null ],
-        [ "Filtering Trade-Offs", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md336", null ],
-        [ "Post-Filtering Orientation Output", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md337", null ],
-        [ "Recommended Starting Point", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md338", null ]
+      [ "Runtime Calibration", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md332", null ],
+      [ "Typical Usage", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md333", null ],
+      [ "Filtering Strategies for Improved Performance", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md334", [
+        [ "Built-In Filtering", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md335", null ],
+        [ "Pre-Filtering Raw Sensor Data", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md336", null ],
+        [ "Application-Specific Strategies", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md337", null ],
+        [ "Filtering Trade-Offs", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md338", null ],
+        [ "Post-Filtering Orientation Output", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md339", null ],
+        [ "Recommended Starting Point", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md340", null ]
       ] ],
-      [ "Known Limitations and Failure Modes", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md339", [
-        [ "Fundamental Assumptions", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md340", null ],
-        [ "Freefall and Zero-G Environments", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md341", null ],
-        [ "High-G Impacts and Extreme Acceleration", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md342", null ],
-        [ "Running and Rhythmic Motion", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md343", null ],
-        [ "High Angular Rates", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md344", null ],
-        [ "Magnetometer Disturbances", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md345", null ],
-        [ "Summary Table", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md346", null ],
-        [ "Design Response", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md347", null ]
+      [ "Known Limitations and Failure Modes", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md341", [
+        [ "Fundamental Assumptions", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md342", null ],
+        [ "Freefall and Zero-G Environments", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md343", null ],
+        [ "High-G Impacts and Extreme Acceleration", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md344", null ],
+        [ "Running and Rhythmic Motion", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md345", null ],
+        [ "High Angular Rates", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md346", null ],
+        [ "Magnetometer Disturbances", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md347", null ],
+        [ "Summary Table", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md348", null ],
+        [ "Design Response", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md349", null ]
       ] ],
-      [ "Current Scope Notes", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md348", null ]
+      [ "Current Scope Notes", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md350", null ]
     ] ],
     [ "SIMD Optimization Guide", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html", [
-      [ "Implemented Paths", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html#autotoc_md350", null ],
-      [ "Configuration", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html#autotoc_md351", null ],
-      [ "Memory And Alignment", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html#autotoc_md352", null ],
-      [ "Reproducible Benchmarks", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html#autotoc_md353", null ],
-      [ "Accuracy And Target Validation", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html#autotoc_md354", null ],
-      [ "References", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html#autotoc_md355", null ]
+      [ "Implemented Paths", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html#autotoc_md352", null ],
+      [ "Configuration", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html#autotoc_md353", null ],
+      [ "Memory And Alignment", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html#autotoc_md354", null ],
+      [ "Reproducible Benchmarks", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html#autotoc_md355", null ],
+      [ "Accuracy And Target Validation", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html#autotoc_md356", null ],
+      [ "References", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html#autotoc_md357", null ]
     ] ],
     [ "MicroLA Troubleshooting Guide", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html", [
-      [ "Table of Contents", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md357", null ],
-      [ "Compilation Issues", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md359", [
-        [ "Error: \"no member named 'MICROLA_CONSTEXPR' in namespace 'microla'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md360", null ],
-        [ "Error: \"cannot convert 'microla::Vec&lt;float, 3&gt;' to 'float*'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md362", null ],
-        [ "Error: \"call to constexpr function is not a constant expression\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md364", null ],
-        [ "Warning: \"unused variable\" for temporaries", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md366", null ],
-        [ "Error: \"no matching function for call to 'Mat&lt;float, 4, 4&gt;::Mat(int)'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md368", null ],
-        [ "Compilation time too long (&gt;60 seconds)", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md370", null ]
+      [ "Table of Contents", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md359", null ],
+      [ "Compilation Issues", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md361", [
+        [ "Error: \"no member named 'MICROLA_CONSTEXPR' in namespace 'microla'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md362", null ],
+        [ "Error: \"cannot convert 'microla::Vec&lt;float, 3&gt;' to 'float*'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md364", null ],
+        [ "Error: \"call to constexpr function is not a constant expression\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md366", null ],
+        [ "Warning: \"unused variable\" for temporaries", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md368", null ],
+        [ "Error: \"no matching function for call to 'Mat&lt;float, 4, 4&gt;::Mat(int)'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md370", null ],
+        [ "Compilation time too long (&gt;60 seconds)", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md372", null ]
       ] ],
-      [ "Linker Errors", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md372", [
-        [ "Error: \"undefined reference to 'microla::version()'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md373", null ],
-        [ "Error: \"multiple definition of 'microla::constants::pi'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md375", null ],
-        [ "Error: \"undefined reference to '__aeabi_uldivmod'\" (ARM Cortex-M)", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md377", null ]
+      [ "Linker Errors", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md374", [
+        [ "Error: \"undefined reference to 'microla::version()'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md375", null ],
+        [ "Error: \"multiple definition of 'microla::constants::pi'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md377", null ],
+        [ "Error: \"undefined reference to '__aeabi_uldivmod'\" (ARM Cortex-M)", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md379", null ]
       ] ],
-      [ "Runtime Problems", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md379", [
-        [ "Segmentation fault / Access violation", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md380", null ],
-        [ "NaN (Not-a-Number) propagation", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md382", null ],
-        [ "Incorrect rotation results", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md384", null ],
-        [ "Matrix inversion fails", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md386", null ]
+      [ "Runtime Problems", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md381", [
+        [ "Segmentation fault / Access violation", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md382", null ],
+        [ "NaN (Not-a-Number) propagation", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md384", null ],
+        [ "Incorrect rotation results", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md386", null ],
+        [ "Matrix inversion fails", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md388", null ]
       ] ],
-      [ "Performance Issues", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md388", [
-        [ "Operations slower than expected", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md389", null ],
-        [ "High memory usage", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md391", null ]
+      [ "Performance Issues", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md390", [
+        [ "Operations slower than expected", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md391", null ],
+        [ "High memory usage", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md393", null ]
       ] ],
-      [ "SIMD/Platform-Specific Issues", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md393", [
-        [ "NEON not detected on ARM", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md394", null ],
-        [ "SIMD results differ from scalar", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md396", null ],
-        [ "Illegal instruction / SIGILL on ARM Cortex-M", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md398", null ]
+      [ "SIMD/Platform-Specific Issues", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md395", [
+        [ "NEON not detected on ARM", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md396", null ],
+        [ "SIMD results differ from scalar", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md398", null ],
+        [ "Illegal instruction / SIGILL on ARM Cortex-M", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md400", null ]
       ] ],
-      [ "Build System Integration", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md400", [
-        [ "CMake: \"Target 'microla' not found\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md401", null ],
-        [ "Zephyr: \"module 'microla' not found\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md403", null ],
-        [ "PlatformIO / Arduino integration", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md405", null ]
+      [ "Build System Integration", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md402", [
+        [ "CMake: \"Target 'microla' not found\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md403", null ],
+        [ "Zephyr: \"module 'microla' not found\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md405", null ],
+        [ "PlatformIO / Arduino integration", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md407", null ]
       ] ],
-      [ "Debugging Techniques", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md407", [
-        [ "Enable assertions", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md408", null ],
-        [ "Print matrix contents", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md410", null ],
-        [ "Sanitizer instrumentation", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md412", null ],
-        [ "GDB debugging", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md414", null ]
+      [ "Debugging Techniques", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md409", [
+        [ "Enable assertions", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md410", null ],
+        [ "Print matrix contents", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md412", null ],
+        [ "Sanitizer instrumentation", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md414", null ],
+        [ "GDB debugging", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md416", null ]
       ] ],
-      [ "Common Error Messages", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md416", null ],
-      [ "Getting Help", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md418", [
-        [ "Bug Report Template", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md419", null ]
+      [ "Common Error Messages", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md418", null ],
+      [ "Getting Help", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md420", [
+        [ "Bug Report Template", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md421", null ]
       ] ]
     ] ],
     [ "Namespaces", "namespaces.html", [
@@ -476,10 +478,10 @@ var NAVTREEINDEX =
 "classmicrola_1_1Vec.html#a1d54b6d227c704fae6244da7bbff40a1",
 "classmicrola_1_1fusion_1_1RelativeAngleEstimator.html#a887a71db7b241308e8752633ee2a5cc7",
 "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#autotoc_md143",
-"namespacemembers_func.html",
-"namespacemicrola_1_1memory__info.html#a9fcdd0796cfadeff932b9506f49a9ae1",
-"structmicrola_1_1fusion_1_1OrientationConfigBase.html#a18eed7e20c1f983d9906b144f2e3efe2",
-"structmicrola_1_1geometry_1_1AABB.html#a230c0979a85112f9ea10fc7ab458710e"
+"namespacemembers_enum.html",
+"namespacemicrola_1_1memory__info.html#a6803d9829af832e81bcf9859a3a31eb5",
+"structmicrola_1_1fusion_1_1OrientationConfigBase.html#a11f962d7581d37a71a07845adb6d6e98",
+"structmicrola_1_1geometry_1_1AABB.html#a197a47e2e66c496c40609c99e4010b78"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';
