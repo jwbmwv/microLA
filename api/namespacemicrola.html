@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0-rc.1</span>
+   <div id="projectname">MicroLA<span id="projectnumber">&#160;0.0.6</span>
    </div>
    <div id="projectbrief">Header-only C++20 linear algebra library for embedded systems</div>
   </td>
@@ -235,7 +235,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ac81122fa723ad16e57c33d8de1f2ce50" id="r_ac81122fa723ad16e57c33d8de1f2ce50"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac81122fa723ad16e57c33d8de1f2ce50">get_version_number</a> ()</td></tr>
 <tr class="memdesc:ac81122fa723ad16e57c33d8de1f2ce50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the library version as a number.  <br /></td></tr>
 <tr class="memitem:a50a7918306e28d4f65532cd504f9cc1e" id="r_a50a7918306e28d4f65532cd504f9cc1e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50a7918306e28d4f65532cd504f9cc1e">version_at_least</a> (int major, int minor, int patch)</td></tr>
-<tr class="memdesc:a50a7918306e28d4f65532cd504f9cc1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the stable library version is at least the specified version.  <br /></td></tr>
+<tr class="memdesc:a50a7918306e28d4f65532cd504f9cc1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the library version is at least the specified version.  <br /></td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
 <a id="a69c0da447907e2b9efc8caf19ced0c7e" name="a69c0da447907e2b9efc8caf19ced0c7e"></a>
@@ -1127,9 +1127,9 @@ template&lt;typename T&gt; </div>
 <p>Get the library version as a number. </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="structmicrola_1_1Version.html" title="Version information structure.">Version</a> number </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00081">81</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00071">71</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="version_8hpp_source.html#l00057">microla::Version::number()</a>.</p>
+<p class="reference">References <a class="el" href="version_8hpp_source.html#l00047">microla::Version::number()</a>.</p>
 
 </div>
 </div>
@@ -1159,9 +1159,9 @@ template&lt;typename T&gt; </div>
 <p>Get the library version as a string. </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="structmicrola_1_1Version.html" title="Version information structure.">Version</a> string </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00074">74</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00064">64</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="version_8hpp_source.html#l00053">microla::Version::string()</a>.</p>
+<p class="reference">References <a class="el" href="version_8hpp_source.html#l00043">microla::Version::string()</a>.</p>
 
 </div>
 </div>
@@ -1388,7 +1388,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Check if the stable library version is at least the specified version. </p>
+<p>Check if the library version is at least the specified version. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">major</td><td>Required major version </td></tr>
@@ -1397,18 +1397,18 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if the stable library version is at least the requested version. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true if library version &gt;= required version </dd></dl>
 <dl class="retval"><dt>Return values</dt><dd>
   <table class="retval">
-    <tr><td class="paramname">true</td><td>The encoded library version is newer than the request, or equal when this is not a prerelease. </td></tr>
-    <tr><td class="paramname">false</td><td>The requested version is newer, or equals this prerelease's base version. </td></tr>
+    <tr><td class="paramname">true</td><td>The encoded library version is at least major * 10000 + minor * 100 + patch. </td></tr>
+    <tr><td class="paramname">false</td><td>The encoded requested version is greater than the library version. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00093">93</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00083">83</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="version_8hpp_source.html#l00026">MICROLA_VERSION_IS_PRERELEASE</a>, <a class="el" href="version_8hpp_source.html#l00011">MICROLA_VERSION_MAJOR</a>, <a class="el" href="version_8hpp_source.html#l00014">MICROLA_VERSION_MINOR</a>, <a class="el" href="version_8hpp_source.html#l00039">MICROLA_VERSION_NUMBER</a>, and <a class="el" href="version_8hpp_source.html#l00017">MICROLA_VERSION_PATCH</a>.</p>
+<p class="reference">References <a class="el" href="version_8hpp_source.html#l00029">MICROLA_VERSION_NUMBER</a>.</p>
 
 </div>
 </div>
