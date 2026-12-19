@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">MicroLA<span id="projectnumber">&#160;0.0.5</span>
+   <div id="projectname">MicroLA<span id="projectnumber">&#160;0.0.6</span>
    </div>
    <div id="projectbrief">Header-only C++20 linear algebra library for embedded systems</div>
   </td>
@@ -92,8 +92,8 @@ $(function(){initNavTree('md__2home_2runner_2work_2microLA_2microLA_2docs_2Desig
   <div class="headertitle"><div class="title">MicroLA Reconstruction Design </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md207"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md208"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md208"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md209"></a>
 1. Purpose and interpretation</h1>
 <p>This document specifies how to recreate MicroLA as a new, independently implemented, header-only C++ library. It describes the observable design of version <b>0.0.4</b>, inspected at commit <span class="tt">303c9965500e23d05d04c621e876e23e7b308b10</span>, rather than assuming that every claim in older documentation is implemented.</p>
 <p>The deliverable is a portable fixed-size mathematics library, not a wrapper around Eigen, GLM, CMSIS-DSP, or an operating system. A replacement must provide the value types, numerical operations, geometry, non-owning views, filtering, sensor fusion, build integration, and validation strategy specified below.</p>
@@ -104,7 +104,7 @@ $(function(){initNavTree('md__2home_2runner_2work_2microLA_2microLA_2docs_2Desig
 <li><b>Next-version decision:</b> a limitation or inconsistent behavior that must be resolved explicitly, not accidentally copied or silently changed.</li>
 </ul>
 <p>Source references are an audit trail, not a requirement to reuse the old implementation. The mathematical definitions, state transitions, and acceptance criteria in this document are intended to remain useful without the original source tree.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md209"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md210"></a>
 Contents</h2>
 <ul>
 <li>Purpose and interpretation</li>
@@ -122,14 +122,14 @@ Contents</h2>
 <li>Reconstruction smoke program</li>
 <li>Evidence and maintenance</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md210"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md211"></a>
 1.1 Intended users</h2>
 <ul>
 <li>Embedded firmware using small vectors and matrices in control, robotics, inertial sensing, and real-time estimation.</li>
 <li>Host applications simulating, testing, or replaying those workloads.</li>
 <li>Applications requiring fixed storage, compile-time dimension checks, and explicit control over floating-point accuracy and optional acceleration.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md211"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md212"></a>
 1.2 Goals and non-goals</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -156,7 +156,7 @@ Contents</h2>
 <td class="markdownTableBodyNone">Interoperability  </td><td class="markdownTableBodyNone">Contiguous data access and layout traits  </td><td class="markdownTableBodyNone">Portable serialization of raw object bytes  </td></tr>
 </table>
 <p>“No allocation” applies to the fixed-size core and estimator working paths, not to every optional convenience overload or to the application as a whole. “Zero overhead” is an optimization objective, not a guarantee that every abstraction disappears on every compiler.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md212"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md213"></a>
 1.3 Minimal compatibility check</h2>
 <p>This standalone program is also a documentation-compilation gate:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="vector_8hpp.html">microla/vector.hpp</a>&gt;</span></div>
@@ -169,9 +169,9 @@ Contents</h2>
 <div class="line">}</div>
 <div class="ttc" id="aclassmicrola_1_1Vec_html"><div class="ttname"><a href="classmicrola_1_1Vec.html">microla::Vec</a></div><div class="ttdoc">Fixed-size vector used by matrix/vector operations.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l00131">vector.hpp:132</a></div></div>
 <div class="ttc" id="avector_8hpp_html"><div class="ttname"><a href="vector_8hpp.html">vector.hpp</a></div><div class="ttdoc">Generic vector class Vec&lt;T,N&gt; with full operator support.</div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md213"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md214"></a>
 2. System architecture</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md214"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md215"></a>
 2.1 Required module boundaries</h2>
 <p>Public headers live under <span class="tt">include/microla/</span>; public names live in <span class="tt"><a class="el" href="namespacemicrola.html">microla</a></span> except for the <span class="tt"><a class="el" href="namespacemicrola_1_1fusion.html">microla::fusion</a></span> sensor-fusion namespace and documented utility subnamespaces.</p>
 <table class="markdownTable">
@@ -217,7 +217,7 @@ Contents</h2>
 <td class="markdownTableBodyNone"><span class="tt"><a class="el" href="microla_8hpp.html" title="Main header for MicroLA - header-only linear algebra library.">microla.hpp</a></span>  </td><td class="markdownTableBodyNone">Convenience inclusion, concepts, angle helpers, memory helpers  </td></tr>
 </table>
 <p>The umbrella includes vectors, matrices, views, quaternions, guarded/fast/stable math, resources, both Kalman filters, and sensor fusion. It does <b>not</b> include geometry or version queries; applications include those explicitly.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md215"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md216"></a>
 2.2 Dependency direction</h2>
 <div class="fragment"><div class="line">compiler features -&gt; constants / precision / SIMD</div>
 <div class="line">constants / SIMD -&gt; vector</div>
@@ -229,7 +229,7 @@ Contents</h2>
 <div class="line">vector + matrix + quaternion -&gt; sensor fusion</div>
 <div class="line">all convenience modules -&gt; umbrella</div>
 </div><!-- fragment --><p>Keep dependencies acyclic. Each public header must compile as the first and only project include in an otherwise empty translation unit. Do not depend on an umbrella header, accidental include order, or a precompiled header for correctness.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md216"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md217"></a>
 2.3 Ownership and concurrency</h2>
 <ul>
 <li>Owning values copy their elements; returning a result must not reference a temporary or operand.</li>
@@ -240,9 +240,9 @@ Contents</h2>
 <li>Estimators are not internally synchronized. ISR/task sharing requires an ownership protocol; no lock, scheduler, driver, or acquisition thread belongs in the library.</li>
 <li>Calibration changes, resets, and updates are state mutations, not thread-safe configuration operations.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md217"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md218"></a>
 3. Mathematical and representation conventions</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md218"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md219"></a>
 3.1 Scalars and dimensions</h2>
 <p>The principal defaults are <span class="tt">Vec&lt;float,3&gt;</span>, <span class="tt">Mat&lt;float,4,4&gt;</span>, and <span class="tt">Quaternion&lt;float&gt;</span>. <span class="tt">SquareMat&lt;T,N&gt;</span> aliases <span class="tt">Mat&lt;T,N,N&gt;</span>. Generic core arithmetic supports arithmetic scalar types where the operation is meaningful; attitude estimation requires floating-point <span class="tt">T</span>.</p>
 <p>Dimensions and multiplication shapes are part of the type:</p>
@@ -253,7 +253,7 @@ Contents</h2>
 <li>Incompatible dimensions must fail at compile time.</li>
 <li>Floating-point-oriented operations on integral types do not magically become fractional arithmetic; a replacement must document the supported domain rather than imply that an integer inverse or normalization is generally useful.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md219"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md220"></a>
 3.2 Coordinates and composition</h2>
 <ul>
 <li>Cross products and positive rotations follow the right-hand rule.</li>
@@ -268,7 +268,7 @@ Contents</h2>
 <li>Fusion defaults are Z-up world, gravity/down along <span class="tt">-Z</span>, heading along <span class="tt">+X</span>. They are policy choices, not hard-wired requirements for all geometry clients.</li>
 </ul>
 <p>For roll <span class="tt">r</span>, pitch <span class="tt">p</span>, and yaw <span class="tt">y</span>, specify conversions by the actual matrix identity <span class="tt">R = Rz(y)*Ry(p)*Rx(r)</span>, not by an ambiguous “XYZ” label. Euler outputs are ordered <span class="tt">(roll,pitch,yaw)</span> and measured in radians. Gimbal-lock handling and range choices are part of quaternion compatibility.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md220"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md221"></a>
 3.3 Units</h2>
 <p>Core vectors and matrices are dimensionless containers; they do not enforce units. Fusion boundaries use:</p>
 <table class="markdownTable">
@@ -288,28 +288,28 @@ Contents</h2>
 <td class="markdownTableBodyNone">MEKF attitude/bias covariance  </td><td class="markdownTableBodyNone">Products of the corresponding state units  </td></tr>
 </table>
 <p>Applications with a units library convert at the boundary. Do not require a units package or assume that every magnetometer supplies microtesla. Sensor drivers must also reconcile acceleration sign with the library's gravity-direction convention.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md221"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md222"></a>
 3.4 Memory and ABI</h2>
 <p>Core values must be standard-layout and trivially copyable for supported ordinary scalar instantiations. Contiguous scalar storage is the interop boundary. Padding and alignment remain target-dependent, so use <span class="tt">sizeof</span>, <span class="tt">alignof</span>, and the public storage/accessor (<span class="tt">data</span>, <span class="tt">data_ptr()</span>, or quaternion <span class="tt">ptr()</span>), not <span class="tt">N*sizeof(T)</span> or raw object serialization assumptions.</p>
 <p>No virtual functions, reference counting, hidden heap ownership, or per-element indirection are required. SIMD must not read beyond the real element count of a three-element object just to fill a four-lane register.</p>
 <p>All translation units exchanging these types must use the same layout-affecting configuration macros. Mixing scalar/embedded/SIMD alignment definitions can break ABI and the one-definition rule even though the library is header-only. Define configuration at the build-target boundary, before any public header is included.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md222"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md223"></a>
 4. Core mathematics and view contracts</h1>
 <p>The owning vector, matrix, quaternion, geometry, and view specifications are organized below independently of filtering so they can be implemented and tested first.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md223"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md224"></a>
 4.1 Owning vectors</h2>
 <p>Evidence: <a href="../include/microla/vector.hpp">vector implementation</a>.</p>
 <p><span class="tt">Vec&lt;T=float,N=3&gt;</span> owns public aligned <span class="tt">T data[N]</span>, default initialized to zero. Require arithmetic <span class="tt">T</span> and positive <span class="tt">N</span> at class instantiation. Default special members preserve trivial copying/layout.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md224"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md225"></a>
 Construction and access</h3>
 <p>Provide default, explicit pointer-copy, fixed-array-copy, initializer-list, exact-component variadic, and separate one-component scalar constructors. Pointer construction reads exactly <span class="tt">N</span> values; fixed arrays require length at least <span class="tt">N</span>. Initializer lists truncate excess and zero-fill missing values. Variadic construction for <span class="tt">N&gt;=2</span> requires exactly <span class="tt">N</span> components and converts to <span class="tt">T</span>; a single scalar is not a general broadcast constructor.</p>
 <p>Expose unchecked <span class="tt">operator[]</span>, mutable/const <span class="tt">at</span>, <span class="tt">data_ptr</span>, <span class="tt">begin/end</span>, <span class="tt">cbegin/cend</span>, static <span class="tt">size</span>, and component index constants <span class="tt">X,Y,Z,W</span>. <span class="tt">at</span> asserts under <span class="tt">MICROLA_DEBUG</span> rather than throwing. Named <span class="tt">x/y/z/w</span> accessors return references where the dimension permits. Factories are <span class="tt">zero</span>, <span class="tt">one</span>, <span class="tt">filled(value)</span>, and available <span class="tt">unit_x/y/z/w</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md225"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md226"></a>
 Arithmetic and comparison</h3>
 <p>Provide same-type/same-size addition/subtraction/negation, scalar right multiply and divide, left scalar multiply, and compound arithmetic returning <span class="tt">Vec&amp;</span>. There is no general vector-vector multiplication operator: <span class="tt">hadamard</span> and alias <span class="tt">elem_mult</span> name componentwise multiplication.</p>
 <p>Dot is <span class="tt">sum(a_i*b_i)</span> and also <span class="tt">operator|</span>. Three-dimensional cross and <span class="tt">operator^</span> use the right-handed determinant formula. <span class="tt">fma(vector_mul,add)</span> and <span class="tt">fma(scalar_mul,add)</span> evaluate ordinary <span class="tt">a*b+c</span>; the name does not guarantee a hardware-fused single rounding. <span class="tt">scale</span> is an additional scalar-operation helper.</p>
 <p>Integral equality is exact. Floating equality and <span class="tt">approx_equal</span> use absolute component tolerance, default machine epsilon. <span class="tt">is_zero</span> and <span class="tt">is_one</span> default to eight machine epsilons for floating scalars. Non-finite comparisons are not special-cased: NaN differences and infinity-minus-itself fail. Tolerances are not validated. <span class="tt">is_finite</span> checks all components.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md226"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md227"></a>
 Division, norm, and degeneracy</h3>
 <ul>
 <li>Value division by zero asserts in debug, otherwise fills with <span class="tt">quiet_NaN</span>; integral <span class="tt">quiet_NaN</span> ordinarily means zero.</li>
@@ -319,7 +319,7 @@ Division, norm, and degeneracy</h3>
 </ul>
 <p><span class="tt">length_squared</span> is dot with self; <span class="tt">magnitude_squared</span> aliases it. <span class="tt">length</span>/<span class="tt">magnitude</span> first use squared sum/sqrt but switch floating input to chained hypot when the square is non-finite or below the smallest positive normal.</p>
 <p>Floating <span class="tt">normalized</span> returns non-finite or zero input unchanged; otherwise divide by the largest absolute component and normalize the scaled vector. This must work on large, tiny, and subnormal finite directions. <span class="tt">safe_normalized(epsilon=machine_epsilon)</span> is distinct: compute length, return zero when length is below epsilon, otherwise use value division. It does not guarantee the same scale robustness.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md227"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md228"></a>
 Geometric and component helpers</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -349,31 +349,31 @@ Geometric and component helpers</h3>
 <div class="line">     + (-p0+3*a-3*b+p2)*t*t*t)</div>
 </div><!-- fragment --><p>Interpolation parameters are not clamped. Component utilities include <span class="tt">min_element</span>, <span class="tt">max_element</span>, <span class="tt">abs</span>, componentwise <span class="tt">min/max</span>, <span class="tt">clamp</span>, <span class="tt">clamped</span>, and <span class="tt">saturated</span>. The two clamp implementations can differ on reversed bounds; ordered bounds are the intended domain.</p>
 <p>Copy swizzles are <span class="tt">xy,yx</span>; <span class="tt">xyz,xz,yz,zx,zy</span>; and <span class="tt">xzy,yxz,yzx,zxy,zyx</span>. They are value copies, not writable proxies. <span class="tt">to_homogeneous</span> appends one. <span class="tt">from_homogeneous</span> drops the last component and divides preceding components only if <span class="tt">abs(w)&gt;machine_epsilon</span>; otherwise just drops <span class="tt">w</span>. Provide <span class="tt">Vec2/3/4</span> aliases ending <span class="tt">f,d,i,u</span>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md228"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md229"></a>
 4.2 Owning matrices</h2>
 <p>Evidence: <a href="../include/microla/matrix.hpp">matrix implementation</a>.</p>
 <p><span class="tt">Mat&lt;T=float,R=4,C=4&gt;</span> owns public aligned <span class="tt">T data[R*C]</span>, zero initialized. <span class="tt">SquareMat&lt;T,N&gt;</span> is an alias, not an inheritance hierarchy. Positive dimensions and arithmetic scalar domains are intended; the inspected class does not impose vector-like class-level assertions on every instantiation. Adding those checks is an explicit tightening of the next-version contract.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md229"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md230"></a>
 Construction and access</h3>
 <p>Provide default, exactly <span class="tt">R*C</span> variadic components, flat initializer-list, and nested row initializer-list construction. Lists assert exact dimensions. Malformed lists with assertions disabled are not a checked-input API: excess can overrun storage and missing elements can remain zero. There is no matrix pointer or array-copy constructor in the inspected public surface.</p>
 <p>Expose <span class="tt">rows</span>, <span class="tt">cols</span>, <span class="tt">size</span>, <span class="tt">data_ptr</span>, row-pointer <span class="tt">operator[]</span>, and <span class="tt">operator()(row,col)</span>. There is no general matrix iterator family. <span class="tt">mat_traits&lt;T,R,C&gt;</span> contains scalar/matrix aliases, dimensions, payload byte size, and square/floating/integral predicates. Payload size excludes padding.</p>
 <p>Factories are square <span class="tt">identity</span>, square <span class="tt">identity_cached</span>, <span class="tt">zero</span>, <span class="tt">ones</span>, and square <span class="tt">diagonal(vector)</span> with matching dimension. <span class="tt">identity_cached</span> returns a persistent function-static const matrix reference, not a value.</p>
 <p><span class="tt">block&lt;BR,BC&gt;(start_row,start_col)</span> returns an owning matrix copy. <span class="tt">set_block</span>, <span class="tt">row</span>, <span class="tt">col</span>, <span class="tt">set_row</span>, and <span class="tt">set_col</span> use ordinary assertions for extent checks. Row and column return <span class="tt">Mat&lt;T,1,C&gt;</span> and <span class="tt">Mat&lt;T,R,1&gt;</span>, not vectors or borrowed views.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md230"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md231"></a>
 Arithmetic and norms</h3>
 <p>Provide elementwise <span class="tt">+,-,+=,-=</span>, scalar right <span class="tt">*,/</span> and compound forms, static <span class="tt">scale(matrix,scalar)</span>, transpose, typed matrix multiplication, and typed matrix-vector multiplication. Do not invent unary negation, scalar-left multiplication, matrix compound multiplication, or <span class="tt">approx_equal</span> members that are absent from the inspected interface.</p>
 <p>Scalar matrix division is direct per-element division with no zero guard. Multiplication uses ordinary accumulation in <span class="tt">T</span>. Float scalar fallback streams row/inner/column loops; large nonfloat products use tiles of 32 when all dimensions are at least 32. Complexity is <span class="tt">O(R*C*K)</span>.</p>
 <p>Floating equality accepts absolute error at most epsilon or finite relative error at most <span class="tt">100*epsilon*max(abs(a),abs(b))</span>. Other scalar equality is exact. Provide <span class="tt">is_finite</span>, square <span class="tt">is_identity(epsilon=8*machine_epsilon)</span>, square trace, Frobenius norm, infinity/max-row-sum norm and aliases, one/max-column-sum norm and aliases, and square <span class="tt">condition_number</span>.</p>
 <p>Frobenius norm is direct sqrt of sum of squares, not scale-safe hypot. <span class="tt">condition_number</span> uses <span class="tt">norm_inf(A)*norm_inf(A.inverse())</span>, inheriting inverse failure and possible overflow behavior. Aliases cover 2/3/4 square and all distinct 2/3/4 rectangular shapes in float/double; there are no corresponding standard integer matrix aliases.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md231"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md232"></a>
 Rotation constructors</h3>
 <p>3x3 <span class="tt">rotation_x/y/z</span> are active right-handed principal rotations. 2x2 <span class="tt">rotation(angle)</span> uses cosine/sine. 3x3 <span class="tt">rotation_axis_angle</span> normalizes its axis and uses Rodrigues' matrix. <span class="tt">rotation_from_to</span> normalizes directions, returns identity near parallel (<span class="tt">dot&gt;=0.999999</span>), chooses an orthogonal axis for near antiparallel (<span class="tt">dot&lt;=-0.999999</span>), otherwise rotates about normalized cross by acos(dot).</p>
 <p><span class="tt">euler_angles</span> extracts roll <span class="tt">atan2(A21,A22)</span>, pitch <span class="tt">asin(-A20)</span>, and yaw <span class="tt">atan2(A10,A00)</span>, without clamp or special gimbal-lock handling. <span class="tt">look_at(target,up)</span> constructs forward, right=<span class="tt">normalize(forward cross up)</span>, actual_up=<span class="tt">normalize(right cross forward)</span> and stores these as rows.</p>
 <p><b>Next-version decision:</b> this historical look-at basis has determinant minus one for ordinary nondegenerate inputs; it is not a proper rotation. Define and test the intended handedness, forward direction, row/column convention, and determinant before retaining or correcting this behavior.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md232"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md233"></a>
 4.3 Inversion, decompositions, and eigenvalues</h2>
 <p>These APIs are numerical algorithms, not guarantees that every arithmetic scalar or every ill-conditioned matrix is supported.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md233"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md234"></a>
 Determinant and inverse</h3>
 <p>Square determinant uses direct formulas for sizes 1/2/3. Larger integral matrices use Bareiss fraction-free elimination with first nonzero pivot and row-swap sign; work type widens to int64 when <span class="tt">T</span> is smaller. Larger nonintegral matrices use partial-pivot Gaussian elimination. Singular pivots are checked for exact zero; general overflow/non-finite protection is not provided by determinant.</p>
 <p>Public inverse variants:</p>
@@ -390,7 +390,7 @@ Determinant and inverse</h3>
 <div class="line">condition = max_row_sum(abs(A)/s) * max_row_sum(abs(invA)*s)</div>
 </div><!-- fragment --><p>Reject non-finite condition, threshold not at least one, or condition above threshold. NaN threshold rejects; infinite threshold may accept finite condition. Variant inversion maps any failed base inversion to Singular, otherwise rejected condition/threshold to IllConditioned.</p>
 <p>Value inverse throws runtime error when exceptions are enabled, otherwise returns zero matrix; <span class="tt">try_inverse</span> returns nullopt. Avoid these success-shaped fallbacks in new checked application paths.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md234"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md235"></a>
 Hosted factorization APIs</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -426,13 +426,13 @@ Hosted factorization APIs</h3>
 <p>Report nonconvergence for exhaustion or overflowing singular values; still return approximate factors. Full factors require <span class="tt">O(R^2+C^2+R*C)</span> storage. Sweeps cost <span class="tt">O(iterations*max(R,C)*min(R,C)^2)</span>; full basis completion can be substantially more expensive than the thin factorization.</p>
 <p>Pseudoinverse calls default SVD and applies the caller's tolerance only as an <b>absolute singular-value cutoff</b>, not as the Jacobi tolerance. It does not inspect convergence. Rank normalizes floating matrices and skips pivots at or below <span class="tt">100*epsilon</span>; non-finite/zero input returns zero. Integral rank uses truncating division, not fraction-free elimination.</p>
 <p><b>Next-version decision:</b> add an explicit convergence/error path before relying on pseudoinverse for critical workloads. There is no existing dedicated <span class="tt">solve</span>, triangular substitution, least-squares, reusable factor object, or eigenvector API. Inverse-times-vector is composition, not a stable solver promise.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md235"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md236"></a>
 QR eigenvalues and allocation boundary</h3>
 <p>Square <span class="tt">eigenvalues_qr(out,out_size,maxIterations=100,tolerance=1e-6) -&gt; bool</span> is caller-buffer based. Reject null/undersized buffer, non-finite input, and negative/non-finite tolerance.</p>
 <p>Repeatedly factor current A by Householder QR and replace A with <span class="tt">R*Q</span>. Convergence requires <b>every</b> strictly lower-triangular entry within the absolute tolerance. Only on convergence write diagonal entries to the first N output slots. Failure preserves output and results are not sorted. Zero iterations fail for dimensions greater than one, even on diagonal input; size one is already converged.</p>
 <p>The allocating overload returns <span class="tt">variant&lt;vector&lt;T&gt;,EigenError&gt;</span> and is present only with dynamic allocation enabled. It allocates N values and maps failures to <span class="tt">NotConverged</span>; the declared <span class="tt">InvalidOutputBuffer</span> error is not emitted there. This is unshifted real QR: no Hessenberg reduction, shifts, deflation, complex eigenvalues, or eigenvectors. Complex conjugate pairs generally do not converge to the required real diagonal.</p>
 <p><b>Embedded availability:</b> <span class="tt">MICROLA_EMBEDDED</span> excludes hosted optional/variant inverse conveniences, pseudoinverse, LU, Cholesky, QR, SVD, and rank. Boolean/value inversion and the caller-buffer eigenvalue API remain available. Merely disabling exceptions does not exclude all hosted decompositions.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md236"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md237"></a>
 4.4 Quaternions</h2>
 <p>Evidence: <a href="../include/microla/quaternion.hpp">quaternion implementation</a>.</p>
 <p><span class="tt">Quaternion&lt;T=float&gt;</span> owns aligned public <span class="tt">data[4]</span> in <b>x,y,z,w</b> order, default identity <span class="tt">[0,0,0,1]</span>. Four-scalar construction takes <b>w,x,y,z</b>; pointer construction copies stored <b>x,y,z,w</b>. Preserve this distinction in interop tests.</p>
@@ -456,22 +456,22 @@ QR eigenvalues and allocation boundary</h3>
 <div class="line">y = cr*sp*cy + sr*cp*sy</div>
 <div class="line">z = cr*cp*sy - sr*sp*cy</div>
 </div><!-- fragment --><p>Extraction is roll <span class="tt">atan2(2*(w*x+y*z),1-2*(x*x+y*y))</span>, pitch <span class="tt">asin(2*(w*y-z*x))</span> with saturation to signed half-pi at absolute input at least one, and yaw <span class="tt">atan2(2*(w*z+x*y),1-2*(y*y+z*z))</span>. <span class="tt">ROLL=0,PITCH=1,YAW=2</span>; gimbal-lock output need not yield a unique roll/yaw pair.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md237"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md238"></a>
 4.5 Borrowed matrix views</h2>
 <p><span class="tt">MatrixView&lt;T,R,C&gt;</span> and <span class="tt">ConstMatrixView&lt;T,R,C&gt;</span> take a base pointer, <span class="tt">parent_cols</span>, <span class="tt">start_row</span>, and <span class="tt">start_col</span>. Indexing is:</p>
 <div class="fragment"><div class="line">data[(start_row + row)*parent_cols + start_col + col]</div>
 </div><!-- fragment --><p>Provide <span class="tt">operator()(row,col)</span>, <span class="tt">to_matrix()</span>, <span class="tt">rows()</span>, and <span class="tt">cols()</span>. Mutable views additionally provide <span class="tt">set(const Mat&lt;T,R,C&gt;&amp;)</span> and <span class="tt">fill(value)</span>. Descriptor copy/assignment copies the view, not its elements; <span class="tt">set</span> performs the element copy.</p>
 <p>Storage must outlive the view and cover its full extent. Constructors do not validate matrix extent or pointer validity. Debug indexing checks only local row/column bounds. Float bulk operations may use contiguous-row SIMD helpers; other scalars use nested loops. Views do not add alignment or ownership.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md238"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md239"></a>
 4.6 Borrowed vector views</h2>
 <p><span class="tt">VectorView&lt;T,N&gt;</span> and <span class="tt">ConstVectorView&lt;T,N&gt;</span> take pointer, <span class="tt">parent_size</span>, <span class="tt">start_index</span>, and optional <span class="tt">stride=1</span>. Element <span class="tt">i</span> is:</p>
 <div class="fragment"><div class="line">data[start_index + i*stride]</div>
 </div><!-- fragment --><p>Provide indexing, <span class="tt">to_vec()</span>, <span class="tt">size()</span>, and <span class="tt">stride()</span>. Mutable views add <span class="tt">set</span> and <span class="tt">fill</span>. Debug constructors assert positive size and that first/last accessed indices are in the parent; debug indexing checks <span class="tt">i&lt;N</span>. Release builds rely on caller preconditions. Unsigned offset arithmetic is not overflow-checked.</p>
 <p>Stride is in elements, not bytes. Stride zero is not explicitly prohibited and repeatedly refers to one element. Mutable contiguous float operations can use SIMD; strided operations, other scalars, and const-view extraction use scalar loops. Overlapping <span class="tt">set</span> source/destination is not a guaranteed memmove operation.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md239"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md240"></a>
 4.7 Geometry</h2>
 <p>Geometry lives in <span class="tt"><a class="el" href="namespacemicrola_1_1geometry.html">microla::geometry</a></span>, outside the umbrella include. <span class="tt">Ray&lt;T=float&gt;</span>, <span class="tt">Plane&lt;T=float&gt;</span>, <span class="tt">AABB&lt;T=float&gt;</span>, and <span class="tt">Sphere&lt;T=float&gt;</span> have defaults; <span class="tt">Triangle&lt;T&gt;</span> and <span class="tt">Frustum&lt;T&gt;</span> require an explicit scalar. Provide float/double aliases with <span class="tt">f</span>/<span class="tt">d</span> suffixes.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md240"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md241"></a>
 Rays and planes</h3>
 <p><span class="tt">Ray</span> has public origin/direction, default <span class="tt">(0,0,0)</span> and <span class="tt">(0,0,1)</span>, constructor <span class="tt">(origin,direction)</span>, and <span class="tt">at(t)=origin+direction*t</span>. Do not normalize ray directions implicitly. Parameter <span class="tt">t</span> is physical distance only for a unit direction.</p>
 <p><span class="tt">Plane</span> has public normal and <span class="tt">d</span>, equation <span class="tt">dot(normal,p)+d=0</span>, default normal <span class="tt">+Y</span> and <span class="tt">d=0</span>. Provide:</p>
@@ -483,22 +483,22 @@ Rays and planes</h3>
 </ul>
 <p>The inspected constructor normalizes the normal but leaves supplied <span class="tt">d</span> unchanged. Point-based construction computes <span class="tt">d=-dot(normal,point)</span>; three-point winding determines normal direction. Signed distance uses compensated summation; projection uses the selected higher-precision intermediate and assumes unit normal. Ray intersection rejects <span class="tt">abs(dot(n,ray.direction)) &lt; epsilon</span>, solves <span class="tt">t=-(dot(n,origin)+d)/dot(n,direction)</span>, and accepts <span class="tt">t&gt;=0</span>.</p>
 <p><b>Next-version decision:</b> normalizing arbitrary plane equation coefficients must scale both normal and <span class="tt">d</span>; changing the historical constructor requires an explicit compatibility decision. Zero/non-finite normals are not robustly rejected by all existing constructors.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md241"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md242"></a>
 Axis-aligned boxes</h3>
 <p><span class="tt">AABB</span> has public <span class="tt">min,max</span>, default zero box, corner construction, <span class="tt">from_center_extents(center,half_extents)</span>, <span class="tt">center</span>, <span class="tt">extents</span>, <span class="tt">size</span>, point/box <span class="tt">contains</span>, box <span class="tt">intersects</span>, <span class="tt">merge</span>, <span class="tt">expand(point)</span> mutation, <span class="tt">expand(amount)</span> value return, <span class="tt">surface_area</span>, and <span class="tt">volume</span>.</p>
 <p>Containment/overlap include boundaries; touching counts as intersection. Corners are not reordered, and negative expansion can invert bounds. Member <span class="tt">intersect(ray)</span> returns <span class="tt">optional&lt;pair&lt;T,T&gt;&gt;</span> by slab clipping from <span class="tt">[0,+infinity]</span>. A direction component smaller than epsilon in magnitude is parallel; reject if the origin is outside that slab. A ray starting inside has entry zero.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md242"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md243"></a>
 Spheres</h3>
 <p><span class="tt">Sphere</span> has public center/radius, default center zero/radius one; constructor <span class="tt">(center,radius)</span>, point/sphere <span class="tt">contains</span>, sphere/AABB <span class="tt">intersects</span>, <span class="tt">to_aabb</span>, <span class="tt">surface_area</span>, <span class="tt">volume</span>, and interval-valued member <span class="tt">intersect(ray)</span>. Containment and overlap include boundaries. Sphere/AABB overlap clamps the center to the box and compares squared distance with squared radius.</p>
 <p>Ray roots solve the full quadratic for a possibly non-unit direction. Reject negative discriminant, non-finite roots, or an exit behind the origin. Return <span class="tt">(max(0,entry),exit)</span>. Radius validity is not checked, and the direct quadratic formula is not cancellation-resistant.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md243"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md244"></a>
 Triangles</h3>
 <p><span class="tt">Triangle</span> has public <span class="tt">v0,v1,v2</span>, zero-vertex default, three-point construction, <span class="tt">normal</span>, <span class="tt">area</span>, <span class="tt">centroid</span>, <span class="tt">to_aabb</span>, <span class="tt">contains(point)</span>, and <span class="tt">intersect(ray) -&gt; optional&lt;T&gt;</span>.</p>
 <p>Normal is the normalized edge cross product; area is half its length. Containment uses barycentric coordinates and includes edges, but assumes a coplanar point and does not independently guard a degenerate denominator.</p>
 <p>Ray intersection is two-sided Moller-Trumbore with no backface culling. Reject non-finite determinant or:</p>
 <div class="fragment"><div class="line">abs(det) &lt;= epsilon * length(edge1)*length(edge2)*length(direction)</div>
 </div><!-- fragment --><p>Accept <span class="tt">u&gt;=0</span>, <span class="tt">v&gt;=0</span>, <span class="tt">u+v&lt;=1</span>, and finite <span class="tt">t&gt;=0</span>. This scale-relative gate is important for equivalent triangles/rays expressed at different scales.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md244"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md245"></a>
 Free intersection functions</h3>
 <p>Provide free <span class="tt">intersect(ray,sphere/plane/aabb) -&gt; optional&lt;T&gt;</span>, <span class="tt">intersect(ray,triangle) -&gt; optional&lt;tuple&lt;T,T,T&gt;&gt;</span> containing <span class="tt">(t,u,v)</span>, and <span class="tt">intersects(sphere,aabb) -&gt; bool</span>.</p>
 <p>Compatibility differences are intentional facts to track:</p>
@@ -508,14 +508,14 @@ Free intersection functions</h3>
 <li>Free triangle returns barycentrics; vertex weights are <span class="tt">(1-u-v,u,v)</span>.</li>
 </ul>
 <p><b>Next-version decision:</b> unify shared intersection kernels where practical, while preserving explicitly different result semantics. Do not assume that member/free overloads currently have identical degenerate-input handling.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md245"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md246"></a>
 Frusta</h3>
 <p><span class="tt">Frustum&lt;T&gt;</span> owns six planes ordered <span class="tt">LEFT,RIGHT,BOTTOM,TOP,NEAR,FAR</span>. <span class="tt">from_matrix(vp)</span> extracts row 3 plus/minus rows 0, 1, and 2, normalizing both normal and <span class="tt">d</span>. This implements symmetric clip bounds <span class="tt">-w&lt;=x,y,z&lt;=w</span>; it is not a zero-to-one depth frustum.</p>
 <p>Point containment requires all signed distances nonnegative; sphere containment requires distances at least radius, sphere intersection at least negative radius. AABB intersection checks the positive vertex against each inward plane and is conservative. There is no extraction guard for degenerate/non-finite planes; NaN comparisons can evade rejection-style predicates. A replacement must specify whether invalid geometry remains caller misuse or receives a checked API.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md246"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md247"></a>
 5. Generic state estimation</h1>
 <p>Evidence: <a href="../include/microla/kalman.hpp">linear filter</a> and <a href="../include/microla/extended_kalman.hpp">nonlinear filter</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md247"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md248"></a>
 5.1 Shared dimensions and state</h2>
 <p><span class="tt">KalmanFilter&lt;T=float, StateDim=2, MeasDim=1&gt;</span> and <span class="tt">ExtendedKalmanFilter&lt;T=float, StateDim=2, MeasDim=1&gt;</span> use:</p>
 <table class="markdownTable">
@@ -537,7 +537,7 @@ Frusta</h3>
 <p>The last two alias names are historical; their shapes, not their names, determine the direction of a linear mapping.</p>
 <p>Both filters start with <span class="tt">x=0</span>, <span class="tt">P=I</span>, <span class="tt">Q=0.01*I</span>, <span class="tt">R=0.1*I</span>. Custom-noise constructors replace <span class="tt">Q,R</span>. Reset replaces only <span class="tt">x,P</span>; it retains models, callbacks, and noise settings.</p>
 <p>Accessors return const references to state/covariance, or selected state, variance, and standard deviation values. Setters directly store supplied values; they do not independently validate symmetry or positive definiteness. A negative variance yields NaN from standard-deviation extraction.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md248"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md249"></a>
 5.2 Linear filter</h2>
 <p>Persistent storage is <span class="tt">x,P,F,H,Q,R</span>. Default <span class="tt">F=I</span>, default <span class="tt">H=0</span>; callers must set their actual measurement model.</p>
 <p>Public operation families:</p>
@@ -567,7 +567,7 @@ Frusta</h3>
 <p>Return <span class="tt">false</span> and preserve both estimates on non-finite input, failed checked inversion, or non-finite candidates. A small absolute determinant alone is not a sufficient reason to reject a well-conditioned, differently scaled <span class="tt">S</span>.</p>
 <p>NIS is <span class="tt">transpose(y)*inverse(S)*y</span>. Return infinity for invalid data, failed inversion, non-finite NIS, or negative NIS. NIS computation does <b>not</b> automatically gate <span class="tt">update</span>; the caller owns outlier policy.</p>
 <p>Aliases are <span class="tt">KalmanFilter1D&lt;T&gt;</span> = <span class="tt">(1,1)</span>, <span class="tt">KalmanFilter2D&lt;T&gt;</span> = <span class="tt">(2,1)</span>, <span class="tt">KalmanFilter4D&lt;T&gt;</span> = <span class="tt">(4,2)</span>, and <span class="tt">KalmanFilter6D&lt;T&gt;</span> = <span class="tt">(6,3)</span>. Names do not install a constant-velocity transition model.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md249"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md250"></a>
 5.3 Extended Kalman filter</h2>
 <p>Persistent state is <span class="tt">x,P,Q,R</span> plus plain function pointers:</p>
 <div class="fragment"><div class="line">StateTransitionFunc:    StateVec(const StateVec&amp;, T dt)</div>
@@ -588,14 +588,14 @@ Frusta</h3>
 <li><span class="tt">compute_nis</span> returns infinity when required callbacks or numerical checks fail.</li>
 </ul>
 <p>Aliases: <span class="tt">EKF2D&lt;T&gt;</span> = <span class="tt">(2,2)</span>, <span class="tt">EKF6D&lt;T&gt;</span> = <span class="tt">(6,3)</span>, <span class="tt">EKFAttitude&lt;T&gt;</span> = <span class="tt">(7,6)</span>. The attitude alias is only a dimension choice; it is not the multiplicative quaternion estimator described next.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md250"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md251"></a>
 5.4 Resource and failure policy</h2>
 <p>Dense prediction costs approximately <span class="tt">O(StateDim^3)</span>. Measurement updates add <span class="tt">O(MeasDim^3)</span> inversion and the corresponding rectangular products. Storage is fixed <span class="tt">O(StateDim^2 + StateDim*MeasDim + MeasDim^2)</span>, with automatic scratch values.</p>
 <p><b>Next-version decision:</b> preserve the legacy <span class="tt">void</span> prediction interface for compatibility, but a new explicit status-returning API is preferable to inferring success from unchanged estimates. Do not silently present a rejected prediction as a successful state advance.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md251"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md252"></a>
 6. Sensor-fusion data model and configuration</h1>
 <p>Evidence: <a href="../include/microla/sensor_fusion.hpp">sensor-fusion implementation</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md252"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md253"></a>
 6.1 Public enumerations</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -653,7 +653,7 @@ Frusta</h3>
 <td class="markdownTableBodyNone">17  </td><td class="markdownTableBodyNone"><span class="tt">orientation_held</span>  </td></tr>
 </table>
 <p>Flags describe the latest operation; they are not a permanent history of faults. <span class="tt">propagation_only</span> is historically also emitted by gravity-only recovery when there is no accepted absolute heading correction.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md253"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md254"></a>
 6.2 Samples, calibration, and results</h2>
 <p>All sample templates use the same scalar <span class="tt">T</span> for data and timestamp:</p>
 <ul>
@@ -677,7 +677,7 @@ Frusta</h3>
 <p>Calibration validation requires finite values, mounting quaternion squared norm greater than machine epsilon, each scale's absolute value greater than epsilon, and <span class="tt">abs(det(mag_soft_iron)) &gt; epsilon</span>. Normalize the mounting quaternion. Negative nonzero scales are allowed. The soft-iron check is the inspected absolute determinant gate, not a full condition-number or physical-validity test.</p>
 <p><span class="tt">OrientationEstimate&lt;T&gt;</span> carries orientation, confidence, drift, state timestamp, observability, quality, flags, validity, <span class="tt">heading_referenced</span>, and <span class="tt">tilt_confidence</span>. Initial orientation is identity; numeric metadata is zero; observability is none, quality invalid, and validity false.</p>
 <p><span class="tt">ScalarAngleResult&lt;T&gt;</span> carries mode, angle, confidence, drift, observability, quality, flags, and validity. <span class="tt">RelativeAngleResult&lt;T&gt;</span> contains both entity snapshots, <span class="tt">q_left_to_right</span>, the primary scalar result, relative Euler angles, shortest 3D angle, tilt, heading delta, hinge twist, swing angle, pair skew, reference-active flag, and overall validity. Secondary numeric fields do not independently guarantee observability.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md254"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md255"></a>
 6.3 Orientation policy defaults</h2>
 <p>Policies are types with static members, not runtime option dictionaries. <span class="tt">OrientationConfigBase&lt;T&gt;</span> requires floating-point <span class="tt">T</span>.</p>
 <table class="markdownTable">
@@ -754,7 +754,7 @@ Frusta</h3>
 <td class="markdownTableBodyNone"><span class="tt">HighDynamicsImu9MahonyConfig&lt;T&gt;</span>  </td><td class="markdownTableBodyNone">IMU9, same high-dynamics numeric overrides  </td></tr>
 </table>
 <p>Accel-only plus MEKF is a compile-time error. Validate applicable policy values once per orientation-estimator construction: usable axes, finite scalars, positive required bounds/noise, ordered min/max intervals, nonnegative gains and ages, coefficients/confidence in <span class="tt">[0,1]</span>. IMU9 magnetic reference must have a horizontal component relative to gravity. Invalid policy values cause flagged sample rejection rather than an apparently usable estimate.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md255"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md256"></a>
 6.4 Relative policy defaults</h2>
 <p><span class="tt">RelativeAngleConfigBase&lt;T&gt;</span> and <span class="tt">DefaultRelativeAngleConfig&lt;T&gt;</span> provide:</p>
 <table class="markdownTable">
@@ -780,9 +780,9 @@ Frusta</h3>
 <td class="markdownTableBodyNone"><span class="tt">hinge_axis_left()</span>, <span class="tt">hinge_axis_right()</span>  </td><td class="markdownTableBodyNone"><span class="tt">(0,0,1)</span>  </td></tr>
 </table>
 <p>Validate relative bounds and the axes required by the selected mode. Require nonnegative finite timing limits, confidence floor in <span class="tt">[0,1]</span>, and positive finite drift limit.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md256"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md257"></a>
 7. Per-entity orientation state machine</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md257"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md258"></a>
 7.1 Public surface</h2>
 <p><span class="tt">OrientationEstimator&lt;T,Config&gt;</span> supplies:</p>
 <ul>
@@ -800,7 +800,7 @@ Frusta</h3>
 </ul>
 <p>Persistent state includes calibration, orientation, adaptive bias, filtered acceleration, <span class="tt">6x6</span> covariance, diagnostics, initialization/timestamp/heading flags, calibration fast-path flags, processed and state timestamps, drift, measurement confidences, learned magnetic norm, and latest prediction rate.</p>
 <p><b>Implementation:</b> Mahony and MEKF currently both retain the covariance member. Do not claim that choosing Mahony reduces persistent object size. Constructors assert that the complete orientation-estimator type is smaller than 4096 bytes; this is not a whole-call-stack budget.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md258"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md259"></a>
 7.2 Timing and transactional rejection</h2>
 <p>Maintain two clocks:</p>
 <ol type="1">
@@ -833,7 +833,7 @@ Frusta</h3>
 <p><span class="tt">set_calibration</span> validates/caches the new calibration and then resets state. Even assigning identity calibration is a reset operation.</p>
 <p><span class="tt">rebase_timestamp(t)</span> returns false unchanged for non-finite <span class="tt">t</span>; otherwise set processed time to <span class="tt">t</span> and state time to <span class="tt">t-(old_processed_time-old_state_time)</span> when a clock existed. This preserves the age of a held attitude along with orientation, bias, covariance, drift, and learned magnetic state.</p>
 <p><span class="tt">timestamp_needs_reset&lt;T&gt;(t)</span> tests <span class="tt">t &gt;= 16777.216</span> seconds when <span class="tt">sizeof(T)==sizeof(float)</span>; otherwise it returns false. This is a millisecond resolution advisory, not automatic timestamp wrapping. Prefer a local origin or double timestamps for long-running acquisition.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md259"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md260"></a>
 7.3 Measurement gates and initialization</h2>
 <ul>
 <li>Accel: finite components and inclusive squared-norm bounds.</li>
@@ -846,7 +846,7 @@ Frusta</h3>
 </ul>
 <p>Initialization requires valid acceleration. Align normalized measured acceleration to the configured world gravity using a minimum rotation quaternion. For IMU9, an accepted magnetic measurement additionally aligns horizontal heading to the configured world magnetic reference. Otherwise leave heading unreferenced. Initialize filtered acceleration to the accepted sample.</p>
 <p>Use scale-safe direction normalization: divide by the largest absolute component before norm calculation. Direction-only gates must remain usable for very small or large finite magnetic units. A zero/non-finite direction is unusable; a magnetic vector parallel to gravity cannot constrain heading.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md260"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md261"></a>
 7.4 Magnetic acceptance and learning</h2>
 <p>Magnetic correction is available only for enabled IMU9 policies and finite, nonzero vectors. Measure strength with stable three-component hypot.</p>
 <p>Strength confidence:</p>
@@ -861,7 +861,7 @@ Frusta</h3>
 <p>Require a horizontal magnetic component relative to accepted acceleration or, when acceleration is rejected, attitude-predicted gravity. The normalized cross-product squared length must exceed machine epsilon. Combined magnetic confidence is strength times directional confidence; acceptance requires it strictly greater than zero.</p>
 <p>Learn the first accepted norm directly; later apply <span class="tt">m0=(1-alpha)*m0+alpha*m</span>, alpha clamped to <span class="tt">[0,1]</span>. MEKF learning occurs only after its vector update passes NIS and candidate-state checks. Rejected updates must not poison this reference.</p>
 <p>Without an absolute bootstrap limit, the first usable magnetic sample cannot be classified as disturbed solely from its strength. This is an observability limit, not an excuse to hard-code magnetic units.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md261"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md262"></a>
 7.5 Accelerometer-only backend</h2>
 <p>For accepted acceleration:</p>
 <div class="fragment"><div class="line">a_filtered = a                  [first accepted sample]</div>
@@ -869,7 +869,7 @@ Frusta</h3>
 <div class="line">q = minimum_rotation(normalize(a_filtered), normalize(world_gravity))</div>
 </div><!-- fragment --><p>Heading is never referenced and drift is zero. On rejection, freeze orientation and retain state time. Before initialization, publish invalid with the startup flag. After initialization, <span class="tt">held_orientation_confidence</span> may permit a degraded held result; the default zero yields invalid. Held confidence is itself multiplied by the entity's <span class="tt">0.95</span> factor. Never infer fresh tilt from a frozen timestamp.</p>
 <p>Extended freefall and arbitrary linear acceleration cannot be corrected by policy tuning alone. No accelerometer-only algorithm can recover absolute yaw.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md262"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md263"></a>
 7.6 Mahony-style backend</h2>
 <p>On accepted propagation interval and valid gyro:</p>
 <div class="fragment"><div class="line">g_expected = inverse_rotate(q, normalize(world_gravity))</div>
@@ -889,7 +889,7 @@ Frusta</h3>
 <div class="fragment"><div class="line">blend = max(0.2, max(c_accel,0.25)*0.6)</div>
 <div class="line">blend = max(blend, max(c_mag,0.25)*0.6)   [accepted magnetic recovery]</div>
 </div><!-- fragment --><p>Clamp blend to <span class="tt">[0,1]</span>. With neither propagation nor correction, hold invalid attitude and disable prediction. Disabling acceleration correction also disables this measurement-only gravity recovery.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md263"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md264"></a>
 7.7 Multiplicative EKF backend</h2>
 <p>Nominal state is quaternion attitude plus body gyro bias. Error-state ordering is <span class="tt">[delta_theta_x,y,z, delta_bias_x,y,z]</span>. Covariance is <span class="tt">6x6</span>, initially <span class="tt">0.1*I</span>. This is a dedicated MEKF, not the generic additive <span class="tt">EKFAttitude</span> alias.</p>
 <p>Propagation:</p>
@@ -930,7 +930,7 @@ Frusta</h3>
 <div class="fragment"><div class="line">a = (1-cos(theta))/theta2</div>
 <div class="line">b = (theta-sin(theta))/(theta2*theta)</div>
 </div><!-- fragment --><p>Reject non-finite delta, bias, quaternion, or covariance candidates and negative covariance diagonals. Symmetrize each off-diagonal pair. Commit orientation, bias, and covariance together only after all checks. Updating only the attitude block of covariance is incorrect because cross-covariance also changes frame.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md264"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md265"></a>
 7.8 Drift, confidence, and validity</h2>
 <p>When an absolute heading correction succeeds, mark heading referenced and reduce drift by <span class="tt">drift_rate*dt</span>, floored at zero. Otherwise mark heading unreferenced, grow drift by <span class="tt">drift_rate*dt</span>, and set <span class="tt">propagation_only</span>. Accel-only always has zero drift and tilt-only observability.</p>
 <p>Norm confidence for accepted <span class="tt">[lo,hi]</span>, expected <span class="tt">e</span>, and measured norm <span class="tt">v</span>:</p>
@@ -962,16 +962,16 @@ Frusta</h3>
 <td class="markdownTableBodyNone">Otherwise  </td><td class="markdownTableBodyNone">nominal  </td></tr>
 </table>
 <p>Entity validity requires initialization and non-invalid quality. Observability is none before initialization, tilt-only for accel-only, heading-with-drift for IMU6, and full-3D for IMU9 only while heading is currently referenced. Confidence and drift are policy heuristics, not calibrated posterior probabilities or statistical error bounds.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md265"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md266"></a>
 8. Relative-angle estimator</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md266"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md267"></a>
 8.1 API and ownership</h2>
 <p><span class="tt">RelativeAngleEstimator&lt;T,LeftConfig,RightConfig,
 RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientation estimators, one reference quaternion, and a reference-valid flag.</p>
 <p>Provide <span class="tt">LeftEstimator</span>, <span class="tt">RightEstimator</span>, <span class="tt">LeftSample</span>, <span class="tt">RightSample</span> aliases; <span class="tt">update_left</span>, <span class="tt">update_right</span>, <span class="tt">reset</span>, <span class="tt">set_left_calibration</span>, <span class="tt">set_right_calibration</span>, <span class="tt">rebase_left_timestamp</span>, <span class="tt">rebase_right_timestamp</span>, <span class="tt">capture_reference_pose</span>, <span class="tt">clear_reference_pose</span>, <span class="tt">compute</span>, <span class="tt">compute_scalar(mode)</span>, and const entity-estimator accessors.</p>
 <p><span class="tt">compute_scalar</span> is unavailable by compile-time assertion when runtime overrides are disabled. If drift is forbidden and the default mode requires heading, both policies must have absolute-heading capability at compile time.</p>
 <p>Changing either calibration clears the reference pose. Reset resets both entities and clears the reference. Failed reference capture preserves any previous reference.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md267"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md268"></a>
 8.2 Alignment and reference transform</h2>
 <p>Computation is const and does not consume samples:</p>
 <ol type="1">
@@ -987,12 +987,12 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <p>Despite the historical field name <span class="tt">q_left_to_right</span>, the algebra above is the authoritative convention: with body-to-world orientations, it maps right-frame components into the left frame.</p>
 <p>Capture uses the <b>same</b> latest-time alignment as compute. It requires valid entity estimates but does not apply all relative publishability/skew checks.</p>
 <p>There is no external wall-clock argument to <span class="tt">compute</span>. Two equally old entities cannot be recognized as stale relative to real current time; age flags are only pair-relative. Applications must enforce acquisition freshness independently.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md268"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md269"></a>
 8.3 Frame and hinge checks</h2>
 <p>World gravity directions must align with cosine at least <span class="tt">0.9998476951563913</span> (approximately one degree). For heading modes where both policies have absolute-heading capability, world magnetic reference directions must meet the same gate.</p>
 <p>For twist/swing modes, normalize both hinge axes, transform the right axis into the left frame with <span class="tt">inverse_unit(q_rel).rotate(axis_right)</span> as in the inspected implementation, require absolute dot at least <span class="tt">0.7071067811865476</span>, reverse its sign if necessary, then normalize their sum to obtain the resolved hinge axis. An unusable or inconsistent axis produces configuration/output-not-supported flags and an invalid result.</p>
 <p><b>Next-version decision:</b> the existing hinge-axis transform uses the inverse of the relative quaternion despite the body-to-world composition convention above. Resolve this explicitly with asymmetric-axis tests before changing it; pure coaxial twist tests alone cannot detect a frame-direction mistake.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md269"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md270"></a>
 8.4 Scalar extraction</h2>
 <p>Always populate derived angle fields after successful prerequisites:</p>
 <ul>
@@ -1004,7 +1004,7 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <li>Roll/pitch/yaw: select the corresponding component of relative Euler angles.</li>
 </ul>
 <p>Only <span class="tt">tilt_angle</span> is classified heading-independent. Other modes require either full-3D observability or explicitly permitted heading-with-drift. Degenerate heading projections must reject heading-dependent publication; a zero secondary heading number is not evidence of a valid heading.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md270"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md271"></a>
 8.5 Relative diagnostics and publication</h2>
 <p>Union both entity flags. Set stale flags if one state age exceeds its policy's sample-age limit. Set pair-skew flag when raw skew exceeds <span class="tt">max_pair_skew_s</span>. These flags degrade quality but do not by themselves unconditionally reject.</p>
 <p>Effective observability is:</p>
@@ -1021,10 +1021,10 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <div class="line">c_pair *= 0.8                          [heading-with-drift]</div>
 <div class="line">c_pair *= clamp(1-drift/nominal_drift_limit_rad,0,1)</div>
 </div><!-- fragment --><p>Clamp final confidence and apply the same quality grading. Mark primary/overall valid only when confidence is at least the configured publish floor and quality is non-invalid. Drift above nominal also sets <span class="tt">drift_exceeds_nominal</span>. At or above the drift confidence cutoff, heading publication may become invalid even though attitude is still propagated. Tilt must remain separately available when gravity remains usable.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md271"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md272"></a>
 9. Numerical utility and platform contracts</h1>
 <p>Numerical helpers and acceleration must be independently usable and must not alter the ownership or dimension contracts of the core.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md272"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md273"></a>
 9.1 Constants and precision selection</h2>
 <p>In <span class="tt"><a class="el" href="namespacemicrola_1_1constants.html">microla::constants</a></span>, provide callable/converting <span class="tt">inline constexpr</span> proxy objects: both <span class="tt">pi&lt;T&gt;</span> and <span class="tt">pi&lt;T&gt;()</span> work. Default numeric template type is double. Because these are proxies, template deduction is not identical to a plain <span class="tt">T</span>.</p>
 <p>Inventory: <span class="tt">pi</span>, <span class="tt">two_pi</span>, <span class="tt">half_pi</span>, <span class="tt">quarter_pi</span>, <span class="tt">e</span>, <span class="tt">golden_ratio</span>, <span class="tt">sqrt2</span>, <span class="tt">sqrt3</span>, <span class="tt">ln2</span>, <span class="tt">ln10</span>, <span class="tt">deg_to_rad</span>, <span class="tt">rad_to_deg</span>, <span class="tt">gravity</span>, <span class="tt">speed_of_light</span>, <span class="tt">epsilon_f</span>, <span class="tt">epsilon_d</span>, and templated <span class="tt">epsilon</span>. Use standard C++20 number constants where available and typed conversion for other arithmetic types.</p>
@@ -1052,7 +1052,7 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 </table>
 <p>Relaxed constant tolerances are not raw machine epsilon. Integral constants truncate and have zero epsilon. Unsuffixed literals are initially double precision; long decimal spelling alone does not confer long-double precision.</p>
 <p><span class="tt">detail::high_prec_base</span> and <span class="tt">detail::hi_t&lt;T&gt;</span> select double by default, or long double only when the long-double switch is nonzero and long double has more mantissa bits. Selection is independent of input <span class="tt">T</span>, so an already wider input is not automatically preserved.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md273"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md274"></a>
 9.2 Stable numerical functions</h2>
 <p><span class="tt"><a class="el" href="namespacemicrola_1_1numerical.html">microla::numerical</a></span> exposes:</p>
 <table class="markdownTable">
@@ -1089,7 +1089,7 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <div class="fragment"><div class="line">lambda_max = (aa+bb+hypot(aa-bb,2*ab))/2</div>
 <div class="line">condition = lambda_max/abs(det(A_scaled))</div>
 </div><!-- fragment --><p>This avoids computing the small singular value by cancellation-prone subtraction. Kahan summation compensates roundoff but does not prevent product overflow. Matching infinities compare equal through the initial equality check. The numerical namespace suppression macro is a historical inclusion mechanism, not a configurable namespace-name string.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md274"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md275"></a>
 9.3 Guarded scalar math</h2>
 <p><span class="tt"><a class="el" href="namespacemicrola_1_1safe.html">microla::safe</a></span> supplies always-active:</p>
 <ul>
@@ -1102,7 +1102,7 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 </ul>
 <p>These are not a universal “make every invalid floating input zero” policy: NaN/infinity are not separately sanitized by guarded division.</p>
 <p>When <span class="tt">MICROLA_SAFE_MODE</span> is defined, <span class="tt">check_bounds(i,n)</span> returns <span class="tt">i&lt;n</span>, <span class="tt">assert_finite(x)</span> returns zero for non-finite <span class="tt">x</span>, and <span class="tt">is_well_conditioned(cond,threshold=1e6)</span> requires finite and strictly below the threshold. Otherwise they return true, unchanged input, and true respectively. Despite the name, <span class="tt">assert_finite</span> does not call an assertion handler.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md275"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md276"></a>
 9.4 Opt-in fast math</h2>
 <p><span class="tt"><a class="el" href="namespacemicrola_1_1fast.html">microla::fast</a></span> is explicitly separate from exact/stable APIs:</p>
 <table class="markdownTable">
@@ -1141,7 +1141,7 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <p>Atan uses <span class="tt">z/(1+0.28*z*z)</span> for <span class="tt">abs(z)&lt;1</span> and the reciprocal identity otherwise. For <span class="tt">x=0</span>, atan2 chooses signed half-pi according to <span class="tt">y</span>, or zero. It does not fully reproduce standard signed-zero/NaN/infinity semantics.</p>
 <p>For exp, choose <span class="tt">k=round(x/ln2)</span>, reduced argument <span class="tt">r=x-k*ln2</span>, approximate <span class="tt">(12+6*r+r*r)/(12-6*r+r*r)</span>, then restore with <span class="tt">ldexp</span>. Preserve NaN; overflow threshold is <span class="tt">max_exponent*ln2</span>, underflow floor <span class="tt">(min_exponent-digits-1)*ln2</span>. Log returns negative infinity at zero, NaN below zero, and preserves NaN/positive infinity. With mantissa <span class="tt">m</span> in <span class="tt">[1,2)</span>, use <span class="tt">z=(m-1)/(m+1)</span> and odd terms <span class="tt">2*(z+z^3/3+z^5/5+z^7/7+z^9/9+z^11/11)</span> plus exponent times ln2.</p>
 <p>No independent negative-base/zero-power semantics are provided by fast pow. Smoothstep equal/reversed edges are not explicitly validated. Approximation error and speed must be measured for the intended input domain; commented speedups are not certified requirements.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md276"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md277"></a>
 9.5 Compiler gates, alignment, and allocation policy</h2>
 <p>Defining <span class="tt">MICROLA_EMBEDDED</span> supplies no-exception/no-RTTI/no-dynamic-allocation macros unless already defined and defaults the per-object stack limit to 2048 bytes. Nonembedded default is 4096. A positive configured limit is required.</p>
 <p><span class="tt"><a class="el" href="compiler__features_8hpp.html#ae0d329d495d1f043b1571687fc81736e">MICROLA_HAS_EXCEPTIONS</a></span>, <span class="tt"><a class="el" href="compiler__features_8hpp.html#a5f50a16727c1bc3657d901abae4bd910">MICROLA_HAS_RTTI</a></span>, and <span class="tt"><a class="el" href="compiler__features_8hpp.html#a2bf485e48a4432e1a98b6101ad47fc0a">MICROLA_DYNAMIC_ALLOC_ONLY(...)</a></span> expose compile-time feature policy. Allocation policy removes designated APIs; it does not replace global allocation operators or prevent allocations in user code.</p>
@@ -1167,7 +1167,7 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 </table>
 <p>Provide <span class="tt"><a class="el" href="compiler__features_8hpp.html#afe31fe5f842269616b57dfa5f59f244e">MICROLA_CONSTEXPR20</a></span>, <span class="tt"><a class="el" href="compiler__features_8hpp.html#ac8f2c6ba45aeb9a3d0f5114592a49a2e">MICROLA_CONSTEVAL</a></span>, <span class="tt"><a class="el" href="compiler__features_8hpp.html#a53b0bae8870b47624ff2d0d164b65230">MICROLA_CONSTEXPR23</a></span>, <span class="tt"><a class="el" href="compiler__features_8hpp.html#af6549c36ab89e1621471906f21013b31">MICROLA_IF_CONSTEVAL</a></span>, <span class="tt"><a class="el" href="compiler__features_8hpp.html#a365098a96b10e6a65dc2ce27f9f9e37c">MICROLA_CONSTEXPR26</a></span>, <span class="tt"><a class="el" href="compiler__features_8hpp.html#a1a4386ad69e638a1ceaf695af1f72175">MICROLA_CONSTEXPR_TRIG</a></span>, force-inline, assumption, unreachable, bit-cast, cache/DMA alignment, ROM/flash-placement, and barrier macros. Use standard feature-test macros where the inspected implementation does; constexpr trigonometry is enabled only when <span class="tt">__cpp_lib_constexpr_cmath &gt;= 202306L</span>.</p>
 <p>Fallback bit-cast uses <span class="tt">memcpy</span> with size/trivial-copyability assertions. False optimization assumptions are undefined-behavior precondition violations, not error checks. ISR-safe/timing-critical/constant-time markers are documentary. The MSVC barrier branch is a compiler barrier, not a hardware fence; generic barrier fallbacks may be no-ops. DMA alignment and placement macros do not ensure cache maintenance, bus accessibility, or interrupt safety.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md277"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md278"></a>
 9.6 SIMD buffer primitives</h2>
 <p>In <span class="tt"><a class="el" href="namespacemicrola_1_1simd.html">microla::simd</a></span>, provide:</p>
 <ul>
@@ -1189,16 +1189,16 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <li>AVX2 four-element gathers require indices representable as signed 32-bit offsets. x86 loads/stores are unaligned.</li>
 <li>MVE/CMSIS/RISC-V have no specialized branches in this buffer-helper header; other core-header dispatch must be inspected separately.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md278"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md279"></a>
 9.7 Resource inspection and version</h2>
 <p><span class="tt"><a class="el" href="namespacemicrola_1_1resource__checks.html">microla::resource_checks</a></span> provides layout and DMA checks for vector, matrix, and quaternion; common float aliases; and <span class="tt">VecSizeInfo</span>, <span class="tt">MatSizeInfo</span>, <span class="tt">QuaternionSizeInfo</span> with element/theoretical/actual size, alignment, and padding. Vectors add dimension; matrices add rows/cols.</p>
 <p>Vector/quaternion layout checks bound complete object size, while the inspected matrix check bounds payload size and verifies actual size is at least payload. DMA checks require trivial copying and scalar-compatible alignment, not device-specific DMA certification. Merely declaring an alias need not instantiate all assertions.</p>
 <p>Umbrella <span class="tt"><a class="el" href="namespacememory__info.html" title="Compile-time memory footprint information for embedded systems.">memory_info</a></span> additionally supplies actual matrix/vector/quaternion size queries, matrix alignment, stack-limit comparison, and validation predicates. Umbrella concepts are <span class="tt">Arithmetic</span>, <span class="tt">FloatingPoint</span>, and <span class="tt">Integral</span>. Angle helpers are <span class="tt">deg_to_rad</span>, <span class="tt">rad_to_deg</span>, <span class="tt">wrap_pi</span>, <span class="tt">wrap_two_pi</span>, <span class="tt">angle_distance</span>, <span class="tt">clamp</span>, and <span class="tt">saturate</span>. Runtime wrapping uses fmod; constexpr wrapping performs bounded scaled remainder reduction without an integral quotient cast. Non-finite floating inputs produce NaN. <span class="tt">wrap_pi</span> retains endpoints in <span class="tt">[-pi,pi]</span>; <span class="tt">wrap_two_pi</span> produces <span class="tt">[0,2*pi)</span>; angular distance is wrapped <span class="tt">to-from</span>.</p>
 <p><span class="tt"><a class="el" href="version_8hpp.html" title="MicroLA version information and API.">version.hpp</a></span> defines <span class="tt">MICROLA_VERSION_MAJOR/MINOR/PATCH/STRING/NUMBER</span>. Numeric packing is <span class="tt">major*10000+minor*100+patch</span>. <span class="tt">Version</span> has public component fields but static <span class="tt">string</span>, <span class="tt">number</span>, and component getters return the library macros, not instance fields. Free functions are <span class="tt">get_version_string</span>, <span class="tt">get_version_number</span>, and <span class="tt">version_at_least(major,minor,patch)</span>. The latter compares packed numbers without validating component ranges.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md279"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md280"></a>
 10. Packaging and build integration</h1>
 <p>Evidence: <a href="../CMakeLists.txt">CMake configuration</a>, <a href="../CMakePresets.json">presets</a>, and <a href="../zephyr/CMakeLists.txt">Zephyr integration</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md280"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md281"></a>
 10.1 CMake interface</h2>
 <p>Create an <span class="tt">INTERFACE</span> library named <span class="tt"><a class="el" href="namespacemicrola.html">microla</a></span> and alias <span class="tt">microla::microla</span>. Propagate the build/install include directories and <span class="tt">cxx_std_20</span>. No compiled library artifact is needed.</p>
 <p>Read version from <span class="tt">VERSION</span>. Install the complete header directory, exported interface target, package config, and same-major compatible version config under the standard GNU installation directories.</p>
@@ -1235,7 +1235,7 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <p>GCC/Clang no-exception/no-RTTI consumers receive <span class="tt">-fno-exceptions</span> and <span class="tt">-fno-rtti</span>; MSVC and IAR use their equivalents. Direct-header consumers must supply matching compiler flags themselves. AArch64 NEON uses architectural support; 32-bit Arm may need <span class="tt">-mfpu=neon</span>; reject non-Arm explicit NEON configuration.</p>
 <p><b>Next-version decision:</b> the inspected long-double CMake definition is directory-scoped rather than exclusively target-scoped. Prefer interface target definitions so installed consumers and unrelated siblings receive the intended policy without accidental leakage.</p>
 <p>The root configuration minimum is CMake 3.13.1; enabling tests needs 3.14. The checked-in presets declare a 3.23 minimum and schema version 6; using those presets requires a CMake implementation that supports the schema, rather than assuming the low package minimum suffices.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md281"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md282"></a>
 10.2 Zephyr and package managers</h2>
 <ul>
 <li>Zephyr module integration conditionally creates the interface library under <span class="tt">CONFIG_MICROLA</span>; Kconfig controls debug, NEON, CMSIS, MVE, and long-double intermediates. Link against Zephyr's interface and CMSIS when configured.</li>
@@ -1245,13 +1245,13 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <li>Keep package metadata and public version queries synchronized with <span class="tt">VERSION</span>.</li>
 <li><b>Next-version decision:</b> audit source-package completeness, especially the canonical version file, and avoid conflicting test-dependency provisioning.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md282"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md283"></a>
 10.3 Licensing and generated documentation</h2>
 <p>Retain Apache-2.0 licensing and applicable notices in redistributions. Generate API reference with Doxygen and architecture diagrams from their source format; generated HTML/images are not the authoritative behavioral specification. Do not copy external library implementations merely to reproduce their algorithms.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md283"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md284"></a>
 11. Verification and acceptance</h1>
 <p>Reconstruction is complete only after the public API and numerical/state contracts are implemented and verified. Compiling a demonstration alone is insufficient.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md284"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md285"></a>
 11.1 Build matrix</h2>
 <p>Maintain these independent validation layers:</p>
 <ol type="1">
@@ -1265,7 +1265,7 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <li>On-device tests for any claimed target timing/SIMD/resource property.</li>
 </ol>
 <p>Compile-only probes and emulators do not establish board startup, peripherals, interrupt behavior, WCET, whole-image flash/RAM, or physical sensor correctness.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md285"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md286"></a>
 11.2 Numerical test methodology</h2>
 <ul>
 <li>Use exact checks for indexing, integer arithmetic where defined, defaults, traits, flags, dimensions, and transactional unchanged-state behavior.</li>
@@ -1276,7 +1276,7 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <li>Confirm rejection leaves <b>all</b> protected state unchanged, not just the primary scalar or quaternion.</li>
 <li>Approximation tests must assert measured domain/error envelopes separately from exact/stable helper tests.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md286"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md287"></a>
 11.3 Filter and fusion acceptance cases</h2>
 <p>Core mathematical regression targets, in addition to the identity tests above:</p>
 <ul>
@@ -1344,7 +1344,7 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <li>Pure 45-degree twist and 20-degree swing fixtures agree within <span class="tt">0.05</span> radians.</li>
 </ul>
 <p>These are regression tolerances, not a universal deployed-sensor accuracy claim. Replay deterministic lifecycle traces for stationary/yaw motion, magnetic disturbance, saturation, freefall, high-g acceleration, timestamp reordering, rebasing, paired skew, and reference invalidation.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md287"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md288"></a>
 11.4 Tooling and reproducibility</h2>
 <p>The host suite uses GoogleTest fetched at a pinned commit. Compile each public header into both normal and embedded-contract targets. Test compilation explicitly disables fast-math under GCC/Clang so <span class="tt">isfinite</span> assertions retain IEEE semantics. When examples and tests are enabled together, execute the maintained sensor-fusion example as a smoke test.</p>
 <p>Representative commands, run from the repository root:</p>
@@ -1363,7 +1363,7 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <div class="line">python3 scripts/verify_snippets.py docs/Design.md --verbose --require-compiled</div>
 <div class="line">markdownlint-cli2 --config .markdownlint.json docs/Design.md</div>
 </div><!-- fragment --><p>Documentation snippets must include at least one complete program and actually compile; incomplete fragments must not count as positive validation evidence.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md288"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md289"></a>
 11.5 Performance and resource acceptance</h2>
 <ul>
 <li>Benchmark with a pinned Google Benchmark dependency in Release mode.</li>
@@ -1376,7 +1376,7 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <li>Enforce process-wide heap bans in the application as well as excluding the library's allocating overloads.</li>
 <li>Set application-specific RAM, flash, stack, timing, and accuracy budgets before deployment; none are universally guaranteed by the header-only design.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md289"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md290"></a>
 12. Implementation sequence</h1>
 <ol type="1">
 <li>Define language gates, scalar traits, alignment, constants, version interface, and independent-header build checks.</li>
@@ -1392,7 +1392,7 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <li>Package standalone/installed/Zephyr integrations and execute the validation matrix.</li>
 </ol>
 <p>Avoid building the new library around the old implementation's incidental helper names. Preserve public contracts, mathematical conventions, deterministic state transitions, and failure behavior; document intentional incompatibilities.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md290"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md291"></a>
 13. Reconstruction smoke program</h1>
 <p>This complete program exercises core arithmetic, generic filtering, both fusion layers, and explicit geometry/version includes without external runtime packages.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="microla_8hpp.html">microla/microla.hpp</a>&gt;</span></div>
@@ -1469,7 +1469,7 @@ RelativeConfig=DefaultRelativeAngleConfig&lt;T&gt;&gt;</span> owns two orientati
 <div class="ttc" id="astructmicrola_1_1fusion_1_1DefaultRelativeAngleConfig_html"><div class="ttname"><a href="structmicrola_1_1fusion_1_1DefaultRelativeAngleConfig.html">microla::fusion::DefaultRelativeAngleConfig</a></div><div class="ttdoc">Default relative-angle configuration.</div><div class="ttdef"><b>Definition</b> <a href="sensor__fusion_8hpp_source.html#l00675">sensor_fusion.hpp:676</a></div></div>
 <div class="ttc" id="astructmicrola_1_1fusion_1_1Imu6Sample_html"><div class="ttname"><a href="structmicrola_1_1fusion_1_1Imu6Sample.html">microla::fusion::Imu6Sample</a></div><div class="ttdoc">6-axis IMU sample (gyro + accel).</div><div class="ttdef"><b>Definition</b> <a href="sensor__fusion_8hpp_source.html#l00198">sensor_fusion.hpp:199</a></div></div>
 <div class="ttc" id="aversion_8hpp_html"><div class="ttname"><a href="version_8hpp.html">version.hpp</a></div><div class="ttdoc">MicroLA version information and API.</div></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md291"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md292"></a>
 14. Evidence and maintenance</h1>
 <p>The reconstruction specification is grounded in the public headers and tests, not inferred from the library name or historical benchmark claims.</p>
 <ul>

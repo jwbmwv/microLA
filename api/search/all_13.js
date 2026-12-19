@@ -1,11 +1,11 @@
 var searchData=
 [
   ['kahan_5fsum_0',['kahan_sum',['../namespacemicrola_1_1numerical.html#a1859c707e81099a003f345a1ee0663a7',1,'microla::numerical']]],
-  ['kalman_20filter_1',['5.3 Extended Kalman filter',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md249',1,'']]],
-  ['kalman_20filtering_2',['Kalman Filtering',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#autotoc_md185',1,'Extended Kalman Filtering'],['../index.html#autotoc_md12',1,'Kalman Filtering'],['../md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#autotoc_md183',1,'Kalman Filtering']]],
-  ['kalman_20filtering_20kalman_5fdemo_20cpp_3',['Kalman Filtering (&lt;span class=&quot;tt&quot;&gt;kalman_demo.cpp&lt;/span&gt;)',['../index.html#autotoc_md19',1,'']]],
+  ['kalman_20filter_1',['5.3 Extended Kalman filter',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md250',1,'']]],
+  ['kalman_20filtering_2',['Kalman Filtering',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#autotoc_md186',1,'Extended Kalman Filtering'],['../index.html#autotoc_md13',1,'Kalman Filtering'],['../md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#autotoc_md184',1,'Kalman Filtering']]],
+  ['kalman_20filtering_20kalman_5fdemo_20cpp_3',['Kalman Filtering (&lt;span class=&quot;tt&quot;&gt;kalman_demo.cpp&lt;/span&gt;)',['../index.html#autotoc_md20',1,'']]],
   ['kalman_2ehpp_4',['kalman.hpp',['../kalman_8hpp.html',1,'']]],
-  ['kalman_5fdemo_20cpp_5',['Kalman Filtering (&lt;span class=&quot;tt&quot;&gt;kalman_demo.cpp&lt;/span&gt;)',['../index.html#autotoc_md19',1,'']]],
+  ['kalman_5fdemo_20cpp_5',['Kalman Filtering (&lt;span class=&quot;tt&quot;&gt;kalman_demo.cpp&lt;/span&gt;)',['../index.html#autotoc_md20',1,'']]],
   ['kalmanfilter_6',['KalmanFilter',['../classmicrola_1_1KalmanFilter.html',1,'microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;'],['../classmicrola_1_1KalmanFilter.html#a3606bebacdff7b498173269b8c54587b',1,'microla::KalmanFilter::KalmanFilter() noexcept'],['../classmicrola_1_1KalmanFilter.html#a3b388cf6456396ae69ba610969f503ab',1,'microla::KalmanFilter::KalmanFilter(const StateMat &amp;process_noise, const MeasMat &amp;measurement_noise) noexcept']]],
   ['kalmanfilter1d_7',['KalmanFilter1D',['../namespacemicrola.html#a279c6400a54f4890773fd65d46194fd5',1,'microla']]],
   ['kalmanfilter2d_8',['KalmanFilter2D',['../namespacemicrola.html#a441565e7cca957251d927524fdb27139',1,'microla']]],
@@ -16,10 +16,10 @@ var searchData=
   ['kalmanfilter_3c_20t_2c_204_2c_202_20_3e_13',['KalmanFilter&lt; T, 4, 2 &gt;',['../classmicrola_1_1KalmanFilter.html',1,'microla']]],
   ['kalmanfilter_3c_20t_2c_206_2c_203_20_3e_14',['KalmanFilter&lt; T, 6, 3 &gt;',['../classmicrola_1_1KalmanFilter.html',1,'microla']]],
   ['ki_5fgyro_5fbias_15',['ki_gyro_bias',['../structmicrola_1_1fusion_1_1OrientationConfigBase.html#aef56197d81fb8099d5023ff9f89b1cb9',1,'microla::fusion::OrientationConfigBase']]],
-  ['kinematics_16',['Kinematics',['../md__2home_2runner_2work_2microLA_2microLA_2QUICK__REFERENCE.html#autotoc_md80',1,'Forward Kinematics'],['../md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#autotoc_md181',1,'Planar Robot Kinematics']]],
-  ['kinematics_20robotics_5fkinematics_20cpp_17',['Robotics Kinematics (&lt;span class=&quot;tt&quot;&gt;robotics_kinematics.cpp&lt;/span&gt;)',['../index.html#autotoc_md20',1,'']]],
-  ['knobs_18',['Tuning Knobs',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md321',1,'']]],
-  ['known_20limitations_20and_20failure_20modes_19',['Known Limitations and Failure Modes',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md337',1,'']]],
+  ['kinematics_16',['Kinematics',['../md__2home_2runner_2work_2microLA_2microLA_2QUICK__REFERENCE.html#autotoc_md81',1,'Forward Kinematics'],['../md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#autotoc_md182',1,'Planar Robot Kinematics']]],
+  ['kinematics_20robotics_5fkinematics_20cpp_17',['Robotics Kinematics (&lt;span class=&quot;tt&quot;&gt;robotics_kinematics.cpp&lt;/span&gt;)',['../index.html#autotoc_md21',1,'']]],
+  ['knobs_18',['Tuning Knobs',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md323',1,'']]],
+  ['known_20limitations_20and_20failure_20modes_19',['Known Limitations and Failure Modes',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md339',1,'']]],
   ['kp_5faccel_20',['kp_accel',['../structmicrola_1_1fusion_1_1OrientationConfigBase.html#a18eed7e20c1f983d9906b144f2e3efe2',1,'microla::fusion::OrientationConfigBase']]],
   ['kp_5fmag_21',['kp_mag',['../structmicrola_1_1fusion_1_1OrientationConfigBase.html#a7b9d9a9596793d94d7ee5e77cc0bb779',1,'microla::fusion::OrientationConfigBase']]]
 ];

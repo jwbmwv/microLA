@@ -1,5 +1,7 @@
 var NAVTREEINDEX6 =
 {
+"namespacemicrola_1_1memory__info.html#a9fcdd0796cfadeff932b9506f49a9ae1":[29,0,2,4,0],
+"namespacemicrola_1_1memory__info.html#abd53b033d5c09d89b683a1de590a83c8":[29,0,2,4,3],
 "namespacemicrola_1_1numerical.html":[29,0,2,5],
 "namespacemicrola_1_1numerical.html#a1118994387696210be2eff2729b7da90":[29,0,2,5,4],
 "namespacemicrola_1_1numerical.html#a13039ad72f1c307e15c1ab684341659b":[29,0,2,5,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX6 =
 "structmicrola_1_1fusion_1_1OrientationConfigBase.html#a0dae294dde6faf869f8520d5d73eb8ec":[31,0,0,4,8,17],
 "structmicrola_1_1fusion_1_1OrientationConfigBase.html#a11f962d7581d37a71a07845adb6d6e98":[29,0,2,8,8,9],
 "structmicrola_1_1fusion_1_1OrientationConfigBase.html#a11f962d7581d37a71a07845adb6d6e98":[31,0,0,4,8,9],
-"structmicrola_1_1fusion_1_1OrientationConfigBase.html#a18eed7e20c1f983d9906b144f2e3efe2":[29,0,2,8,8,20],
-"structmicrola_1_1fusion_1_1OrientationConfigBase.html#a18eed7e20c1f983d9906b144f2e3efe2":[31,0,0,4,8,20],
-"structmicrola_1_1fusion_1_1OrientationConfigBase.html#a1de45cce5f9cf6b7e1e53e1d921110bc":[29,0,2,8,8,7]
+"structmicrola_1_1fusion_1_1OrientationConfigBase.html#a18eed7e20c1f983d9906b144f2e3efe2":[29,0,2,8,8,20]
 };

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">MicroLA<span id="projectnumber">&#160;0.0.5</span>
+   <div id="projectname">MicroLA<span id="projectnumber">&#160;0.0.6</span>
    </div>
    <div id="projectbrief">Header-only C++20 linear algebra library for embedded systems</div>
   </td>
@@ -126,7 +126,7 @@ $(function(){initNavTree('quaternion_8hpp_source.html','',''); });
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="comment">// Memory layout: [x, y, z, w] where x,y,z are imaginary components (i,j,k) and w is real</span></div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="comment">// This ordering matches Hamilton convention: q = w + xi + yj + zk</span></div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="comment">// IMPORTANT: Some libraries use [w,x,y,z] ordering - verify compatibility when interfacing</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classmicrola_1_1Quaternion.html#a20e01cd228e171b0712f52f5342512b5">   45</a></span>    <span class="keyword">alignas</span>(<a class="code hl_define" href="compiler__features_8hpp.html#a6b2f444db65dcb2471aed72c6b6171a5">MICROLA_DATA_ALIGNMENT</a>) T <a class="code hl_variable" href="classmicrola_1_1Quaternion.html#a20e01cd228e171b0712f52f5342512b5">data</a>[4] = {T(0), T(0), T(0), T(1)};  <span class="comment">// x, y, z, w (default identity)</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classmicrola_1_1Quaternion.html#a20e01cd228e171b0712f52f5342512b5">   45</a></span>    <span class="keyword">alignas</span>(T) <span class="keyword">alignas</span>(<a class="code hl_define" href="compiler__features_8hpp.html#a6b2f444db65dcb2471aed72c6b6171a5">MICROLA_DATA_ALIGNMENT</a>) T <a class="code hl_variable" href="classmicrola_1_1Quaternion.html#a20e01cd228e171b0712f52f5342512b5">data</a>[4] = {T(0), T(0), T(0), T(1)};  <span class="comment">// x, y, z, w (default identity)</span></div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classmicrola_1_1Quaternion.html#a62990b49d2821806a9484a666d877e32">   48</a></span>    <span class="keyword">constexpr</span> <a class="code hl_function" href="classmicrola_1_1Quaternion.html#a62990b49d2821806a9484a666d877e32">Quaternion</a>() noexcept = default;</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
@@ -607,7 +607,7 @@ $(function(){initNavTree('quaternion_8hpp_source.html','',''); });
 <div class="line"><a id="l00571" name="l00571"></a><span class="lineno"><a class="line" href="classmicrola_1_1Quaternion.html#a5a6972dcad4ce9dbd4423a59c27399b7">  571</a></span>    [[nodiscard]] <span class="keyword">auto</span> <a class="code hl_function" href="classmicrola_1_1Quaternion.html#a5a6972dcad4ce9dbd4423a59c27399b7">inverse_unit</a>() const noexcept -&gt; <a class="code hl_function" href="classmicrola_1_1Quaternion.html#a62990b49d2821806a9484a666d877e32">Quaternion</a> { <span class="keywordflow">return</span> <a class="code hl_function" href="classmicrola_1_1Quaternion.html#a3956ffb8b70391e30cc6e8f26ff3a651">conjugate</a>(); }</div>
 <div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span></div>
 <div class="foldopen" id="foldopen00576" data-start="{" data-end="}">
-<div class="line"><a id="l00576" name="l00576"></a><span class="lineno"><a class="line" href="classmicrola_1_1Quaternion.html#a4398d7da9332407645a5706772fc14e2">  576</a></span>    <a class="code hl_define" href="compiler__features_8hpp.html#a1a4386ad69e638a1ceaf695af1f72175">MICROLA_CONSTEXPR_TRIG</a> [[nodiscard]] <span class="keyword">auto</span> <a class="code hl_function" href="classmicrola_1_1Quaternion.html#a4398d7da9332407645a5706772fc14e2">norm</a>() const noexcept -&gt; T</div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno"><a class="line" href="classmicrola_1_1Quaternion.html#a4398d7da9332407645a5706772fc14e2">  576</a></span>    [[nodiscard]] <a class="code hl_define" href="compiler__features_8hpp.html#a1a4386ad69e638a1ceaf695af1f72175">MICROLA_CONSTEXPR_TRIG</a> <span class="keyword">auto</span> <a class="code hl_function" href="classmicrola_1_1Quaternion.html#a4398d7da9332407645a5706772fc14e2">norm</a>() const noexcept -&gt; T</div>
 <div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>    {</div>
 <div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span>        T squared = T(0);</div>
 <div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> T value : <a class="code hl_variable" href="classmicrola_1_1Quaternion.html#a20e01cd228e171b0712f52f5342512b5">data</a>)</div>

@@ -1,5 +1,7 @@
 var NAVTREEINDEX7 =
 {
+"structmicrola_1_1fusion_1_1OrientationConfigBase.html#a18eed7e20c1f983d9906b144f2e3efe2":[31,0,0,4,8,20],
+"structmicrola_1_1fusion_1_1OrientationConfigBase.html#a1de45cce5f9cf6b7e1e53e1d921110bc":[29,0,2,8,8,7],
 "structmicrola_1_1fusion_1_1OrientationConfigBase.html#a1de45cce5f9cf6b7e1e53e1d921110bc":[31,0,0,4,8,7],
 "structmicrola_1_1fusion_1_1OrientationConfigBase.html#a24f8f89e2b4572623642489e097a5642":[29,0,2,8,8,36],
 "structmicrola_1_1fusion_1_1OrientationConfigBase.html#a24f8f89e2b4572623642489e097a5642":[31,0,0,4,8,36],
@@ -247,7 +249,5 @@ var NAVTREEINDEX7 =
 "structmicrola_1_1geometry_1_1AABB.html#a18f056793b382f3ba533e20937288d00":[31,0,0,2,2,13],
 "structmicrola_1_1geometry_1_1AABB.html#a197a47e2e66c496c40609c99e4010b78":[29,0,2,3,2,6],
 "structmicrola_1_1geometry_1_1AABB.html#a197a47e2e66c496c40609c99e4010b78":[31,0,0,2,2,6],
-"structmicrola_1_1geometry_1_1AABB.html#a230c0979a85112f9ea10fc7ab458710e":[29,0,2,3,2,4],
-"structmicrola_1_1geometry_1_1AABB.html#a230c0979a85112f9ea10fc7ab458710e":[31,0,0,2,2,4],
-"structmicrola_1_1geometry_1_1AABB.html#a3c5dc541a82817e22b504496235742f3":[29,0,2,3,2,16]
+"structmicrola_1_1geometry_1_1AABB.html#a230c0979a85112f9ea10fc7ab458710e":[29,0,2,3,2,4]
 };

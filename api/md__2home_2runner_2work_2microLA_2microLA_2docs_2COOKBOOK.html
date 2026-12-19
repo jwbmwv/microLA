@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">MicroLA<span id="projectnumber">&#160;0.0.5</span>
+   <div id="projectname">MicroLA<span id="projectnumber">&#160;0.0.6</span>
    </div>
    <div id="projectbrief">Header-only C++20 linear algebra library for embedded systems</div>
   </td>
@@ -92,10 +92,10 @@ $(function(){initNavTree('md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKB
   <div class="headertitle"><div class="title">MicroLA Cookbook </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md174"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md175"></a></p>
 <p>Practical recipes for the current MicroLA C++20 API.</p>
 <p>This cookbook intentionally focuses on patterns backed by the shipped headers and example programs. Application-specific camera models, particle filters, and other domain code are better kept in your project unless they are promoted into maintained examples.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md175"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md176"></a>
 Table of Contents</h1>
 <ol type="1">
 <li>Embedded C++20 Checklist</li>
@@ -108,7 +108,7 @@ Table of Contents</h1>
 <li>Allocation-Sensitive Matrix Diagnostics</li>
 </ol>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md177"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md178"></a>
 Embedded C++20 Checklist</h1>
 <p>For allocation-sensitive or embedded builds, prefer these patterns:</p>
 <ul>
@@ -119,7 +119,7 @@ Embedded C++20 Checklist</h1>
 <li>Keep application-level estimators and control logic outside the library unless they are generic enough to become maintained examples.</li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md179"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md180"></a>
 IMU Sensor Fusion</h1>
 <p>The maintained sensor-fusion example now uses <span class="tt"><a class="el" href="classmicrola_1_1fusion_1_1RelativeAngleEstimator.html" title="Combine two entity orientations into time-aligned relative angles and diagnostics.">microla::fusion::RelativeAngleEstimator</a></span> directly. That keeps the example aligned with the shipped public API instead of a hand-rolled complementary filter.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="sensor__fusion_8hpp.html">microla/sensor_fusion.hpp</a>&gt;</span></div>
@@ -163,7 +163,7 @@ IMU Sensor Fusion</h1>
 <div class="ttc" id="astructmicrola_1_1fusion_1_1DefaultRelativeAngleConfig_html"><div class="ttname"><a href="structmicrola_1_1fusion_1_1DefaultRelativeAngleConfig.html">microla::fusion::DefaultRelativeAngleConfig</a></div><div class="ttdoc">Default relative-angle configuration.</div><div class="ttdef"><b>Definition</b> <a href="sensor__fusion_8hpp_source.html#l00675">sensor_fusion.hpp:676</a></div></div>
 </div><!-- fragment --><p>Use this pattern when the application cares about the angle between two entities rather than only one body-frame orientation. See <a class="el" href="md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html">docs/SENSOR_FUSION.md</a> for the complete set of tuning knobs and observability rules.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md181"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md182"></a>
 Planar Robot Kinematics</h1>
 <p>The maintained robotics example models a 2-link planar arm. This keeps the math fixed-size and C++20-friendly while still covering forward kinematics, inverse kinematics, and the Jacobian.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="microla_8hpp.html">microla/microla.hpp</a>&gt;</span></div>
@@ -238,7 +238,7 @@ Planar Robot Kinematics</h1>
 <div class="ttc" id="anamespacemicrola_html_a7fc67d308bc6af07201fa8011c75ca1e"><div class="ttname"><a href="namespacemicrola.html#a7fc67d308bc6af07201fa8011c75ca1e">microla::Mat2f</a></div><div class="ttdeci">Mat&lt; float, 2, 2 &gt; Mat2f</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l02813">matrix.hpp:2813</a></div></div>
 <div class="ttc" id="anamespacemicrola_html_af51e4f3918074d6d5e6f2431f556a860"><div class="ttname"><a href="namespacemicrola.html#af51e4f3918074d6d5e6f2431f556a860">microla::clamp</a></div><div class="ttdeci">constexpr auto clamp(T value, T min_value, T max_value) noexcept -&gt; T</div><div class="ttdoc">Clamp value to range [min, max].</div><div class="ttdef"><b>Definition</b> <a href="microla_8hpp_source.html#l00203">microla.hpp:203</a></div></div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md183"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md184"></a>
 Kalman Filtering</h1>
 <p>MicroLA ships a fixed-size linear Kalman filter with Joseph-form covariance updates. Keep the matrices fixed-size and configure them once.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="kalman_8hpp.html">microla/kalman.hpp</a>&gt;</span></div>
@@ -289,10 +289,10 @@ Kalman Filtering</h1>
 <div class="ttc" id="aclassmicrola_1_1Mat_html_aa2c8ad85da9fb20a747e686ab1d64842"><div class="ttname"><a href="classmicrola_1_1Mat.html#aa2c8ad85da9fb20a747e686ab1d64842">microla::Mat&lt; float, 2, 2 &gt;::identity</a></div><div class="ttdeci">static constexpr auto identity() -&gt; Mat</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00226">matrix.hpp:226</a></div></div>
 <div class="ttc" id="akalman_8hpp_html"><div class="ttname"><a href="kalman_8hpp.html">kalman.hpp</a></div><div class="ttdoc">Standard Kalman filter implementation for embedded systems.</div></div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md185"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md186"></a>
 Extended Kalman Filtering</h1>
 <p>For nonlinear systems, use the Extended Kalman Filter (EKF) which linearizes dynamics via Jacobians. MicroLA provides a header-only EKF with function pointers for custom state transition and measurement models.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md186"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md187"></a>
 Example 1: Constant Turn Rate and Velocity (CTRV) Model</h2>
 <p>Track a vehicle with nonlinear motion model (position + velocity + turn rate).</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="extended__kalman_8hpp.html">microla/extended_kalman.hpp</a>&gt;</span></div>
@@ -422,7 +422,7 @@ Example 1: Constant Turn Rate and Velocity (CTRV) Model</h2>
 <div class="ttc" id="aclassmicrola_1_1ExtendedKalmanFilter_html_adf3dae446aa2e44d44a1222f0ddcffbd"><div class="ttname"><a href="classmicrola_1_1ExtendedKalmanFilter.html#adf3dae446aa2e44d44a1222f0ddcffbd">microla::ExtendedKalmanFilter::update_joseph</a></div><div class="ttdeci">auto update_joseph(const MeasVec &amp;z) noexcept -&gt; bool</div><div class="ttdoc">Update step with Joseph form for improved numerical stability.</div><div class="ttdef"><b>Definition</b> <a href="extended__kalman_8hpp_source.html#l00176">extended_kalman.hpp:176</a></div></div>
 <div class="ttc" id="aclassmicrola_1_1ExtendedKalmanFilter_html_af9c48bcb764500a8a17ae42d0998406f"><div class="ttname"><a href="classmicrola_1_1ExtendedKalmanFilter.html#af9c48bcb764500a8a17ae42d0998406f">microla::ExtendedKalmanFilter::set_process_noise</a></div><div class="ttdeci">void set_process_noise(const StateMat &amp;Q_in) noexcept</div><div class="ttdoc">Set additive process noise per prediction.</div><div class="ttdef"><b>Definition</b> <a href="extended__kalman_8hpp_source.html#l00243">extended_kalman.hpp:243</a></div></div>
 <div class="ttc" id="aextended__kalman_8hpp_html"><div class="ttname"><a href="extended__kalman_8hpp.html">extended_kalman.hpp</a></div><div class="ttdoc">Extended Kalman filter for nonlinear systems.</div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md187"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md188"></a>
 Example 2: Range-Bearing Tracking (Radar/Sonar)</h2>
 <p>Track an object using nonlinear polar measurements (range and bearing angle).</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="extended__kalman_8hpp.html">microla/extended_kalman.hpp</a>&gt;</span></div>
@@ -543,7 +543,7 @@ Example 2: Range-Bearing Tracking (Radar/Sonar)</h2>
 <div class="ttc" id="aclassmicrola_1_1ExtendedKalmanFilter_html_a0d6d78c0354de8bcb02bc52d380d472d"><div class="ttname"><a href="classmicrola_1_1ExtendedKalmanFilter.html#a0d6d78c0354de8bcb02bc52d380d472d">microla::ExtendedKalmanFilter::compute_nis</a></div><div class="ttdeci">auto compute_nis(const MeasVec &amp;z) const noexcept -&gt; T</div><div class="ttdoc">Compute normalized innovation squared (NIS) for outlier detection.</div><div class="ttdef"><b>Definition</b> <a href="extended__kalman_8hpp_source.html#l00304">extended_kalman.hpp:304</a></div></div>
 <div class="ttc" id="aclassmicrola_1_1ExtendedKalmanFilter_html_a1499779d6c953bc6c6b67cf743d465d6"><div class="ttname"><a href="classmicrola_1_1ExtendedKalmanFilter.html#a1499779d6c953bc6c6b67cf743d465d6">microla::ExtendedKalmanFilter::set_residual_function</a></div><div class="ttdeci">void set_residual_function(ResidualFunc function) noexcept</div><div class="ttdoc">Set a custom innovation calculation, for example to wrap angles.</div><div class="ttdef"><b>Definition</b> <a href="extended__kalman_8hpp_source.html#l00270">extended_kalman.hpp:270</a></div></div>
 <div class="ttc" id="anamespacemicrola_1_1constants_html_ad3f980be580f3acdb32829b8e04cd891"><div class="ttname"><a href="namespacemicrola_1_1constants.html#ad3f980be580f3acdb32829b8e04cd891">microla::constants::two_pi</a></div><div class="ttdeci">constexpr detail::ConstantProxy&lt; T, detail::two_pi_value&lt; T &gt; &gt; two_pi</div><div class="ttdoc">Two times Pi (2π).</div><div class="ttdef"><b>Definition</b> <a href="constants_8hpp_source.html#l00231">constants.hpp:231</a></div></div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md188"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md189"></a>
 Example 3: Attitude Estimation with Quaternions</h2>
 <p>Track 3D orientation using gyroscope integration and accelerometer/magnetometer updates.</p>
 <p>Use the multiplicative backend rather than an additive seven-state quaternion EKF. It keeps attitude on the rotation manifold and applies the attitude-error reset Jacobian to the covariance after each accepted correction.</p>
@@ -572,7 +572,7 @@ Example 3: Attitude Estimation with Quaternions</h2>
 <div class="ttc" id="astructmicrola_1_1fusion_1_1Imu9Sample_html"><div class="ttname"><a href="structmicrola_1_1fusion_1_1Imu9Sample.html">microla::fusion::Imu9Sample</a></div><div class="ttdoc">9-axis IMU sample (gyro + accel + mag).</div><div class="ttdef"><b>Definition</b> <a href="sensor__fusion_8hpp_source.html#l00212">sensor_fusion.hpp:213</a></div></div>
 <div class="ttc" id="astructmicrola_1_1fusion_1_1Imu9Sample_html_afeaee7a2e6eb91fd11a24d73bdc38e9c"><div class="ttname"><a href="structmicrola_1_1fusion_1_1Imu9Sample.html#afeaee7a2e6eb91fd11a24d73bdc38e9c">microla::fusion::Imu9Sample::timestamp_s</a></div><div class="ttdeci">T timestamp_s</div><div class="ttdef"><b>Definition</b> <a href="sensor__fusion_8hpp_source.html#l00214">sensor_fusion.hpp:214</a></div></div>
 </div><!-- fragment --><p>The covariance orders body-frame attitude error first, then gyro bias. Use <span class="tt">DefaultImu6EkfConfig&lt;T&gt;</span> when no magnetic heading reference is available. Check validity, observability, confidence, and rejection flags before publishing an angle.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md189"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md190"></a>
 EKF Best Practices</h2>
 <ol type="1">
 <li><b>Always use Joseph form</b> for covariance updates (<span class="tt">update_joseph()</span> instead of <span class="tt">update()</span>) in production code - it's numerically more stable</li>
@@ -582,7 +582,7 @@ EKF Best Practices</h2>
 <li><b>Normalize quaternions</b> after state transitions to prevent drift</li>
 <li><b>Check filter divergence</b> by monitoring innovation magnitude and covariance growth</li>
 </ol>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md190"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md191"></a>
 4x4 Transform Assembly</h1>
 <p>The graphics example builds 4x4 transforms from fixed-size 3x3 rotation blocks plus translation terms. This is often the simplest C++20 path when you want predictable code generation.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="microla_8hpp.html">microla/microla.hpp</a>&gt;</span></div>
@@ -619,7 +619,7 @@ EKF Best Practices</h2>
 <div class="ttc" id="anamespacemicrola_html_aa72cd54a11767c77f6d1e08ea7b12e3d"><div class="ttname"><a href="namespacemicrola.html#aa72cd54a11767c77f6d1e08ea7b12e3d">microla::Mat4f</a></div><div class="ttdeci">Mat&lt; float, 4, 4 &gt; Mat4f</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l02815">matrix.hpp:2815</a></div></div>
 <div class="ttc" id="anamespacemicrola_html_ad2f31f276532331b73d0c090bebad106"><div class="ttname"><a href="namespacemicrola.html#ad2f31f276532331b73d0c090bebad106">microla::Mat3f</a></div><div class="ttdeci">Mat&lt; float, 3, 3 &gt; Mat3f</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l02814">matrix.hpp:2814</a></div></div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md192"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md193"></a>
 Collision Detection</h1>
 <p>Use the geometry types in <span class="tt"><a class="el" href="namespacemicrola_1_1geometry.html">microla::geometry</a></span> directly instead of introducing duplicate application structs.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="geometry_8hpp.html">microla/geometry.hpp</a>&gt;</span></div>
@@ -653,7 +653,7 @@ Collision Detection</h1>
 <div class="ttc" id="astructmicrola_1_1geometry_1_1Sphere_html"><div class="ttname"><a href="structmicrola_1_1geometry_1_1Sphere.html">microla::geometry::Sphere</a></div><div class="ttdoc">Sphere defined by center and radius.</div><div class="ttdef"><b>Definition</b> <a href="geometry_8hpp_source.html#l00355">geometry.hpp:356</a></div></div>
 <div class="ttc" id="astructmicrola_1_1geometry_1_1Sphere_html_a78dc3fc5d4855466241f1a7bb0a64e69"><div class="ttname"><a href="structmicrola_1_1geometry_1_1Sphere.html#a78dc3fc5d4855466241f1a7bb0a64e69">microla::geometry::Sphere::intersects</a></div><div class="ttdeci">auto intersects(const Sphere &amp;other) const -&gt; bool</div><div class="ttdoc">Check if two spheres intersect.</div><div class="ttdef"><b>Definition</b> <a href="geometry_8hpp_source.html#l00387">geometry.hpp:387</a></div></div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md194"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md195"></a>
 Interpolation</h1>
 <p>MicroLA already provides member functions for common spline-style interpolation on fixed-size vectors.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="vector_8hpp.html">microla/vector.hpp</a>&gt;</span></div>
@@ -678,7 +678,7 @@ Interpolation</h1>
 <div class="ttc" id="aclassmicrola_1_1Vec_html_ae1dba7634ed3f18ac00539003a2a58e7"><div class="ttname"><a href="classmicrola_1_1Vec.html#ae1dba7634ed3f18ac00539003a2a58e7">microla::Vec::lerp</a></div><div class="ttdeci">auto lerp(const Vec &amp;other, T t) const noexcept -&gt; Vec</div><div class="ttdoc">Linear interpolation between two vectors.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01426">vector.hpp:1426</a></div></div>
 <div class="ttc" id="avector_8hpp_html"><div class="ttname"><a href="vector_8hpp.html">vector.hpp</a></div><div class="ttdoc">Generic vector class Vec&lt;T,N&gt; with full operator support.</div></div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md196"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md197"></a>
 Allocation-Sensitive Matrix Diagnostics</h1>
 <p>Use caller-owned inverse and eigenvalue storage in embedded builds. The optional/variant inverse conveniences are not exposed by <span class="tt">MICROLA_EMBEDDED</span>; the vector-returning eigenvalue wrapper also requires dynamic allocation.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="matrix_8hpp.html">microla/matrix.hpp</a>&gt;</span></div>
@@ -708,7 +708,7 @@ Allocation-Sensitive Matrix Diagnostics</h1>
 <div class="ttc" id="aclassmicrola_1_1Mat_html_af06039940ed99273f73ffc0efaf07b35"><div class="ttname"><a href="classmicrola_1_1Mat.html#af06039940ed99273f73ffc0efaf07b35">microla::Mat::inverse_checked</a></div><div class="ttdeci">auto inverse_checked(Mat &amp;out, T threshold=T(1e6)) const noexcept -&gt; bool</div><div class="ttdoc">Computes a scale-aware checked inverse into caller-owned storage.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00825">matrix.hpp:825</a></div></div>
 <div class="ttc" id="amatrix_8hpp_html"><div class="ttname"><a href="matrix_8hpp.html">matrix.hpp</a></div><div class="ttdoc">Generic matrix class Mat&lt;T,R,C&gt; with full operator support.</div></div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md198"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md199"></a>
 Additional Resources</h1>
 <ul>
 <li><b><a class="el" href="md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html">API_Documentation.md</a></b> - Complete API reference</li>
@@ -716,7 +716,7 @@ Additional Resources</h1>
 <li><b><a href="../examples/">examples/</a></b> - Maintained example programs</li>
 <li><b><a class="el" href="md__2home_2runner_2work_2microLA_2microLA_2QUICK__REFERENCE.html">QUICK_REFERENCE.md</a></b> - Quick syntax guide</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md199"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md200"></a>
 Contributing Recipes</h1>
 <p>If you add a new cookbook entry, keep it tied to the current public API:</p>
 <ul>
@@ -726,7 +726,7 @@ Contributing Recipes</h1>
 <li>Link to the example or test file that exercises the same pattern when possible.</li>
 </ul>
 <hr  />
-<p><b>Date</b>: March 6, 2026 <b>MicroLA Version</b>: 0.0.5 </p>
+<p><b>Date</b>: March 6, 2026 <b>MicroLA Version</b>: 0.0.6 </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

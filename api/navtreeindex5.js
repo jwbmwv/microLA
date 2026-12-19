@@ -1,5 +1,7 @@
 var NAVTREEINDEX5 =
 {
+"namespacemembers_func.html":[29,1,1],
+"namespacemembers_g.html":[29,1,0,6],
 "namespacemembers_h.html":[29,1,0,7],
 "namespacemembers_i.html":[29,1,0,8],
 "namespacemembers_k.html":[29,1,0,9],
@@ -247,7 +249,5 @@ var NAVTREEINDEX5 =
 "namespacemicrola_1_1memory__info.html#a2400339ad948721955c56d6d447e9b95":[29,0,2,4,5],
 "namespacemicrola_1_1memory__info.html#a45a3a72c47504306f987f4d5c0b94556":[29,0,2,4,4],
 "namespacemicrola_1_1memory__info.html#a6803d9829af832e81bcf9859a3a31eb5":[29,0,2,4,1],
-"namespacemicrola_1_1memory__info.html#a8f1810fe12d818f51483c44b14c932bb":[29,0,2,4,2],
-"namespacemicrola_1_1memory__info.html#a9fcdd0796cfadeff932b9506f49a9ae1":[29,0,2,4,0],
-"namespacemicrola_1_1memory__info.html#abd53b033d5c09d89b683a1de590a83c8":[29,0,2,4,3]
+"namespacemicrola_1_1memory__info.html#a8f1810fe12d818f51483c44b14c932bb":[29,0,2,4,2]
 };
