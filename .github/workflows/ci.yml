@@ -190,8 +190,8 @@ jobs:
       - name: Generate Coverage Report
         run: |
           cd build/coverage-ci
-          lcov --capture --directory . --output-file coverage.info --ignore-errors mismatch
-          lcov --remove coverage.info '/usr/*' '*/tests/*' --output-file coverage.info
+          # Filter before LCOV merges conflicting function ranges from GoogleTest macros.
+          lcov --capture --directory . --include "$GITHUB_WORKSPACE/include/microla/*" --output-file coverage.info
           lcov --list coverage.info
 
       - name: Upload to Codecov
@@ -444,7 +444,10 @@ jobs:
 
   static-analysis:
     name: Static Analysis
-    runs-on: ubuntu-latest
+    # Keep wildcard check sets stable until the next deliberate toolchain upgrade.
+    runs-on: ubuntu-24.04
+    env:
+      CLANG_TIDY: clang-tidy-18
 
     steps:
       - uses: actions/checkout@v4
@@ -460,7 +463,7 @@ jobs:
       - name: Install Tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang-tidy cppcheck cmake ninja-build
+          sudo apt-get install -y "$CLANG_TIDY" cppcheck cmake ninja-build
 
       - name: Configure CMake (for clang-tidy)
         run: cmake --preset static-analysis
@@ -481,7 +484,7 @@ jobs:
           EOF
 
           echo "Checking include/microla/microla.hpp (via $BUILD_DIR/clang_tidy_header_check.cpp)"
-          clang-tidy "$BUILD_DIR/clang_tidy_header_check.cpp" \
+          "$CLANG_TIDY" "$BUILD_DIR/clang_tidy_header_check.cpp" \
             --config-file="${GITHUB_WORKSPACE}/.clang-tidy" \
             --warnings-as-errors='*' \
             -- \
@@ -491,7 +494,6 @@ jobs:
           # 2) Examples gate: run clang-tidy using compile_commands.json.
           echo "Checking examples/*.cpp"
           TIDY_INCLUDE_REGEX='.*/examples/.*[.](cpp|c)$' \
-          CLANG_TIDY=clang-tidy \
           BUILD_DIR="$BUILD_DIR" \
           bash ./scripts/tidy.sh \
             --config-file="${GITHUB_WORKSPACE}/.clang-tidy" \

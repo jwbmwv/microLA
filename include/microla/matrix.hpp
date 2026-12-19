@@ -2589,6 +2589,7 @@ class RightSolver
 {
     using Work = std::common_type_t<T, hi_t<T>>;
     using Row = std::array<Work, N>;
+    static constexpr Work max_result = std::numeric_limits<T>::max();
     std::array<Row, N> lu{};
     std::array<std::size_t, N> pivots{};
     Row scales{};
@@ -2645,7 +2646,7 @@ public:
             scales[row] = scale;
             for (std::size_t col = 0; col < N; ++col)
             {
-                lu[col][row] = a(row, col) / scale;
+                lu[col][row] = static_cast<Work>(a(row, col)) / scale;
             }
         }
         for (std::size_t i = 0; i < N; ++i)
@@ -2697,7 +2698,7 @@ public:
             Work sum = 0;
             for (std::size_t col = 0; col < N; ++col)
             {
-                sum += std::abs(a(row, col)) / scale;
+                sum += std::abs(static_cast<Work>(a(row, col))) / scale;
             }
             norm = std::max(norm, sum);
         }
@@ -2711,7 +2712,7 @@ public:
             {
                 sum += std::abs(rhs[col]) * (scale / scales[col]);
             }
-            if (!(norm * sum <= threshold))
+            if (!(norm * sum <= static_cast<Work>(threshold)))
             {
                 return false;
             }
@@ -2735,7 +2736,7 @@ public:
             for (std::size_t col = 0; col < N; ++col)
             {
                 const Work value = rhs[col] / scales[col];
-                if (!(std::abs(value) <= std::numeric_limits<T>::max()))
+                if (!(std::abs(value) <= max_result))
                 {
                     return false;
                 }
@@ -2756,10 +2757,9 @@ public:
         Work nis = 0;
         for (std::size_t i = 0; i < N; ++i)
         {
-            nis += (rhs[i] / scales[i]) * v[i];
+            nis += (rhs[i] / scales[i]) * static_cast<Work>(v[i]);
         }
-        return nis >= 0 && nis <= std::numeric_limits<T>::max() ? static_cast<T>(nis)
-                                                                : std::numeric_limits<T>::infinity();
+        return nis >= 0 && nis <= max_result ? static_cast<T>(nis) : std::numeric_limits<T>::infinity();
     }
 };
 }  // namespace detail
