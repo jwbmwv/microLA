@@ -1,7 +1,7 @@
 # MicroLA Documentation Index
 
-**Version:** 0.0.4
-**Release Date:** July 25, 2026
+**Version:** 0.0.5
+**Release Date:** December 19, 2026
 
 ## 📚 Documentation Structure
 

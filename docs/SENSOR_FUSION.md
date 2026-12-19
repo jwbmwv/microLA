@@ -141,7 +141,8 @@ Available primary scalar modes:
   - Requires heading observability or drift-enabled policy
 
 - `PrimaryScalarOutput::hinge_twist`
-  - Signed twist angle extracted about `RelativeConfig::hinge_axis_left()`
+  - Signed twist about the shared hinge axis, oriented by `RelativeConfig::hinge_axis_left()`
+  - Equivalent quaternions `q` and `-q` produce the same angle in `[-pi, pi]`. An exact half turn uses `+pi`.
   - Best for hinge-like joints
 
 - `PrimaryScalarOutput::swing_angle`
@@ -435,8 +436,9 @@ a corrective body rate under the library's body-to-world quaternion convention.
   - Applies a captured neutral pose before scalar extraction
 
 - `hinge_axis_left()` and `hinge_axis_right()`
-  - Define the hinge or twist axis for swing-twist outputs
-  - Hinge-oriented scalar outputs expect those two axes to describe the same physical joint axis after frame transformation; inconsistent axes are rejected
+  - Define the same physical joint axis in the two bodies' local frames. With body-to-world orientations, `inverse(left) * right` maps the right axis into the left frame.
+  - Alignment is checked before reference adjustment. Opposed axes are sign-aligned before averaging; axes more than 45 degrees apart after sign alignment are rejected.
+  - When a neutral pose is active, the resolved axis is rotated into the reference frame for twist and swing extraction. Capturing a reference cannot make inconsistent mounts valid.
 
 - `min_confidence_to_publish`
   - Confidence floor below which the relative result is marked invalid

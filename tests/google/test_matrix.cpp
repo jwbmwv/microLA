@@ -15,12 +15,68 @@ TEST(MatrixRegressionTest, CheckedInverseHandlesNormOverflowAndAliasing)
     Mat<double, 2, 2> inverse;
     ASSERT_TRUE(matrix.inverse_checked(inverse));
     EXPECT_TRUE(inverse.is_finite());
+    EXPECT_NEAR(matrix.condition_number(), 2.0, 1e-12);
     auto aliased = matrix;
     ASSERT_TRUE(aliased.inverse_checked(aliased));
     EXPECT_EQ(aliased, inverse);
     const auto product = matrix * inverse;
     EXPECT_NEAR(product(0, 0), 1.0, 1e-12);
     EXPECT_NEAR(product(0, 1), 0.0, 1e-12);
+}
+
+template<typename T>
+void expect_checked_inverse_distinguishes_singular_and_noisy_observations()
+{
+    using Matrix = Mat<T, 3, 3>;
+    for (const int z : {5, 7})
+    {
+        const Mat<T, 3, 1> h(1, 3, z);
+        const Matrix singular = h * h.transpose();
+        auto out = singular;
+        EXPECT_FALSE(out.inverse_checked(out));
+        EXPECT_EQ(out, singular);
+        EXPECT_FALSE(singular.inverse(out));
+#ifndef MICROLA_EMBEDDED
+        const auto result = singular.inverse_checked();
+        ASSERT_TRUE(std::holds_alternative<typename Matrix::InverseError>(result));
+        EXPECT_EQ(std::get<typename Matrix::InverseError>(result), Matrix::InverseError::Singular);
+#endif
+    }
+
+    const Mat<T, 3, 1> h(1, 1, 1);
+    const Matrix noisy = h * h.transpose() + Matrix::identity() * T(0.0001);
+    Matrix out = Matrix::identity();
+    EXPECT_FALSE(noisy.inverse_checked(out, T(1000)));
+    EXPECT_EQ(out, Matrix::identity());
+#ifndef MICROLA_EMBEDDED
+    const auto rejected = noisy.inverse_checked(T(1000));
+    ASSERT_TRUE(std::holds_alternative<typename Matrix::InverseError>(rejected));
+    EXPECT_EQ(std::get<typename Matrix::InverseError>(rejected), Matrix::InverseError::IllConditioned);
+#endif
+    ASSERT_TRUE(noisy.inverse_checked(out));
+    EXPECT_LT((noisy * out - Matrix::identity()).norm_inf(), T(20000) * std::numeric_limits<T>::epsilon());
+}
+
+TEST(MatrixRegressionTest, CheckedInverseDistinguishesSingularAndNoisyObservations)
+{
+    expect_checked_inverse_distinguishes_singular_and_noisy_observations<float>();
+    expect_checked_inverse_distinguishes_singular_and_noisy_observations<double>();
+}
+
+template<typename T>
+void expect_scale_safe_frobenius_norm()
+{
+    for (const T scale : {std::numeric_limits<T>::min(), std::numeric_limits<T>::max() / T(4)})
+    {
+        const auto matrix = Mat<T, 2, 2>::identity() * scale;
+        EXPECT_NEAR(matrix.frobenius_norm() / scale, std::sqrt(T(2)), T(4) * std::numeric_limits<T>::epsilon());
+    }
+}
+
+TEST(MatrixRegressionTest, FrobeniusNormHandlesExtremeScales)
+{
+    expect_scale_safe_frobenius_norm<float>();
+    expect_scale_safe_frobenius_norm<double>();
 }
 
 TEST(MatrixRegressionTest, IntegralDeterminantsUseExactFractionFreeElimination)
@@ -78,6 +134,17 @@ TEST(MatrixRegressionTest, RowStreamingMultiplicationHandlesRectangularShapesAnd
 }
 
 #ifndef MICROLA_EMBEDDED
+TEST(MatrixRegressionTest, IntegralRankHandlesFractionalMultipliersRowSwapsAndSkippedColumns)
+{
+    EXPECT_EQ((Mat<int, 2, 2>(2, 4, 1, 2).rank()), 1U);
+    const Mat<int, 3, 4> rectangular{{0, 0, 0, 5}, {0, 6, 12, 2}, {0, -3, -6, 4}};
+    EXPECT_EQ(rectangular.rank(), 2U);
+    EXPECT_EQ(rectangular.transpose().rank(), 2U);
+    EXPECT_EQ((Mat<int, 4, 4>::identity() * 65536).rank(), 4U);
+    const auto large = std::numeric_limits<std::uint64_t>::max();
+    EXPECT_EQ((Mat<std::uint64_t, 2, 2>(large, 0, 0, 1).rank()), 2U);
+}
+
 TEST(MatrixRegressionTest, CholeskyRejectsNonfiniteAndAsymmetricInputs)
 {
     auto matrix = Mat<double, 2, 2>::identity();
@@ -388,13 +455,15 @@ TEST_F(MatrixTest, RotationFromTo)
 
 TEST_F(MatrixTest, LookAt)
 {
-    Vec<float, 3> target(1.0F, 0.0F, 0.0F);
-    Vec<float, 3> up(0.0F, 1.0F, 0.0F);
-    Mat<float, 3, 3> R = Mat<float, 3, 3>::look_at(target, up);
-
-    // Forward should point to target
-    Vec<float, 3> forward(R(0, 0), R(1, 0), R(2, 0));
-    EXPECT_NEAR(forward.length(), 1.0F, epsilon);
+    const Vec3f forward(0, 0, 1);
+    const Vec3f up(0, 1, 0);
+    EXPECT_TRUE(Mat3f::look_at(forward, up).is_identity(epsilon));
+    const Vec3f target(1, 2, 3);
+    const Mat3f basis = Mat3f::look_at(target, up);
+    EXPECT_NEAR(basis.determinant(), 1.0F, epsilon);
+    EXPECT_TRUE((basis * basis.transpose()).is_identity(epsilon));
+    EXPECT_LT((basis * target.normalized() - forward).length(), epsilon);
+    EXPECT_GT((basis * up)[1], 0.0F);
 }
 
 // ===== Euler Angles =====

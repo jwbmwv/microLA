@@ -3,6 +3,7 @@
 
 #include "../../include/microla/compiler_features.hpp"
 #include "../../include/microla/matrix.hpp"
+#include "../../include/microla/numerical_stability.hpp"
 
 #include <type_traits>
 #include <utility>
@@ -39,6 +40,14 @@ struct has_dynamic_only_method<Type, std::void_t<decltype(std::declval<const Typ
 };
 
 }  // namespace
+
+TEST(EmbeddedContract, SingularConditionNumberIndicatesFailureWithoutExceptions)
+{
+    const Mat<float, 2, 2> singular(1, 0, 0, 0);
+    const float condition = singular.condition_number();
+    EXPECT_TRUE(std::isinf(condition));
+    EXPECT_TRUE(numerical::is_ill_conditioned(condition));
+}
 
 TEST(EmbeddedContract, EmbeddedDefaultsEnableNoDynamicAllocationContract)
 {

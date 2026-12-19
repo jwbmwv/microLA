@@ -596,23 +596,10 @@ public:
     {
         if constexpr (std::is_floating_point_v<T>)
         {
-            T scale = T(0);
-            for (const T value : data)
-            {
-                if (!std::isfinite(value))
-                {
-                    return *this;
-                }
-                scale = std::max(scale, std::abs(value));
-            }
-            if (scale == T(0))
+            Quaternion scaled = *this;
+            if (!(detail::scale_by_max(scaled.data) > T(0)))
             {
                 return *this;
-            }
-            Quaternion scaled;
-            for (std::size_t index = 0; index < 4; ++index)
-            {
-                scaled.data[index] = data[index] / scale;
             }
             return scaled * (T(1) / std::sqrt(scaled.norm_squared()));
         }
@@ -716,32 +703,16 @@ public:
     }
 
     /// \brief Inverse of the quaternion.
-    /// \return The inverse.
+    /// \return The inverse; a zero quaternion asserts in debug builds and returns NaNs otherwise.
     [[nodiscard]] auto inverse() const noexcept -> Quaternion
     {
-        // Compute norm squared directly to avoid redundant sqrt
-#ifdef CONFIG_MICROLA_NEON
-        if constexpr (std::is_same_v<T, float>)
+        Quaternion scaled = *this;
+        T scale = T(1);
+        if constexpr (std::is_floating_point_v<T>)
         {
-            float32x4_t a = vld1q_f32(data);
-            float32x4_t mul = vmulq_f32(a, a);
-            float32x2_t sum = vadd_f32(vget_low_f32(mul), vget_high_f32(mul));
-            sum = vpadd_f32(sum, sum);
-            const T n2 = static_cast<T>(vget_lane_f32(sum, 0));
-            return conjugate() / n2;
+            scale = detail::scale_by_max(scaled.data);
         }
-#endif
-#ifdef CONFIG_MICROLA_CMSIS
-        if constexpr (std::is_same_v<T, float>)
-        {
-            float result;
-            arm_dot_prod_f32(data, data, 4, &result);
-            return conjugate() / static_cast<T>(result);
-        }
-#endif
-        const Vec<T, 3> imag = vec();
-        const T n2 = imag.dot(imag) + (*this)[W] * (*this)[W];
-        // Check for zero quaternion (minimal overhead)
+        const T n2 = scaled.norm_squared();
 #ifdef MICROLA_DEBUG
         assert(n2 != T(0) && "Inverse of zero quaternion is undefined");
 #endif
@@ -751,7 +722,16 @@ public:
             return Quaternion(std::numeric_limits<T>::quiet_NaN(), std::numeric_limits<T>::quiet_NaN(),
                               std::numeric_limits<T>::quiet_NaN(), std::numeric_limits<T>::quiet_NaN());
         }
-        return conjugate() / n2;
+        Quaternion result = scaled.conjugate() / n2;
+        if constexpr (std::is_floating_point_v<T>)
+        {
+            // The reciprocal of a subnormal scale may overflow even when the inverse fits.
+            for (T& value : result.data)
+            {
+                value /= scale;
+            }
+        }
+        return result;
     }
 
     /// \brief Convert to 3x3 rotation matrix.

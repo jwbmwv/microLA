@@ -28,6 +28,7 @@
 // arithmetic surface compiles without them. The guarded APIs are excluded
 // via the MICROLA_NO_EXCEPTIONS / MICROLA_HAS_DYNAMIC_ALLOC gates below.
 #if !defined(MICROLA_EMBEDDED)
+#include <bit>
 #include <stdexcept>
 #include <tuple>
 #include <optional>
@@ -68,6 +69,12 @@ namespace microla
 // Forward declarations
 template<typename T, std::size_t R, std::size_t C>
 class Mat;
+
+namespace detail
+{
+template<typename T, std::size_t N>
+class RightSolver;
+}
 
 /// \brief Type traits for Mat class
 /// \tparam T Scalar type
@@ -616,10 +623,8 @@ public:
     /// @return Whether inversion succeeded.
     /// @retval true An inverse was written to out.
     /// @retval false The input or computed inverse is invalid or a pivot is singular.
-    /// @details Uses analytical inverse formulas for 2x2 and 3x3 matrices for performance.
-    ///          For matrices larger than 3x3, uses Gauss-Jordan elimination.
+    /// @details Floating-point matrices use scaled, pivoted LU and solve X * A = I.
     ///          Only available for square matrices (R == C).
-    // Non-throwing inverse: writes result into `out` and returns true on success.
     [[nodiscard]] auto inverse(Mat& out) const noexcept -> bool
     {
         static_assert(R == C, "Inverse is only defined for square matrices.");
@@ -627,47 +632,22 @@ public:
         static_assert(R * C * sizeof(T) < 16384,
                       "Large matrix inverse may overflow embedded stack - consider dynamic allocation");
 
+        if constexpr (std::is_floating_point_v<T>)
+        {
+            detail::RightSolver<T, R> solver;
+            if (!solver.factor(*this))
+            {
+                return false;
+            }
+            out = identity();
+            return solver.solve_right(out);
+        }
+
+        // Preserve the existing integral arithmetic paths.
         if (&out == this)
         {
             const Mat source = *this;
             return source.inverse(out);
-        }
-        if constexpr (std::is_floating_point_v<T>)
-        {
-            T scale = T(0);
-            for (const auto value : data)
-            {
-                if (!std::isfinite(value))
-                {
-                    return false;
-                }
-                scale = std::max(scale, std::abs(value));
-            }
-            if (scale == T(0))
-            {
-                return false;
-            }
-            if (scale != T(1))
-            {
-                Mat normalized;
-                for (std::size_t index = 0; index < R * C; ++index)
-                {
-                    normalized.data[index] = data[index] / scale;
-                }
-                if (!normalized.inverse(out))
-                {
-                    return false;
-                }
-                for (auto& value : out.data)
-                {
-                    value /= scale;
-                    if (!std::isfinite(value))
-                    {
-                        return false;
-                    }
-                }
-                return true;
-            }
         }
 
         // Fast paths for small matrices
@@ -891,9 +871,7 @@ public:
     /// @brief Computes the inverse with condition number checking
     /// @param threshold Maximum acceptable condition number (default: 1e6)
     /// @return Inverse matrix on success, or an InverseError on failure
-    /// @details Checks the condition number before attempting inversion to detect
-    ///          ill-conditioned matrices. Values close to threshold indicate the
-    ///          inverse may be numerically unstable.
+    /// @details Checks the infinity-norm condition estimate of the computed inverse.
     [[nodiscard]] auto inverse_checked(T threshold = T(1e6)) const noexcept -> std::variant<Mat, InverseError>
     {
         static_assert(R == C, "Inverse is only defined for square matrices.");
@@ -1704,12 +1682,12 @@ public:
     }
 
     /// @brief Creates a look-at rotation matrix
-    /// @param target The target direction vector (not position)
-    /// @param up The up direction vector
+    /// @param target Nonzero target direction vector (not position)
+    /// @param up Nonzero up direction, not parallel to the target
     /// @return A 3x3 rotation matrix
     /// @details Creates a rotation matrix for orienting towards a target with a specified up direction.
     ///          Commonly used in graphics applications for camera orientation.
-    ///          Constructs an orthonormal basis from the forward (target), up, and right vectors.
+    ///          Rows form a right-handed basis mapping the target to positive Z and up toward positive Y.
     ///          In C++26+, this function is constexpr when parameters are known at compile-time.
     [[nodiscard]] static MICROLA_CONSTEXPR_TRIG auto look_at(const Vec<T, 3>& target,
                                                              const Vec<T, 3>& up) -> Mat<T, 3, 3>
@@ -1720,10 +1698,10 @@ public:
         const Vec<T, 3> forward = target.normalized();
 
         // Right vector (perpendicular to forward and up)
-        const Vec<T, 3> right = forward.cross(up).normalized();
+        const Vec<T, 3> right = up.normalized().cross(forward).normalized();
 
         // Recalculate up vector to ensure orthogonality
-        const Vec<T, 3> actual_up = right.cross(forward).normalized();
+        const Vec<T, 3> actual_up = forward.cross(right).normalized();
 
         // Build rotation matrix from orthonormal basis
         Mat<T, 3, 3> result;
@@ -1765,6 +1743,7 @@ public:
     ///          In C++26+, this function is constexpr when the matrix is known at compile-time.
     [[nodiscard]] MICROLA_CONSTEXPR_TRIG auto frobenius_norm() const noexcept -> T
     {
+        T sum = T(0);
         if constexpr (std::is_same_v<T, float>)
         {
             const auto* src = data;
@@ -1777,20 +1756,20 @@ public:
                 microla::simd::load_padded4(src + i, 4, tmp);
                 microla::simd::fma4_accumulate(acc4, tmp, tmp);
             }
-            float sum = acc4[0] + acc4[1] + acc4[2] + acc4[3];
+            sum = acc4[0] + acc4[1] + acc4[2] + acc4[3];
             for (; i < n; ++i)
             {
                 sum += src[i] * src[i];
             }
-            return std::sqrt(sum);
         }
-
-        T sum = static_cast<T>(0);
-        for (std::size_t i = 0; i < R * C; ++i)
+        else
         {
-            sum += data[i] * data[i];
+            for (const T value : data)
+            {
+                sum += value * value;
+            }
         }
-        return std::sqrt(sum);
+        return detail::norm_from_squared(data, sum);
     }
 
     /// @brief Computes the infinity norm (maximum absolute row sum)
@@ -1845,15 +1824,28 @@ public:
     ///          to perturbations in A or b. Values close to 1 indicate well-conditioned
     ///          matrices, while large values indicate ill-conditioned matrices.
     ///          Only available for square matrices (R == C).
-    /// @note This requires computing the inverse, so it's relatively expensive.
+    /// @throws std::runtime_error on inversion failure when exceptions are enabled.
+    /// @note Without exceptions, inversion failure returns infinity for floating-point types.
+    ///       This requires computing the inverse, so it's relatively expensive.
     ///       For large matrices, consider iterative estimation methods.
     [[nodiscard]] auto condition_number() const -> T
     {
         static_assert(R == C, "Condition number is only defined for square matrices.");
-        T norm_a = norm_inf();
-        Mat a_inv = inverse();
-        T norm_a_inv = a_inv.norm_inf();
-        return norm_a * norm_a_inv;
+#if MICROLA_HAS_EXCEPTIONS
+        const Mat a_inv = inverse();
+#else
+        Mat a_inv;
+        if (!inverse(a_inv))
+        {
+            return std::numeric_limits<T>::has_infinity ? std::numeric_limits<T>::infinity()
+                                                        : std::numeric_limits<T>::max();
+        }
+#endif
+        if constexpr (std::is_floating_point_v<T>)
+        {
+            return scaled_condition_number(a_inv);
+        }
+        return norm_inf() * a_inv.norm_inf();
     }
 
     /// @brief Scales a matrix by a scalar value (static method)
@@ -2321,13 +2313,39 @@ public:
 
     /// @brief Computes the rank of the matrix
     /// @return The rank (number of linearly independent rows/columns)
-    /// @details Uses Gaussian elimination to determine the number of non-zero rows.
-    ///          The rank represents the dimension of the matrix's column space.
+    /// @details Uses exact modular elimination for integers and scaled pivoting for floating-point inputs.
     [[nodiscard]] constexpr auto rank() const -> std::size_t
     {
-        Mat temp = *this;
-        if constexpr (std::is_floating_point_v<T>)
+        if constexpr (std::is_integral_v<T>)
         {
+            // A nonzero k-minor has magnitude at most k! * max(|a|)^k. If all k-minors
+            // vanish modulo distinct primes whose product exceeds that bound, they are zero.
+            constexpr std::size_t order = std::min(R, C);
+            constexpr std::size_t bits_per_row = std::numeric_limits<T>::digits + std::bit_width(order);
+            std::size_t best = 0;
+            std::size_t product_bits = 0;
+            for (std::int64_t prime = 257; best < order && product_bits < (best + 1) * bits_per_row; prime += 2)
+            {
+                bool is_prime = true;
+                for (std::int64_t factor = 3; factor * factor <= prime; factor += 2)
+                {
+                    if (prime % factor == 0)
+                    {
+                        is_prime = false;
+                        break;
+                    }
+                }
+                if (is_prime)
+                {
+                    best = std::max(best, rank_modulo(prime));
+                    product_bits += 8;  // Every prime tested exceeds 2^8.
+                }
+            }
+            return best;
+        }
+        else
+        {
+            Mat temp = *this;
             T scale = T(0);
             for (const T value : data)
             {
@@ -2345,57 +2363,104 @@ public:
             {
                 value /= scale;
             }
+            std::size_t r = 0;
+            const T tol = T(100) * std::numeric_limits<T>::epsilon();
+
+            for (std::size_t col = 0; col < C && r < R; ++col)
+            {
+                // Find pivot row with largest absolute value in column
+                std::size_t pivot = r;
+                T max_val = std::abs(temp(r, col));
+                for (std::size_t k = r + 1; k < R; ++k)
+                {
+                    T abs_val = std::abs(temp(k, col));
+                    if (abs_val > max_val)
+                    {
+                        max_val = abs_val;
+                        pivot = k;
+                    }
+                }
+
+                // Skip column if all values below tolerance
+                if (max_val <= tol)
+                {
+                    continue;
+                }
+
+                // Swap rows if needed
+                if (pivot != r)
+                {
+                    for (std::size_t j = col; j < C; ++j)
+                    {
+                        std::swap(temp(r, j), temp(pivot, j));
+                    }
+                }
+
+                // Eliminate below
+                for (std::size_t i = r + 1; i < R; ++i)
+                {
+                    T factor = temp(i, col) / temp(r, col);
+                    for (std::size_t j = col; j < C; ++j)
+                    {
+                        temp(i, j) -= factor * temp(r, j);
+                    }
+                }
+                ++r;
+            }
+            return r;
         }
-        std::size_t r = 0;
-        const T tol = T(100) * std::numeric_limits<T>::epsilon();
-
-        for (std::size_t col = 0; col < C && r < R; ++col)
-        {
-            // Find pivot row with largest absolute value in column
-            std::size_t pivot = r;
-            T max_val = std::abs(temp(r, col));
-            for (std::size_t k = r + 1; k < R; ++k)
-            {
-                T abs_val = std::abs(temp(k, col));
-                if (abs_val > max_val)
-                {
-                    max_val = abs_val;
-                    pivot = k;
-                }
-            }
-
-            // Skip column if all values below tolerance
-            if (max_val <= tol)
-            {
-                continue;
-            }
-
-            // Swap rows if needed
-            if (pivot != r)
-            {
-                for (std::size_t j = col; j < C; ++j)
-                {
-                    std::swap(temp(r, j), temp(pivot, j));
-                }
-            }
-
-            // Eliminate below
-            for (std::size_t i = r + 1; i < R; ++i)
-            {
-                T factor = temp(i, col) / temp(r, col);
-                for (std::size_t j = col; j < C; ++j)
-                {
-                    temp(i, j) -= factor * temp(r, j);
-                }
-            }
-            ++r;
-        }
-        return r;
     }
 
 #endif  // !MICROLA_EMBEDDED
 
 private:
+#if !defined(MICROLA_EMBEDDED)
+    /// @brief Count independent rows over a prime field without division or growing integer minors.
+    /// @param prime Small positive prime modulus.
+    /// @return Rank modulo the supplied prime, a lower bound on the integral rank.
+    [[nodiscard]] constexpr auto rank_modulo(std::int64_t prime) const noexcept -> std::size_t
+    {
+        Mat<std::int64_t, R, C> work;
+        for (std::size_t i = 0; i < R * C; ++i)
+        {
+            work.data[i] = static_cast<std::int64_t>(data[i] % prime);
+        }
+        std::size_t rank = 0;
+        for (std::size_t col = 0; col < C && rank < R; ++col)
+        {
+            std::size_t pivot_row = rank;
+            while (pivot_row < R && work(pivot_row, col) == 0)
+            {
+                ++pivot_row;
+            }
+            if (pivot_row == R)
+            {
+                continue;
+            }
+            if (pivot_row != rank)
+            {
+                for (std::size_t j = col; j < C; ++j)
+                {
+                    std::swap(work(rank, j), work(pivot_row, j));
+                }
+            }
+            for (std::size_t row = rank + 1; row < R; ++row)
+            {
+                if (work(row, col) == 0)
+                {
+                    continue;
+                }
+                for (std::size_t j = col + 1; j < C; ++j)
+                {
+                    work(row, j) = (work(row, j) * work(rank, col) - work(row, col) * work(rank, j)) % prime;
+                }
+            }
+            ++rank;
+        }
+        return rank;
+    }
+#endif
+
     /// @brief Estimate the infinity-norm condition number using scaled row sums.
     /// @param inverse_matrix Computed inverse of this square matrix.
     /// @return Product of source and inverse infinity norms, or infinity for an invalid source scale.
@@ -2513,6 +2578,191 @@ private:
         }
     }
 };
+
+namespace detail
+{
+/// @brief Fixed-size pivoted solve for X * A = B, shared by inversion and innovation updates.
+/// @tparam T Matrix scalar type.
+/// @tparam N Order of the square coefficient matrix.
+template<typename T, std::size_t N>
+class RightSolver
+{
+    using Work = std::common_type_t<T, hi_t<T>>;
+    using Row = std::array<Work, N>;
+    static constexpr Work max_result = std::numeric_limits<T>::max();
+    std::array<Row, N> lu{};
+    std::array<std::size_t, N> pivots{};
+    Row scales{};
+
+    /// @brief For A = D * B with each row of B scaled to unit maximum, solve B^T y = b.
+    /// @param rhs Right-hand side, replaced by y. The unscaled solution is D^-1 y.
+    void solve_scaled(Row& rhs) const noexcept
+    {
+        for (std::size_t i = 0; i < N; ++i)
+        {
+            std::swap(rhs[i], rhs[pivots[i]]);
+        }
+        for (std::size_t i = 0; i < N; ++i)
+        {
+            for (std::size_t j = 0; j < i; ++j)
+            {
+                rhs[i] -= lu[i][j] * rhs[j];
+            }
+        }
+        for (std::size_t i = N; i-- > 0;)
+        {
+            for (std::size_t j = i + 1; j < N; ++j)
+            {
+                rhs[i] -= lu[i][j] * rhs[j];
+            }
+            rhs[i] /= lu[i][i];
+        }
+    }
+
+public:
+    /// @brief Factor the transpose of the row-scaled coefficient matrix with partial pivoting.
+    /// @param a Coefficient matrix in X * A = B.
+    /// @retval true Factors are ready for one or more solves.
+    /// @retval false The matrix is non-finite or numerically singular.
+    [[nodiscard]] auto factor(const Mat<T, N, N>& a) noexcept -> bool
+    {
+        static_assert(N * N * sizeof(T) < 16384, "Large linear system may overflow embedded stack");
+        for (std::size_t row = 0; row < N; ++row)
+        {
+            Work scale = 0;
+            for (std::size_t col = 0; col < N; ++col)
+            {
+                const Work value = a(row, col);
+                if (!std::isfinite(value))
+                {
+                    return false;
+                }
+                scale = std::max(scale, std::abs(value));
+            }
+            if (scale == 0)
+            {
+                return false;
+            }
+            scales[row] = scale;
+            for (std::size_t col = 0; col < N; ++col)
+            {
+                lu[col][row] = static_cast<Work>(a(row, col)) / scale;
+            }
+        }
+        for (std::size_t i = 0; i < N; ++i)
+        {
+            std::size_t pivot = i;
+            for (std::size_t j = i + 1; j < N; ++j)
+            {
+                if (std::abs(lu[j][i]) > std::abs(lu[pivot][i]))
+                {
+                    pivot = j;
+                }
+            }
+            if (std::abs(lu[pivot][i]) <= N * std::numeric_limits<Work>::epsilon())
+            {
+                return false;
+            }
+            pivots[i] = pivot;
+            if (pivot != i)
+            {
+                std::swap(lu[i], lu[pivot]);
+            }
+            for (std::size_t j = i + 1; j < N; ++j)
+            {
+                lu[j][i] /= lu[i][i];
+                for (std::size_t k = i + 1; k < N; ++k)
+                {
+                    lu[j][k] -= lu[j][i] * lu[i][k];
+                }
+            }
+        }
+        return true;
+    }
+
+    /// @brief Check the infinity-norm condition limit one inverse row at a time, without storing an inverse.
+    /// @param a Coefficient matrix in X * A = B.
+    /// @param threshold Maximum accepted condition number.
+    /// @retval true The factors are usable and satisfy the limit.
+    /// @retval false Factorization failed or the condition limit was exceeded.
+    [[nodiscard]] auto factor_checked(const Mat<T, N, N>& a, T threshold = T(1e6)) noexcept -> bool
+    {
+        if (!factor(a))
+        {
+            return false;
+        }
+        const Work scale = *std::max_element(scales.begin(), scales.end());
+        Work norm = 0;
+        for (std::size_t row = 0; row < N; ++row)
+        {
+            Work sum = 0;
+            for (std::size_t col = 0; col < N; ++col)
+            {
+                sum += std::abs(static_cast<Work>(a(row, col))) / scale;
+            }
+            norm = std::max(norm, sum);
+        }
+        for (std::size_t row = 0; row < N; ++row)
+        {
+            Row rhs{};
+            rhs[row] = 1;
+            solve_scaled(rhs);
+            Work sum = 0;
+            for (std::size_t col = 0; col < N; ++col)
+            {
+                sum += std::abs(rhs[col]) * (scale / scales[col]);
+            }
+            if (!(norm * sum <= static_cast<Work>(threshold)))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /// @brief Replace B with X in X * A = B after successful factorization.
+    /// @tparam Rows Number of right-hand sides.
+    /// @param b Input and output storage; may be partially overwritten on failure.
+    /// @retval true All solution entries are representable.
+    /// @retval false A solution entry is non-finite or out of range.
+    template<std::size_t Rows>
+    [[nodiscard]] auto solve_right(Mat<T, Rows, N>& b) const noexcept -> bool
+    {
+        for (std::size_t row = 0; row < Rows; ++row)
+        {
+            Row rhs{};
+            std::copy_n(b.data + row * N, N, rhs.begin());
+            solve_scaled(rhs);
+            for (std::size_t col = 0; col < N; ++col)
+            {
+                const Work value = rhs[col] / scales[col];
+                if (!(std::abs(value) <= max_result))
+                {
+                    return false;
+                }
+                b(row, col) = static_cast<T>(value);
+            }
+        }
+        return true;
+    }
+
+    /// @brief Compute v^T A^-1 v after successful factorization.
+    /// @param v Innovation vector.
+    /// @return Nonnegative normalized innovation squared or infinity for invalid results.
+    [[nodiscard]] auto normalized_innovation_squared(const Vec<T, N>& v) const noexcept -> T
+    {
+        Row rhs{};
+        std::copy_n(v.data, N, rhs.begin());
+        solve_scaled(rhs);
+        Work nis = 0;
+        for (std::size_t i = 0; i < N; ++i)
+        {
+            nis += (rhs[i] / scales[i]) * static_cast<Work>(v[i]);
+        }
+        return nis >= 0 && nis <= max_result ? static_cast<T>(nis) : std::numeric_limits<T>::infinity();
+    }
+};
+}  // namespace detail
 
 // ============================================================================
 // Identity Matrix Helper

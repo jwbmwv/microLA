@@ -276,6 +276,69 @@ TEST(KalmanFilterTest, SingularInnovationCovariance)
     EXPECT_FALSE(success);
 }
 
+template<typename T>
+void expect_repeated_observation_posterior()
+{
+    const T variance = T(0.0001);
+    const auto noise = Mat<T, 3, 3>::identity() * variance;
+    const Vec<T, 3> measurement(1, 1, 1);
+    const T mean = T(3) / (T(3) + variance);
+    const T posterior_variance = variance / (T(3) + variance);
+    const T tolerance = T(8) * std::numeric_limits<T>::epsilon();
+    for (const bool joseph : {false, true})
+    {
+        KalmanFilter<T, 1, 3> linear;
+        linear.set_measurement_matrix(Mat<T, 3, 1>(1, 1, 1));
+        linear.set_measurement_noise(noise);
+        EXPECT_NEAR(linear.compute_nis(measurement), mean, tolerance);
+        ASSERT_TRUE(joseph ? linear.update(measurement) : linear.update_simple(measurement));
+        EXPECT_NEAR(linear.get_state(0), mean, tolerance);
+        EXPECT_NEAR(linear.get_variance(0), posterior_variance, tolerance);
+
+        ExtendedKalmanFilter<T, 1, 3> extended;
+        extended.set_measurement_model([](const Vec<T, 1>& x) { return Vec<T, 3>(x[0], x[0], x[0]); },
+                                       [](const Vec<T, 1>&) { return Mat<T, 3, 1>(1, 1, 1); });
+        extended.set_measurement_noise(noise);
+        EXPECT_NEAR(extended.compute_nis(measurement), mean, tolerance);
+        ASSERT_TRUE(joseph ? extended.update_joseph(measurement) : extended.update(measurement));
+        EXPECT_NEAR(extended.get_state(0), mean, tolerance);
+        EXPECT_NEAR(extended.get_variance(0), posterior_variance, tolerance);
+    }
+}
+
+TEST(KalmanFilterTest, RepeatedObservationsMatchAnalyticPosteriorAndNis)
+{
+    expect_repeated_observation_posterior<float>();
+    expect_repeated_observation_posterior<double>();
+}
+
+TEST(KalmanFilterTest, SingularAndIllConditionedInnovationsPreserveEstimates)
+{
+    const Mat<float, 3, 1> h(1, 3, 5);
+    const Vec<float, 3> z(1, 3, 5);
+    for (const float noise : {0.0F, 1e-5F})
+    {
+        KalmanFilter<float, 1, 3> linear;
+        linear.set_measurement_matrix(h);
+        linear.set_measurement_noise(Mat<float, 3, 3>::identity() * noise);
+        EXPECT_TRUE(std::isinf(linear.compute_nis(z)));
+        EXPECT_FALSE(linear.update(z));
+        EXPECT_FALSE(linear.update_simple(z));
+        EXPECT_FLOAT_EQ(linear.get_state(0), 0.0F);
+        EXPECT_FLOAT_EQ(linear.get_variance(0), 1.0F);
+
+        ExtendedKalmanFilter<float, 1, 3> extended;
+        extended.set_measurement_model([](const Vec<float, 1>& x) { return Vec<float, 3>(x[0], 3 * x[0], 5 * x[0]); },
+                                       [](const Vec<float, 1>&) { return Mat<float, 3, 1>(1, 3, 5); });
+        extended.set_measurement_noise(Mat<float, 3, 3>::identity() * noise);
+        EXPECT_TRUE(std::isinf(extended.compute_nis(z)));
+        EXPECT_FALSE(extended.update(z));
+        EXPECT_FALSE(extended.update_joseph(z));
+        EXPECT_FLOAT_EQ(extended.get_state(0), 0.0F);
+        EXPECT_FLOAT_EQ(extended.get_variance(0), 1.0F);
+    }
+}
+
 // ==================== Extended Kalman Filter Tests ====================
 
 TEST(KalmanFilterTest, InvalidMeasurementPreservesStateAndCovariance)
