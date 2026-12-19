@@ -113,7 +113,8 @@ public:
     /// @param z Measurement vector
     /// @return True if update was applied, false if measurement rejected
     /// @retval true Finite corrected state and covariance were committed.
-    /// @retval false Missing callbacks, invalid data, failed inversion, or non-finite results; estimates are unchanged.
+    /// @retval false Missing callbacks, invalid data, failed innovation solve, or non-finite results; estimates are
+    /// unchanged.
     /// @details Linearizes measurement model around predicted state:
     ///          ẑ = h(x̂ₖ|ₖ₋₁)
     ///          H = ∂h/∂x evaluated at x̂ₖ|ₖ₋₁
@@ -142,16 +143,13 @@ public:
             return false;
         }
 
-        // Innovation covariance
-        MeasMat s = h * P * h.transpose() + R;
-
-        // Kalman gain
-        MeasMat s_inv;
-        if (!s.inverse_checked(s_inv))
+        // Solve K * S = P * H^T for the gain.
+        StateToMeasMat k = P * h.transpose();
+        detail::RightSolver<T, MeasDim> solver;
+        if (!solver.factor_checked(h * k + R) || !solver.solve_right(k))
         {
             return false;
         }
-        StateToMeasMat k = P * h.transpose() * s_inv;
 
         // Update state estimate
         const StateVec next_state = x + k * y;
@@ -173,7 +171,8 @@ public:
     /// @param z Measurement vector
     /// @return True if update was applied, false if measurement rejected
     /// @retval true Finite corrected state and Joseph covariance were committed.
-    /// @retval false Missing callbacks, invalid data, failed inversion, or non-finite results; estimates are unchanged.
+    /// @retval false Missing callbacks, invalid data, failed innovation solve, or non-finite results; estimates are
+    /// unchanged.
     auto update_joseph(const MeasVec& z) noexcept -> bool
     {
         if (!h || !H_jacobian || !z.is_finite() || !x.is_finite() || !P.is_finite() || !R.is_finite())
@@ -188,14 +187,12 @@ public:
         {
             return false;
         }
-        MeasMat s = h * P * h.transpose() + R;
-
-        MeasMat s_inv;
-        if (!s.inverse_checked(s_inv))
+        StateToMeasMat k = P * h.transpose();
+        detail::RightSolver<T, MeasDim> solver;
+        if (!solver.factor_checked(h * k + R) || !solver.solve_right(k))
         {
             return false;
         }
-        StateToMeasMat k = P * h.transpose() * s_inv;
         const StateVec next_state = x + k * y;
 
         // Joseph form covariance update
@@ -303,7 +300,7 @@ public:
 
     /// @brief Compute normalized innovation squared (NIS) for outlier detection
     /// @param z Measurement vector to evaluate.
-    /// @return Nonnegative NIS, or infinity for missing callbacks, invalid data, failed inversion, or invalid results.
+    /// @return Nonnegative NIS, or infinity for missing callbacks, invalid data, failed solve, or invalid results.
     [[nodiscard]] auto compute_nis(const MeasVec& z) const noexcept -> T
     {
         if (!h || !H_jacobian || !z.is_finite() || !x.is_finite() || !P.is_finite() || !R.is_finite())
@@ -311,24 +308,14 @@ public:
             return std::numeric_limits<T>::infinity();
         }
 
-        MeasVec y = compute_innovation(z);
-        MeasToStateMat h = H_jacobian(x);
-        MeasMat s = h * P * h.transpose() + R;
-        MeasMat s_inv;
-        if (!y.is_finite() || !s.inverse_checked(s_inv))
+        const MeasVec y = compute_innovation(z);
+        const MeasToStateMat h = H_jacobian(x);
+        detail::RightSolver<T, MeasDim> solver;
+        if (!y.is_finite() || !h.is_finite() || !solver.factor_checked(h * (P * h.transpose()) + R))
         {
             return std::numeric_limits<T>::infinity();
         }
-
-        T nis = T(0);
-        for (std::size_t i = 0; i < MeasDim; ++i)
-        {
-            for (std::size_t j = 0; j < MeasDim; ++j)
-            {
-                nis += y[i] * s_inv(i, j) * y[j];
-            }
-        }
-        return std::isfinite(nis) && nis >= T(0) ? nis : std::numeric_limits<T>::infinity();
+        return solver.normalized_innovation_squared(y);
     }
 };
 

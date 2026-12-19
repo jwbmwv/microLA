@@ -210,8 +210,9 @@ TEST(IntegrationTest, CameraLookAt)
     Vec<float, 3> world_point(1.0F, 0.0F, -5.0F);
     Vec<float, 3> view_point = view_rotation * world_point;
 
-    // Should be to the right in view space
-    EXPECT_GT(view_point[0], 0.0F);
+    // With +Z forward, facing -Z is a half turn about Y, reversing both X and Z.
+    EXPECT_EQ(view_point, (Vec<float, 3>(-1.0F, 0.0F, 5.0F)));
+    EXPECT_EQ(view_rotation * up, up);
 }
 
 // ===== Collision Detection =====

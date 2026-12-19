@@ -95,6 +95,18 @@ struct InconsistentHingeRelativeConfig : HeadingRelativeConfig<T>
     static auto hinge_axis_right() noexcept -> Vec<T, 3> { return Vec<T, 3>(T(1), T(0), T(0)); }
 };
 
+template<bool Opposed>
+struct OffsetHingeConfig : DefaultRelativeAngleConfig<double>
+{
+    static constexpr bool apply_reference_pose = true;
+    static constexpr PrimaryScalarOutput default_output = PrimaryScalarOutput::hinge_twist;
+    static auto hinge_axis_left() noexcept -> Vec<double, 3> { return Vec<double, 3>(1, 0, 0); }
+    static auto hinge_axis_right() noexcept -> Vec<double, 3>
+    {
+        return Opposed ? Vec<double, 3>(-1, 1, 0) : Vec<double, 3>(1, -1, 0);
+    }
+};
+
 template<typename T>
 struct LeftImu6Config : DefaultImu6MahonyConfig<T>
 {
@@ -1100,6 +1112,71 @@ TEST(SensorFusionTest, HingeTwistTracksPureTwistRotation)
     EXPECT_NEAR(result.primary.angle_rad, constants::quarter_pi<float>(), 5e-2F);
     EXPECT_NEAR(result.hinge_twist_rad, constants::quarter_pi<float>(), 5e-2F);
     EXPECT_NEAR(result.swing_angle_rad, 0.0F, 5e-2F);
+}
+
+TEST(SensorFusionTest, SignedHingeTwistIsInvariantUnderCommonWorldYaw)
+{
+    using Imu = DefaultImu9EkfConfig<double>;
+    const auto sample = [](double yaw)
+    {
+        const auto q = Quaternion<double>::from_euler(0, 0, deg_to_rad_local(yaw));
+        return Imu9Sample<double>{0, {}, make_accel_body(q), make_mag_body(q)};
+    };
+    for (const double left : {0.0, -100.0})
+    {
+        RelativeAngleEstimator<double, Imu, Imu> estimator;
+        estimator.update_left(sample(left));
+        estimator.update_right(sample(left == 0.0 ? -160.0 : 100.0));
+        const auto result = estimator.compute_scalar(PrimaryScalarOutput::hinge_twist);
+        ASSERT_TRUE(result.valid);
+        EXPECT_NEAR(result.primary.angle_rad, deg_to_rad_local(-160.0), 1e-12);
+    }
+    const Quaternion<double> half_turn(0, 0, 0, 1);
+    const Vec<double, 3> axis(0, 0, 1);
+    EXPECT_DOUBLE_EQ(microla::fusion::detail::twist_angle_about_axis(half_turn, axis), constants::pi<double>());
+    EXPECT_DOUBLE_EQ(microla::fusion::detail::twist_angle_about_axis(-half_turn, axis), constants::pi<double>());
+}
+
+template<bool Opposed>
+void expect_physical_hinge_alignment()
+{
+    using Imu = DefaultImu9EkfConfig<double>;
+    const auto level = Quaternion<double>::identity();
+    for (const bool aligned : {true, false})
+    {
+        RelativeAngleEstimator<double, Imu, Imu, OffsetHingeConfig<Opposed>> estimator;
+        const auto right = Quaternion<double>::from_euler(0, 0, deg_to_rad_local(aligned ? 45.0 : -45.0));
+        estimator.update_left(Imu9Sample<double>{0, {}, make_accel_body(level), make_mag_body(level)});
+        estimator.update_right(Imu9Sample<double>{0, {}, make_accel_body(right), make_mag_body(right)});
+        const auto initial = estimator.compute();
+        EXPECT_EQ(initial.valid, aligned);
+        EXPECT_EQ(has_flag(initial.primary.flags, StatusFlag::configuration_invalid), !aligned);
+
+        ASSERT_TRUE(estimator.capture_reference_pose());
+        const auto neutral = estimator.compute();
+        EXPECT_TRUE(neutral.reference_active);
+        EXPECT_EQ(neutral.valid, aligned);
+        EXPECT_EQ(has_flag(neutral.primary.flags, StatusFlag::configuration_invalid), !aligned);
+        if (aligned)
+        {
+            EXPECT_NEAR(neutral.hinge_twist_rad, 0.0, 1e-12);
+            // Rotate the left body about -X while the offset right mount stays still.
+            const auto left = Quaternion<double>::from_euler(-0.1, 0, 0);
+            estimator.update_left(
+                Imu9Sample<double>{0.1, Vec<double, 3>(-1, 0, 0), make_accel_body(left), make_mag_body(left)});
+            estimator.update_right(Imu9Sample<double>{0.1, {}, make_accel_body(right), make_mag_body(right)});
+            const auto moved = estimator.compute();
+            ASSERT_TRUE(moved.valid);
+            EXPECT_NEAR(moved.hinge_twist_rad, 0.1, 1e-10);
+            EXPECT_NEAR(moved.swing_angle_rad, 0.0, 1e-7);
+        }
+    }
+}
+
+TEST(SensorFusionTest, OffsetHingeAxesUsePhysicalAlignmentBeforeAndAfterReferenceCapture)
+{
+    expect_physical_hinge_alignment<false>();
+    expect_physical_hinge_alignment<true>();
 }
 
 TEST(SensorFusionTest, SwingAngleTracksNonHingeRotation)

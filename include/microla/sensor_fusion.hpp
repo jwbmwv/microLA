@@ -1021,16 +1021,19 @@ inline auto twist_quaternion_about_axis(const Quaternion<T>& q, const Vec<T, 3>&
 /// @brief Extracts the signed twist angle of a quaternion about a selected axis.
 /// @param q Quaternion to decompose.
 /// @param axis Twist axis; unusable input uses positive Z.
-/// @return Signed twist angle in radians, wrapped to [-pi, pi].
+/// @return Signed twist angle in radians in [-pi, pi], with +pi for an exact half turn.
 /// @tparam T Floating-point type for sensor values, timestamps, and calculations.
 template<typename T>
 inline auto twist_angle_about_axis(const Quaternion<T>& q, const Vec<T, 3>& axis) noexcept -> T
 {
     const Vec<T, 3> unit_axis = normalized_or(axis, Vec<T, 3>(T(0), T(0), T(1)));
     const Quaternion<T> twist = twist_quaternion_about_axis(q, unit_axis);
-    const T unsigned_angle = T(2) * std::atan2(twist.vec().length(), std::abs(twist.w()));
-    const T sign = twist.vec().dot(unit_axis) >= T(0) ? T(1) : T(-1);
-    return wrap_pi(sign * unsigned_angle);
+    if (twist.w() == T(0))
+    {
+        return constants::pi<T>();
+    }
+    const T projection = twist.vec().dot(unit_axis);
+    return T(2) * std::atan2(twist.w() < T(0) ? -projection : projection, std::abs(twist.w()));
 }
 
 /// @brief Extracts the swing angle orthogonal to a selected twist axis.
@@ -2443,7 +2446,7 @@ public:
     /// @param nis_gate Maximum accepted normalized innovation squared.
     /// @return Whether the transactional vector correction was accepted.
     /// @retval true Orientation, allowed bias correction, and reset-transformed Joseph covariance were committed.
-    /// @retval false Inversion, innovation, or finite/covariance checks failed; those states are unchanged.
+    /// @retval false Innovation solve, gating, or finite/covariance checks failed; those states are unchanged.
     auto apply_vector_measurement_update(const Vec<T, 3>& measured_body, const Vec<T, 3>& reference_world, T variance,
                                          T nis_gate) noexcept -> bool
     {
@@ -2461,21 +2464,19 @@ public:
         }
 
         const Mat<T, 3, 3> r = detail::diagonal_covariance(variance);
-        const Mat<T, 3, 3> s = h * covariance_ * h.transpose() + r;
-        Mat<T, 3, 3> s_inv = Mat<T, 3, 3>::zero();
-        if (!s.inverse_checked(s_inv))
+        Mat<T, 6, 3> k = covariance_ * h.transpose();
+        microla::detail::RightSolver<T, 3> solver;
+        if (!solver.factor_checked(h * k + r))
         {
             return false;
         }
 
-        const Vec<T, 3> s_inv_residual = s_inv * residual;
-        const T nis = residual.dot(s_inv_residual);
-        if (!std::isfinite(nis) || nis < T(0) || nis > nis_gate)
+        const T nis = solver.normalized_innovation_squared(residual);
+        if (!std::isfinite(nis) || nis > nis_gate || !solver.solve_right(k))
         {
             return false;
         }
 
-        Mat<T, 6, 3> k = covariance_ * h.transpose() * s_inv;
         if constexpr (!Config::estimate_gyro_bias)
         {
             for (std::size_t row = 3; row < 6; ++row)
@@ -2865,12 +2866,12 @@ private:
     }
 
     /// @brief Resolve a shared hinge axis expressed in the left body frame.
-    /// @param q_left_to_right Relative orientation used to transform the right configured axis.
+    /// @param right_to_left Physical relative orientation before reference adjustment.
     /// @param axis_left Destination for the normalized, sign-aligned average axis; unchanged on failure.
     /// @return Whether usable paired hinge axes pass the alignment gate.
     /// @retval true The resolved left-frame axis was written.
     /// @retval false An axis is unusable or the transformed axes disagree beyond the gate.
-    [[nodiscard]] static auto resolve_hinge_axis_left(const Quaternion<T>& q_left_to_right,
+    [[nodiscard]] static auto resolve_hinge_axis_left(const Quaternion<T>& right_to_left,
                                                       Vec<T, 3>& axis_left) noexcept -> bool
     {
         if (!axis_is_valid(RelativeConfig::hinge_axis_left()) || !axis_is_valid(RelativeConfig::hinge_axis_right()))
@@ -2881,7 +2882,7 @@ private:
         const Vec<T, 3> left_axis =
             detail::normalized_or(RelativeConfig::hinge_axis_left(), Vec<T, 3>(T(0), T(0), T(1)));
         Vec<T, 3> right_axis_left =
-            q_left_to_right.inverse_unit().rotate(detail::normalized_or(RelativeConfig::hinge_axis_right(), left_axis));
+            right_to_left.rotate(detail::normalized_or(RelativeConfig::hinge_axis_right(), left_axis));
         if (!axis_is_valid(right_axis_left))
         {
             return false;
@@ -2957,17 +2958,15 @@ private:
         const Quaternion<T> right_orientation =
             right_.predict_orientation(latest_time, RelativeConfig::max_alignment_horizon_s);
 
-        Quaternion<T> q_left_to_right = relative_orientation_at(latest_time);
-        if (reference_valid_ && RelativeConfig::apply_reference_pose)
-        {
-            q_left_to_right = (reference_pose_.inverse_unit() * q_left_to_right).normalized();
-        }
+        const Quaternion<T> right_to_left = relative_orientation_at(latest_time);
+        const bool reference_applied = result.reference_active;
+        const Quaternion<T> q_left_to_right =
+            reference_applied ? (reference_pose_.inverse_unit() * right_to_left).normalized() : right_to_left;
         result.q_left_to_right = q_left_to_right;
         result.relative_euler_rad = q_left_to_right.to_euler();
 
         const Vec<T, 3> world_up =
             detail::normalized_or(-LeftConfig::world_gravity_direction(), Vec<T, 3>(T(0), T(0), T(1)));
-        const bool reference_applied = reference_valid_ && RelativeConfig::apply_reference_pose;
         const Vec<T, 3> left_down =
             reference_applied ? LeftConfig::body_down_axis() : left_orientation.rotate(LeftConfig::body_down_axis());
         const Vec<T, 3> right_down = reference_applied ? q_left_to_right.rotate(RightConfig::body_down_axis())
@@ -2983,7 +2982,10 @@ private:
                                        heading_plane_normal);
         Vec<T, 3> hinge_axis_left =
             detail::normalized_or(RelativeConfig::hinge_axis_left(), Vec<T, 3>(T(0), T(0), T(1)));
-        const bool hinge_axes_consistent = resolve_hinge_axis_left(q_left_to_right, hinge_axis_left);
+        const bool hinge_axes_consistent = resolve_hinge_axis_left(right_to_left, hinge_axis_left);
+        // The adjusted rotation is expressed in the neutral right frame, not the physical left frame.
+        const Vec<T, 3> hinge_axis =
+            reference_applied ? reference_pose_.rotate_inverse(hinge_axis_left) : hinge_axis_left;
 
         result.shortest_3d_angle_rad = detail::shortest_angle_from_quaternion(q_left_to_right);
         result.tilt_angle_rad = detail::normalized_or(left_down, LeftConfig::body_down_axis())
@@ -2995,8 +2997,8 @@ private:
                       .signed_angle(detail::normalized_or(right_heading, Vec<T, 3>(T(1), T(0), T(0))),
                                     heading_plane_normal)
                 : T(0);
-        result.hinge_twist_rad = detail::twist_angle_about_axis(q_left_to_right, hinge_axis_left);
-        result.swing_angle_rad = detail::swing_angle_about_axis(q_left_to_right, hinge_axis_left);
+        result.hinge_twist_rad = detail::twist_angle_about_axis(q_left_to_right, hinge_axis);
+        result.swing_angle_rad = detail::swing_angle_about_axis(q_left_to_right, hinge_axis);
 
         if (detail::output_requires_heading(mode) &&
             (!detail::is_usable_direction(left_heading) || !detail::is_usable_direction(right_heading)))

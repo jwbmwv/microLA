@@ -33,6 +33,38 @@ TEST(VectorRegressionTest, NormalizationHandlesExtremeAndSubnormalScales)
     expect_scale_safe_vector_normalization<double>();
 }
 
+template<typename T>
+void expect_scale_safe_angles_and_projections()
+{
+    const T tolerance = T(8) * std::numeric_limits<T>::epsilon();
+    const Vec<T, 3> z(0, 0, 1);
+    for (const T scale : {std::numeric_limits<T>::min(), std::numeric_limits<T>::max() / T(4)})
+    {
+        const Vec<T, 3> x(scale, 0, 0);
+        const Vec<T, 3> y(0, scale, 0);
+        EXPECT_NEAR(x.angle(y), constants::pi<T>() / T(2), tolerance);
+        EXPECT_NEAR(y.signed_angle(x, z), -constants::pi<T>() / T(2), tolerance);
+        EXPECT_NEAR(x.angle(x + y), constants::quarter_pi<T>(), tolerance);
+        EXPECT_EQ(x.project(x)[0] / scale, T(1));
+        const auto projection = Vec<T, 3>(1, 0, 1).project(x + y);
+        EXPECT_NEAR(projection[0], T(0.5), tolerance);
+        EXPECT_NEAR(projection[1], T(0.5), tolerance);
+        EXPECT_EQ(projection[2], T(0));
+    }
+    const Vec<T, 3> mixed(std::numeric_limits<T>::max(), 0, std::numeric_limits<T>::min());
+    EXPECT_EQ(mixed.project(z)[2], mixed[2]);
+    const Vec<T, 3> diagonal(mixed[0], mixed[0], 0);
+    EXPECT_EQ(diagonal.project(diagonal)[0], mixed[0]);
+    EXPECT_EQ(z.angle(Vec<T, 3>()), T(0));
+    EXPECT_TRUE(z.project(Vec<T, 3>()).is_zero());
+}
+
+TEST(VectorRegressionTest, AnglesAndProjectionsHandleExtremeScales)
+{
+    expect_scale_safe_angles_and_projections<float>();
+    expect_scale_safe_angles_and_projections<double>();
+}
+
 // Test fixture for vector tests
 class VectorTest : public ::testing::Test
 {

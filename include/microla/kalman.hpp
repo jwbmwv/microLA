@@ -100,7 +100,7 @@ public:
     /// @param z Measurement vector
     /// @return True if update was applied, false if measurement rejected
     /// @retval true Finite corrected state and Joseph covariance were committed.
-    /// @retval false Invalid data, failed inversion, or non-finite results; state and covariance are unchanged.
+    /// @retval false Invalid data, failed innovation solve, or non-finite results; estimates are unchanged.
     /// @details Incorporates measurement to refine state estimate:
     ///          yₖ = z - H * x̂ₖ|ₖ₋₁ (innovation)
     ///          Sₖ = H * Pₖ|ₖ₋₁ * H^T + R (innovation covariance)
@@ -116,18 +116,13 @@ public:
         // Innovation (measurement residual): y = z - H * x
         MeasVec y = z - H * x;
 
-        // Innovation covariance: S = H * P * H^T + R
-        MeasMat s = H * P * H.transpose() + R;
-
-        // Kalman gain: K = P * H^T * S^(-1)
-        // Use condition-number-aware inversion: rejects ill-conditioned S regardless
-        // of the absolute scale of measurement units (absolute det < epsilon is insufficient).
-        MeasMat s_inv;
-        if (!s.inverse_checked(s_inv))
+        // Solve K * S = P * H^T without multiplying by a rounded inverse.
+        StateToMeasMat k = P * H.transpose();
+        detail::RightSolver<T, MeasDim> solver;
+        if (!solver.factor_checked(H * k + R) || !solver.solve_right(k))
         {
             return false;
         }
-        StateToMeasMat k = P * H.transpose() * s_inv;
 
         // Update state estimate: x = x + K * y
         const StateVec next_state = x + k * y;
@@ -155,7 +150,7 @@ public:
     /// @param z Measurement vector
     /// @return Whether the corrected state and covariance were committed.
     /// @retval true The update produced finite state and covariance.
-    /// @retval false Invalid data, failed inversion, or non-finite results; state and covariance are unchanged.
+    /// @retval false Invalid data, failed innovation solve, or non-finite results; estimates are unchanged.
     /// @details Uses simplified covariance update: P = (I - K*H) * P
     ///          Faster but may lose positive definiteness in extreme cases
     auto update_simple(const MeasVec& z) noexcept -> bool
@@ -165,14 +160,12 @@ public:
             return false;
         }
         MeasVec y = z - H * x;
-        MeasMat s = H * P * H.transpose() + R;
-
-        MeasMat s_inv;
-        if (!s.inverse_checked(s_inv))
+        StateToMeasMat k = P * H.transpose();
+        detail::RightSolver<T, MeasDim> solver;
+        if (!solver.factor_checked(H * k + R) || !solver.solve_right(k))
         {
             return false;
         }
-        StateToMeasMat k = P * H.transpose() * s_inv;
         const StateVec next_state = x + k * y;
 
         // Simplified covariance update
@@ -300,11 +293,11 @@ public:
 
     /// @brief Compute innovation covariance
     /// @return H * P * H.transpose() + R, without changing the filter.
-    [[nodiscard]] auto compute_innovation_covariance() const noexcept -> MeasMat { return H * P * H.transpose() + R; }
+    [[nodiscard]] auto compute_innovation_covariance() const noexcept -> MeasMat { return H * (P * H.transpose()) + R; }
 
     /// @brief Compute normalized innovation squared (NIS) for measurement validation
     /// @param z Measurement vector to evaluate.
-    /// @return Nonnegative NIS, or infinity for invalid data, failed inversion, or invalid results.
+    /// @return Nonnegative NIS, or infinity for invalid data, failed innovation solve, or invalid results.
     /// @details NIS follows chi-squared distribution with MEAS_DIM degrees of freedom.
     ///          Use for outlier detection: if NIS > threshold, reject measurement.
     [[nodiscard]] auto compute_nis(const MeasVec& z) const noexcept -> T
@@ -313,24 +306,13 @@ public:
         {
             return std::numeric_limits<T>::infinity();
         }
-        MeasVec y = compute_innovation(z);
-        MeasMat s = compute_innovation_covariance();
-        MeasMat s_inv;
-        if (!s.inverse_checked(s_inv))
+        const MeasVec y = compute_innovation(z);
+        detail::RightSolver<T, MeasDim> solver;
+        if (!y.is_finite() || !solver.factor_checked(compute_innovation_covariance()))
         {
             return std::numeric_limits<T>::infinity();
         }
-
-        // NIS = y^T * S^(-1) * y
-        T nis = T(0);
-        for (std::size_t i = 0; i < MeasDim; ++i)
-        {
-            for (std::size_t j = 0; j < MeasDim; ++j)
-            {
-                nis += y[i] * s_inv(i, j) * y[j];
-            }
-        }
-        return std::isfinite(nis) && nis >= T(0) ? nis : std::numeric_limits<T>::infinity();
+        return solver.normalized_innovation_squared(y);
     }
 };
 

@@ -31,6 +31,24 @@ TEST(QuaternionRegressionTest, NormalizationHandlesExtremeAndSubnormalScales)
     expect_scale_safe_quaternion_normalization<double>();
 }
 
+template<typename T>
+void expect_scale_safe_inverse()
+{
+    for (const T scale : {std::numeric_limits<T>::min(), std::numeric_limits<T>::max() / T(4)})
+    {
+        const Quaternion<T> q(scale, -scale, scale, scale);
+        const Quaternion<T> product = q * q.inverse();
+        EXPECT_NEAR(product.w(), T(1), T(16) * std::numeric_limits<T>::epsilon());
+        EXPECT_NEAR(product.vec().length(), T(0), T(16) * std::numeric_limits<T>::epsilon());
+    }
+}
+
+TEST(QuaternionRegressionTest, InverseHandlesExtremeScales)
+{
+    expect_scale_safe_inverse<float>();
+    expect_scale_safe_inverse<double>();
+}
+
 TEST(QuaternionRegressionTest, RotationDistanceIsScaleAndSignInvariant)
 {
     const auto rotation = Quaternion<double>::from_euler(0.4, 0.2, -0.3);

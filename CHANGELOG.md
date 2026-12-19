@@ -2,6 +2,14 @@
 
 All notable changes are summarized here.
 
+## [0.0.5] - 2026-12-19
+
+- **Linear algebra**: Use scaled, pivoted solves for floating-point inversion. Reject numerically singular matrices without changing checked outputs. Report infinite condition numbers on inversion failure without exceptions. Compute integral rank without truncating division or overflowing intermediate minors.
+- **Filtering**: Solve innovation systems directly for KF, EKF and MEKF gains and normalized innovation squared (NIS). Redundant observations with independent noise now update the state and covariance correctly.
+- **Rotations and norms**: Correct `look_at` to produce a right-handed rotation with positive Z forward. Stabilize vector angles and projections, quaternion inversion and Frobenius norms at extreme finite scales.
+- **Sensor fusion**: Make signed twist independent of quaternion sign. Check physical mounting axes in the left body frame and transform the resolved axis when applying a neutral reference.
+- **Compatibility**: Gate optional C++23 and C++26 features while keeping C++20 as the minimum.
+
 ## [0.0.4] - 2026-10-10
 
 - **Ray-triangle scaling**: Include the ray direction norm in both triangle intersection parallelism checks so rescaling the direction preserves hits and near-parallel rejection.
@@ -49,4 +57,4 @@ Initial release: header-only C++ linear algebra library for embedded and real-ti
 - Safety utilities (safe math, saturating arithmetic)
 - Basic benchmarks and tests included
 
-Current Version: **0.0.4**
+Current Version: **0.0.5**

@@ -71,6 +71,57 @@ struct make_index_sequence_impl<0, Is...>
 template<std::size_t N>
 using make_index_sequence = typename make_index_sequence_impl<N>::type;
 
+/// @brief Divide finite, nonzero components by their maximum magnitude, returning that scale.
+/// @tparam T Floating-point component type.
+/// @tparam N Number of components.
+/// @param values Components to rescale in place.
+/// @return Zero or NaN for a zero or non-finite input, leaving the components unchanged.
+template<typename T, std::size_t N>
+[[nodiscard]] auto scale_by_max(T (&values)[N]) noexcept -> T
+{
+    T scale = T(0);
+    for (const T value : values)
+    {
+        if (!std::isfinite(value))
+        {
+            return std::numeric_limits<T>::quiet_NaN();
+        }
+        scale = std::max(scale, std::abs(value));
+    }
+    if (scale > T(0))
+    {
+        for (T& value : values)
+        {
+            value /= scale;
+        }
+    }
+    return scale;
+}
+
+/// @brief Recover the Euclidean norm from the components if the squared norm is out of range.
+/// @tparam T Component and result type.
+/// @tparam N Number of components.
+/// @param values Original vector or matrix elements.
+/// @param squared Sum of squared components.
+/// @return Euclidean norm of the elements.
+template<typename T, std::size_t N>
+[[nodiscard]] MICROLA_CONSTEXPR_TRIG auto norm_from_squared(const T (&values)[N], T squared) noexcept -> T
+{
+    if constexpr (std::is_floating_point_v<T>)
+    {
+        if (!std::isfinite(squared) || squared < std::numeric_limits<T>::min())
+        {
+            T result = T(0);
+            for (const T value : values)
+            {
+                result = std::hypot(result, value);
+            }
+            return result;
+        }
+    }
+    return std::sqrt(squared);
+}
+
 }  // namespace detail
 
 /// \brief A vector class templated on type T and dimension N.
@@ -1134,20 +1185,7 @@ public:
     /// \details In C++26+, this function is constexpr when the vector is known at compile-time.
     MICROLA_CONSTEXPR_TRIG [[nodiscard]] auto length() const noexcept -> T
     {
-        const T squared = dot(*this);
-        if constexpr (std::is_floating_point_v<T>)
-        {
-            if (!std::isfinite(squared) || squared < std::numeric_limits<T>::min())
-            {
-                T result = T(0);
-                for (const T value : data)
-                {
-                    result = std::hypot(result, value);
-                }
-                return result;
-            }
-        }
-        return std::sqrt(squared);
+        return detail::norm_from_squared(data, dot(*this));
     }
 
     /// \brief Squared length of the vector.
@@ -1172,23 +1210,10 @@ public:
     {
         if constexpr (std::is_floating_point_v<T>)
         {
-            T scale = T(0);
-            for (const T value : data)
-            {
-                if (!std::isfinite(value))
-                {
-                    return *this;
-                }
-                scale = std::max(scale, std::abs(value));
-            }
-            if (scale == T(0))
+            Vec scaled = *this;
+            if (!(detail::scale_by_max(scaled.data) > T(0)))
             {
                 return *this;
-            }
-            Vec scaled;
-            for (std::size_t index = 0; index < N; ++index)
-            {
-                scaled[index] = data[index] / scale;
             }
             return scaled * (T(1) / std::sqrt(scaled.dot(scaled)));
         }
@@ -1203,9 +1228,24 @@ public:
 
     /// \brief Angle between two vectors (in radians).
     /// \param other The other vector.
-    /// \return The angle in radians.
+    /// \return The angle in radians, or zero if either vector is zero.
     [[nodiscard]] auto angle(const Vec& other) const noexcept -> T
     {
+        if constexpr (std::is_floating_point_v<T>)
+        {
+            if (is_zero(T(0)) || other.is_zero(T(0)))
+            {
+                return T(0);
+            }
+            if (!is_finite() || !other.is_finite())
+            {
+                return std::numeric_limits<T>::quiet_NaN();
+            }
+            const Vec a = normalized();
+            const Vec b = other.normalized();
+            // Half-angle formula avoids loss of precision near parallel and antiparallel directions.
+            return T(2) * std::atan2((a - b).length(), (a + b).length());
+        }
         const T len1 = length();
         const T len2 = other.length();
         const T denom = len1 * len2;
@@ -1577,9 +1617,27 @@ public:
 
     /// \brief Project this vector onto another vector.
     /// \param other The vector to project onto.
-    /// \return The projection of this vector onto other.
+    /// \return The projection of this vector onto other, or zero for a zero target.
     [[nodiscard]] auto project(const Vec& other) const noexcept -> Vec
     {
+        if constexpr (std::is_floating_point_v<T>)
+        {
+            Vec direction = other;
+            if (detail::scale_by_max(direction.data) == T(0))
+            {
+                return Vec();
+            }
+            const T denominator = direction.dot(direction);
+            const T numerator = dot(direction);
+            if (std::isfinite(numerator))
+            {
+                return direction * (numerator / denominator);
+            }
+            // Only rescale the source on overflow: an unrelated large component can hide a small projection.
+            Vec source = *this;
+            const T scale = detail::scale_by_max(source.data);
+            return (direction * (source.dot(direction) / denominator)) * scale;
+        }
         const T dot_prod = dot(other);
         const T other_len_sq = other.dot(other);
         if (other_len_sq == T(0))
@@ -1597,30 +1655,26 @@ public:
     /// \brief Signed angle between two 3D vectors relative to a normal axis.
     /// \param other The other vector.
     /// \param normal The normal vector defining the plane (should be normalized).
-    /// \return The signed angle in radians [-π, π].
+    /// \return The signed angle in radians [-π, π], or NaN for a zero floating-point direction.
     /// @tparam NN Dimension used by the availability constraint; retain the default N.
     template<std::size_t NN = N>
         requires(NN == 3)
     [[nodiscard]] auto signed_angle(const Vec& other, const Vec& normal) const noexcept -> T
     {
-        T cos_theta = dot(other) / (length() * other.length());
-        // Clamp to [-1, 1] to avoid domain errors
-        if (cos_theta > T(1))
+        if constexpr (std::is_floating_point_v<T>)
         {
-            cos_theta = T(1);
+            Vec a = *this;
+            Vec b = other;
+            if (!(detail::scale_by_max(a.data) > T(0)) || !(detail::scale_by_max(b.data) > T(0)))
+            {
+                return std::numeric_limits<T>::quiet_NaN();
+            }
+            const Vec perpendicular = a.cross(b);
+            const T magnitude = std::atan2(perpendicular.length(), a.dot(b));
+            return perpendicular.dot(normal) < T(0) ? -magnitude : magnitude;
         }
-        if (cos_theta < T(-1))
-        {
-            cos_theta = T(-1);
-        }
-        T angle = std::acos(cos_theta);
-        // Determine sign using the normal
-        Vec cross_prod = cross(other);
-        if (cross_prod.dot(normal) < T(0))
-        {
-            angle = -angle;
-        }
-        return angle;
+        const T magnitude = angle(other);
+        return cross(other).dot(normal) < T(0) ? -magnitude : magnitude;
     }
 
     /// \brief Rotate this vector around an axis by an angle (Rodrigues' rotation formula).

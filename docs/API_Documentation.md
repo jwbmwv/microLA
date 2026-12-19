@@ -585,7 +585,7 @@ Vec<float, 3> from(1.0f, 0.0f, 0.0f);
 Vec<float, 3> to(0.0f, 1.0f, 0.0f);
 SquareMat<float, 3> R2 = SquareMat<float, 3>::rotation_from_to(from, to);
 
-// Look-at matrix
+// Right-handed look-at: nonzero, nonparallel inputs. Maps direction to +Z and up toward +Y.
 Vec<float, 3> direction(1.0f, 0.0f, 0.0f);
 Vec<float, 3> up(0.0f, 0.0f, 1.0f);
 SquareMat<float, 3> lookAt = SquareMat<float, 3>::look_at(direction, up);
@@ -812,13 +812,13 @@ The version API allows runtime version checking and compatibility verification.
 using namespace microla;
 
 // Get version string
-std::string version = get_version_string();  // "0.0.4"
+const char* version = get_version_string();  // "0.0.5"
 
 // Get numeric version
-uint32_t version_num = get_version_number(); // 3
+int version_num = get_version_number();      // 5
 
 // Check minimum version
-if (version_at_least(0, 0, 3)) {
+if (version_at_least(0, 0, 5)) {
     // Use library features
 }
 
@@ -831,9 +831,9 @@ if (version_at_least(0, 0, 3)) {
 // Compile-time version macros
 MICROLA_VERSION_MAJOR  // 0
 MICROLA_VERSION_MINOR  // 0
-MICROLA_VERSION_PATCH  // 4
-MICROLA_VERSION_STRING // "0.0.4"
-MICROLA_VERSION_NUMBER // 3
+MICROLA_VERSION_PATCH  // 5
+MICROLA_VERSION_STRING // "0.0.5"
+MICROLA_VERSION_NUMBER // 5
 
 ```
 
@@ -842,11 +842,11 @@ MICROLA_VERSION_NUMBER // 3
 ```cpp
 
 namespace microla {
-    const char* version = Version::string();  // "0.0.4"
-    int version_number = Version::number();   // 3
+    const char* version = Version::string();  // "0.0.5"
+    int version_number = Version::number();   // 5
     int major = Version::get_major();          // 0
     int minor = Version::get_minor();          // 0
-    int patch = Version::get_patch();          // 3
+    int patch = Version::get_patch();          // 5
 }
 
 ```
@@ -1206,7 +1206,7 @@ For toolchain integration and current qualification limits, see [Quickstart](../
 
 ## Version
 
-Current Version: **0.0.4**
+Current Version: **0.0.5**
 Check runtime version: `microla::get_version_string()`
 
 ## License
@@ -1222,14 +1222,15 @@ Apache License 2.0
 This library provides non-throwing, allocation-free APIs intended for constrained embedded builds.
 
 - `bool Mat<T,R,C>::inverse(Mat<T,R,C>& out) const noexcept` — non-throwing inversion; returns `false` if the matrix is singular. Preferred for builds with `MICROLA_NO_EXCEPTIONS` enabled.
-- `bool Mat<T,R,C>::inverse_checked(Mat& out, T threshold = T(1e6)) const noexcept` — scale-aware condition checking; output is unchanged on failure.
+- `bool Mat<T,R,C>::inverse_checked(Mat& out, T threshold = T(1e6)) const noexcept` — floating-point inversion uses scaled, pivoted LU and checks the infinity-norm condition estimate. Output is unchanged on failure, including when it aliases the input.
+- `Mat::condition_number()` uses scaled row sums for floating-point inputs. On inversion failure it throws `std::runtime_error` with exceptions enabled and returns infinity without exceptions.
 - `bool Mat<T,R,C>::eigenvalues_qr(T* out_buffer, std::size_t out_size, ...) const noexcept` — writes eigenvalues into a caller-provided buffer and returns `true` on success. Use this to avoid heap allocations in embedded environments.
 - Hosted-only conveniences include `try_inverse()`, variant-returning `inverse_checked(threshold)`, Cholesky, rank, QR, LU, and SVD; they are hidden by `MICROLA_EMBEDDED` even where their storage is inline. Cholesky rejects non-finite, asymmetric, and non-positive-definite input. The allocating eigenvalue wrapper additionally requires dynamic allocation to be enabled.
 
 Notes:
 - Prefer caller-owned inverse and eigenvalue APIs for embedded builds. Floating-point normalization is scale-safe for finite nonzero input; zero and non-finite inputs are returned unchanged. Squared norms can still overflow when their mathematical result is unrepresentable.
-- KF/EKF predictions leave state and covariance unchanged when input, callback output, or the candidate result is non-finite. Noise matrices must still satisfy the application's covariance assumptions.
+- KF/EKF predictions leave state and covariance unchanged when input, callback output, or the candidate result is non-finite. KF, EKF and MEKF updates solve for the gain and NIS without multiplying by an explicit inverse. An innovation covariance that is singular or exceeds the `1e6` condition limit rejects the correction; `compute_nis()` returns infinity on failure. Noise matrices must still satisfy the application's covariance assumptions.
 - `Quaternion::angle_to()` returns a shortest rotation angle in [0, pi], independent of quaternion sign or finite nonzero scale. A zero quaternion yields NaN.
 - `numerical::ulp_distance()` supports IEEE `float` and `double`, treats signed zero as equal, and saturates at INT64_MAX; NaN returns that sentinel.
-- Integral determinant elimination is fraction-free for dimensions above three, with widened intermediates for smaller integral types. Intermediate arithmetic and the returned determinant must remain representable.
+- Integral rank uses exact modular elimination. Integral determinant elimination is fraction-free for dimensions above three, with widened intermediates for smaller integral types. Intermediate arithmetic and the returned determinant must remain representable.
 - To build for embedded targets, define `-DMICROLA_NO_EXCEPTIONS -DMICROLA_NO_DYNAMIC_ALLOC -DMICROLA_EMBEDDED` (see `QUICKSTART.md` for commands). A GitHub Actions workflow exists to validate these settings automatically: `.github/workflows/embedded-build.yml`.
