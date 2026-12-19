@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">MicroLA<span id="projectnumber">&#160;0.0.6</span>
+   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0-rc.1</span>
    </div>
    <div id="projectbrief">Header-only C++20 linear algebra library for embedded systems</div>
   </td>
@@ -109,18 +109,24 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a6671e3444ff5e749ad526f1faf7e7a0c" id="r_a6671e3444ff5e749ad526f1faf7e7a0c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6671e3444ff5e749ad526f1faf7e7a0c">MICROLA_VERSION_MAJOR</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memitem:a6671e3444ff5e749ad526f1faf7e7a0c" id="r_a6671e3444ff5e749ad526f1faf7e7a0c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6671e3444ff5e749ad526f1faf7e7a0c">MICROLA_VERSION_MAJOR</a>&#160;&#160;&#160;1</td></tr>
 <tr class="memdesc:a6671e3444ff5e749ad526f1faf7e7a0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">MicroLA major version number.  <br /></td></tr>
 <tr class="memitem:adbd08d6da2f4b72351aac8205404a5ab" id="r_adbd08d6da2f4b72351aac8205404a5ab"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adbd08d6da2f4b72351aac8205404a5ab">MICROLA_VERSION_MINOR</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:adbd08d6da2f4b72351aac8205404a5ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">MicroLA minor version number.  <br /></td></tr>
-<tr class="memitem:a6a7149e2c8288d62a7f69f9b6c857b3c" id="r_a6a7149e2c8288d62a7f69f9b6c857b3c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a7149e2c8288d62a7f69f9b6c857b3c">MICROLA_VERSION_PATCH</a>&#160;&#160;&#160;6</td></tr>
+<tr class="memitem:a6a7149e2c8288d62a7f69f9b6c857b3c" id="r_a6a7149e2c8288d62a7f69f9b6c857b3c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a7149e2c8288d62a7f69f9b6c857b3c">MICROLA_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:a6a7149e2c8288d62a7f69f9b6c857b3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">MicroLA patch version number.  <br /></td></tr>
+<tr class="memitem:a9e23bb0205f614d38db89bef7a4c6804" id="r_a9e23bb0205f614d38db89bef7a4c6804"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e23bb0205f614d38db89bef7a4c6804">MICROLA_VERSION_PRERELEASE</a>&#160;&#160;&#160;&quot;rc.1&quot;</td></tr>
+<tr class="memdesc:a9e23bb0205f614d38db89bef7a4c6804"><td class="mdescLeft">&#160;</td><td class="mdescRight">MicroLA SemVer prerelease identifier; empty for stable versions.  <br /></td></tr>
+<tr class="memitem:a351431e87bee2ec9a3c5c14fc6b389dd" id="r_a351431e87bee2ec9a3c5c14fc6b389dd"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a351431e87bee2ec9a3c5c14fc6b389dd">MICROLA_VERSION_SUFFIX</a>&#160;&#160;&#160;&quot;-rc.1&quot;</td></tr>
+<tr class="memdesc:a351431e87bee2ec9a3c5c14fc6b389dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">MicroLA SemVer suffix, including the leading hyphen; empty for stable versions.  <br /></td></tr>
+<tr class="memitem:a852dfdc14ab88d420fb85642e347e541" id="r_a852dfdc14ab88d420fb85642e347e541"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a852dfdc14ab88d420fb85642e347e541">MICROLA_VERSION_IS_PRERELEASE</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:a852dfdc14ab88d420fb85642e347e541"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this build is a prerelease.  <br /></td></tr>
 <tr class="memitem:acb2151441cc8d4fd662932d436f50b47" id="r_acb2151441cc8d4fd662932d436f50b47"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb2151441cc8d4fd662932d436f50b47">MICROLA_VERSION_STRINGIFY_IMPL</a>(value)</td></tr>
 <tr class="memitem:a750d45079b27bf2ec36ccf477375a7ca" id="r_a750d45079b27bf2ec36ccf477375a7ca"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a750d45079b27bf2ec36ccf477375a7ca">MICROLA_VERSION_STRINGIFY</a>(value)</td></tr>
 <tr class="memitem:a0691634b796ccb62d107652a40e7df31" id="r_a0691634b796ccb62d107652a40e7df31"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0691634b796ccb62d107652a40e7df31">MICROLA_VERSION_STRING</a></td></tr>
 <tr class="memdesc:a0691634b796ccb62d107652a40e7df31"><td class="mdescLeft">&#160;</td><td class="mdescRight">MicroLA version string.  <br /></td></tr>
 <tr class="memitem:ac8fd5a7b2b6e2978d7b4534a323719af" id="r_ac8fd5a7b2b6e2978d7b4534a323719af"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8fd5a7b2b6e2978d7b4534a323719af">MICROLA_VERSION_NUMBER</a>&#160;&#160;&#160;((<a class="el" href="#a6671e3444ff5e749ad526f1faf7e7a0c">MICROLA_VERSION_MAJOR</a> * 10000) + (<a class="el" href="#adbd08d6da2f4b72351aac8205404a5ab">MICROLA_VERSION_MINOR</a> * 100) + <a class="el" href="#a6a7149e2c8288d62a7f69f9b6c857b3c">MICROLA_VERSION_PATCH</a>)</td></tr>
-<tr class="memdesc:ac8fd5a7b2b6e2978d7b4534a323719af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Combined version number (MAJOR * 10000 + MINOR * 100 + PATCH).  <br /></td></tr>
+<tr class="memdesc:ac8fd5a7b2b6e2978d7b4534a323719af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Numeric base version (MAJOR * 10000 + MINOR * 100 + PATCH), excluding prerelease status.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -129,7 +135,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ac81122fa723ad16e57c33d8de1f2ce50" id="r_ac81122fa723ad16e57c33d8de1f2ce50"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacemicrola.html#ac81122fa723ad16e57c33d8de1f2ce50">microla::get_version_number</a> ()</td></tr>
 <tr class="memdesc:ac81122fa723ad16e57c33d8de1f2ce50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the library version as a number.  <br /></td></tr>
 <tr class="memitem:a50a7918306e28d4f65532cd504f9cc1e" id="r_a50a7918306e28d4f65532cd504f9cc1e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacemicrola.html#a50a7918306e28d4f65532cd504f9cc1e">microla::version_at_least</a> (int major, int minor, int patch)</td></tr>
-<tr class="memdesc:a50a7918306e28d4f65532cd504f9cc1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the library version is at least the specified version.  <br /></td></tr>
+<tr class="memdesc:a50a7918306e28d4f65532cd504f9cc1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the stable library version is at least the specified version.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>MicroLA version information and API. </p>
@@ -138,6 +144,26 @@ Functions</h2></td></tr>
 
 <p class="definition">Definition in file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="a852dfdc14ab88d420fb85642e347e541" name="a852dfdc14ab88d420fb85642e347e541"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a852dfdc14ab88d420fb85642e347e541">&#9670;&#160;</a></span>MICROLA_VERSION_IS_PRERELEASE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROLA_VERSION_IS_PRERELEASE&#160;&#160;&#160;1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether this build is a prerelease. </p>
+
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00026">26</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00093">microla::version_at_least()</a>.</p>
+
+</div>
+</div>
 <a id="a6671e3444ff5e749ad526f1faf7e7a0c" name="a6671e3444ff5e749ad526f1faf7e7a0c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6671e3444ff5e749ad526f1faf7e7a0c">&#9670;&#160;</a></span>MICROLA_VERSION_MAJOR</h2>
 
@@ -145,7 +171,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MICROLA_VERSION_MAJOR&#160;&#160;&#160;0</td>
+          <td class="memname">#define MICROLA_VERSION_MAJOR&#160;&#160;&#160;1</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -154,7 +180,7 @@ Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00011">11</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00051">microla::Version::get_major()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00061">microla::Version::get_major()</a>, and <a class="el" href="version_8hpp_source.html#l00093">microla::version_at_least()</a>.</p>
 
 </div>
 </div>
@@ -174,7 +200,7 @@ Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00014">14</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00055">microla::Version::get_minor()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00065">microla::Version::get_minor()</a>, and <a class="el" href="version_8hpp_source.html#l00093">microla::version_at_least()</a>.</p>
 
 </div>
 </div>
@@ -190,11 +216,11 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Combined version number (MAJOR * 10000 + MINOR * 100 + PATCH). </p>
+<p>Numeric base version (MAJOR * 10000 + MINOR * 100 + PATCH), excluding prerelease status. </p>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00029">29</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00039">39</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00047">microla::Version::number()</a>, and <a class="el" href="version_8hpp_source.html#l00083">microla::version_at_least()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00057">microla::Version::number()</a>, and <a class="el" href="version_8hpp_source.html#l00093">microla::version_at_least()</a>.</p>
 
 </div>
 </div>
@@ -205,7 +231,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MICROLA_VERSION_PATCH&#160;&#160;&#160;6</td>
+          <td class="memname">#define MICROLA_VERSION_PATCH&#160;&#160;&#160;0</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -214,7 +240,25 @@ Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00017">17</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00059">microla::Version::get_patch()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00069">microla::Version::get_patch()</a>, and <a class="el" href="version_8hpp_source.html#l00093">microla::version_at_least()</a>.</p>
+
+</div>
+</div>
+<a id="a9e23bb0205f614d38db89bef7a4c6804" name="a9e23bb0205f614d38db89bef7a4c6804"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e23bb0205f614d38db89bef7a4c6804">&#9670;&#160;</a></span>MICROLA_VERSION_PRERELEASE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROLA_VERSION_PRERELEASE&#160;&#160;&#160;&quot;rc.1&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>MicroLA SemVer prerelease identifier; empty for stable versions. </p>
+
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00020">20</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
 </div>
 </div>
@@ -229,18 +273,20 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_define" href="#a750d45079b27bf2ec36ccf477375a7ca">MICROLA_VERSION_STRINGIFY</a>(<a class="code hl_define" href="#a6671e3444ff5e749ad526f1faf7e7a0c">MICROLA_VERSION_MAJOR</a>) \</div>
-<div class="line">    <span class="stringliteral">&quot;.&quot;</span> <a class="code hl_define" href="#a750d45079b27bf2ec36ccf477375a7ca">MICROLA_VERSION_STRINGIFY</a>(<a class="code hl_define" href="#adbd08d6da2f4b72351aac8205404a5ab">MICROLA_VERSION_MINOR</a>) <span class="stringliteral">&quot;.&quot;</span> <a class="code hl_define" href="#a750d45079b27bf2ec36ccf477375a7ca">MICROLA_VERSION_STRINGIFY</a>(<a class="code hl_define" href="#a6a7149e2c8288d62a7f69f9b6c857b3c">MICROLA_VERSION_PATCH</a>)</div>
+<b>Value:</b><div class="fragment"><div class="line">    <a class="code hl_define" href="#a750d45079b27bf2ec36ccf477375a7ca">MICROLA_VERSION_STRINGIFY</a>(<a class="code hl_define" href="#a6671e3444ff5e749ad526f1faf7e7a0c">MICROLA_VERSION_MAJOR</a>)                                                          \</div>
+<div class="line">    <span class="stringliteral">&quot;.&quot;</span> <a class="code hl_define" href="#a750d45079b27bf2ec36ccf477375a7ca">MICROLA_VERSION_STRINGIFY</a>(<a class="code hl_define" href="#adbd08d6da2f4b72351aac8205404a5ab">MICROLA_VERSION_MINOR</a>) <span class="stringliteral">&quot;.&quot;</span> <a class="code hl_define" href="#a750d45079b27bf2ec36ccf477375a7ca">MICROLA_VERSION_STRINGIFY</a>(<a class="code hl_define" href="#a6a7149e2c8288d62a7f69f9b6c857b3c">MICROLA_VERSION_PATCH</a>) \</div>
+<div class="line">        <a class="code hl_define" href="#a351431e87bee2ec9a3c5c14fc6b389dd">MICROLA_VERSION_SUFFIX</a></div>
+<div class="ttc" id="aversion_8hpp_html_a351431e87bee2ec9a3c5c14fc6b389dd"><div class="ttname"><a href="#a351431e87bee2ec9a3c5c14fc6b389dd">MICROLA_VERSION_SUFFIX</a></div><div class="ttdeci">#define MICROLA_VERSION_SUFFIX</div><div class="ttdoc">MicroLA SemVer suffix, including the leading hyphen; empty for stable versions.</div><div class="ttdef"><b>Definition</b> <a href="version_8hpp_source.html#l00023">version.hpp:23</a></div></div>
 <div class="ttc" id="aversion_8hpp_html_a6671e3444ff5e749ad526f1faf7e7a0c"><div class="ttname"><a href="#a6671e3444ff5e749ad526f1faf7e7a0c">MICROLA_VERSION_MAJOR</a></div><div class="ttdeci">#define MICROLA_VERSION_MAJOR</div><div class="ttdoc">MicroLA major version number.</div><div class="ttdef"><b>Definition</b> <a href="version_8hpp_source.html#l00011">version.hpp:11</a></div></div>
 <div class="ttc" id="aversion_8hpp_html_a6a7149e2c8288d62a7f69f9b6c857b3c"><div class="ttname"><a href="#a6a7149e2c8288d62a7f69f9b6c857b3c">MICROLA_VERSION_PATCH</a></div><div class="ttdeci">#define MICROLA_VERSION_PATCH</div><div class="ttdoc">MicroLA patch version number.</div><div class="ttdef"><b>Definition</b> <a href="version_8hpp_source.html#l00017">version.hpp:17</a></div></div>
-<div class="ttc" id="aversion_8hpp_html_a750d45079b27bf2ec36ccf477375a7ca"><div class="ttname"><a href="#a750d45079b27bf2ec36ccf477375a7ca">MICROLA_VERSION_STRINGIFY</a></div><div class="ttdeci">#define MICROLA_VERSION_STRINGIFY(value)</div><div class="ttdef"><b>Definition</b> <a href="version_8hpp_source.html#l00021">version.hpp:21</a></div></div>
+<div class="ttc" id="aversion_8hpp_html_a750d45079b27bf2ec36ccf477375a7ca"><div class="ttname"><a href="#a750d45079b27bf2ec36ccf477375a7ca">MICROLA_VERSION_STRINGIFY</a></div><div class="ttdeci">#define MICROLA_VERSION_STRINGIFY(value)</div><div class="ttdef"><b>Definition</b> <a href="version_8hpp_source.html#l00030">version.hpp:30</a></div></div>
 <div class="ttc" id="aversion_8hpp_html_adbd08d6da2f4b72351aac8205404a5ab"><div class="ttname"><a href="#adbd08d6da2f4b72351aac8205404a5ab">MICROLA_VERSION_MINOR</a></div><div class="ttdeci">#define MICROLA_VERSION_MINOR</div><div class="ttdoc">MicroLA minor version number.</div><div class="ttdef"><b>Definition</b> <a href="version_8hpp_source.html#l00014">version.hpp:14</a></div></div>
 </div><!-- fragment -->
 <p>MicroLA version string. </p>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00024">24</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00033">33</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00043">microla::Version::string()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00053">microla::Version::string()</a>.</p>
 
 </div>
 </div>
@@ -259,9 +305,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#acb2151441cc8d4fd662932d436f50b47">MICROLA_VERSION_STRINGIFY_IMPL</a>(value)</div>
-<div class="ttc" id="aversion_8hpp_html_acb2151441cc8d4fd662932d436f50b47"><div class="ttname"><a href="#acb2151441cc8d4fd662932d436f50b47">MICROLA_VERSION_STRINGIFY_IMPL</a></div><div class="ttdeci">#define MICROLA_VERSION_STRINGIFY_IMPL(value)</div><div class="ttdef"><b>Definition</b> <a href="version_8hpp_source.html#l00020">version.hpp:20</a></div></div>
+<div class="ttc" id="aversion_8hpp_html_acb2151441cc8d4fd662932d436f50b47"><div class="ttname"><a href="#acb2151441cc8d4fd662932d436f50b47">MICROLA_VERSION_STRINGIFY_IMPL</a></div><div class="ttdeci">#define MICROLA_VERSION_STRINGIFY_IMPL(value)</div><div class="ttdef"><b>Definition</b> <a href="version_8hpp_source.html#l00029">version.hpp:29</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00021">21</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00030">30</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
 </div>
 </div>
@@ -281,7 +327,25 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><span class="preprocessor">#value</span></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00020">20</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00029">29</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a351431e87bee2ec9a3c5c14fc6b389dd" name="a351431e87bee2ec9a3c5c14fc6b389dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a351431e87bee2ec9a3c5c14fc6b389dd">&#9670;&#160;</a></span>MICROLA_VERSION_SUFFIX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MICROLA_VERSION_SUFFIX&#160;&#160;&#160;&quot;-rc.1&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>MicroLA SemVer suffix, including the leading hyphen; empty for stable versions. </p>
+
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00023">23</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
 </div>
 </div>

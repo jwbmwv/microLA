@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">MicroLA<span id="projectnumber">&#160;0.0.6</span>
+   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0-rc.1</span>
    </div>
    <div id="projectbrief">Header-only C++20 linear algebra library for embedded systems</div>
   </td>
@@ -123,7 +123,7 @@ Public Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="structmicrola_1_1Version.html" title="Version information structure.">Version</a> information structure. </p>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00035">35</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00045">45</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="abac9d891b5ca980f89f3701270ed6c8c" name="abac9d891b5ca980f89f3701270ed6c8c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abac9d891b5ca980f89f3701270ed6c8c">&#9670;&#160;</a></span>get_major()</h2>
@@ -151,7 +151,7 @@ Public Attributes</h2></td></tr>
 <p>Get the major version number. </p>
 <dl class="section return"><dt>Returns</dt><dd>Major version </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00051">51</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00061">61</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="version_8hpp_source.html#l00011">MICROLA_VERSION_MAJOR</a>.</p>
 
@@ -183,7 +183,7 @@ Public Attributes</h2></td></tr>
 <p>Get the minor version number. </p>
 <dl class="section return"><dt>Returns</dt><dd>Minor version </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00055">55</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00065">65</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="version_8hpp_source.html#l00014">MICROLA_VERSION_MINOR</a>.</p>
 
@@ -215,7 +215,7 @@ Public Attributes</h2></td></tr>
 <p>Get the patch version number. </p>
 <dl class="section return"><dt>Returns</dt><dd>Patch version </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00059">59</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00069">69</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="version_8hpp_source.html#l00017">MICROLA_VERSION_PATCH</a>.</p>
 
@@ -245,13 +245,13 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Get the combined version number. </p>
-<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structmicrola_1_1Version.html" title="Version information structure.">Version</a> number (major * 10000 + minor * 100 + patch) </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Numeric base version (major * 10000 + minor * 100 + patch); prerelease status is not encoded. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00047">47</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00057">57</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="version_8hpp_source.html#l00029">MICROLA_VERSION_NUMBER</a>.</p>
+<p class="reference">References <a class="el" href="version_8hpp_source.html#l00039">MICROLA_VERSION_NUMBER</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00071">microla::get_version_number()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00081">microla::get_version_number()</a>.</p>
 
 </div>
 </div>
@@ -279,13 +279,13 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Get the version as a string. </p>
-<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structmicrola_1_1Version.html" title="Version information structure.">Version</a> string in the format "major.minor.patch" </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Semantic version string, including a prerelease suffix when present. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00043">43</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00053">53</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="version_8hpp_source.html#l00024">MICROLA_VERSION_STRING</a>.</p>
+<p class="reference">References <a class="el" href="version_8hpp_source.html#l00033">MICROLA_VERSION_STRING</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00064">microla::get_version_string()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="version_8hpp_source.html#l00074">microla::get_version_string()</a>.</p>
 
 </div>
 </div>
@@ -304,7 +304,7 @@ Public Attributes</h2></td></tr>
 
 <p>Major version number. </p>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00037">37</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00047">47</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
 </div>
 </div>
@@ -322,7 +322,7 @@ Public Attributes</h2></td></tr>
 
 <p>Minor version number. </p>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00038">38</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00048">48</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
 </div>
 </div>
@@ -340,7 +340,7 @@ Public Attributes</h2></td></tr>
 
 <p>Patch version number. </p>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00039">39</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00049">49</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
 </div>
 </div>
