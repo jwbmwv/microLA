@@ -8,7 +8,10 @@
 |------|--------|-------|
 | `format-check` | Pass | `clang-format-18 --dry-run -Werror` over `include/`, `tests/`, `examples/`, and `benchmarks/` |
 | `host-tests` | Run `ctest --preset host-tests` | Host Google Tests plus embedded-contract tests |
-| `embedded-tests` | Run `ctest --preset embedded-tests` | Host-side tests built with `MICROLA_EMBEDDED` |
+| `embedded-tests` | Run `ctest --preset embedded-tests` | GCC and Clang run shared tests with exceptions and RTTI disabled; hosted-only APIs are excluded |
+| `newer-standards` | [Host suite by dialect](../docs/Cpp_Standard_Optimizations.md#verification) | Required GCC/Clang C++23 and experimental C++26 |
+| `package-consumers` | [External CMake project](consumer/) | Source, installed, Conan 2 and local vcpkg overlay consumers |
+| Documentation snippets | `python3 scripts/verify_snippets.py --require-compiled-in README.md QUICKSTART.md QUICK_REFERENCE.md docs/SENSOR_FUSION.md` | Each named document must have a standalone C++20 example that passes syntax checking |
 | `ci-release-cxx20` | Run `ctest --preset ci-release-cxx20` | Includes `sensor_fusion_example_smoke` |
 | `coverage-ci` | Run `ctest --preset coverage-ci` | Coverage-instrumented tests |
 | `sanitizers-ci` | Run `ctest --preset sanitizers-ci` | ASan + UBSan + alignment validation |
@@ -24,7 +27,7 @@ claim that every target has executed on physical hardware.
 | Surface | Evidence | Result | Boundary |
 |---|---|---|---|
 | Host release | `ctest --preset host-tests` | 553/553 passed | Native Linux execution only |
-| Embedded policy | `ctest --preset embedded-tests` | 553/553 passed | Executes on Linux with `MICROLA_EMBEDDED`; it does not validate target ABI or timing |
+| Embedded preset | `ctest --preset embedded-tests` | 553/553 passed | Before 0.0.6 the main test target did not inherit the embedded compiler policy; this result does not establish embedded coverage |
 | Sanitizers | `ctest --preset sanitizers-ci` with ASan, UBSan, and alignment checks | 553/553 passed | Clang/Linux only |
 | Coverage instrumentation | `ctest --preset coverage-ci` | 553/553 passed | Measures host code paths; it is not a target coverage result |
 | Sensor-fusion replay | `ctest --test-dir build/host-tests -R SensorFusionTraceReplay` | 3/3 passed | Deterministic fixtures cover fault and timing transitions, not deployment sensor traces |

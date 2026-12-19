@@ -73,7 +73,7 @@ The test suite is organized into the following test files:
 
 ### Prerequisites
 
-- CMake 3.23 or higher for the shipped preset-driven flow
+- CMake 3.25 or higher for the shipped preset-driven flow
 - Google Test library
 - C++20 or higher compiler
 

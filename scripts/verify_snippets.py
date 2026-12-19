@@ -45,20 +45,16 @@ def extract_snippets_from_file(md_file: Path) -> List[CodeSnippet]:
     with open(md_file, 'r', encoding='utf-8') as f:
         content = f.read()
 
-    # Match fenced code blocks with optional language specifier
-    # Pattern: ```cpp or ```c++ or ``` followed by code and closing ```
-    pattern = r'```(?:cpp|c\+\+|\.cpp)?\s*\n(.*?)\n```'
-
-    for match in re.finditer(pattern, content, re.DOTALL):
-        code = match.group(1)
-
-        # Determine line number
-        line_num = content[:match.start()].count('\n') + 1
-
-        # Only consider C++ code (heuristic: has #include or looks like C++)
-        if '#include' in code or 'namespace' in code or '::' in code or 'std::' in code:
-            snippet = CodeSnippet(code, md_file, line_num, 'cpp')
-            snippets.append(snippet)
+    # Consume non-C++ fences too, or their closing fence can hide the next example.
+    pattern = r'^ {0,3}```([^`\n]*)\n(.*?)^ {0,3}```[ \t]*$'
+    for match in re.finditer(pattern, content, re.MULTILINE | re.DOTALL):
+        lang = match.group(1).strip().lower()
+        code = match.group(2)
+        if lang in ('cpp', 'c++', '.cpp') or (
+            not lang and any(token in code for token in ('#include', 'namespace', '::'))
+        ):
+            line_num = content.count('\n', 0, match.start()) + 1
+            snippets.append(CodeSnippet(code, md_file, line_num, 'cpp'))
 
     return snippets
 
@@ -187,6 +183,10 @@ def main():
         action='store_true',
         help='Fail when no standalone snippet is compiled'
     )
+    parser.add_argument(
+        '--require-compiled-in', type=Path, nargs='+', default=[],
+        help='Require at least one compiled example in each named document'
+    )
 
     args = parser.parse_args()
 
@@ -214,6 +214,7 @@ def main():
     failed_snippets = []
     skipped_snippets = 0
     compiled_snippets = 0
+    missing_examples = set(args.require_compiled_in)
 
     for md_file in sorted(md_files):
         if not md_file.exists():
@@ -247,6 +248,7 @@ def main():
                     print(f"    ⊘ {message}")
             elif success:
                 compiled_snippets += 1
+                missing_examples.discard(md_file)
                 if args.verbose:
                     print(f"    ✓ {message}")
             else:
@@ -271,6 +273,11 @@ def main():
         print("Failed snippets:")
         for snippet, msg in failed_snippets:
             print(f"  - {snippet.file}:{snippet.line}")
+        return 1
+
+    if missing_examples:
+        for path in sorted(missing_examples):
+            print(f"No standalone documentation snippets were compiled in {path}.")
         return 1
 
     if args.require_compiled and compiled_snippets == 0:

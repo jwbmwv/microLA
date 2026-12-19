@@ -68,6 +68,11 @@ Kconfig* text
 *.hex binary
 *.bin binary
 
+# Development binaries do not belong in source releases.
+/incremental_namespace_test export-ignore
+/minimal_namespace_test export-ignore
+/plantuml.jar export-ignore
+
 # Linguist overrides (for GitHub language statistics)
 *.hpp linguist-language=C++
 *.h linguist-language=C++

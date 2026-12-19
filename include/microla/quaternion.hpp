@@ -42,7 +42,7 @@ public:
     // Memory layout: [x, y, z, w] where x,y,z are imaginary components (i,j,k) and w is real
     // This ordering matches Hamilton convention: q = w + xi + yj + zk
     // IMPORTANT: Some libraries use [w,x,y,z] ordering - verify compatibility when interfacing
-    alignas(MICROLA_DATA_ALIGNMENT) T data[4] = {T(0), T(0), T(0), T(1)};  // x, y, z, w (default identity)
+    alignas(T) alignas(MICROLA_DATA_ALIGNMENT) T data[4] = {T(0), T(0), T(0), T(1)};  // x, y, z, w (default identity)
 
     /// \brief Default constructor producing identity quaternion.
     constexpr Quaternion() noexcept = default;
@@ -573,7 +573,7 @@ public:
     /// \brief Norm (magnitude) of the quaternion.
     /// \return The norm.
     /// \details In C++26+, this function is constexpr when the quaternion is known at compile-time.
-    MICROLA_CONSTEXPR_TRIG [[nodiscard]] auto norm() const noexcept -> T
+    [[nodiscard]] MICROLA_CONSTEXPR_TRIG auto norm() const noexcept -> T
     {
         T squared = T(0);
         for (const T value : data)

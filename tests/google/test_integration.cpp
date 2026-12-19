@@ -244,6 +244,11 @@ TEST(IntegrationTest, SolveLinearSystem)
     Mat<float, 3, 3> A({2.0F, -1.0F, 0.0F, -1.0F, 2.0F, -1.0F, 0.0F, -1.0F, 2.0F});
     Vec<float, 3> b(1.0F, 0.0F, 1.0F);
 
+    Mat3f inverse;
+    ASSERT_TRUE(A.inverse_checked(inverse));
+    EXPECT_LT((A * (inverse * b) - b).length(), 1e-5F);
+
+#ifndef MICROLA_EMBEDDED
     // Using LU decomposition
     auto [L, U, P] = A.lu();
 
@@ -256,6 +261,7 @@ TEST(IntegrationTest, SolveLinearSystem)
             EXPECT_NEAR(reconstructed(i, j), A(i, j), 1e-5F);
         }
     }
+#endif
 }
 
 TEST(IntegrationTest, EigenvalueApplication)

@@ -40,18 +40,21 @@ Vec3f unit = v1.normalized();
 
 // Interpolation
 Vec3f lerp = v1.lerp(v2, 0.5f);      // Linear
-Vec3f slerp = v1.slerp(v2, 0.5f);    // Spherical (normalized)
 
 // Utilities
 float dist = v1.distance(v2);
-Vec3f reflected = v1.reflect(normal);
-Vec3f projected = v1.project(onto);
-Vec3f clamped = v1.clamp(min, max);
+Vec3f normal = Vec3f::unit_y();
+Vec3f reflected = v1 - normal * (2.0f * v1.dot(normal));
+Vec3f projected = v1.project(normal);
+Vec3f clamped = v1.clamp(0.0f, 1.0f);
 bool at_origin = v3.is_zero();
 bool unit_scale = v4.is_one();
 
-// Swizzle (compile-time indices)
-Vec3f swz = v1.swizzle<2, 1, 0>();   // z, y, x
+Vec3f swz = v1.zyx();                // z, y, x
+
+int main() {
+    return at_origin && unit_scale && swz[0] == 3.0f ? 0 : 1;
+}
 ```
 
 ---
@@ -63,19 +66,18 @@ Vec3f swz = v1.swizzle<2, 1, 0>();   // z, y, x
 using namespace microla;
 
 // Construction
-Mat<float, 3, 3> m1;                  // Uninitialized
+Mat<float, 3, 3> m1;                  // Zero-initialized
 SquareMat<float, 3> m2 = SquareMat<float, 3>::identity();  // constexpr
 auto m3 = Mat3f::zero();
 Mat4f m4{1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1};
 
 // Access
-float val = m1(row, col);             // Operator()
-m1(1, 2) = 5.0f;                      // Assignment
+float val = m1(1, 2);                 // Operator()
 
 // Arithmetic
 Mat3f sum = m1 + m2;
 Mat3f product = m1 * m2;              // Matrix multiply
-Vec3f transformed = m1 * v1;          // Matrix-vector multiply
+Vec3f transformed = m1 * Vec3f{1, 2, 3};
 Mat3f scaled = m1 * 2.0f;
 
 // Matrix Operations
@@ -83,29 +85,42 @@ Mat3f transposed = m1.transpose();
 float det = m2.determinant();         // Square matrices
 Mat3f inv = m2.inverse();             // Square matrices
 float trace = m2.trace();             // Square matrices
-std::size_t rank = m2.rank();
+#ifndef MICROLA_EMBEDDED
+std::size_t rank = m2.rank();         // Hosted only
+#endif
 bool is_id = m2.is_identity();
 
 // 2D Transformations
-Mat2f rot = Mat2f::rotation(angle_rad);
-Mat2f rot90 = Mat2f::rotation_deg<90>();  // constexpr
-Mat2f scale = Mat2f::scale(Vec2f{2.0f, 3.0f});
+float angle = deg_to_rad(90.0f);
+Mat2f rot = Mat2f::rotation(angle);
+constexpr Mat2f rot90{0, -1, 1, 0};
+Mat2f scale = Mat2f::diagonal(Vec2f{2.0f, 3.0f});
 
 // 3D Transformations
 Mat3f rotX = SquareMat<float,3>::rotation_x(angle);
 Mat3f rotY = SquareMat<float,3>::rotation_y(angle);
 Mat3f rotZ = SquareMat<float,3>::rotation_z(angle);
-Mat3f rot_axis = SquareMat<float,3>::rotation(angle, axis);
+Mat3f rot_axis = Mat3f::rotation_axis_angle(Vec3f::unit_z(), angle);
 
 // 3D Scaling
-Mat3f scale3 = SquareMat<float,3>::scale(Vec3f{2,2,2});
+Mat3f scale3 = Mat3f::diagonal(Vec3f{2,2,2});
 
-// 4x4 Transformations
-Mat4f view = Mat4f::look_at(eye, target, up);
-Mat4f proj = Mat4f::perspective(fov, aspect, near, far);
-Mat4f ortho = Mat4f::orthographic(l, r, b, t, n, f);
-Mat4f trans = Mat4f::translation(Vec3f{x, y, z});
+int main() {
+    m1(1, 2) = 5.0f;
+    // look_at takes a direction and up vector; +Z is forward.
+    const Vec3f eye{0, 0, 2}, target{0, 0, 3};
+    const Mat3f view = Mat3f::look_at(target - eye, Vec3f::unit_y());
+    const Vec3f camera_point = view * (target - eye);
+
+    // Homogeneous translation uses the last column.
+    Mat4f translation = Mat4f::identity();
+    translation(0, 3) = 5.0f;
+    const Vec4f point = translation * camera_point.to_homogeneous();
+    return point[0] == 5.0f && point[2] == 1.0f ? 0 : 1;
+}
 ```
+
+Supply your own 4x4 projection matrix for the graphics API's clip-space convention.
 
 ---
 
@@ -169,12 +184,12 @@ constants::pi<T>             // π (3.14159...)
 constants::two_pi<T>         // 2π
 constants::half_pi<T>        // π/2
 constants::quarter_pi<T>     // π/4
-constants::inv_pi<T>         // 1/π
+1 / constants::pi<T>()       // 1/π
 constants::e<T>              // e (2.71828...)
 constants::sqrt2<T>          // √2
 constants::sqrt3<T>          // √3
-constants::inv_sqrt2<T>      // 1/√2
-constants::inv_sqrt3<T>      // 1/√3
+1 / constants::sqrt2<T>()    // 1/√2
+1 / constants::sqrt3<T>()    // 1/√3
 constants::golden_ratio<T>   // φ (1.61803...)
 constants::deg_to_rad<T>     // π/180
 constants::rad_to_deg<T>     // 180/π
@@ -206,7 +221,7 @@ Vec4f h = v3.to_homogeneous();        // Append w=1
 Vec3f back = h.from_homogeneous();    // Perspective divide
 
 // Safe operations
-bool is_norm = v.is_normalized(eps); // Check unit vector
+bool is_norm = numerical::approx_equal(v.length(), 1.0f);
 Vec3f safe_norm = v.safe_normalized();  // Zero vector if too small
 ```
 
@@ -215,22 +230,22 @@ Vec3f safe_norm = v.safe_normalized();  // Zero vector if too small
 ## Compile-Time Operations
 
 ```cpp
+#include <microla/microla.hpp>
+using namespace microla;
+
 // C++20+ constexpr factory methods
 constexpr Vec3f zero = Vec3f::zero();
 constexpr Mat4f identity = Mat4f::identity();
 constexpr Quaternion<float> quat_id = Quaternion<float>::identity();
 
-// C++20+ constexpr special angle rotations
-constexpr Mat2f rot90 = Mat2f::rotation_deg<90>();
-constexpr Mat3f rotX180 = SquareMat<float,3>::rotation_x_deg<180>();
+// Fixed coefficients work in C++20 without constexpr trigonometry.
+constexpr Mat2f rot90{0, -1, 1, 0};
+constexpr Mat3f rotX180{1, 0, 0, 0, -1, 0, 0, 0, -1};
+static_assert(rot90(1, 0) == 1 && rotX180(2, 2) == -1);
 
-// Lookup tables (zero runtime cost)
-static constexpr Mat2f rotations[] = {
-    Mat2f::rotation_deg<0>(),
-    Mat2f::rotation_deg<90>(),
-    Mat2f::rotation_deg<180>(),
-    Mat2f::rotation_deg<270>()
-};
+int main() {
+    return identity.is_identity() && quat_id.is_identity() && zero.is_zero() ? 0 : 1;
+}
 ```
 
 ---
@@ -239,15 +254,15 @@ static constexpr Mat2f rotations[] = {
 
 ```cpp
 // 2D Vectors
-Vec2<T>, Vec2f, Vec2d, Vec2i, Vec2u
+Vec<T, 2>, Vec2f, Vec2d, Vec2i, Vec2u
 
 // 3D Vectors
-Vec3<T>, Vec3f, Vec3d, Vec3i, Vec3u
+Vec<T, 3>, Vec3f, Vec3d, Vec3i, Vec3u
 
 // Matrices
-Mat2<T>, Mat2f, Mat2d           // 2×2
-Mat3<T>, Mat3f, Mat3d           // 3×3
-Mat4<T>, Mat4f, Mat4d           // 4×4
+SquareMat<T, 2>, Mat2f, Mat2d   // 2×2
+SquareMat<T, 3>, Mat3f, Mat3d   // 3×3
+SquareMat<T, 4>, Mat4f, Mat4d   // 4×4
 
 // Quaternions
 Quaternion<float>, Quaternion<double>
@@ -351,24 +366,24 @@ Vec3f end_effector = shoulder * (link1 + elbow * link2);
 
 ---
 
-## Quick Reference for SquareMat
+## Quick Reference for SquareMat (hosted)
 
-// Construction
-SquareMat<float, 3> m2 = SquareMat<float, 3>::identity();  // Identity matrix
-SquareMat<float, 3> m3 = SquareMat<float, 3>::rotation_z(1.57f);  // Rotation matrix
+```cpp
+#include <microla/microla.hpp>
+using namespace microla;
 
-// LU Decomposition
-auto [L, U, P] = m2.lu();
-
-// Eigenvalues (variant-based result)
-auto eigenvalues_result = m2.eigenvalues_qr();
-if (std::holds_alternative<std::vector<float>>(eigenvalues_result)) {
-    const auto& eigenvalues = std::get<std::vector<float>>(eigenvalues_result);
+int main() {
+    auto matrix = SquareMat<float, 3>::identity();
+    auto [L, U, P] = matrix.lu();
+    auto result = matrix.eigenvalues_qr();
+    if (!std::holds_alternative<std::vector<float>>(result)) {
+        return 1;
+    }
+    const auto& values = std::get<std::vector<float>>(result);
+    return values.size() == 3 && P * matrix == L * U &&
+           matrix.inverse().is_identity() && matrix.trace() == 3.0f ? 0 : 1;
 }
-
-// Matrix Operations
-float trace = m2.trace();
-SquareMat<float, 3> inv = m2.inverse();
+```
 
 ---
 

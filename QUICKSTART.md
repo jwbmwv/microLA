@@ -6,7 +6,7 @@
 microla/
 ├── README.md              # Main documentation
 ├── LICENSE                # Apache License 2.0 with SPDX identifier
-├── VERSION                # Version number (0.0.5)
+├── VERSION                # Version number (0.0.6)
 ├── CMakeLists.txt         # Main CMake configuration
 ├── .gitignore             # Git ignore rules
 ├── .ai-generation-prompt.md  # AI regeneration prompt
@@ -322,14 +322,14 @@ int main() {
 ## Requirements
 
 - C++20 or later
-- CMake 3.13.1+ (for building)
+- CMake 3.13.1+ for manual library configuration; 3.25+ for presets
 - Optional: ARM NEON (for Cortex-A/ARM64 optimization)
 - Optional: CMSIS-DSP (for Cortex-M optimization)
 - Optional: Zephyr RTOS 3.0+ (for Zephyr integration)
 
 ## Version
 
-Current version: 0.0.5 (see [VERSION](VERSION))
+Current version: 0.0.6 (see [VERSION](VERSION))
 
 ## License
 

@@ -2,6 +2,13 @@
 
 All notable changes are summarized here.
 
+## [0.0.6] - 2026-12-19
+
+- **Embedded validation**: Run shared tests with the consumer target's actual embedded compiler flags and alignment policy. Preserve natural scalar alignment when it exceeds the embedded minimum. Keep hosted-only APIs in hosted tests.
+- **Language compatibility**: Run full GCC and Clang test suites in C++23 and experimental C++26 modes. Keep C++20 as the minimum and correct attribute placement when constexpr math is enabled.
+- **Packaging**: Propagate the precision setting to consumers, install LICENSE and NOTICE, repair Conan source exports and add a local vcpkg overlay. Test package consumers and version consistency in CI.
+- **Documentation**: Correct the CMake preset minimum, fix snippet discovery across mixed Markdown fences and provide compilable examples for transformations and numerical helpers.
+
 ## [0.0.5] - 2026-12-19
 
 - **Linear algebra**: Use scaled, pivoted solves for floating-point inversion. Reject numerically singular matrices without changing checked outputs. Report infinite condition numbers on inversion failure without exceptions. Compute integral rank without truncating division or overflowing intermediate minors.
@@ -57,4 +64,4 @@ Initial release: header-only C++ linear algebra library for embedded and real-ti
 - Safety utilities (safe math, saturating arithmetic)
 - Basic benchmarks and tests included
 
-Current Version: **0.0.5**
+Current Version: **0.0.6**

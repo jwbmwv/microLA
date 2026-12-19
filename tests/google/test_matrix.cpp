@@ -530,6 +530,7 @@ TEST_F(MatrixTest, ColumnExtraction)
 
 // ===== Decompositions =====
 
+#ifndef MICROLA_EMBEDDED
 TEST_F(MatrixTest, LUDecomposition)
 {
     // clang-format off
@@ -572,17 +573,24 @@ TEST_F(MatrixTest, QRDecomposition)
     }
 }
 
+#endif
+
 TEST_F(MatrixTest, LatePivotLUAndScaleIndependentInverse)
 {
     Mat3f matrix{{4, 1, 1}, {2, 1, 0}, {1, 9, 1}};
+#ifndef MICROLA_EMBEDDED
     auto [lower, upper, permutation] = matrix.lu();
     EXPECT_LT((permutation * matrix - lower * upper).norm_inf(), 1e-5F);
+#endif
     for (float scale : {1e-20F, 1e-4F, 1e20F})
     {
         auto scaled = Mat2f::identity() * scale;
-        auto checked = scaled.inverse_checked();
-        ASSERT_TRUE(std::holds_alternative<Mat2f>(checked));
-        EXPECT_TRUE((scaled * std::get<Mat2f>(checked)).is_identity(1e-5F));
+        Mat2f checked;
+        ASSERT_TRUE(scaled.inverse_checked(checked));
+        EXPECT_TRUE((scaled * checked).is_identity(1e-5F));
+#ifndef MICROLA_EMBEDDED
+        EXPECT_EQ(std::get<Mat2f>(scaled.inverse_checked()), checked);
+#endif
     }
     Mat3f separate;
     ASSERT_TRUE(matrix.inverse(separate));
@@ -615,6 +623,7 @@ TEST_F(MatrixTest, EigenvaluesInspectEntireLowerTriangle)
     EXPECT_FALSE(matrix.eigenvalues_qr(values, 3, 0));
 }
 
+#ifndef MICROLA_EMBEDDED
 TEST_F(MatrixTest, CholeskyDecomposition)
 {
     // clang-format off
@@ -684,6 +693,7 @@ TEST_F(MatrixTest, RectangularAndRankDeficientSVD)
     (void)tall.svd(0, 1e-7F, &converged);
     EXPECT_FALSE(converged);
 }
+#endif
 
 TEST_F(MatrixTest, EigenvaluesBufferOverload)
 {
@@ -762,6 +772,7 @@ TEST_F(MatrixTest, ConditionNumber)
 
 // ===== Pseudoinverse =====
 
+#ifndef MICROLA_EMBEDDED
 TEST_F(MatrixTest, Pseudoinverse)
 {
     // clang-format off
@@ -776,6 +787,7 @@ TEST_F(MatrixTest, Pseudoinverse)
     EXPECT_NEAR(product(0, 0), 1.0F, 0.01F);
     EXPECT_NEAR(product(1, 1), 1.0F, 0.01F);
 }
+#endif
 
 // ===== Static Factory Methods =====
 

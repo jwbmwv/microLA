@@ -35,10 +35,27 @@ A lightweight, header-only C++20 linear algebra library optimized for embedded s
 # Add to your project
 git submodule add https://github.com/jwbmwv/microla.git external/microla
 git submodule update --init --recursive
+```
 
-# Update CMakeLists.txt
+```cmake
 add_subdirectory(external/microla)
-target_link_libraries(your_target PUBLIC microla)
+target_link_libraries(your_target PUBLIC microla::microla)
+```
+
+### Installed CMake package
+
+```bash
+cmake -S . -B build/package -DCMAKE_INSTALL_PREFIX="$PWD/build/install"
+cmake --install build/package
+```
+
+Configure the consuming project with `-DCMAKE_PREFIX_PATH=/absolute/path/to/build/install`.
+The same target is available through Conan 2 with CMakeDeps and the local vcpkg
+overlay. See the [release contract](docs/RELEASE_CONTRACT.md#package-consumers).
+
+```cmake
+find_package(microla CONFIG REQUIRED)
+target_link_libraries(your_target PRIVATE microla::microla)
 ```
 
 ### As a Zephyr Module
@@ -86,12 +103,10 @@ For simple projects, just copy `include/microla/` to your include path:
 
 using namespace microla;
 
-Vec<float, 3> v(1.0f, 2.0f, 3.0f);
-Quaternion<float> q(Vec<float, 3>(0, 0, 1), 1.57f);
-
-// Check library version
-if (version_at_least(0, 0, 1)) {
-  // Use library features
+int main() {
+    Vec<float, 3> v(1.0f, 2.0f, 3.0f);
+    Quaternion<float> q(Vec<float, 3>(0, 0, 1), 1.57f);
+    return version_at_least(0, 0, 1) && q.rotate(v).z() == 3.0f ? 0 : 1;
 }
 ```
 
@@ -230,8 +245,8 @@ static const auto sensor_to_body = SquareMat<float, 3>::rotation_z(deg_to_rad(90
 Vec<float, 3> sensor(1.0f, 0.0f, 0.0f);
 Vec<float, 3> body = sensor_to_body * sensor;
 
-// C++26: ANY angle at compile time (constexpr sin/cos)
-#if __cplusplus >= 202600L
+// C++26: only when the standard library supplies constexpr sin/cos
+#if MICROLA_HAS_CONSTEXPR_CMATH
 constexpr auto R = SquareMat<float, 3>::rotation_z(1.234f);  // Any angle!
 #endif
 
@@ -299,21 +314,22 @@ ekf.update(measurement);
 
 ```cpp
 #include <microla/safe_math.hpp>
+#include <climits>
+#include <cmath>
 
 using namespace microla;
 
-// Safe division with fallback
-float result = safe::safe_divide(numerator, denominator);  // Returns 0 if div-by-zero
-float result2 = safe::safe_divide(numerator, denominator, -1.0f);  // Custom fallback
-
-// Saturating arithmetic (prevents overflow/underflow)
-int safe_sum = safe::saturating_add(INT_MAX, 100);  // Saturates at INT_MAX
-int safe_diff = safe::saturating_sub(INT_MIN, 100);  // Saturates at INT_MIN
-int safe_prod = safe::saturating_mul(10000, 10000);  // Saturates instead of overflow
-
-// Safe trigonometric functions (clamp inputs to valid range)
-float angle = safe::safe_acos(1.5f);   // Clamps to 1.0, returns acos(1.0) = 0
-float root = safe::safe_sqrt(-1.0f);   // Returns 0 (negative clamped to 0)
+int main() {
+    float result = safe::safe_divide(1.0f, 0.0f);         // Default fallback: 0
+    float fallback = safe::safe_divide(1.0f, 0.0f, -1.0f);
+    int sum = safe::saturating_add(INT_MAX, 100);
+    int diff = safe::saturating_sub(INT_MIN, 100);
+    int product = safe::saturating_mul(INT_MAX, 2);
+    float angle = safe::safe_acos(1.5f);   // Clamps to 1 before taking acos
+    float root = safe::safe_sqrt(-1.0f);   // Negative inputs return NaN
+    return result == 0 && fallback == -1 && sum == INT_MAX && diff == INT_MIN &&
+           product == INT_MAX && angle == 0 && std::isnan(root) ? 0 : 1;
+}
 ```
 
 ### Fast Math (High-Performance Approximations)
@@ -344,24 +360,19 @@ float smooth_val = smoothstep(edge0, edge1, x);  // Hermite interpolation
 
 ```cpp
 #include <microla/numerical_stability.hpp>
+#include <array>
 
 using namespace microla;
 
-// Kahan summation for accurate floating-point sums
-std::vector<float> values = {1e10f, 1.0f, 1.0f, 1.0f};
-float accurate_sum = kahan_sum<float>(values.begin(), values.end());
-
-// Stable hypot (avoids overflow for large values)
-float magnitude = hypot(x, y);  // More stable than sqrt(x*x + y*y)
-float magnitude3d = hypot3(x, y, z);
-
-// Approximate equality with tolerance
-if (approx_equal(a, b)) {
-    // Values are approximately equal
+int main() {
+    std::array<float, 3> values{3.0f, 4.0f, 12.0f};
+    float sum = numerical::kahan_sum<float>(values.begin(), values.end());
+    float length = numerical::hypot(values[0], values[1]);
+    float length3d = numerical::hypot3(values[0], values[1], values[2]);
+    float cond = numerical::condition_number_2x2(2.0f, 0.0f, 0.0f, 1.0f);
+    return sum == 19 && length == 5 && numerical::approx_equal(length3d, 13.0f)
+           && numerical::approx_equal(cond, 2.0f) ? 0 : 1;
 }
-
-// Condition number for matrix ill-conditioning detection
-float cond = condition_number_2x2(a11, a12, a21, a22);
 ```
 
 ## Examples
@@ -602,10 +613,12 @@ All types are POD (Plain Old Data) with the following characteristics:
 - Zero runtime overhead for abstractions
 - Inline-friendly for compiler optimization
 - Cache-friendly contiguous memory layout
-- 16-byte alignment for SIMD operations
+- Configurable alignment: 16 bytes by default on hosts, 4 for scalar embedded floats
 - No virtual functions or dynamic dispatch
 
 ## Building Examples and Tests
+
+The checked-in presets require CMake 3.25 or newer.
 
 ```bash
 cmake --preset debug
@@ -619,7 +632,7 @@ MicroLA integrates seamlessly with Zephyr RTOS:
 
 ```c
 // prj.conf
-CONFIG_MICROLA_LINEAR=y
+CONFIG_MICROLA=y
 CONFIG_MICROLA_NEON=y   # Optional: Enable NEON (Cortex-A/ARM64)
 CONFIG_MICROLA_CMSIS=y  # Optional: Enable CMSIS-DSP (Cortex-M)
 CONFIG_MICROLA_MVE=y    # Optional: Enable MVE/Helium (Cortex-M55/M85)
@@ -746,4 +759,4 @@ Contributions are welcome! Please feel free to submit pull requests or open issu
 
 ## Version
 
-Current Version: 0.0.5
+Current Version: 0.0.6

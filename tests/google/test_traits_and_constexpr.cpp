@@ -15,15 +15,14 @@ TEST(Traits, VecIsTriviallyCopyableAndAligned)
 {
     EXPECT_TRUE((std::is_trivially_copyable<Vec<float, 3>>::value));
     EXPECT_TRUE((std::is_standard_layout<Vec<float, 3>>::value));
-    // Alignment expectation (should match alignas(16) used in Vec)
-    EXPECT_EQ(alignof(Vec<float, 3>), static_cast<std::size_t>(16));
+    EXPECT_EQ(alignof(Vec<float, 3>), MICROLA_DATA_ALIGNMENT);
 }
 
 TEST(Traits, QuaternionTraits)
 {
     EXPECT_TRUE((std::is_trivially_copyable<Quaternion<float>>::value));
     EXPECT_TRUE((std::is_standard_layout<Quaternion<float>>::value));
-    EXPECT_EQ(alignof(Quaternion<float>), static_cast<std::size_t>(16));
+    EXPECT_EQ(alignof(Quaternion<float>), MICROLA_DATA_ALIGNMENT);
 }
 
 TEST(ConstexprFactories, FloatArithmeticFactories)

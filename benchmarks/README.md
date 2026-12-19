@@ -8,7 +8,7 @@ This directory contains performance benchmarks for MicroLA using [Google Benchma
 
 Install Google Benchmark:
 
-- CMake 3.23 or later for the shipped benchmark presets
+- CMake 3.25 or later for the shipped benchmark presets
 
 **Ubuntu/Debian:**
 

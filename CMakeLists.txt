@@ -4,6 +4,7 @@ file(READ "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" MICROLA_VERSION)
 string(STRIP "${MICROLA_VERSION}" MICROLA_VERSION)
 
 project(microla VERSION ${MICROLA_VERSION} LANGUAGES CXX)
+include(GNUInstallDirs)
 
 # Interface library (header-only)
 add_library(microla INTERFACE)
@@ -12,7 +13,7 @@ add_library(microla::microla ALIAS microla)
 # Include directories
 target_include_directories(microla INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-    $<INSTALL_INTERFACE:include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
 
 # Require C++20
@@ -25,11 +26,9 @@ option(MICROLA_EMBEDDED "Enable embedded-friendly defaults" OFF)
 # Default ON for desktop builds; can be disabled for embedded to avoid potential
 # software-emulation code bloat.
 option(MICROLA_USE_LONG_DOUBLE_INTERMEDIATES "Enable long-double intermediates when beneficial" ON)
-if(MICROLA_USE_LONG_DOUBLE_INTERMEDIATES)
-    add_compile_definitions(MICROLA_USE_LONG_DOUBLE_INTERMEDIATES=1)
-else()
-    add_compile_definitions(MICROLA_USE_LONG_DOUBLE_INTERMEDIATES=0)
-endif()
+target_compile_definitions(microla INTERFACE
+    MICROLA_USE_LONG_DOUBLE_INTERMEDIATES=$<BOOL:${MICROLA_USE_LONG_DOUBLE_INTERMEDIATES}>
+)
 
 # Autodetect SIMD where available
 option(MICROLA_AUTODETECT_SIMD "Autodetect SIMD features (NEON/MVE/AVX)" ON)
@@ -184,14 +183,13 @@ if(MICROLA_LINEAR_BUILD_DOCS)
 endif()
 
 # Installation
-include(GNUInstallDirs)
 install(DIRECTORY include/microla
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )
+install(FILES LICENSE NOTICE DESTINATION ${CMAKE_INSTALL_DOCDIR})
 
 install(TARGETS microla
     EXPORT microla-targets
-    INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )
 
 install(EXPORT microla-targets

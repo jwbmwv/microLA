@@ -11,6 +11,14 @@
 
 using namespace microla;
 
+#ifdef MICROLA_TEST_EMBEDDED
+#if !defined(MICROLA_EMBEDDED) || defined(__cpp_exceptions) || defined(__cpp_rtti) || defined(_CPPUNWIND) || \
+    defined(_CPPRTTI)
+#error "The embedded test suite requires the library's no-exceptions, no-RTTI compiler policy"
+#endif
+static_assert(!MICROLA_HAS_EXCEPTIONS && !MICROLA_HAS_RTTI && !MICROLA_HAS_DYNAMIC_ALLOC);
+#endif
+
 // Helper for nodiscard test: define at file scope so attribute applies to a function
 [[nodiscard]] int nodiscard_helper()
 {
@@ -313,9 +321,8 @@ TEST(CompilerFeatures, PODCompatibility)
 // Test alignment compatibility
 TEST(CompilerFeatures, AlignmentCompatibility)
 {
-    // Verify 16-byte alignment for SIMD
-    EXPECT_GE(alignof(Vec<float, 3>), 16U);
-    EXPECT_GE(alignof(Vec<float, 4>), 16U);
-    EXPECT_GE(alignof(Mat<float, 4, 4>), 16U);
-    EXPECT_GE(alignof(Quaternion<float>), 16U);
+    EXPECT_EQ(alignof(Vec<float, 3>), MICROLA_DATA_ALIGNMENT);
+    EXPECT_EQ(alignof(Vec<float, 4>), MICROLA_DATA_ALIGNMENT);
+    EXPECT_EQ(alignof(Mat<float, 4, 4>), MICROLA_DATA_ALIGNMENT);
+    EXPECT_EQ(alignof(Quaternion<float>), MICROLA_DATA_ALIGNMENT);
 }

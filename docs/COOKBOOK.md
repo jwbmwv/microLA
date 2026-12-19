@@ -627,4 +627,4 @@ If you add a new cookbook entry, keep it tied to the current public API:
 ---
 
 **Date**: March 6, 2026
-**MicroLA Version**: 0.0.5
+**MicroLA Version**: 0.0.6

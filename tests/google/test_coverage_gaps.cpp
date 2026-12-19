@@ -20,6 +20,7 @@ using namespace microla::geometry;
 // CRITICAL: Recently fixed code paths
 // =============================================================================
 
+#ifndef MICROLA_EMBEDDED
 // ----- Mat::rank() with partial pivoting -----
 
 TEST(MatrixRank, FullRankSquare)
@@ -178,6 +179,8 @@ TEST(MatrixSVD, SingularValuesNonNegative)
     }
 }
 
+#endif
+
 // ----- Quaternion::operator*=(scalar) -----
 
 TEST(QuaternionCompound, ScalarMultiplyAssign)
@@ -303,6 +306,7 @@ TEST(MatrixOps, CompoundDivScalarAssign)
     EXPECT_FLOAT_EQ(a(1, 1), 4.0F);
 }
 
+#ifndef MICROLA_EMBEDDED
 TEST(MatrixOps, TryInverseSuccess)
 {
     Mat<float, 2, 2> m({4.0F, 7.0F, 2.0F, 6.0F});
@@ -355,6 +359,8 @@ TEST(MatrixOps, InverseCheckedSingular)
     ASSERT_TRUE(is_error);
     EXPECT_EQ(std::get<IE>(result), IE::Singular);
 }
+
+#endif
 
 TEST(MatrixOps, InverseOutParam)
 {
@@ -503,6 +509,7 @@ TEST(MatrixOps, Inverse4x4)
     }
 }
 
+#ifndef MICROLA_EMBEDDED
 TEST(MatrixOps, CholeskyFailsNonPD)
 {
     // Not positive definite: diagonal has negative element
@@ -515,6 +522,7 @@ TEST(MatrixOps, CholeskyFailsNonPD)
     auto result = m.cholesky();
     EXPECT_FALSE(result.has_value());
 }
+#endif
 
 // =============================================================================
 // Quaternion: compound ops, lerp, negation, division, accessors

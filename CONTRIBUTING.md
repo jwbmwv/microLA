@@ -30,7 +30,7 @@ Thank you for your interest in contributing to MicroLA! This document provides g
 ### Prerequisites
 
 - C++20 or later compiler (GCC 10+, Clang 10+, MSVC 2019 16.11+, IAR EWARM 9.30+)
-- CMake 3.23 or later for the shipped preset-driven flow (3.13.1+ if configuring manually)
+- CMake 3.25 or later for the shipped preset-driven flow (3.13.1+ for manual library configuration)
 - Git for version control
 
 ### Setting Up Development Environment

@@ -1,14 +1,35 @@
 # MicroLA Release Contract
 
-This document defines the support boundary for MicroLA `0.0.5`. The canonical version is the repository `VERSION` file; CMake, Conan, and vcpkg package metadata must match it.
+This document defines the support boundary for MicroLA `0.0.6`. The canonical version is the repository `VERSION` file; CMake, Conan, and vcpkg package metadata must match it.
 
 ## Language and Configuration
 
 - The public API requires C++20. C++23 and C++26 facilities are optional enhancements, not a different support baseline.
-- The package CMake configuration has a low minimum CMake requirement; the checked-in preset workflow requires CMake 3.23 or newer.
+- Manual library configuration requires CMake 3.13.1 or newer. The checked-in presets use schema 6 and require CMake 3.25 or newer.
 - Fixed-size `Vec`, `Mat`, `Quaternion`, and sensor-fusion estimators store their normal working state inline. Core update and compute paths do not require dynamic allocation.
 - Some optional APIs intentionally provide allocating overloads. Embedded builds define `MICROLA_NO_DYNAMIC_ALLOC`; applications with a process-wide allocation ban must enforce that policy in their own runtime as well.
 - The CMake embedded profile propagates `-fno-exceptions` and `-fno-rtti` for GCC/Clang consumers and defines the matching MicroLA policy macros. Direct-header consumers must configure their compiler flags themselves when they require those restrictions.
+
+## Package Consumers
+
+Link `microla::microla` from `add_subdirectory` or `find_package(microla CONFIG REQUIRED)`.
+The target forwards `MICROLA_USE_LONG_DOUBLE_INTERMEDIATES` (default ON; OFF in
+the embedded presets). Direct includes without this definition use `double`.
+The CMake install includes `LICENSE` and `NOTICE` under `share/doc/microla` by default.
+
+Build packages from this checkout; these commands do not assume a registry release:
+
+```bash
+# Conan 2 with a configured profile; use CMakeDeps in the consuming project.
+conan create . --no-remote -s compiler.cppstd=20
+
+# Local vcpkg overlay in classic mode, run from the repository root.
+vcpkg install microla --classic --overlay-ports="$PWD"
+```
+
+The [consumer test](../tests/consumer) checks package discovery, version,
+precision settings and a checked inverse. CI covers default Conan and vcpkg
+packages on Linux, not every optional backend or triplet.
 
 ## Ownership, Timing, and ISR Use
 
@@ -22,7 +43,8 @@ This document defines the support boundary for MicroLA `0.0.5`. The canonical ve
 | Configuration | Evidence | Limit |
 |---|---|---|
 | Host C++20 | Release, sanitizer, coverage, constexpr, static-analysis, and snippet gates | Host execution does not prove target ABI, timing, or code size |
-| Embedded host profile | Full tests with `MICROLA_EMBEDDED` policy enabled | Still executes on the host |
+| Host C++23 / C++26 | GCC and Clang host suites; C++23 required, C++26 experimental | Constexpr math depends on the standard library's feature macro |
+| Embedded host profile | Shared tests and header checks with `MICROLA_EMBEDDED`, exceptions and RTTI disabled | Hosted-only APIs are excluded; GoogleTest itself runs on the host |
 | Zephyr | CI Twister runs on `qemu_cortex_m0`, `qemu_cortex_m3`, and `native_sim` | QEMU is not physical-device validation |
 | Cortex-M0+, M3, M4F, M7F | Arm GNU compile-only resource smoke matrix | No board linker, startup code, peripheral integration, or hardware execution |
 | AArch64 and RV64GC | CI-provisioned GNU compile-only resource smoke matrix | No local hardware execution claim |
