@@ -198,7 +198,7 @@ def main():
         root = Path('.')
         md_files = list(root.glob('*.md')) + list((root / 'docs').glob('*.md'))
         # Exclude some files that don't contain code
-        exclude_patterns = ['CHANGELOG', 'LICENSE', 'NOTICE', 'CONTRIBUTING']
+        exclude_patterns = ['LICENSE', 'NOTICE', 'CONTRIBUTING']
         md_files = [f for f in md_files if not any(excl in f.name for excl in exclude_patterns)]
 
     if not md_files:

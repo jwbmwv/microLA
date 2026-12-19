@@ -451,7 +451,6 @@ float len = v.norm();
 - [ ] Unit tests included where appropriate
 - [ ] Documentation revised
 - [ ] No compiler warnings
-- [ ] CHANGELOG.md maintained (for feature/breaking changes)
 - [ ] Benchmarks run (for performance changes)
 
 ### PR Template
@@ -693,7 +692,6 @@ disclaimer (Section 7) for the full liability and warranty terms.
 Contributors are recognized in:
 
 - **README.md** - Contributors section
-- **CHANGELOG.md** - Per-version credits
 - **Git history** - All commits preserved
 
 Thank you for contributing to MicroLA! 🎉

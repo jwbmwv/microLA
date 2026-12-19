@@ -2,11 +2,9 @@
 
 ## 1. Purpose and interpretation
 
-This document specifies how to recreate MicroLA as a new, independently
-implemented, header-only C++ library. It describes the observable design of
-version **0.0.4**, inspected at commit
-`303c9965500e23d05d04c621e876e23e7b308b10`, rather than assuming that every
-claim in older documentation is implemented.
+This document specifies MicroLA's design as a header-only C++ library. It
+describes observable behavior grounded in the source rather than assuming that
+every documented claim is implemented.
 
 The deliverable is a portable fixed-size mathematics library, not a wrapper
 around Eigen, GLM, CMSIS-DSP, or an operating system. A replacement must provide
@@ -1744,12 +1742,14 @@ reduction without an integral quotient cast. Non-finite floating inputs produce
 NaN. `wrap_pi` retains endpoints in `[-pi,pi]`; `wrap_two_pi` produces `[0,2*pi)`;
 angular distance is wrapped `to-from`.
 
-`version.hpp` defines `MICROLA_VERSION_MAJOR/MINOR/PATCH/STRING/NUMBER`.
-Numeric packing is `major*10000+minor*100+patch`. `Version` has public component
-fields but static `string`, `number`, and component getters return the library
-macros, not instance fields. Free functions are `get_version_string`,
-`get_version_number`, and `version_at_least(major,minor,patch)`.
-The latter compares packed numbers without validating component ranges.
+`version.hpp` defines `MICROLA_VERSION_MAJOR/MINOR/PATCH/PRERELEASE/STRING/NUMBER`
+and `MICROLA_VERSION_IS_PRERELEASE`. Numeric packing is
+`major*10000+minor*100+patch` and does not encode prerelease status. `Version`
+has public component fields but static `string`, `number`, and component getters
+return the library macros, not instance fields. Free functions are
+`get_version_string`, `get_version_number`, and
+`version_at_least(major,minor,patch)`. The latter compares the numeric base
+version and does not treat an RC as the corresponding stable release.
 
 ## 10. Packaging and build integration
 
@@ -1762,9 +1762,12 @@ Create an `INTERFACE` library named `microla` and alias `microla::microla`.
 Propagate the build/install include directories and `cxx_std_20`. No compiled
 library artifact is needed.
 
-Read version from `VERSION`. Install the complete header directory, exported
-interface target, package config, and same-major compatible version config under
-the standard GNU installation directories.
+Read the canonical SemVer from `VERSION`. CMake uses the numeric base version
+for `project()`; prerelease package configs reject numeric version-qualified
+`find_package` calls because CMake cannot express an RC request. Consumers of
+an RC use unversioned package discovery and check `microla_VERSION`. Install
+the complete header directory, exported interface target, package config, and
+version config under the standard GNU installation directories.
 
 | Option | Default / effect |
 |--------|------------------|

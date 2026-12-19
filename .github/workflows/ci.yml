@@ -536,7 +536,7 @@ jobs:
       - name: Check release metadata
         run: |
           version=$(cat VERSION)
-          test "$(jq -r .version vcpkg.json)" = "$version"
+          test "$(jq -r '."version-semver" // .version' vcpkg.json)" = "$version"
           test "$(awk '$1 == "PROJECT_NUMBER" {print $3}' Doxyfile)" = "$version"
       - name: Configure source and installed consumers
         run: |

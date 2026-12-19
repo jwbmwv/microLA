@@ -4,7 +4,7 @@ from conan.tools.cmake import CMakeToolchain, CMake, cmake_layout, CMakeDeps
 
 class MicroLAConan(ConanFile):
     name = "microla"
-    version = "0.0.6"
+    version = "1.0.0-rc.1"
     license = "Apache-2.0"
     author = "James Baldwin"
     url = "https://github.com/jwbmwv/microla"

@@ -7,8 +7,6 @@ Comprehensive documentation for MicroLA - a header-only C++20 linear algebra lib
 - [Main README](../README.md) - Overview and quick start
 - [Quick Reference](../QUICK_REFERENCE.md) - API reference card
 - [Quickstart Guide](../QUICKSTART.md) - Getting started tutorial
-- [Changelog](../CHANGELOG.md) - Version history
-
 ## Detailed Documentation
 
 ### Core Documentation

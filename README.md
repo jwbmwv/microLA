@@ -759,4 +759,4 @@ Contributions are welcome! Please feel free to submit pull requests or open issu
 
 ## Version
 
-Current Version: 0.0.6
+Current Version: 1.0.0-rc.1

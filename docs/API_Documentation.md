@@ -812,13 +812,13 @@ The version API allows runtime version checking and compatibility verification.
 using namespace microla;
 
 // Get version string
-const char* version = get_version_string();  // "0.0.6"
+const char* version = get_version_string();  // "1.0.0-rc.1"
 
 // Get numeric version
-int version_num = get_version_number();      // 6
+int version_num = get_version_number();      // 10000 (prerelease status is not encoded)
 
 // Check minimum version
-if (version_at_least(0, 0, 6)) {
+if (version_at_least(1, 0, 0)) {
     // Use library features
 }
 
@@ -829,11 +829,13 @@ if (version_at_least(0, 0, 6)) {
 ```cpp
 
 // Compile-time version macros
-MICROLA_VERSION_MAJOR  // 0
+MICROLA_VERSION_MAJOR  // 1
 MICROLA_VERSION_MINOR  // 0
-MICROLA_VERSION_PATCH  // 6
-MICROLA_VERSION_STRING // "0.0.6"
-MICROLA_VERSION_NUMBER // 6
+MICROLA_VERSION_PATCH  // 0
+MICROLA_VERSION_PRERELEASE // "rc.1"
+MICROLA_VERSION_IS_PRERELEASE // 1
+MICROLA_VERSION_STRING // "1.0.0-rc.1"
+MICROLA_VERSION_NUMBER // 10000
 
 ```
 
@@ -842,11 +844,11 @@ MICROLA_VERSION_NUMBER // 6
 ```cpp
 
 namespace microla {
-    const char* version = Version::string();  // "0.0.6"
-    int version_number = Version::number();   // 6
-    int major = Version::get_major();          // 0
+    const char* version = Version::string();  // "1.0.0-rc.1"
+    int version_number = Version::number();   // 10000
+    int major = Version::get_major();          // 1
     int minor = Version::get_minor();          // 0
-    int patch = Version::get_patch();          // 6
+    int patch = Version::get_patch();          // 0
 }
 
 ```
@@ -1206,7 +1208,7 @@ For toolchain integration and current qualification limits, see [Quickstart](../
 
 ## Version
 
-Current Version: **0.0.6**
+Current Version: **1.0.0-rc.1**
 Check runtime version: `microla::get_version_string()`
 
 ## License
