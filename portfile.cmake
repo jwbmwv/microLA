@@ -9,7 +9,7 @@ vcpkg_check_features(OUT_FEATURE_OPTIONS feature_options
         cmsis      MICROLA_ENABLE_CMSIS
 )
 if("tests" IN_LIST FEATURES)
-    list(APPEND feature_options -DINSTALL_GTEST=OFF)
+    list(APPEND feature_options -DMICROLA_USE_SYSTEM_GTEST=ON)
 endif()
 vcpkg_cmake_configure(
     SOURCE_PATH "${CURRENT_PORT_DIR}"

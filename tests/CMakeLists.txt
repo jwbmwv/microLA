@@ -3,25 +3,28 @@
 
 cmake_minimum_required(VERSION 3.14)
 
-# Always fetch GoogleTest with FetchContent to ensure availability on CI
-include(FetchContent)
+option(MICROLA_USE_SYSTEM_GTEST "Use an installed GoogleTest package instead of downloading it" OFF)
+if(MICROLA_USE_SYSTEM_GTEST)
+    find_package(GTest CONFIG REQUIRED)
+else()
+    include(FetchContent)
 
-# When building with MSVC ensure googletest is built with the shared CRT
-# to match projects using /MD. This prevents linker errors from mixing
-# static and dynamic CRT runtimes (LIBCMT vs MSVCP/ MSVCRT).
-if(MSVC)
-    set(gtest_force_shared_crt ON CACHE BOOL "Force googletest to use shared CRT (/MD)" FORCE)
-    if(NOT DEFINED CMAKE_MSVC_RUNTIME_LIBRARY)
-        set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreadedDLL" CACHE STRING "Default MSVC runtime library for targets built in this directory" FORCE)
+    # When building with MSVC ensure bundled GoogleTest uses the shared CRT.
+    if(MSVC)
+        set(gtest_force_shared_crt ON CACHE BOOL "Force googletest to use shared CRT (/MD)" FORCE)
+        if(NOT DEFINED CMAKE_MSVC_RUNTIME_LIBRARY)
+            set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreadedDLL" CACHE STRING
+                "Default CRT for GoogleTest targets" FORCE)
+        endif()
     endif()
-endif()
 
-FetchContent_Declare(
-    googletest
-    GIT_REPOSITORY https://github.com/google/googletest.git
-    GIT_TAG b78aa5ee64be299ae50932e7b4d7e5d7b89a72f6
-)
-FetchContent_MakeAvailable(googletest)
+    FetchContent_Declare(
+        googletest
+        GIT_REPOSITORY https://github.com/google/googletest.git
+        GIT_TAG b78aa5ee64be299ae50932e7b4d7e5d7b89a72f6
+    )
+    FetchContent_MakeAvailable(googletest)
+endif()
 include(GoogleTest)
 
 # Collect all test source files
