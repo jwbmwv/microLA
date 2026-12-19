@@ -27,7 +27,7 @@ claim that every target has executed on physical hardware.
 | Surface | Evidence | Result | Boundary |
 |---|---|---|---|
 | Host release | `ctest --preset host-tests` | 553/553 passed | Native Linux execution only |
-| Embedded preset | `ctest --preset embedded-tests` | 553/553 passed | Before 0.0.6 the main test target did not inherit the embedded compiler policy; this result does not establish embedded coverage |
+| Embedded preset | `ctest --preset embedded-tests` | 553/553 passed | The main test target did not inherit the embedded compiler policy at that time; this result does not establish embedded coverage |
 | Sanitizers | `ctest --preset sanitizers-ci` with ASan, UBSan, and alignment checks | 553/553 passed | Clang/Linux only |
 | Coverage instrumentation | `ctest --preset coverage-ci` | 553/553 passed | Measures host code paths; it is not a target coverage result |
 | Sensor-fusion replay | `ctest --test-dir build/host-tests -R SensorFusionTraceReplay` | 3/3 passed | Deterministic fixtures cover fault and timing transitions, not deployment sensor traces |

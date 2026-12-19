@@ -6,7 +6,10 @@ file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/../../VERSION" expected_version LIMIT_
 if(MICROLA_SOURCE_DIR)
     add_subdirectory("${MICROLA_SOURCE_DIR}" microla)
 else()
-    find_package(microla ${expected_version} EXACT CONFIG REQUIRED)
+    find_package(microla CONFIG REQUIRED)
+endif()
+if(NOT microla_VERSION STREQUAL expected_version)
+    message(FATAL_ERROR "Expected MicroLA ${expected_version}, found ${microla_VERSION}")
 endif()
 
 add_executable(consumer main.cpp)

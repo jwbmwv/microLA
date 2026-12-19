@@ -1,6 +1,6 @@
 # MicroLA Documentation Index
 
-**Version:** 0.0.6
+**Version:** 1.0.0-rc.1
 **Release Date:** December 19, 2026
 
 ## 📚 Documentation Structure
@@ -12,7 +12,6 @@
 | [README.md](README.md) | Main project overview, features, and quick start |
 | [QUICKSTART.md](QUICKSTART.md) | Step-by-step getting started guide |
 | [QUICK_REFERENCE.md](QUICK_REFERENCE.md) | API reference card for quick lookup |
-| [CHANGELOG.md](CHANGELOG.md) | Version history and changes |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Development guidelines and contribution process |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Design decisions and architectural rationale |
 | [Design.md](docs/Design.md) | Source-grounded reconstruction specification, algorithms, contracts, and acceptance criteria |
@@ -130,7 +129,7 @@ cmake --build --preset benchmark
 
 ## 📊 Documentation Statistics
 
-- **Total Markdown Files:** 15 (project-specific)
+- **Total Markdown Files:** 14 (project-specific)
 - **PlantUML Diagrams:** 14
 - **Example Programs:** 6
 - **Documentation Words:** ~25,000
@@ -140,7 +139,6 @@ cmake --build --preset benchmark
 
 ### Regular Updates
 
-- Update [CHANGELOG.md](CHANGELOG.md) for each release
 - Regenerate diagrams after architectural changes
 - Keep examples synchronized with API changes
 - Update benchmarks for performance optimizations

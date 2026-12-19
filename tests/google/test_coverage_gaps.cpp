@@ -10,6 +10,7 @@
 #include <cmath>
 #include <limits>
 #include <numeric>
+#include <string_view>
 #include <variant>
 #include <vector>
 
@@ -1072,6 +1073,11 @@ TEST(Version, VersionComponents)
     EXPECT_EQ(Version::get_major(), MICROLA_VERSION_MAJOR);
     EXPECT_EQ(Version::get_minor(), MICROLA_VERSION_MINOR);
     EXPECT_EQ(Version::get_patch(), MICROLA_VERSION_PATCH);
+    EXPECT_EQ(MICROLA_VERSION_IS_PRERELEASE, std::string_view(MICROLA_VERSION_SUFFIX).empty() ? 0 : 1);
+    if (MICROLA_VERSION_IS_PRERELEASE)
+    {
+        EXPECT_STREQ(MICROLA_VERSION_SUFFIX, "-rc.1");
+    }
 }
 
 TEST(Version, FreeFunction)
@@ -1082,8 +1088,20 @@ TEST(Version, FreeFunction)
 
 TEST(Version, VersionAtLeast)
 {
-    EXPECT_TRUE(microla::version_at_least(MICROLA_VERSION_MAJOR, MICROLA_VERSION_MINOR, MICROLA_VERSION_PATCH));
-    EXPECT_TRUE(microla::version_at_least(MICROLA_VERSION_MAJOR, MICROLA_VERSION_MINOR, 0));
+    if (MICROLA_VERSION_IS_PRERELEASE)
+    {
+        EXPECT_FALSE(microla::version_at_least(MICROLA_VERSION_MAJOR, MICROLA_VERSION_MINOR, MICROLA_VERSION_PATCH));
+        EXPECT_FALSE(microla::version_at_least(1, 0, 0));
+    }
+    else
+    {
+        EXPECT_TRUE(microla::version_at_least(MICROLA_VERSION_MAJOR, MICROLA_VERSION_MINOR, MICROLA_VERSION_PATCH));
+    }
+    if (MICROLA_VERSION_MAJOR > 0)
+    {
+        EXPECT_TRUE(microla::version_at_least(MICROLA_VERSION_MAJOR - 1, 0, 0));
+    }
+    EXPECT_FALSE(microla::version_at_least(MICROLA_VERSION_MAJOR, MICROLA_VERSION_MINOR, MICROLA_VERSION_PATCH + 1));
     EXPECT_FALSE(microla::version_at_least(MICROLA_VERSION_MAJOR, MICROLA_VERSION_MINOR + 1, 0));
     EXPECT_FALSE(microla::version_at_least(MICROLA_VERSION_MAJOR + 1, 0, 0));
 }

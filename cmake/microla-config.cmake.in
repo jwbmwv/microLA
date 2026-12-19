@@ -1,5 +1,7 @@
 @PACKAGE_INIT@
 
+set(microla_VERSION "@MICROLA_VERSION@")
+
 include("${CMAKE_CURRENT_LIST_DIR}/microla-targets.cmake")
 
 check_required_components(microla)

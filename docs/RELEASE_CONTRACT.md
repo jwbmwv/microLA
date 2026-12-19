@@ -1,6 +1,6 @@
 # MicroLA Release Contract
 
-This document defines the support boundary for MicroLA `0.0.6`. The canonical version is the repository `VERSION` file; CMake, Conan, and vcpkg package metadata must match it.
+This document defines the support boundary for MicroLA `1.0.0-rc.1`. The canonical version is the repository `VERSION` file; Conan, vcpkg, Doxygen, the runtime API, and installed CMake metadata must match it.
 
 ## Language and Configuration
 
@@ -9,6 +9,41 @@ This document defines the support boundary for MicroLA `0.0.6`. The canonical ve
 - Fixed-size `Vec`, `Mat`, `Quaternion`, and sensor-fusion estimators store their normal working state inline. Core update and compute paths do not require dynamic allocation.
 - Some optional APIs intentionally provide allocating overloads. Embedded builds define `MICROLA_NO_DYNAMIC_ALLOC`; applications with a process-wide allocation ban must enforce that policy in their own runtime as well.
 - The CMake embedded profile propagates `-fno-exceptions` and `-fno-rtti` for GCC/Clang consumers and defines the matching MicroLA policy macros. Direct-header consumers must configure their compiler flags themselves when they require those restrictions.
+
+## 1.x API and Compatibility
+
+The supported source API is the documented public surface in `include/microla/`,
+including the `microla::microla` CMake target and its documented configuration
+options. C++20 is the minimum language level. Within 1.x, existing documented
+source APIs and their observable contracts are preserved; removals require a
+deprecation period and a major-version change. Correctness fixes may change
+results that violated documented mathematical or state-transition contracts.
+
+MicroLA is header-only and does not promise binary ABI compatibility across
+compilers, standard libraries, architectures, SIMD settings, or alignment
+configuration. Public object sizes and alignment are configuration-dependent.
+
+## 1.0.0-rc.1 Qualification Gates
+
+Host, package, emulation, and compile-only CI checks have passed. That is
+necessary but not sufficient for the stable 1.0.0 release. Before shipping the
+stable release, record evidence for the actual deployment configuration:
+
+- [ ] Name the board, MCU/SoC, sensor parts, clocking, compiler/version, flags,
+      RTOS/runtime, and linker script.
+- [ ] Link the application and measure flash, static RAM, stack/call-path and
+      interrupt-nesting budgets against declared product limits.
+- [ ] Measure worst-case execution time and interrupt behavior under
+      representative system load.
+- [ ] Run board-level startup, fault-injection, and sensor-fusion tests; retain
+      raw sensor traces and replay them through the regression suite.
+- [ ] Review the 1.x public API and compatibility policy against the candidate
+      headers and package metadata.
+
+No physical target or deployed sensor configuration has been supplied or
+qualified in this workspace. The RC is a candidate for evaluation, not evidence
+that any particular board, sensor, timing budget, or whole-image memory budget is
+supported.
 
 ## Package Consumers
 
@@ -30,6 +65,12 @@ vcpkg install microla --classic --overlay-ports="$PWD"
 The checkout itself is a single vcpkg port. For a directory of overlay ports,
 place the checkout at `<overlay-root>/microla` and pass `--overlay-ports=<overlay-root>`,
 as CI does. Both layouts build the same local sources.
+
+For `1.0.0-rc.1`, use unversioned `find_package(microla CONFIG REQUIRED)` and
+check the exported `microla_VERSION` or `<microla/version.hpp>` string. CMake's
+`find_package` version argument accepts numeric versions, not SemVer prerelease
+strings; the RC package intentionally rejects version-qualified discovery so it
+cannot satisfy a request for stable `1.0.0`.
 
 The [consumer test](../tests/consumer) checks package discovery, version,
 precision settings and a checked inverse. CI covers default Conan and vcpkg

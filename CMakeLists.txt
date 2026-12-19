@@ -3,7 +3,18 @@ cmake_minimum_required(VERSION 3.13.1)
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" MICROLA_VERSION)
 string(STRIP "${MICROLA_VERSION}" MICROLA_VERSION)
 
-project(microla VERSION ${MICROLA_VERSION} LANGUAGES CXX)
+if(MICROLA_VERSION MATCHES "^([0-9]+\\.[0-9]+\\.[0-9]+)(-rc\\.[1-9][0-9]*)?$")
+    set(MICROLA_PROJECT_VERSION "${CMAKE_MATCH_1}")
+    set(MICROLA_VERSION_PRERELEASE "${CMAKE_MATCH_2}")
+else()
+    message(FATAL_ERROR "VERSION must be X.Y.Z or X.Y.Z-rc.N; found '${MICROLA_VERSION}'")
+endif()
+
+project(microla VERSION ${MICROLA_PROJECT_VERSION} LANGUAGES CXX)
+set(microla_VERSION "${MICROLA_VERSION}")
+if(NOT CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+    set(microla_VERSION "${MICROLA_VERSION}" PARENT_SCOPE)
+endif()
 include(GNUInstallDirs)
 
 # Interface library (header-only)
@@ -206,11 +217,19 @@ configure_package_config_file(
     INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/microla
 )
 
-write_basic_package_version_file(
-    ${CMAKE_CURRENT_BINARY_DIR}/microla-config-version.cmake
-    VERSION ${PROJECT_VERSION}
-    COMPATIBILITY SameMajorVersion
-)
+if(MICROLA_VERSION_PRERELEASE)
+    configure_file(
+        ${CMAKE_CURRENT_SOURCE_DIR}/cmake/microla-config-version-prerelease.cmake.in
+        ${CMAKE_CURRENT_BINARY_DIR}/microla-config-version.cmake
+        @ONLY
+    )
+else()
+    write_basic_package_version_file(
+        ${CMAKE_CURRENT_BINARY_DIR}/microla-config-version.cmake
+        VERSION ${PROJECT_VERSION}
+        COMPATIBILITY SameMajorVersion
+    )
+endif()
 
 install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/microla-config.cmake

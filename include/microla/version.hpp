@@ -8,24 +8,34 @@
 #pragma once
 
 /// @brief MicroLA major version number
-#define MICROLA_VERSION_MAJOR 0
+#define MICROLA_VERSION_MAJOR 1
 
 /// @brief MicroLA minor version number
 #define MICROLA_VERSION_MINOR 0
 
 /// @brief MicroLA patch version number
-#define MICROLA_VERSION_PATCH 6
+#define MICROLA_VERSION_PATCH 0
+
+/// @brief MicroLA SemVer prerelease identifier; empty for stable versions
+#define MICROLA_VERSION_PRERELEASE "rc.1"
+
+/// @brief MicroLA SemVer suffix, including the leading hyphen; empty for stable versions
+#define MICROLA_VERSION_SUFFIX "-rc.1"
+
+/// @brief Whether this build is a prerelease
+#define MICROLA_VERSION_IS_PRERELEASE 1
 
 // Expand a version component before converting it to a string literal.
 #define MICROLA_VERSION_STRINGIFY_IMPL(value) #value
 #define MICROLA_VERSION_STRINGIFY(value) MICROLA_VERSION_STRINGIFY_IMPL(value)
 
 /// @brief MicroLA version string
-#define MICROLA_VERSION_STRING                       \
-    MICROLA_VERSION_STRINGIFY(MICROLA_VERSION_MAJOR) \
-    "." MICROLA_VERSION_STRINGIFY(MICROLA_VERSION_MINOR) "." MICROLA_VERSION_STRINGIFY(MICROLA_VERSION_PATCH)
+#define MICROLA_VERSION_STRING                                                                                \
+    MICROLA_VERSION_STRINGIFY(MICROLA_VERSION_MAJOR)                                                          \
+    "." MICROLA_VERSION_STRINGIFY(MICROLA_VERSION_MINOR) "." MICROLA_VERSION_STRINGIFY(MICROLA_VERSION_PATCH) \
+        MICROLA_VERSION_SUFFIX
 
-/// @brief Combined version number (MAJOR * 10000 + MINOR * 100 + PATCH)
+/// @brief Numeric base version (MAJOR * 10000 + MINOR * 100 + PATCH), excluding prerelease status
 #define MICROLA_VERSION_NUMBER ((MICROLA_VERSION_MAJOR * 10000) + (MICROLA_VERSION_MINOR * 100) + MICROLA_VERSION_PATCH)
 
 namespace microla
@@ -39,11 +49,11 @@ struct Version
     int patch;  ///< Patch version number
 
     /// @brief Get the version as a string
-    /// @return Version string in the format "major.minor.patch"
+    /// @return Semantic version string, including a prerelease suffix when present.
     static const char* string() { return MICROLA_VERSION_STRING; }
 
     /// @brief Get the combined version number
-    /// @return Version number (major * 10000 + minor * 100 + patch)
+    /// @return Numeric base version (major * 10000 + minor * 100 + patch); prerelease status is not encoded.
     static int number() { return MICROLA_VERSION_NUMBER; }
 
     /// @brief Get the major version number
@@ -73,15 +83,20 @@ inline int get_version_number()
     return Version::number();
 }
 
-/// @brief Check if the library version is at least the specified version
+/// @brief Check if the stable library version is at least the specified version
 /// @param major Required major version
 /// @param minor Required minor version
 /// @param patch Required patch version
-/// @return true if library version >= required version
-/// @retval true The encoded library version is at least major * 10000 + minor * 100 + patch.
-/// @retval false The encoded requested version is greater than the library version.
+/// @return true if the stable library version is at least the requested version.
+/// @retval true The encoded library version is newer than the request, or equal when this is not a prerelease.
+/// @retval false The requested version is newer, or equals this prerelease's base version.
 inline bool version_at_least(int major, int minor, int patch)
 {
+    if (MICROLA_VERSION_IS_PRERELEASE && major == MICROLA_VERSION_MAJOR && minor == MICROLA_VERSION_MINOR &&
+        patch == MICROLA_VERSION_PATCH)
+    {
+        return false;
+    }
     return MICROLA_VERSION_NUMBER >= ((major * 10000) + (minor * 100) + patch);
 }
 
