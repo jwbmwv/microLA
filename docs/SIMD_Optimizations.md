@@ -47,14 +47,14 @@ on finite-value validation or IEEE non-finite behavior.
 Owning types use `MICROLA_DATA_ALIGNMENT`, not a universal 16-byte alignment.
 Use `sizeof` and `alignof` for the actual compiler and macro configuration.
 
-| Type | Payload Bytes | Size At Alignment 4 | Size At Alignment 16 |
-|------|---------------|---------------------|----------------------|
-| Vec<float,2> | 8 | 8 | 16 |
-| Vec<float,3> | 12 | 12 | 16 |
-| Vec<float,4> | 16 | 16 | 16 |
-| Quaternion<float> | 16 | 16 | 16 |
-| Mat<float,3,3> | 36 | 36 | 48 |
-| Mat<float,4,4> | 64 | 64 | 64 |
+| Type | Payload bytes | 4 B alignment | 16 B alignment | 32 B (AVX) | 64 B (AVX-512) |
+|------|---------------|---------------|----------------|------------|----------------|
+| `Vec<float,2>` | 8 | 8 | 16 | 32 | 64 |
+| `Vec<float,3>` | 12 | 12 | 16 | 32 | 64 |
+| `Vec<float,4>` | 16 | 16 | 16 | 32 | 64 |
+| `Quaternion<float>` | 16 | 16 | 16 | 32 | 64 |
+| `Mat<float,3,3>` | 36 | 36 | 48 | 64 | 64 |
+| `Mat<float,4,4>` | 64 | 64 | 64 | 64 | 64 |
 
 Larger configured alignment can add more padding. Alignment alone does not
 guarantee cache-line placement, DMA coherency, or permission to read past the
