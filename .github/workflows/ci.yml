@@ -232,12 +232,15 @@ jobs:
         run: ctest --preset sanitizers-ci
 
   host-embedded-matrix:
-    name: Host + Embedded Matrix
+    name: ${{ matrix.preset }} (${{ matrix.compiler }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        variant: [host, embedded]
+        include:
+          - { preset: host-tests, compiler: g++ }
+          - { preset: embedded-tests, compiler: g++ }
+          - { preset: embedded-tests, compiler: clang++ }
 
     steps:
       - uses: actions/checkout@v4
@@ -245,44 +248,24 @@ jobs:
       - name: Cache CMake FetchContent (_deps)
         uses: actions/cache@v4
         with:
-          path: |
-            build/host-tests/_deps
-            build/embedded-tests/_deps
-          key: fcdeps-${{ runner.os }}-ci-host-embedded-${{ matrix.variant }}-ninja-${{ hashFiles('**/CMakeLists.txt', 'CMakePresets.json') }}
-          restore-keys: |
-            fcdeps-${{ runner.os }}-ci-host-embedded-${{ matrix.variant }}-ninja-
+          path: build/${{ matrix.preset }}/_deps
+          key: fcdeps-${{ runner.os }}-${{ matrix.preset }}-${{ matrix.compiler }}-${{ hashFiles('**/CMakeLists.txt', 'CMakePresets.json') }}
 
       - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build g++ libgtest-dev
+          sudo apt-get install -y cmake ninja-build g++ clang libgtest-dev
 
       - name: Configure CMake (variant)
-        run: |
-          if [ "${{ matrix.variant }}" = "embedded" ]; then
-            cmake --preset embedded-tests
-          else
-            cmake --preset host-tests
-          fi
-        shell: bash
+        env:
+          CXX: ${{ matrix.compiler }}
+        run: cmake --preset ${{ matrix.preset }}
 
       - name: Build (variant)
-        run: |
-          if [ "${{ matrix.variant }}" = "embedded" ]; then
-            cmake --build --preset embedded-tests --parallel 2
-          else
-            cmake --build --preset host-tests --parallel 2
-          fi
-        shell: bash
+        run: cmake --build --preset ${{ matrix.preset }} --parallel 2
 
       - name: Run tests (variant)
-        run: |
-          if [ "${{ matrix.variant }}" = "embedded" ]; then
-            ctest --preset embedded-tests
-          else
-            ctest --preset host-tests
-          fi
-        shell: bash
+        run: ctest --preset ${{ matrix.preset }} --no-tests=error
 
   zephyr-qemu:
     name: Zephyr QEMU Tests
@@ -512,6 +495,83 @@ jobs:
             --inline-suppr \
             -I include \
             include/microla/*.hpp 2>&1 | tee cppcheck-report.txt
+
+  newer-standards:
+    name: ${{ matrix.compiler }} - C++${{ matrix.standard }}${{ matrix.standard == 26 && ' (experimental)' || '' }}
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.standard == 26 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [g++, clang++]
+        standard: [23, 26]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: matrix.standard == 26
+        with:
+          python-version: '3.12'
+      - name: Install CMake with C++26 dialect support
+        if: matrix.standard == 26
+        run: python -m pip install 'cmake>=4.3,<5'
+      - name: Build and test the host suite
+        env:
+          CXX: ${{ matrix.compiler }}
+        run: |
+          cmake --preset host-tests -DCMAKE_CXX_STANDARD=${{ matrix.standard }}
+          cmake --build --preset host-tests --parallel 2
+          ctest --preset host-tests --no-tests=error
+
+  package-consumers:
+    name: CMake, Conan and vcpkg consumers
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: microla
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Expose the checkout as <overlay-root>/microla for vcpkg.
+          path: microla
+      - name: Check release metadata
+        run: |
+          version=$(cat VERSION)
+          test "$(jq -r .version vcpkg.json)" = "$version"
+          test "$(awk '$1 == "PROJECT_NUMBER" {print $3}' Doxyfile)" = "$version"
+      - name: Configure source and installed consumers
+        run: |
+          cmake -S tests/consumer -B build/from-source -DMICROLA_SOURCE_DIR="$PWD" \
+            -DMICROLA_USE_LONG_DOUBLE_INTERMEDIATES=OFF -DEXPECT_LONG_DOUBLE=OFF
+          cmake -S . -B build/package -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/install"
+          cmake --install build/package
+          cmp LICENSE "$RUNNER_TEMP/install/share/doc/microla/LICENSE"
+          cmp NOTICE "$RUNNER_TEMP/install/share/doc/microla/NOTICE"
+          cmake -S tests/consumer -B build/from-install -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/install"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Create and consume the Conan package
+        env:
+          CONAN_HOME: ${{ runner.temp }}/conan
+        run: |
+          python -m pip install 'conan>=2,<3'
+          conan profile detect
+          conan create . --no-remote -s compiler.cppstd=20
+          conan install --requires="microla/$(cat VERSION)" --no-remote -s compiler.cppstd=20 \
+            -g CMakeDeps -g CMakeToolchain -of "$RUNNER_TEMP/conandeps"
+          cmake -S tests/consumer -B build/from-conan -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$RUNNER_TEMP/conandeps/conan_toolchain.cmake"
+      - name: Install and consume the vcpkg overlay
+        run: |
+          "$VCPKG_INSTALLATION_ROOT/vcpkg" install microla --classic --overlay-ports="$GITHUB_WORKSPACE" --triplet=x64-linux
+          cmake -S tests/consumer -B build/from-vcpkg -DVCPKG_MANIFEST_MODE=OFF \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
+      - name: Build and run consumers
+        run: |
+          for source in source install conan vcpkg; do
+            cmake --build "build/from-$source"
+            ctest --test-dir "build/from-$source" --no-tests=error --output-on-failure
+          done
 
   constexpr-tests:
     name: Constexpr Validation (C++20)

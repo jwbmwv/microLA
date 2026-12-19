@@ -146,7 +146,7 @@ public:
     // Single-dimensional array ensures contiguous memory layout, POD compatibility,
     // and efficient SIMD operations. Row-major storage: data[i] = element i
     // Default-initialize to zero to preserve legacy semantics for `Vec()`.
-    alignas(MICROLA_DATA_ALIGNMENT) T data[N] = {};  // Aligned per MICROLA_DATA_ALIGNMENT (see compiler_features.hpp)
+    alignas(T) alignas(MICROLA_DATA_ALIGNMENT) T data[N] = {};
 
     /// \brief Copy constructor.
     /// \param other The vector to copy.
@@ -1183,7 +1183,7 @@ public:
     /// \brief Length of the vector.
     /// \return The Euclidean length.
     /// \details In C++26+, this function is constexpr when the vector is known at compile-time.
-    MICROLA_CONSTEXPR_TRIG [[nodiscard]] auto length() const noexcept -> T
+    [[nodiscard]] MICROLA_CONSTEXPR_TRIG auto length() const noexcept -> T
     {
         return detail::norm_from_squared(data, dot(*this));
     }
@@ -1197,7 +1197,7 @@ public:
     /// \details Provided for API compatibility. Magnitude and length are synonymous
     ///          for vectors - both return the Euclidean norm ||v||.
     ///          In C++26+, this function is constexpr when the vector is known at compile-time.
-    MICROLA_CONSTEXPR_TRIG [[nodiscard]] auto magnitude() const noexcept -> T { return length(); }
+    [[nodiscard]] MICROLA_CONSTEXPR_TRIG auto magnitude() const noexcept -> T { return length(); }
 
     /// \brief Squared magnitude of the vector (alias for length_squared).
     /// \return The squared Euclidean magnitude.

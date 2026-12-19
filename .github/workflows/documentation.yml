@@ -31,7 +31,8 @@ jobs:
 
       - name: Verify code snippets compile
         run: |
-          python3 scripts/verify_snippets.py --verbose --require-compiled
+          python3 scripts/verify_snippets.py --verbose --require-compiled-in \
+            README.md QUICKSTART.md QUICK_REFERENCE.md docs/SENSOR_FUSION.md
 
       - name: Summary
         if: always()

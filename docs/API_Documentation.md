@@ -141,7 +141,7 @@ float degrees = radians * constants::rad_to_deg<float>;
 - `N`: Dimension (number of components)
 
 **Memory Layout:**
-- Contiguous storage: `alignas(MICROLA_DATA_ALIGNMENT) T data[N]` (4 B embedded, 16 B NEON/SSE, 32 B AVX)
+- Contiguous storage: `T data[N]` aligned to the stricter of `alignof(T)` and `MICROLA_DATA_ALIGNMENT` (4 B scalar embedded, 16 B NEON/SSE, 32 B AVX).
 - Common indices: `X=0, Y=1, Z=2, W=3`
 
 ### Query Methods
@@ -401,7 +401,7 @@ constexpr std::size_t stride() noexcept; // Stride between elements in parent st
 - `C`: Number of columns
 
 **Memory Layout:**
-- Row-major storage: `alignas(MICROLA_DATA_ALIGNMENT) T data[R * C]` (4 B embedded, 16 B NEON/SSE, 32 B AVX)
+- Row-major storage: `T data[R * C]` aligned to the stricter of `alignof(T)` and `MICROLA_DATA_ALIGNMENT`.
 - Element at (i,j): `data[(i * C) + j]`
 
 ### Query Methods
@@ -621,7 +621,7 @@ for (std::size_t axis = 0; axis < 3; ++axis) T(axis, 3) = translation[axis];
 `Quaternion<T>` represents a quaternion for 3D rotations with optimized memory layout.
 
 **Memory Layout:**
-- `alignas(MICROLA_DATA_ALIGNMENT) T data[4]` stored as `[x, y, z, w]`
+- `T data[4]` stored as `[x, y, z, w]` and aligned to the stricter of `alignof(T)` and `MICROLA_DATA_ALIGNMENT`.
 - Imaginary part (x,y,z) at indices 0-2 enables `Vec<T,3>` optimizations
 - Index constants: `X=0, Y=1, Z=2, W=3`
 
@@ -812,13 +812,13 @@ The version API allows runtime version checking and compatibility verification.
 using namespace microla;
 
 // Get version string
-const char* version = get_version_string();  // "0.0.5"
+const char* version = get_version_string();  // "0.0.6"
 
 // Get numeric version
-int version_num = get_version_number();      // 5
+int version_num = get_version_number();      // 6
 
 // Check minimum version
-if (version_at_least(0, 0, 5)) {
+if (version_at_least(0, 0, 6)) {
     // Use library features
 }
 
@@ -831,9 +831,9 @@ if (version_at_least(0, 0, 5)) {
 // Compile-time version macros
 MICROLA_VERSION_MAJOR  // 0
 MICROLA_VERSION_MINOR  // 0
-MICROLA_VERSION_PATCH  // 5
-MICROLA_VERSION_STRING // "0.0.5"
-MICROLA_VERSION_NUMBER // 5
+MICROLA_VERSION_PATCH  // 6
+MICROLA_VERSION_STRING // "0.0.6"
+MICROLA_VERSION_NUMBER // 6
 
 ```
 
@@ -842,11 +842,11 @@ MICROLA_VERSION_NUMBER // 5
 ```cpp
 
 namespace microla {
-    const char* version = Version::string();  // "0.0.5"
-    int version_number = Version::number();   // 5
+    const char* version = Version::string();  // "0.0.6"
+    int version_number = Version::number();   // 6
     int major = Version::get_major();          // 0
     int minor = Version::get_minor();          // 0
-    int patch = Version::get_patch();          // 5
+    int patch = Version::get_patch();          // 6
 }
 
 ```
@@ -1206,7 +1206,7 @@ For toolchain integration and current qualification limits, see [Quickstart](../
 
 ## Version
 
-Current Version: **0.0.5**
+Current Version: **0.0.6**
 Check runtime version: `microla::get_version_string()`
 
 ## License

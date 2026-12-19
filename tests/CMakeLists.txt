@@ -3,30 +3,29 @@
 
 cmake_minimum_required(VERSION 3.14)
 
-# Always fetch GoogleTest with FetchContent to ensure availability on CI
-include(FetchContent)
+option(MICROLA_USE_SYSTEM_GTEST "Use an installed GoogleTest package instead of downloading it" OFF)
+if(MICROLA_USE_SYSTEM_GTEST)
+    find_package(GTest CONFIG REQUIRED)
+else()
+    include(FetchContent)
 
-# When building with MSVC ensure googletest is built with the shared CRT
-# to match projects using /MD. This prevents linker errors from mixing
-# static and dynamic CRT runtimes (LIBCMT vs MSVCP/ MSVCRT).
-if(MSVC)
-    set(gtest_force_shared_crt ON CACHE BOOL "Force googletest to use shared CRT (/MD)" FORCE)
-    if(NOT DEFINED CMAKE_MSVC_RUNTIME_LIBRARY)
-        set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreadedDLL" CACHE STRING "Default MSVC runtime library for targets built in this directory" FORCE)
+    # When building with MSVC ensure bundled GoogleTest uses the shared CRT.
+    if(MSVC)
+        set(gtest_force_shared_crt ON CACHE BOOL "Force googletest to use shared CRT (/MD)" FORCE)
+        if(NOT DEFINED CMAKE_MSVC_RUNTIME_LIBRARY)
+            set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreadedDLL" CACHE STRING
+                "Default CRT for GoogleTest targets" FORCE)
+        endif()
     endif()
+
+    FetchContent_Declare(
+        googletest
+        GIT_REPOSITORY https://github.com/google/googletest.git
+        GIT_TAG b78aa5ee64be299ae50932e7b4d7e5d7b89a72f6
+    )
+    FetchContent_MakeAvailable(googletest)
 endif()
-
-FetchContent_Declare(
-    googletest
-    GIT_REPOSITORY https://github.com/google/googletest.git
-    GIT_TAG b78aa5ee64be299ae50932e7b4d7e5d7b89a72f6
-)
-FetchContent_MakeAvailable(googletest)
 include(GoogleTest)
-
-
-# Include microla headers
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../include)
 
 # Collect all test source files
 file(GLOB_RECURSE TEST_SOURCES
@@ -60,15 +59,16 @@ set(EMBEDDED_CONTRACT_TEST_SOURCES
 # Create test executable
 add_executable(microla_gtests ${TEST_SOURCES})
 
-# Link against GTest only
 target_link_libraries(microla_gtests
     PRIVATE
+    microla::microla
     GTest::gtest
     GTest::gtest_main
 )
 
-# Set C++ standard
-target_compile_features(microla_gtests PRIVATE cxx_std_20)
+if(MICROLA_EMBEDDED)
+    target_compile_definitions(microla_gtests PRIVATE MICROLA_TEST_EMBEDDED)
+endif()
 
 # When the project-level benchmark preset enables -ffast-math, standard
 # library predicates like std::isfinite may be incorrectly optimized to
@@ -85,12 +85,14 @@ add_executable(microla_embedded_contract_gtests ${EMBEDDED_CONTRACT_TEST_SOURCES
 
 target_link_libraries(microla_embedded_contract_gtests
     PRIVATE
+    microla::microla
     GTest::gtest
     GTest::gtest_main
 )
 
-target_compile_features(microla_embedded_contract_gtests PRIVATE cxx_std_20)
-target_compile_definitions(microla_embedded_contract_gtests PRIVATE MICROLA_EMBEDDED)
+if(NOT MICROLA_EMBEDDED)
+    target_compile_definitions(microla_embedded_contract_gtests PRIVATE MICROLA_EMBEDDED)
+endif()
 
 file(GLOB PUBLIC_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/../include/microla/*.hpp")
 foreach(PUBLIC_HEADER IN LISTS PUBLIC_HEADERS)
@@ -110,7 +112,7 @@ gtest_discover_tests(microla_embedded_contract_gtests)
 # Compile optional language-feature tests in newer modes when the compiler and
 # standard library advertise the required features.
 set(MICROLA_OPTIONAL_FEATURE_TEST_TARGETS "")
-if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.20")
+if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.20" AND NOT CMAKE_CXX_STANDARD GREATER_EQUAL 23)
     include(CheckCXXSourceCompiles)
     set(MICROLA_SAVED_CXX_STANDARD "${CMAKE_CXX_STANDARD}")
     set(CMAKE_CXX_STANDARD 23)
@@ -125,7 +127,7 @@ if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.20")
     if(MICROLA_COMPILER_HAS_CXX23_IF_CONSTEVAL)
         add_executable(microla_cpp23_feature_gtests google/test_optional_features.cpp)
         list(APPEND MICROLA_OPTIONAL_FEATURE_TEST_TARGETS microla_cpp23_feature_gtests)
-        target_link_libraries(microla_cpp23_feature_gtests PRIVATE GTest::gtest GTest::gtest_main)
+        target_link_libraries(microla_cpp23_feature_gtests PRIVATE microla::microla GTest::gtest GTest::gtest_main)
         set_target_properties(microla_cpp23_feature_gtests PROPERTIES
             CXX_STANDARD 23
             CXX_STANDARD_REQUIRED ON
@@ -134,7 +136,7 @@ if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.20")
         if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
             target_compile_options(microla_cpp23_feature_gtests PRIVATE -fno-fast-math)
         endif()
-        gtest_discover_tests(microla_cpp23_feature_gtests)
+        gtest_discover_tests(microla_cpp23_feature_gtests TEST_PREFIX "Cxx23.")
     endif()
 
 endif()

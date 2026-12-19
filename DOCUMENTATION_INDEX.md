@@ -1,6 +1,6 @@
 # MicroLA Documentation Index
 
-**Version:** 0.0.5
+**Version:** 0.0.6
 **Release Date:** December 19, 2026
 
 ## 📚 Documentation Structure
@@ -123,9 +123,9 @@ cmake --build --preset benchmark
 
 ### Build System
 
-- **CMake:** 3.13+ for basic package configuration; 3.23+ for checked-in presets
+- **CMake:** 3.13.1+ for basic package configuration; 3.25+ for checked-in presets
 - **C++ Standard:** C++20 minimum; C++23/C++26 features are optional enhancements
-- **Package Managers:** vcpkg, Conan supported
+- **Package Managers:** [Local vcpkg overlay and Conan 2](docs/RELEASE_CONTRACT.md#package-consumers)
 - **Embedded:** Zephyr RTOS module available
 
 ## 📊 Documentation Statistics

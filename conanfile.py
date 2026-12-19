@@ -1,12 +1,10 @@
 from conan import ConanFile
 from conan.tools.build import check_min_cppstd
 from conan.tools.cmake import CMakeToolchain, CMake, cmake_layout, CMakeDeps
-from conan.tools.files import copy
-import os
 
 class MicroLAConan(ConanFile):
     name = "microla"
-    version = "0.0.5"
+    version = "0.0.6"
     license = "Apache-2.0"
     author = "James Baldwin"
     url = "https://github.com/jwbmwv/microla"
@@ -27,7 +25,10 @@ class MicroLAConan(ConanFile):
         "enable_neon": False,
         "enable_cmsis": False,
     }
-    exports_sources = "CMakeLists.txt", "include/*", "cmake/*", "tests/*", "benchmarks/*", "examples/*"
+    exports_sources = (
+        "CMakeLists.txt", "VERSION", "LICENSE", "NOTICE", "include/*", "cmake/*",
+        "tests/*", "benchmarks/*", "examples/*",
+    )
     no_copy_source = True
 
     def requirements(self):
@@ -48,6 +49,7 @@ class MicroLAConan(ConanFile):
         tc.variables["CMAKE_CXX_EXTENSIONS"] = False
         tc.variables["CMAKE_CXX_STANDARD"] = "20"
         tc.variables["CMAKE_CXX_STANDARD_REQUIRED"] = True
+        tc.variables["CMAKE_INSTALL_DOCDIR"] = "licenses"
         tc.variables["MICROLA_LINEAR_BUILD_TESTS"] = self.options.enable_tests
         tc.variables["MICROLA_LINEAR_BUILD_BENCHMARKS"] = self.options.enable_benchmarks
         tc.variables["MICROLA_LINEAR_BUILD_EXAMPLES"] = self.options.enable_examples
@@ -61,12 +63,6 @@ class MicroLAConan(ConanFile):
         cmake.build()
 
     def package(self):
-        copy(self, "*.hpp",
-             src=os.path.join(self.source_folder, "include"),
-             dst=os.path.join(self.package_folder, "include"))
-        copy(self, "LICENSE",
-             src=self.source_folder,
-             dst=os.path.join(self.package_folder, "licenses"))
         cmake = CMake(self)
         cmake.install()
 
@@ -75,6 +71,7 @@ class MicroLAConan(ConanFile):
         self.cpp_info.set_property("cmake_target_name", "microla::microla")
         self.cpp_info.bindirs = []
         self.cpp_info.libdirs = []
+        self.cpp_info.defines = ["MICROLA_AUTODETECT_SIMD", "MICROLA_USE_LONG_DOUBLE_INTERMEDIATES=1"]
 
         if self.options.enable_neon:
             self.cpp_info.defines.append("CONFIG_MICROLA_NEON")

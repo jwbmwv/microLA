@@ -133,7 +133,7 @@ public:
 
     /// @brief Raw data storage for matrix elements in row-major order
     /// @details Aligned to 16 bytes for SIMD performance
-    alignas(MICROLA_DATA_ALIGNMENT) T data[R * C] = {};
+    alignas(T) alignas(MICROLA_DATA_ALIGNMENT) T data[R * C] = {};
 
     /// @brief Number of rows (compile-time)
     /// @return Compile-time row count R.

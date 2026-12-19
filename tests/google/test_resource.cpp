@@ -1,4 +1,6 @@
 // test_resource.cpp - Unit tests for resource_checks.hpp
+#include <algorithm>
+#include <cstddef>
 #include <gtest/gtest.h>
 #include "../../include/microla/resource_checks.hpp"
 #include "../../include/microla/vector.hpp"
@@ -7,6 +9,16 @@
 
 using namespace microla;
 using namespace microla::resource_checks;
+
+namespace
+{
+template<typename T>
+constexpr auto padded_size(std::size_t count) -> std::size_t
+{
+    constexpr auto alignment = std::max<std::size_t>(alignof(T), MICROLA_DATA_ALIGNMENT);
+    return (count * sizeof(T) + alignment - 1) / alignment * alignment;
+}
+}  // namespace
 
 // Test VecSizeInfo
 TEST(ResourceChecks, VecSizeInfoFloat3)
@@ -148,18 +160,20 @@ TEST(ResourceChecks, ContiguousMemory)
 // Test size constraints for embedded systems
 TEST(ResourceChecks, EmbeddedSizeConstraints)
 {
-    // Typical embedded constraints:
-    // - Vec3f may be 12 or 16 bytes (SIMD alignment adds padding)
-    // - Mat4f should fit in 64 bytes
-    // - Quaternion should fit in 16 bytes
+    constexpr auto vector_stack = sizeof(Vec3f[10]);
+    constexpr auto matrix_stack = sizeof(Mat3f[2]);
+    EXPECT_EQ(vector_stack, 10 * padded_size<float>(3));
+    EXPECT_EQ(matrix_stack, 2 * padded_size<float>(9));
 
-    EXPECT_LE(sizeof(Vec<float, 3>), 16U);  // Allow SIMD alignment
-    EXPECT_LE(sizeof(Mat<float, 4, 4>), 64U);
-    EXPECT_LE(sizeof(Quaternion<float>), 16U);
-
-    // Stack usage for common operations should be reasonable
-    EXPECT_LE(sizeof(Vec<float, 3>) * 10, 256U);    // Array of 10 vectors
-    EXPECT_LE(sizeof(Mat<float, 3, 3>) * 2, 128U);  // 2 matrices for transforms
+    // The embedded budgets cover scalar and 128-bit SIMD layouts, not AVX or AVX-512.
+    if constexpr (MICROLA_DATA_ALIGNMENT <= 16)
+    {
+        EXPECT_LE(sizeof(Vec3f), 16U);
+        EXPECT_LE(sizeof(Mat4f), 64U);
+        EXPECT_LE(sizeof(Quatf), 16U);
+        EXPECT_LE(vector_stack, 256U);
+        EXPECT_LE(matrix_stack, 128U);
+    }
 }
 
 // Test type traits
@@ -179,22 +193,11 @@ TEST(ResourceChecks, TypeTraits)
 // Test memory layout for C interop
 TEST(ResourceChecks, CInteropLayout)
 {
-    // These types should be directly castable from C arrays
-
-    // Vec from C array
-    float c_vec[] = {1.0F, 2.0F, 3.0F};
-    auto* v = reinterpret_cast<Vec<float, 3>*>(c_vec);
-    EXPECT_FLOAT_EQ(v->data[0], 1.0F);
-    EXPECT_FLOAT_EQ(v->data[1], 2.0F);
-    EXPECT_FLOAT_EQ(v->data[2], 3.0F);
-
-    // Quaternion stores {x,y,z,w}, so C array should be in that order
-    float c_quat[] = {1.0F, 2.0F, 3.0F, 4.0F};  // {x,y,z,w}
-    auto* q = reinterpret_cast<Quaternion<float>*>(c_quat);
-    EXPECT_FLOAT_EQ(q->data[0], 1.0F);  // x
-    EXPECT_FLOAT_EQ(q->data[1], 2.0F);  // y
-    EXPECT_FLOAT_EQ(q->data[2], 3.0F);  // z
-    EXPECT_FLOAT_EQ(q->data[3], 4.0F);  // w
+    // A C array can access the payload, but need not have the owner's alignment or padding.
+    EXPECT_EQ(offsetof(Vec3f, data), 0U);
+    EXPECT_TRUE((std::is_same_v<decltype(Vec3f::data), float[3]>));
+    EXPECT_EQ(offsetof(Quatf, data), 0U);
+    EXPECT_TRUE((std::is_same_v<decltype(Quatf::data), float[4]>));
 }
 
 // Test compile-time size calculations
@@ -213,17 +216,13 @@ TEST(ResourceChecks, CompileTimeSizes)
 // Test memory footprint for common scenarios
 TEST(ResourceChecks, MemoryFootprint)
 {
-    // Sensor fusion state: 3 vectors + 1 quaternion
-    std::size_t sensor_state = (sizeof(Vec<float, 3>)) * 3 + (sizeof(Quaternion<float>));
-    EXPECT_LE(sensor_state, 64U);  // Should fit in one cache line
+    constexpr auto sensor_state = sizeof(Vec3f[3]) + sizeof(Quatf);
+    EXPECT_EQ(sensor_state, 3 * padded_size<float>(3) + padded_size<float>(4));
 
-    // Transform stack: 4 matrices for hierarchical transforms
-    std::size_t transform_stack = (sizeof(Mat<float, 4, 4>)) * 4;
-    EXPECT_LE(transform_stack, 256U);
+    EXPECT_EQ(sizeof(Mat4f[4]), 4 * padded_size<float>(16));
 
-    // Kalman state: depends on dimensions but check reasonable sizes
-    std::size_t kalman_2d = (sizeof(Vec<float, 2>)) * 2 + (sizeof(Mat<float, 2, 2>)) * 2;
-    EXPECT_LE(kalman_2d, 64U);
+    constexpr auto kalman_2d = sizeof(Vec2f[2]) + sizeof(Mat2f[2]);
+    EXPECT_EQ(kalman_2d, 2 * padded_size<float>(2) + 2 * padded_size<float>(4));
 }
 
 // Test standard layout guarantees
@@ -235,19 +234,13 @@ TEST(ResourceChecks, StandardLayout)
     EXPECT_TRUE((std::is_standard_layout<Quaternion<float>>::value));
 }
 
-// Test that no padding is added
+// Only the tail padding required by the configured alignment is allowed.
 TEST(ResourceChecks, NoPadding)
 {
-    // Vec may have padding for SIMD alignment on some platforms
-    // Just check sizes are reasonable
-    EXPECT_LE((sizeof(Vec<float, 3>)), 16U);  // May be padded to 16 bytes
-    EXPECT_LE((sizeof(Vec<float, 4>)), 32U);  // May be padded for alignment
-
-    // Quaternion may have padding for alignment
-    EXPECT_LE((sizeof(Quaternion<float>)), 32U);
-    EXPECT_LE((sizeof(Quaternion<double>)), 64U);
-
-    // Mat should be no larger than needed plus reasonable padding
-    EXPECT_LE((sizeof(Mat<float, 3, 3>)), 48U);   // 9*4 = 36, allow padding
-    EXPECT_LE((sizeof(Mat<float, 4, 4>)), 128U);  // 16*4 = 64, allow padding
+    EXPECT_EQ(sizeof(Vec3f), padded_size<float>(3));
+    EXPECT_EQ(sizeof(Vec4f), padded_size<float>(4));
+    EXPECT_EQ(sizeof(Quatf), padded_size<float>(4));
+    EXPECT_EQ(sizeof(Quaternion<double>), padded_size<double>(4));
+    EXPECT_EQ(sizeof(Mat3f), padded_size<float>(9));
+    EXPECT_EQ(sizeof(Mat4f), padded_size<float>(16));
 }

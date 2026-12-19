@@ -99,10 +99,20 @@ cmake --build --preset constexpr-cxx20
 ctest --preset constexpr-cxx20 --output-on-failure
 ```
 
-The test configuration adds a C++23 feature target when `if consteval` is
-supported. On a CMake/compiler/library combination supporting C++26 constexpr
-math, set `-DCMAKE_CXX_STANDARD=26` when configuring the preset to run the
-constexpr math assertions as well.
+C++20 builds add a separate C++23 feature target when `if consteval` is
+supported. CI also runs the complete host suite with GCC and Clang in C++23
+(required) and C++26 (experimental). To reproduce a newer mode in an isolated
+build, substitute `clang++` or `26` as needed:
+
+```bash
+CXX=g++ cmake --preset host-tests -B build/gcc23 -DCMAKE_CXX_STANDARD=23
+cmake --build build/gcc23
+ctest --test-dir build/gcc23 --no-tests=error --output-on-failure
+```
+
+The C++26 jobs use recent CMake (4.3+) and do not fall back to older dialects.
+The constexpr math assertions still require library support; compiling in C++26
+mode alone does not prove those assertions ran.
 
 Compile the documented expression in the actual supported profile, including
 embedded definitions and the selected standard library. Benchmark the compiled
