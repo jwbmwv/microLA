@@ -1,0 +1,5 @@
+<map id="microla::fusion::detail::SampleType&lt; T, SensorModel::accel_only &gt;" name="microla::fusion::detail::SampleType&lt; T, SensorModel::accel_only &gt;">
+<area shape="rect" id="Node000001" title="Select the accelerometer&#45;only sample layout." alt="" coords="5,145,229,207"/>
+<area shape="rect" id="Node000002" href="$structmicrola_1_1fusion_1_1detail_1_1SampleType.html" title="Select the concrete sample type from a sensor capability model." alt="" coords="20,5,214,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,64,120,146,114,145,115,68"/>
+</map>

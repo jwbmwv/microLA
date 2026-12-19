@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['g_20environments_0',['Freefall and Zero-G Environments',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md339',1,'']]],
+  ['g_20impacts_20and_20extreme_20acceleration_1',['High-G Impacts and Extreme Acceleration',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md340',1,'']]],
+  ['gains_2',['Mahony backend gains',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md324',1,'']]],
+  ['gates_3',['Validity gates',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md323',1,'']]],
+  ['gates_20alignment_20and_20allocation_20policy_4',['9.5 Compiler gates, alignment, and allocation policy',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md276',1,'']]],
+  ['gates_20and_20initialization_5',['7.3 Measurement gates and initialization',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md259',1,'']]],
+  ['gdb_20debugging_6',['GDB debugging',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md412',1,'']]],
+  ['generated_20documentation_7',['10.3 Licensing and generated documentation',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md282',1,'']]],
+  ['generation_20disclosure_8',['AI Generation Disclosure',['../index.html#autotoc_md48',1,'']]],
+  ['generic_20state_20estimation_9',['5. Generic state estimation',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md246',1,'']]],
+  ['geometric_20and_20component_20helpers_10',['Geometric and component helpers',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md227',1,'']]],
+  ['geometry_11',['4.7 Geometry',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md239',1,'']]],
+  ['getting_20help_12',['Getting Help',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md416',1,'']]],
+  ['git_20submodule_13',['As a Git Submodule',['../index.html#autotoc_md3',1,'']]],
+  ['goals_14',['1.2 Goals and non-goals',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md211',1,'']]],
+  ['goals_20and_20non_20goals_15',['1.2 Goals and non-goals',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md211',1,'']]],
+  ['graphics_16',['Build MVP Matrix (Graphics)',['../md__2home_2runner_2work_2microLA_2microLA_2QUICK__REFERENCE.html#autotoc_md78',1,'']]],
+  ['graphics_20pipeline_20graphics_5fpipeline_20cpp_17',['Graphics Pipeline (&lt;span class=&quot;tt&quot;&gt;graphics_pipeline.cpp&lt;/span&gt;)',['../index.html#autotoc_md21',1,'']]],
+  ['graphics_5fpipeline_20cpp_18',['Graphics Pipeline (&lt;span class=&quot;tt&quot;&gt;graphics_pipeline.cpp&lt;/span&gt;)',['../index.html#autotoc_md21',1,'']]],
+  ['guarded_20scalar_20math_19',['9.3 Guarded scalar math',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md274',1,'']]],
+  ['guide_20',['Guide',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html',1,'MicroLA Troubleshooting Guide'],['../md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html',1,'SIMD Optimization Guide']]],
+  ['guidelines_21',['Lifetime Safety Guidelines',['../matrix__view_8hpp.html#lifetime_safety',1,'']]],
+  ['guides_22',['Integration Guides',['../dir_49e56c817e5e54854c35e136979f97ca.html#autotoc_md297',1,'']]]
+];

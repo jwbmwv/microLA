@@ -1,0 +1,5 @@
+<map id="microla::resource_checks::QuaternionLayoutCheck&lt; T &gt;" name="microla::resource_checks::QuaternionLayoutCheck&lt; T &gt;">
+<area shape="rect" id="Node000001" title="Validate Quaternion&lt;T&gt; memory layout for DMA compatibility." alt="" coords="5,5,229,50"/>
+<area shape="rect" id="Node000002" href="$structmicrola_1_1resource__checks_1_1QuaternionLayoutCheck.html" title=" " alt="" coords="24,123,210,185"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,63,120,123,114,122,115,67"/>
+</map>

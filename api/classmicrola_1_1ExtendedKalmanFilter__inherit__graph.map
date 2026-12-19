@@ -1,0 +1,9 @@
+<map id="microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;" name="microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;">
+<area shape="rect" id="Node000001" title="Extended Kalman filter for nonlinear systems." alt="" coords="5,75,228,119"/>
+<area shape="rect" id="Node000002" href="$classmicrola_1_1ExtendedKalmanFilter.html" title=" " alt="" coords="354,5,576,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="230,68,251,64,356,46,351,48,252,69,231,73"/>
+<area shape="rect" id="Node000003" href="$classmicrola_1_1ExtendedKalmanFilter.html" title=" " alt="" coords="354,75,576,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="243,94,356,96,351,98,244,100"/>
+<area shape="rect" id="Node000004" href="$classmicrola_1_1ExtendedKalmanFilter.html" title=" " alt="" coords="354,144,576,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="232,121,252,125,356,147,351,147,251,130,232,126"/>
+</map>

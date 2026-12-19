@@ -9,6 +9,7 @@ var searchData=
   ['7_207_20multiplicative_20ekf_20backend_6',['7.7 Multiplicative EKF backend',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md263',1,'']]],
   ['7_208_20drift_20confidence_20and_20validity_7',['7.8 Drift, confidence, and validity',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md264',1,'']]],
   ['7_20geometry_8',['4.7 Geometry',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md239',1,'']]],
-  ['7_20per_20entity_20orientation_20state_20machine_9',['7. Per-entity orientation state machine',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md256',1,'']]],
-  ['7_20resource_20inspection_20and_20version_10',['9.7 Resource inspection and version',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md278',1,'']]]
+  ['7_20multiplicative_20ekf_20backend_9',['7.7 Multiplicative EKF backend',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md263',1,'']]],
+  ['7_20per_20entity_20orientation_20state_20machine_10',['7. Per-entity orientation state machine',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md256',1,'']]],
+  ['7_20resource_20inspection_20and_20version_11',['9.7 Resource inspection and version',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md278',1,'']]]
 ];

@@ -10,5 +10,7 @@ var searchData=
   ['sampletype_3c_20t_2c_20sensormodel_3a_3aimu9_20_3e_7',['SampleType&lt; T, SensorModel::imu9 &gt;',['../structmicrola_1_1fusion_1_1detail_1_1SampleType_3_01T_00_01SensorModel_1_1imu9_01_4.html',1,'microla::fusion::detail']]],
   ['scalarangleresult_8',['ScalarAngleResult',['../structmicrola_1_1fusion_1_1ScalarAngleResult.html',1,'microla::fusion']]],
   ['sensorcalibration_9',['SensorCalibration',['../structmicrola_1_1fusion_1_1SensorCalibration.html',1,'microla::fusion']]],
-  ['sphere_10',['Sphere',['../structmicrola_1_1geometry_1_1Sphere.html',1,'microla::geometry']]]
+  ['sphere_10',['Sphere',['../structmicrola_1_1geometry_1_1Sphere.html',1,'microla::geometry']]],
+  ['sphere_3c_20double_20_3e_11',['Sphere&lt; double &gt;',['../structmicrola_1_1geometry_1_1Sphere.html',1,'microla::geometry']]],
+  ['sphere_3c_20float_20_3e_12',['Sphere&lt; float &gt;',['../structmicrola_1_1geometry_1_1Sphere.html',1,'microla::geometry']]]
 ];

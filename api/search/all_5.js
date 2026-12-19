@@ -8,5 +8,5 @@ var searchData=
   ['6_20mahony_20style_20backend_5',['7.6 Mahony-style backend',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md262',1,'']]],
   ['6_20sensor_20fusion_20data_20model_20and_20configuration_6',['6. Sensor-fusion data model and configuration',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md251',1,'']]],
   ['6_20simd_20buffer_20primitives_7',['9.6 SIMD buffer primitives',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md277',1,'']]],
-  ['60_20seconds_8',['Compilation time too long (&gt;60 seconds)',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md368',1,'']]]
+  ['60_20seconds_8',['Compilation time too long (&amp;gt;60 seconds)',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md368',1,'']]]
 ];

@@ -1,7 +1,7 @@
 <map id="microla::fusion::Imu9Sample&lt; T &gt;" name="microla::fusion::Imu9Sample&lt; T &gt;">
-<area shape="rect" id="Node000001" title="9&#45;axis IMU sample (gyro + accel + mag)." alt="" coords="5,211,252,236"/>
-<area shape="rect" id="Node000002" href="$classmicrola_1_1Vec.html" title=" " alt="" coords="51,93,207,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,132,131,211,126,211,126,132"/>
-<area shape="rect" id="Node000003" href="$classmicrola_1_1Vec.html" title="Fixed&#45;size vector used by matrix/vector operations." alt="" coords="49,5,208,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="131,45,131,93,126,93,126,45"/>
+<area shape="rect" id="Node000001" title="9&#45;axis IMU sample (gyro + accel + mag)." alt="" coords="5,251,252,279"/>
+<area shape="rect" id="Node000002" href="$classmicrola_1_1Vec.html" title=" " alt="" coords="51,106,206,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,148,131,251,126,250,126,151"/>
+<area shape="rect" id="Node000003" href="$classmicrola_1_1Vec.html" title="Fixed&#45;size vector used by matrix/vector operations." alt="" coords="50,5,207,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="130,46,131,106,126,105,127,51"/>
 </map>

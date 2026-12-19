@@ -1,3 +1,19 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structmicrola_1_1fusion_1_1OrientationEstimate.html" title="Per&#45;entity orientation estimate with quality and drift metadata." alt="" coords="5,5,205,45"/>
+<area shape="rect" id="Node000000" href="$structmicrola_1_1fusion_1_1OrientationConfigBase.html" title="Shared compile&#45;time policy knobs for one entity orientation estimator." alt="" coords="5,248,205,293"/>
+<area shape="rect" id="Node000001" href="$structmicrola_1_1fusion_1_1DefaultAccelOnlyConfig.html" title="Default accelerometer&#45;only configuration." alt="" coords="276,5,450,50"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="120,233,141,193,171,146,207,100,251,60,278,47,274,51,254,64,211,104,175,149,146,195,125,235"/>
+<area shape="rect" id="Node000002" href="$structmicrola_1_1fusion_1_1DefaultImu6EkfConfig.html" title="Default 6&#45;axis IMU configuration using the optional MEKF backend." alt="" coords="276,75,450,119"/>
+<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="133,234,185,180,217,153,251,129,279,118,275,122,254,134,220,157,188,184,137,237"/>
+<area shape="rect" id="Node000003" href="$structmicrola_1_1fusion_1_1DefaultImu6MahonyConfig.html" title="Default 6&#45;axis IMU configuration using the Mahony backend." alt="" coords="271,144,456,189"/>
+<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="163,239,252,199,287,188,283,191,254,203,166,243"/>
+<area shape="rect" id="Node000004" href="$structmicrola_1_1fusion_1_1DefaultImu9EkfConfig.html" title="Default 9&#45;axis IMU configuration using the optional MEKF backend." alt="" coords="276,213,450,258"/>
+<area shape="poly" id="edge4_Node000000_Node000004" title=" " alt="" coords="219,252,278,246,274,249,221,257"/>
+<area shape="rect" id="Node000005" href="$structmicrola_1_1fusion_1_1DefaultImu9MahonyConfig.html" title="Default 9&#45;axis IMU configuration using the Mahony backend." alt="" coords="271,283,456,327"/>
+<area shape="poly" id="edge5_Node000000_Node000005" title=" " alt="" coords="220,283,273,291,268,294,221,288"/>
+<area shape="rect" id="Node000006" href="$structmicrola_1_1fusion_1_1HighDynamicsAccelOnlyConfig.html" title="Accelerometer&#45;only configuration tuned for running, jumping, and moderate high&#45;dynamics." alt="" coords="253,352,474,397"/>
+<area shape="poly" id="edge6_Node000000_Node000006" title=" " alt="" coords="164,297,254,337,288,351,282,352,252,342,164,303"/>
+<area shape="rect" id="Node000007" href="$structmicrola_1_1fusion_1_1HighDynamicsImu6MahonyConfig.html" title="6&#45;axis IMU Mahony configuration tuned for high&#45;dynamics activities." alt="" coords="253,421,474,466"/>
+<area shape="poly" id="edge7_Node000000_Node000007" title=" " alt="" coords="135,302,188,356,220,383,254,407,279,421,274,421,251,411,217,388,185,360,134,308"/>
+<area shape="rect" id="Node000008" href="$structmicrola_1_1fusion_1_1HighDynamicsImu9MahonyConfig.html" title="9&#45;axis IMU Mahony configuration tuned for high&#45;dynamics activities." alt="" coords="253,491,474,535"/>
+<area shape="poly" id="edge8_Node000000_Node000008" title=" " alt="" coords="123,304,146,345,175,391,211,437,254,476,275,490,270,490,251,480,207,441,171,394,141,348,122,309"/>
 </map>

@@ -43,13 +43,13 @@ var NAVTREE =
       [ "Numerical Stability", "index.html#autotoc_md15", null ]
     ] ],
     [ "Examples", "index.html#autotoc_md16", [
-      [ "Basic Usage (<tt>basic_usage.cpp</tt>)", "index.html#autotoc_md17", null ],
-      [ "Sensor Fusion (<tt>sensor_fusion.cpp</tt>)", "index.html#autotoc_md18", null ],
-      [ "Kalman Filtering (<tt>kalman_demo.cpp</tt>)", "index.html#autotoc_md19", null ],
-      [ "Robotics Kinematics (<tt>robotics_kinematics.cpp</tt>)", "index.html#autotoc_md20", null ],
-      [ "Graphics Pipeline (<tt>graphics_pipeline.cpp</tt>)", "index.html#autotoc_md21", null ],
-      [ "Compile-Time Rotations (<tt>constexpr_rotations.cpp</tt>)", "index.html#autotoc_md22", null ],
-      [ "Advanced Features (<tt>advanced_features_demo.cpp</tt>)", "index.html#autotoc_md23", null ]
+      [ "Basic Usage (<span class=\"tt\">basic_usage.cpp</span>)", "index.html#autotoc_md17", null ],
+      [ "Sensor Fusion (<span class=\"tt\">sensor_fusion.cpp</span>)", "index.html#autotoc_md18", null ],
+      [ "Kalman Filtering (<span class=\"tt\">kalman_demo.cpp</span>)", "index.html#autotoc_md19", null ],
+      [ "Robotics Kinematics (<span class=\"tt\">robotics_kinematics.cpp</span>)", "index.html#autotoc_md20", null ],
+      [ "Graphics Pipeline (<span class=\"tt\">graphics_pipeline.cpp</span>)", "index.html#autotoc_md21", null ],
+      [ "Compile-Time Rotations (<span class=\"tt\">constexpr_rotations.cpp</span>)", "index.html#autotoc_md22", null ],
+      [ "Advanced Features (<span class=\"tt\">advanced_features_demo.cpp</span>)", "index.html#autotoc_md23", null ]
     ] ],
     [ "Performance Benchmarks", "index.html#autotoc_md24", null ],
     [ "Documentation", "index.html#autotoc_md25", null ],
@@ -60,10 +60,10 @@ var NAVTREE =
     [ "Additional Documentation", "index.html#autotoc_md29", null ],
     [ "Library Components", "index.html#autotoc_md30", [
       [ "Header Organization", "index.html#autotoc_md31", null ],
-      [ "Vec<T, N>", "index.html#autotoc_md32", null ],
-      [ "Mat<T, R, C>", "index.html#autotoc_md33", null ],
-      [ "SquareMat<T, N>", "index.html#autotoc_md34", null ],
-      [ "Quaternion<T>", "index.html#autotoc_md35", null ],
+      [ "Vec&lt;T, N&gt;", "index.html#autotoc_md32", null ],
+      [ "Mat&lt;T, R, C&gt;", "index.html#autotoc_md33", null ],
+      [ "SquareMat&lt;T, N&gt;", "index.html#autotoc_md34", null ],
+      [ "Quaternion&lt;T&gt;", "index.html#autotoc_md35", null ],
       [ "Version API", "index.html#autotoc_md36", null ]
     ] ],
     [ "Requirements", "index.html#autotoc_md37", null ],
@@ -345,8 +345,8 @@ var NAVTREE =
       [ "Scalar Outputs", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md315", null ],
       [ "Observability Model", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md316", null ],
       [ "High-Dynamics Configs", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md317", [
-        [ "<tt>held_orientation_confidence</tt>", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md318", null ],
-        [ "<tt>timestamp_needs_reset()</tt>", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md319", null ]
+        [ "<span class=\"tt\">held_orientation_confidence</span>", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md318", null ],
+        [ "<span class=\"tt\">timestamp_needs_reset()</span>", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md319", null ]
       ] ],
       [ "Compile-Time Policy Model", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md320", null ],
       [ "Tuning Knobs", "md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md321", [
@@ -391,11 +391,11 @@ var NAVTREE =
       [ "Table of Contents", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md355", null ],
       [ "Compilation Issues", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md357", [
         [ "Error: \"no member named 'MICROLA_CONSTEXPR' in namespace 'microla'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md358", null ],
-        [ "Error: \"cannot convert 'microla::Vec<float, 3>' to 'float*'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md360", null ],
+        [ "Error: \"cannot convert 'microla::Vec&lt;float, 3&gt;' to 'float*'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md360", null ],
         [ "Error: \"call to constexpr function is not a constant expression\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md362", null ],
         [ "Warning: \"unused variable\" for temporaries", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md364", null ],
-        [ "Error: \"no matching function for call to 'Mat<float, 4, 4>::Mat(int)'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md366", null ],
-        [ "Compilation time too long (>60 seconds)", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md368", null ]
+        [ "Error: \"no matching function for call to 'Mat&lt;float, 4, 4&gt;::Mat(int)'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md366", null ],
+        [ "Compilation time too long (&gt;60 seconds)", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md368", null ]
       ] ],
       [ "Linker Errors", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md370", [
         [ "Error: \"undefined reference to 'microla::version()'\"", "md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html#autotoc_md371", null ],
@@ -472,14 +472,14 @@ var NAVTREEINDEX =
 "annotated.html",
 "classmicrola_1_1Mat.html#aa2c8ad85da9fb20a747e686ab1d64842",
 "classmicrola_1_1Vec.html#a1d54b6d227c704fae6244da7bbff40a1",
-"classmicrola_1_1fusion_1_1RelativeAngleEstimator.html#aa41db54619c17cfca6cd59dce0fc20c2",
-"index.html#autotoc_md51",
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#autotoc_md310",
-"namespacemicrola_1_1fusion.html#a26eaae9a20610b151486a26036230063",
-"sensor__fusion_8hpp.html#a27402f11db50f46d277d33b2ff369d66ae14d91e6154b9a0781af09e887cafb1d",
-"structmicrola_1_1fusion_1_1OrientationConfigBase.html#a18eed7e20c1f983d9906b144f2e3efe2",
-"structmicrola_1_1geometry_1_1AABB.html#a230c0979a85112f9ea10fc7ab458710e"
+"classmicrola_1_1fusion_1_1RelativeAngleEstimator.html#a887a71db7b241308e8752633ee2a5cc7",
+"md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#autotoc_md144",
+"namespacemembers_h.html",
+"namespacemicrola_1_1numerical.html",
+"structmicrola_1_1fusion_1_1OrientationConfigBase.html#a1de45cce5f9cf6b7e1e53e1d921110bc",
+"structmicrola_1_1geometry_1_1AABB.html#a3c5dc541a82817e22b504496235742f3"
 ];
 
-var SYNCONMSG = 'click to disable panel synchronisation';
-var SYNCOFFMSG = 'click to enable panel synchronisation';
+var SYNCONMSG = 'click to disable panel synchronization';
+var SYNCOFFMSG = 'click to enable panel synchronization';
+var LISTOFALLMEMBERS = 'List of all members';

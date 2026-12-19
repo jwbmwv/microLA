@@ -1,0 +1,9 @@
+<map id="microla::resource_checks::MatLayoutCheck&lt; T, R, C &gt;" name="microla::resource_checks::MatLayoutCheck&lt; T, R, C &gt;">
+<area shape="rect" id="Node000001" title="Validate Mat&lt;T,R,C&gt; memory layout for DMA compatibility." alt="" coords="5,99,216,144"/>
+<area shape="rect" id="Node000002" href="$structmicrola_1_1resource__checks_1_1MatLayoutCheck.html" title=" " alt="" coords="363,5,549,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,92,364,58,360,61,220,97"/>
+<area shape="rect" id="Node000003" href="$structmicrola_1_1resource__checks_1_1MatLayoutCheck.html" title=" " alt="" coords="363,91,549,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="231,119,365,120,360,123,231,124"/>
+<area shape="rect" id="Node000004" href="$structmicrola_1_1resource__checks_1_1MatLayoutCheck.html" title=" " alt="" coords="363,176,549,238"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="219,145,365,183,360,185,218,151"/>
+</map>
