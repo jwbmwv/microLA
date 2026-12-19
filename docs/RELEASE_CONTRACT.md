@@ -27,6 +27,10 @@ conan create . --no-remote -s compiler.cppstd=20
 vcpkg install microla --classic --overlay-ports="$PWD"
 ```
 
+The checkout itself is a single vcpkg port. For a directory of overlay ports,
+place the checkout at `<overlay-root>/microla` and pass `--overlay-ports=<overlay-root>`,
+as CI does. Both layouts build the same local sources.
+
 The [consumer test](../tests/consumer) checks package discovery, version,
 precision settings and a checked inverse. CI covers default Conan and vcpkg
 packages on Linux, not every optional backend or triplet.

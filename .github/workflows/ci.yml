@@ -525,8 +525,14 @@ jobs:
   package-consumers:
     name: CMake, Conan and vcpkg consumers
     runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: microla
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Expose the checkout as <overlay-root>/microla for vcpkg.
+          path: microla
       - name: Check release metadata
         run: |
           version=$(cat VERSION)
@@ -557,7 +563,7 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="$RUNNER_TEMP/conandeps/conan_toolchain.cmake"
       - name: Install and consume the vcpkg overlay
         run: |
-          "$VCPKG_INSTALLATION_ROOT/vcpkg" install microla --classic --overlay-ports="$PWD" --triplet=x64-linux
+          "$VCPKG_INSTALLATION_ROOT/vcpkg" install microla --classic --overlay-ports="$GITHUB_WORKSPACE" --triplet=x64-linux
           cmake -S tests/consumer -B build/from-vcpkg -DVCPKG_MANIFEST_MODE=OFF \
             -DCMAKE_TOOLCHAIN_FILE="$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
       - name: Build and run consumers
