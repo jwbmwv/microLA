@@ -31,7 +31,7 @@ Thank you for your interest in contributing to MicroLA! This document provides g
 
 - C++20 or later compiler (GCC 10+, Clang 10+, MSVC 2019 16.11+, IAR EWARM 9.30+)
 - CMake 3.25 or later for the shipped preset-driven flow (3.13.1+ for manual library configuration)
-- Git for version control
+- Ninja, Bash, and Git for the shared contributor workflow
 
 ### Setting Up Development Environment
 
@@ -41,13 +41,13 @@ git clone https://github.com/jwbmwv/microla.git
 cd microla
 
 # Configure the canonical local development preset
-cmake --preset debug
+cmake --preset host-debug
 
 # Build
-cmake --build --preset debug
+cmake --build --preset host-debug --parallel 2
 
 # Run tests
-ctest --preset debug
+ctest --preset host-debug
 ```
 
 ### Using CMake Presets (Recommended)
@@ -56,9 +56,9 @@ ctest --preset debug
 # List available presets
 cmake --list-presets
 
-# Common local development presets
-cmake --preset debug
-cmake --preset release
+# Shared hosted presets (also provided by micrOSAL and microHAL)
+cmake --preset host-debug
+cmake --preset host-release
 
 # Canonical automation-oriented presets
 cmake --preset coverage-ci
@@ -70,9 +70,41 @@ cmake --preset embedded-examples
 cmake --preset embedded-tests
 
 # Build and test one preset end-to-end
-cmake --build --preset debug
-ctest --preset debug
+cmake --build --preset host-debug --parallel 2
+ctest --preset host-debug
 ```
+
+The shared presets enable tests and examples, export a compilation database,
+and write to `build/<preset>`. Test execution fails when no tests are registered
+and prints failures. They do not enable benchmarks or target-specific
+instruction flags. Existing specialized presets, including `debug` and
+`release`, remain available. Test dependencies are fetched by CMake unless
+`MICROLA_USE_SYSTEM_GTEST=ON` is selected.
+
+### Shared contributor commands
+
+The following entrypoints are the same in micrOSAL, microLA, and microHAL:
+
+```bash
+CLANG_FORMAT=clang-format-18 bash scripts/format.sh --check
+BUILD_DIR=build/host-debug CLANG_TIDY=clang-tidy-18 bash scripts/tidy.sh
+bash scripts/generate_docs.sh
+```
+
+Omit `--check` to apply formatting. Each project retains its own source
+formatting and analysis policy; this is not a source-wide style migration.
+MicroLA's stricter umbrella-header and examples CI checks below remain intact.
+
+Start at the [documentation index](docs/README.md). Documentation generation
+requires Doxygen 1.9.8+ and Graphviz and produces `docs/doxygen/html/index.html` and
+`docs/doxygen/doxygen-warnings.log`. Generation and missing-output failures are
+errors; existing warnings are reported separately, not promoted to a new
+documentation-coverage gate. Do not commit generated output.
+
+Pull requests must report exact validation commands, compiler, configuration,
+and skipped checks. Preserve existing CI job identifiers and specialized
+validation. Follow the [release contract](docs/RELEASE_CONTRACT.md) for version,
+packaging, and compatibility requirements; hosted tests are not hardware proof.
 
 MicroLA enforces a baseline set of automated static-analysis checks. The full baseline and the deviation process are documented in `COMPLIANCE.md`.
 

@@ -375,6 +375,23 @@ int main() {
 }
 ```
 
+## Building and testing
+
+With CMake 3.25+ and Ninja, use the same contributor commands as micrOSAL and
+microHAL:
+
+```bash
+cmake --preset host-debug
+cmake --build --preset host-debug --parallel 2
+ctest --preset host-debug
+```
+
+Use `host-release` for an optimized build. These presets enable hosted tests
+and examples in `build/<preset>` without benchmarks or target-specific flags.
+Existing specialized presets and manual flows remain available. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for formatting, static analysis, and the
+[documentation index](docs/README.md) for all guides.
+
 ## Examples
 
 The `examples/` directory contains practical demonstrations:

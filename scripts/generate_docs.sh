@@ -1,55 +1,38 @@
-#!/bin/bash
-# Script to generate Doxygen documentation
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+set -euo pipefail
 
-set -e
-
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-
-cd "$PROJECT_ROOT"
-
-echo "=================================="
-echo "Doxygen Documentation Generation"
-echo "=================================="
-echo ""
-
-# Check if doxygen is installed
-if ! command -v doxygen &> /dev/null; then
-    echo "Error: doxygen is not installed"
-    echo "Install with: sudo apt-get install doxygen graphviz"
+if [[ $# -ne 0 ]]; then
+    echo "Usage: bash scripts/generate_docs.sh" >&2
     exit 1
 fi
 
-# Display doxygen version
-echo "Doxygen version:"
-doxygen --version
-echo ""
+REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$REPO_ROOT"
+DOXYGEN="${DOXYGEN:-doxygen}"
 
-# Clean previous output
-if [ -d "docs/doxygen" ]; then
-    echo "Cleaning previous output..."
-    rm -rf docs/doxygen
-fi
+for tool in "$DOXYGEN" dot; do
+    if ! command -v "$tool" &>/dev/null; then
+        echo "Error: $tool not found. Install Doxygen and Graphviz." >&2
+        exit 1
+    fi
+done
 
-# Generate documentation
-echo "Generating documentation..."
-doxygen Doxyfile
-
-exit_code=$?
-
-if [ $exit_code -eq 0 ]; then
-    echo ""
-    echo "✓ Documentation generated successfully"
-    echo "  Output: docs/doxygen/html/index.html"
-
-    # Display statistics
-    if [ -f "docs/doxygen/html/index.html" ]; then
-        html_files=$(find docs/doxygen/html -name "*.html" | wc -l)
-        echo "  Files generated: $html_files HTML files"
+mkdir -p docs/doxygen
+rm -f docs/doxygen/html/index.html
+WARNINGS_LOG="docs/doxygen/doxygen-warnings.log"
+if "$DOXYGEN" Doxyfile 2>"$WARNINGS_LOG"; then
+    if [[ ! -s docs/doxygen/html/index.html ]]; then
+        echo "Error: Doxygen did not generate docs/doxygen/html/index.html." >&2
+        exit 1
     fi
 else
-    echo ""
-    echo "✗ Documentation generation failed"
+    status=$?
+    cat "$WARNINGS_LOG" >&2
+    exit "$status"
 fi
 
-exit $exit_code
+if [[ -s "$WARNINGS_LOG" ]]; then
+    echo "Doxygen warnings: $REPO_ROOT/$WARNINGS_LOG" >&2
+fi
+echo "Documentation: $REPO_ROOT/docs/doxygen/html/index.html"

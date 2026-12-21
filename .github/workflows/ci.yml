@@ -3,9 +3,10 @@ name: CI
 on:
   workflow_dispatch:
   push:
-    branches: [ '**' ]
   pull_request:
-    branches: [ '**' ]
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -37,12 +38,12 @@ jobs:
             compiler: clang
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Cache CMake FetchContent (_deps)
         uses: actions/cache@v4
         with:
-          path: build/ci-release-cxx20/_deps
+          path: build/host-release/_deps
           key: fcdeps-${{ runner.os }}-${{ matrix.compiler }}-cxx20-${{ hashFiles('**/CMakeLists.txt', 'CMakePresets.json') }}
           restore-keys: |
             fcdeps-${{ runner.os }}-${{ matrix.compiler }}-cxx20-
@@ -92,7 +93,7 @@ jobs:
       - name: Configure CMake
         run: |
           if [ "${{ matrix.os }}" = "windows-latest" ]; then
-            cmake --preset ci-release-cxx20 \
+            cmake --preset host-release -DMICROLA_LINEAR_BUILD_BENCHMARKS=ON \
               -DCMAKE_PREFIX_PATH="C:/googletest;C:/benchmark"
           else
             if [ "${{ matrix.compiler }}" = "clang" ]; then
@@ -102,15 +103,15 @@ jobs:
               export CC=gcc
               export CXX=g++
             fi
-            cmake --preset ci-release-cxx20
+            cmake --preset host-release -DMICROLA_LINEAR_BUILD_BENCHMARKS=ON
           fi
         shell: bash
 
       - name: Build
-        run: cmake --build --preset ci-release-cxx20 --parallel 2
+        run: cmake --build --preset host-release --parallel 2
 
       - name: Test
-        run: ctest --preset ci-release-cxx20
+        run: ctest --preset host-release
         shell: bash
 
   arm-target-compile:
@@ -134,7 +135,7 @@ jobs:
             toolchain_package: g++-riscv64-linux-gnu
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Install Arm GNU toolchain
         run: |
@@ -163,7 +164,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Cache CMake FetchContent (_deps)
         uses: actions/cache@v4
@@ -206,7 +207,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Cache CMake FetchContent (_deps)
         uses: actions/cache@v4
@@ -243,7 +244,7 @@ jobs:
           - { preset: embedded-tests, compiler: clang++ }
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Cache CMake FetchContent (_deps)
         uses: actions/cache@v4
@@ -272,7 +273,7 @@ jobs:
     runs-on: ubuntu-22.04
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Install Dependencies
         run: |
@@ -337,7 +338,7 @@ jobs:
     runs-on: ubuntu-22.04
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Install dependencies
         run: |
@@ -433,7 +434,7 @@ jobs:
       CLANG_TIDY: clang-tidy-18
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Cache CMake FetchContent (_deps)
         uses: actions/cache@v4
@@ -506,7 +507,7 @@ jobs:
         compiler: [g++, clang++]
         standard: [23, 26]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
         if: matrix.standard == 26
         with:
@@ -529,7 +530,7 @@ jobs:
       run:
         working-directory: microla
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           # Expose the checkout as <overlay-root>/microla for vcpkg.
           path: microla
@@ -578,7 +579,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Cache CMake FetchContent (_deps)
         uses: actions/cache@v4
@@ -602,7 +603,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -646,7 +647,7 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0  # Need history for comparison
 
@@ -748,7 +749,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Install clang-format
         run: sudo apt-get update && sudo apt-get install -y clang-format-18

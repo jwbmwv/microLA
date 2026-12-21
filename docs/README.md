@@ -2,11 +2,30 @@
 
 Comprehensive documentation for MicroLA - a header-only C++20 linear algebra library.
 
-## Quick Links
+## Overview
 
 - [Main README](../README.md) - Overview and quick start
 - [Quick Reference](../QUICK_REFERENCE.md) - API reference card
 - [Quickstart Guide](../QUICKSTART.md) - Getting started tutorial
+
+## Development
+
+- [Contributing](../CONTRIBUTING.md): shared hosted presets, formatting,
+  static analysis, documentation, and pull-request checks.
+- [Release contract](RELEASE_CONTRACT.md): versioning, packaging, and compatibility.
+- [Compliance](../COMPLIANCE.md): analysis policy and deviations.
+
+## API documentation
+
+Generate the API reference with Doxygen and Graphviz:
+
+```bash
+bash scripts/generate_docs.sh
+```
+
+Open `docs/doxygen/html/index.html`. Warnings are retained in
+`docs/doxygen/doxygen-warnings.log`; generated output is not committed.
+
 ## Detailed Documentation
 
 ### Core Documentation
