@@ -1,11 +1,13 @@
 var searchData=
 [
-  ['9_201_20constants_20and_20precision_20selection_0',['9.1 Constants and precision selection',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md273',1,'']]],
-  ['9_202_20stable_20numerical_20functions_1',['9.2 Stable numerical functions',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md274',1,'']]],
-  ['9_203_20guarded_20scalar_20math_2',['9.3 Guarded scalar math',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md275',1,'']]],
-  ['9_204_20opt_20in_20fast_20math_3',['9.4 Opt-in fast math',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md276',1,'']]],
-  ['9_205_20compiler_20gates_20alignment_20and_20allocation_20policy_4',['9.5 Compiler gates, alignment, and allocation policy',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md277',1,'']]],
-  ['9_206_20simd_20buffer_20primitives_5',['9.6 SIMD buffer primitives',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md278',1,'']]],
-  ['9_207_20resource_20inspection_20and_20version_6',['9.7 Resource inspection and version',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md279',1,'']]],
-  ['9_20numerical_20utility_20and_20platform_20contracts_7',['9. Numerical utility and platform contracts',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md272',1,'']]]
+  ['microla_0',['microla',['../md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html',1,'Contributing to MicroLA'],['../index.html',1,'MicroLA']]],
+  ['microla_20architecture_1',['MicroLA Architecture',['../md__2home_2runner_2work_2microLA_2microLA_2ARCHITECTURE.html',1,'']]],
+  ['microla_20benchmarking_2',['MicroLA Benchmarking',['../md__2home_2runner_2work_2microLA_2microLA_2PERFORMANCE.html',1,'']]],
+  ['microla_20cookbook_3',['MicroLA Cookbook',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html',1,'']]],
+  ['microla_20documentation_4',['MicroLA Documentation',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2README.html',1,'']]],
+  ['microla_20documentation_20index_5',['MicroLA Documentation Index',['../md__2home_2runner_2work_2microLA_2microLA_2DOCUMENTATION__INDEX.html',1,'']]],
+  ['microla_20quick_20reference_6',['MicroLA Quick Reference',['../md__2home_2runner_2work_2microLA_2microLA_2QUICK__REFERENCE.html',1,'']]],
+  ['microla_20reconstruction_20design_7',['MicroLA Reconstruction Design',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html',1,'']]],
+  ['microla_20release_20contract_8',['MicroLA Release Contract',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html',1,'']]],
+  ['microla_20troubleshooting_20guide_9',['MicroLA Troubleshooting Guide',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2TROUBLESHOOTING.html',1,'']]]
 ];

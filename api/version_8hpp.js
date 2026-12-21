@@ -11,7 +11,7 @@ var version_8hpp =
     [ "MICROLA_VERSION_STRINGIFY", "version_8hpp.html#a750d45079b27bf2ec36ccf477375a7ca", null ],
     [ "MICROLA_VERSION_STRINGIFY_IMPL", "version_8hpp.html#acb2151441cc8d4fd662932d436f50b47", null ],
     [ "MICROLA_VERSION_SUFFIX", "version_8hpp.html#a351431e87bee2ec9a3c5c14fc6b389dd", null ],
-    [ "microla::get_version_number", "namespacemicrola.html#ac81122fa723ad16e57c33d8de1f2ce50", null ],
-    [ "microla::get_version_string", "namespacemicrola.html#afa6ed30cda1db6698daa597eb0803de0", null ],
-    [ "microla::version_at_least", "namespacemicrola.html#a50a7918306e28d4f65532cd504f9cc1e", null ]
+    [ "get_version_number", "version_8hpp.html#ac81122fa723ad16e57c33d8de1f2ce50", null ],
+    [ "get_version_string", "version_8hpp.html#afa6ed30cda1db6698daa597eb0803de0", null ],
+    [ "version_at_least", "version_8hpp.html#a50a7918306e28d4f65532cd504f9cc1e", null ]
 ];

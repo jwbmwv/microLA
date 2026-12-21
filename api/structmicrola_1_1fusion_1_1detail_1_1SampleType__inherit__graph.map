@@ -1,9 +1,0 @@
-<map id="microla::fusion::detail::SampleType&lt; T, Model &gt;" name="microla::fusion::detail::SampleType&lt; T, Model &gt;">
-<area shape="rect" id="Node000001" title="Select the concrete sample type from a sensor capability model." alt="" coords="5,99,200,144"/>
-<area shape="rect" id="Node000002" href="$structmicrola_1_1fusion_1_1detail_1_1SampleType_3_01T_00_01SensorModel_1_1accel__only_01_4.html" title="Select the accelerometer&#45;only sample layout." alt="" coords="427,5,650,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,93,223,88,428,51,424,55,224,93,206,98"/>
-<area shape="rect" id="Node000003" href="$structmicrola_1_1fusion_1_1detail_1_1SampleType_3_01T_00_01SensorModel_1_1imu6_01_4.html" title="Select the 6&#45;axis sample layout." alt="" coords="427,91,650,152"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="215,119,428,120,424,123,215,124"/>
-<area shape="rect" id="Node000004" href="$structmicrola_1_1fusion_1_1detail_1_1SampleType_3_01T_00_01SensorModel_1_1imu9_01_4.html" title="Select the 9&#45;axis sample layout." alt="" coords="427,176,650,238"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="206,145,224,149,428,188,424,191,223,154,206,151"/>
-</map>

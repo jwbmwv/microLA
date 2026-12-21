@@ -1,7 +1,0 @@
-<map id="microla::geometry::Sphere&lt; T &gt;" name="microla::geometry::Sphere&lt; T &gt;">
-<area shape="rect" id="Node000001" title="Sphere defined by center and radius." alt="" coords="91,5,239,50"/>
-<area shape="rect" id="Node000002" href="$structmicrola_1_1geometry_1_1Sphere.html" title=" " alt="" coords="5,123,154,168"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,62,97,124,93,121,137,63"/>
-<area shape="rect" id="Node000003" href="$structmicrola_1_1geometry_1_1Sphere.html" title=" " alt="" coords="177,123,326,168"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="193,59,204,72,240,123,235,123,200,76,192,65"/>
-</map>

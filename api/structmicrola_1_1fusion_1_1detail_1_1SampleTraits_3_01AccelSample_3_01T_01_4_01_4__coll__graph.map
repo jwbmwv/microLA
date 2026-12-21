@@ -1,5 +1,0 @@
-<map id="microla::fusion::detail::SampleTraits&lt; AccelSample&lt; T &gt; &gt;" name="microla::fusion::detail::SampleTraits&lt; AccelSample&lt; T &gt; &gt;">
-<area shape="rect" id="Node000001" title="Access accelerometer&#45;only samples with zero placeholders for absent channels." alt="" coords="5,123,218,185"/>
-<area shape="rect" id="Node000002" href="$structmicrola_1_1fusion_1_1detail_1_1SampleTraits.html" title="Describe the sensor channels and accessors provided by a sample type." alt="" coords="15,5,208,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,63,114,123,109,122,110,67"/>
-</map>

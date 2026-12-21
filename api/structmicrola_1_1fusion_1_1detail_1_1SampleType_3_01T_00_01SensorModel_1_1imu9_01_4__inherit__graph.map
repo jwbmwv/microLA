@@ -1,5 +1,0 @@
-<map id="microla::fusion::detail::SampleType&lt; T, SensorModel::imu9 &gt;" name="microla::fusion::detail::SampleType&lt; T, SensorModel::imu9 &gt;">
-<area shape="rect" id="Node000001" title="Select the 9&#45;axis sample layout." alt="" coords="5,123,229,185"/>
-<area shape="rect" id="Node000002" href="$structmicrola_1_1fusion_1_1detail_1_1SampleType.html" title="Select the concrete sample type from a sensor capability model." alt="" coords="20,5,214,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,63,120,123,114,122,115,67"/>
-</map>

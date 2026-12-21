@@ -1,7 +1,5 @@
 <map id="microla::Quaternion&lt; T &gt;" name="microla::Quaternion&lt; T &gt;">
-<area shape="rect" id="Node000001" title="A quaternion class for 3D rotations, templated on type T." alt="" coords="5,5,194,33"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="209,13,220,19,195,26,193,21,215,19,209,19"/>
-<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="208,7,248,10,266,19,259,26,243,29,195,31,193,26,243,24,257,21,261,20,247,15,209,12"/>
-<area shape="rect" id="Node000002" href="$classmicrola_1_1Quaternion.html" title=" " alt="" coords="24,106,175,151"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="101,47,102,106,97,105,98,51"/>
+<area shape="rect" id="Node000001" title="A quaternion class for 3D rotations, templated on type T." alt="" coords="5,5,195,31"/>
+<area shape="rect" id="Node000002" href="$classmicrola_1_1Quaternion.html" title=" " alt="" coords="5,93,195,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,45,103,93,97,93,97,45"/>
 </map>

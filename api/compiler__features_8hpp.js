@@ -29,6 +29,6 @@ var compiler__features_8hpp =
     [ "MICROLA_STACK_SIZE_LIMIT", "compiler__features_8hpp.html#a75175b11b474180dbe366e39412ecbf0", null ],
     [ "MICROLA_TIMING_CRITICAL", "compiler__features_8hpp.html#ab4d8fed0d18fffb80ad73d6e83fc7ae1", null ],
     [ "MICROLA_UNREACHABLE", "compiler__features_8hpp.html#a38df81f38e7d03bdecb48565f6c904e1", null ],
-    [ "microla::detail::bit_cast_memcpy", "namespacemicrola_1_1detail.html#a73f124c47af02a8cdcc8afcb2c5d4c11", null ],
-    [ "microla::detail::stack_size_limit_is_valid", "namespacemicrola_1_1detail.html#afcf0708009a869aa37b5af49b1cf1beb", null ]
+    [ "bit_cast_memcpy", "compiler__features_8hpp.html#a73f124c47af02a8cdcc8afcb2c5d4c11", null ],
+    [ "stack_size_limit_is_valid", "compiler__features_8hpp.html#afcf0708009a869aa37b5af49b1cf1beb", null ]
 ];

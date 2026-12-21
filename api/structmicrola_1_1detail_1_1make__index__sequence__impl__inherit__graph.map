@@ -1,5 +1,0 @@
-<map id="microla::detail::make_index_sequence_impl&lt; N, Is &gt;" name="microla::detail::make_index_sequence_impl&lt; N, Is &gt;">
-<area shape="rect" id="Node000001" title="Recursively prepend indices until a complete sequence is built." alt="" coords="5,5,175,67"/>
-<area shape="rect" id="Node000002" href="$structmicrola_1_1detail_1_1make__index__sequence__impl_3_010_00_01Is_8_8_8_01_4.html" title="Terminate index&#45;sequence construction at zero remaining indices." alt="" coords="5,140,175,202"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,81,93,140,87,139,88,84"/>
-</map>

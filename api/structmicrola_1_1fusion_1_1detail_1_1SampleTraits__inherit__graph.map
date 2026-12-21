@@ -1,9 +1,0 @@
-<map id="microla::fusion::detail::SampleTraits&lt; Sample &gt;" name="microla::fusion::detail::SampleTraits&lt; Sample &gt;">
-<area shape="rect" id="Node000001" title="Describe the sensor channels and accessors provided by a sample type." alt="" coords="5,99,198,144"/>
-<area shape="rect" id="Node000002" href="$structmicrola_1_1fusion_1_1detail_1_1SampleTraits_3_01AccelSample_3_01T_01_4_01_4.html" title="Access accelerometer&#45;only samples with zero placeholders for absent channels." alt="" coords="406,5,618,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,93,221,88,407,53,403,56,222,93,204,98"/>
-<area shape="rect" id="Node000003" href="$structmicrola_1_1fusion_1_1detail_1_1SampleTraits_3_01Imu6Sample_3_01T_01_4_01_4.html" title="Access 6&#45;axis samples with a zero placeholder for the absent magnetometer." alt="" coords="407,91,617,152"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="213,119,408,120,404,123,213,124"/>
-<area shape="rect" id="Node000004" href="$structmicrola_1_1fusion_1_1detail_1_1SampleTraits_3_01Imu9Sample_3_01T_01_4_01_4.html" title="Access all three channels of a 9&#45;axis sample." alt="" coords="407,176,617,238"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="205,145,222,149,408,187,404,190,221,154,205,151"/>
-</map>
