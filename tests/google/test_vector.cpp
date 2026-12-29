@@ -264,6 +264,16 @@ TEST_F(VectorTest, DotProduct)
     EXPECT_FLOAT_EQ(result, 32.0F);  // 1*4 + 2*5 + 3*6 = 32
 }
 
+TEST(VectorRegressionTest, DotAsWidensOperandsAndAccumulator)
+{
+    constexpr Vec<std::int16_t, 3> samples(-32768, -32768, -32768);
+    static_assert(samples.dot_as<std::int64_t>(samples) == 3'221'225'472LL);
+
+    const Vec<std::int32_t, 2> a(100'000, -80'000);
+    const Vec<std::int32_t, 2> b(-70'000, -50'000);
+    EXPECT_EQ(a.dot_as<std::int64_t>(b), -3'000'000'000LL);
+}
+
 TEST_F(VectorTest, DotProductOperator)
 {
     float result = v3_a | v3_b;

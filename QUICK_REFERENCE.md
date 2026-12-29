@@ -1,6 +1,6 @@
 # MicroLA Quick Reference
 
-A compact reference for common operations. See [API_Documentation.md](docs/API_Documentation.md) for complete details.
+Requires C++20 and [microUtil core](README.md#microutil-dependency). A compact reference for common operations. See [API_Documentation.md](docs/API_Documentation.md) for complete details.
 
 ## Quick Links
 
@@ -23,7 +23,7 @@ auto v4 = Vec3f::one();
 
 // Access
 float x = v1[0];                      // Operator[]
-float y = v1.x();                     // Named accessor (Vec2/3 only)
+float y = v1.x();                     // Named accessor for any positive dimension
 
 // Arithmetic
 Vec3f sum = v1 + v2;
@@ -132,13 +132,16 @@ using namespace microla;
 
 // Construction
 Quaternion<float> q1 = Quaternion<float>::identity();  // constexpr
+const Vec3f axis = Vec3f::unit_z(), point = Vec3f::unit_x();
+const float angle_rad = 0.5f, t = 0.25f;
 Quaternion<float> q2(axis, angle_rad);  // Axis-angle
-Quaternion<float> q3 = Quaternion<float>::from_euler(roll, pitch, yaw);
+Quaternion<float> q3 = Quaternion<float>::from_euler(0.1f, 0.2f, 0.3f);
 
 // Access
 float w = q1.w();                     // Accessor methods: w(), x(), y(), z()
 Vec3f vec = q1.vec();                 // Returns Vec3(x, y, z)
-q1.set_vec(Vec3f{1, 0, 0});
+auto edited = q1;
+edited.set_vec(Vec3f{1, 0, 0});  // Normalize before use as a rotation
 
 // Arithmetic
 Quaternion<float> prod = q1 * q2;     // Composition
@@ -208,16 +211,19 @@ float rad = deg_to_rad(90.0f);        // Degrees → radians
 float deg = rad_to_deg(1.57f);        // Radians → degrees
 
 // Angle wrapping
+const float angle = rad, a1 = 0.0f, a2 = rad;
 float w1 = wrap_pi(angle);            // Wrap to [-π, π]
 float w2 = wrap_two_pi(angle);        // Wrap to [0, 2π]
 float dist = angle_distance(a1, a2);  // Shortest angular distance
 
 // Clamping
-float c = clamp(value, min, max);
+const float value = 1.5f;
+float c = clamp(value, 0.0f, 1.0f);
 float s = saturate(value);            // Clamp to [0, 1]
 
 // Homogeneous coordinates
-Vec4f h = v3.to_homogeneous();        // Append w=1
+const Vec3f v(1.0f, 0.0f, 0.0f);
+Vec4f h = v.to_homogeneous();        // Append w=1
 Vec3f back = h.from_homogeneous();    // Perspective divide
 
 // Safe operations
@@ -298,6 +304,8 @@ ctest --preset sanitizers-ci
 ```
 
 ### Platform-specific SIMD
+
+Choose only the applicable definitions before including headers. CMSIS-DSP needs external linkage and the RISC-V vector path is experimental.
 ```cpp
 // ARM NEON (Cortex-A, ARM64)
 #define CONFIG_MICROLA_NEON
@@ -323,7 +331,7 @@ C++20 is the baseline in all shipped presets.
 1. **Use `length_squared()` instead of `length()` when possible** - Avoids expensive sqrt
 2. **Prefer quaternions over Euler angles** - Faster, no gimbal lock
 3. **Use constexpr for fixed transformations** - Zero runtime cost
-4. **Enable SIMD for production** - 2-4× speedup for float operations
+4. **Benchmark SIMD on the target** - Results depend on the operation and toolchain
 5. **Pass by const reference for large types** - Mat4f, SquareMat<T,4>
 6. **Use `normalized()` judiciously** - Contains expensive sqrt + divisions
 

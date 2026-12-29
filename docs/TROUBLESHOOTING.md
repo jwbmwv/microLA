@@ -18,7 +18,7 @@ Common issues, solutions, and debugging strategies for MicroLA.
 
 ### Error: "no member named 'MICROLA_CONSTEXPR' in namespace 'microla'"
 
-**Cause**: Using a C++ standard below C++20.
+**Cause**: The library has no `microla::MICROLA_CONSTEXPR` member. Use the C++20 `constexpr` keyword and enable the required language standard.
 
 **Solution**:
 
@@ -207,7 +207,7 @@ target_link_libraries(your_target microla.a)
 target_link_libraries(your_target PRIVATE microla::microla)
 
 # Or just include directories
-target_include_directories(your_target PRIVATE ${MICROLA_INCLUDE_DIR})
+target_include_directories(your_target PRIVATE ${MICROLA_INCLUDE_DIR} ${MICROUTIL_INCLUDE_DIR})
 ```
 
 ---
@@ -571,6 +571,7 @@ endif()
 **Solution**:
 
 ```cmake
+# Options 1 and 2 require installed microUtil or an existing micro::core.
 # Option 1: add_subdirectory
 add_subdirectory(external/microla)
 target_link_libraries(your_target PRIVATE microla::microla)
@@ -585,7 +586,7 @@ FetchContent_MakeAvailable(microla)
 target_link_libraries(your_target PRIVATE microla::microla)
 
 # Option 3: Manual include
-target_include_directories(your_target PRIVATE ${MICROLA_ROOT}/include)
+target_include_directories(your_target PRIVATE ${MICROLA_ROOT}/include ${MICROUTIL_ROOT}/include)
 ```
 
 ---
@@ -598,6 +599,10 @@ target_include_directories(your_target PRIVATE ${MICROLA_ROOT}/include)
 # west.yml
 manifest:
   projects:
+    - name: microutil
+      url: https://github.com/jwbmwv/microUtil.git
+      revision: 9885f27782da96ac0e41484c7546da9034278109
+      path: modules/lib/microutil
     - name: microla
       url: https://github.com/jwbmwv/microla.git
       revision: main
@@ -613,8 +618,11 @@ west update
 In `prj.conf`:
 
 ```ini
+CONFIG_MICROUTIL=y
+CONFIG_MICROUTIL_ETL=n
+CONFIG_MICROUTIL_MDSPAN=n
 CONFIG_MICROLA=y
-CONFIG_MICROLA_NEON=y  # If ARM with NEON
+# CONFIG_MICROLA_NEON=y  # If ARM with NEON
 ```
 
 ---
@@ -627,6 +635,7 @@ CONFIG_MICROLA_NEON=y  # If ARM with NEON
 ; platformio.ini
 [env:myboard]
 lib_deps =
+    https://github.com/jwbmwv/microUtil.git
     https://github.com/jwbmwv/microla.git
 
 build_flags =
@@ -634,7 +643,7 @@ build_flags =
     -I include
 ```
 
-Or manually copy `include/microla/` to your project's `lib/` folder.
+For direct inclusion, add both libraries’ `include/` directories to the compiler search path.
 
 ---
 

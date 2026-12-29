@@ -15,7 +15,7 @@ These are enforced in CI and are the expected minimum for contributions.
 
 ## CI enforcement
 
-- The static-analysis job uses Ubuntu 24.04 and `clang-tidy-18` with the repository `.clang-tidy` policy. Warnings fail the build. Review changes to wildcard check sets before upgrading LLVM.
+- The static-analysis job uses Ubuntu 24.04 and `clang-tidy-18` with the repository `.clang-tidy` policy. The test lane uses `tests/.clang-tidy`, which allows protected fixture members and raw buffers for low-level API tests. Enabled warnings fail the build. Review changes to wildcard check sets before upgrading LLVM.
 - `cppcheck` runs with `--force --enable=warning,performance,portability` and exits non-zero on findings.
 - `clang-format` is enforced via formatting checks and the `scripts/format.sh --check` helper.
 
@@ -50,11 +50,12 @@ Install tools and run locally:
 
 ```bash
 sudo apt-get install clang-tidy-18 cppcheck clang-format-18
-cmake --preset static-analysis
+cmake --preset static-analysis -DMICROLA_LINEAR_BUILD_TESTS=ON -DMICROLA_USE_SYSTEM_GTEST=ON
 CLANG_TIDY=clang-tidy-18 \
 BUILD_DIR=build/static-analysis \
 TIDY_INCLUDE_REGEX='.*/examples/.*[.](cpp|c)$' \
 ./scripts/tidy.sh --config-file="$PWD/.clang-tidy" --header-filter='^$' --warnings-as-errors='*'
+BUILD_DIR=build/static-analysis CLANG_TIDY=clang-tidy-18 TIDY_INCLUDE_REGEX='/tests/google/' bash scripts/tidy.sh --warnings-as-errors='*'
 cppcheck --force --enable=warning,performance,portability --std=c++20 --suppress=missingIncludeSystem . --error-exitcode=1
 ./scripts/format.sh --check
 ```

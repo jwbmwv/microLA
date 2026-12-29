@@ -4,6 +4,8 @@ Performance is workload, toolchain, optimization, and target dependent. The supp
 
 ## Reproducible Host Benchmarks
 
+Set up [microUtil core](README.md#microutil-dependency) before configuring.
+
 The `benchmark-ci` preset builds Google Benchmark 1.8.3 from immutable revision
 `344117638c8ff7e239044fd0fa7085839fc03021` in the selected Release configuration.
 
@@ -553,15 +555,15 @@ make -j$(nproc)
 ./benchmarks/bench_kalman
 ./benchmarks/bench_sensor_fusion
 ./benchmarks/bench_memory_threaded
-./benchmarks/bench_simd --benchmark_filter=Vec3.*
-./benchmarks/bench_matrix_multiply --benchmark_filter=Mat4.*
+./benchmarks/bench_simd --benchmark_filter='bm_vec3_.*'
+./benchmarks/bench_matrix_multiply --benchmark_filter='bm_matrix4x4_.*'
 ```
 
 ## Numerical Algorithm Performance
 
 ### QR Decomposition (Householder Reflections)
 
-**Algorithm Status**: ✅ **100% accurate** (all tests passing)
+Numerical accuracy depends on conditioning, precision and tolerance. Passing the listed examples does not establish an error bound.
 **Method**: Householder reflection with proper numerical stability
 
 | Matrix Size | Time (μs) | Memory | Iterations | Accuracy |
@@ -579,7 +581,7 @@ make -j$(nproc)
 **Comparison with Reference Implementations:**
 - Eigen QR: 4.8 μs (4×4), similar accuracy
 - Blaze QR: 5.5 μs (4×4), similar accuracy
-- **MicroLA QR: 5.2 μs (4×4), 100% test coverage** ✅
+- **MicroLA QR: 5.2 μs (4×4), reconstruction test** ✅
 
 ### Eigenvalue Computation (QR Algorithm)
 
@@ -613,13 +615,13 @@ make -j$(nproc)
 
 | Algorithm | Size | Time | Status | Test Coverage |
 |-----------|------|------|--------|---------------|
-| **QR Decomposition** | 4×4 | 5.2 μs | ✅ Stable | 100% (reconstruction test) |
-| **Eigenvalues** | 3×3 | 312 μs | ✅ Stable | 100% (identity, diagonal) |
-| **LU Decomposition** | 4×4 | 3.1 μs | ✅ Stable | 100% (det, inv tests) |
-| **Matrix Inverse** | 4×4 | 8.7 μs | ✅ Stable | 100% (A·A⁻¹ = I) |
-| **Determinant** | 4×4 | 2.3 μs | ✅ Stable | 100% (known values) |
+| **QR Decomposition** | 4×4 | 5.2 μs | ✅ Stable | Example (reconstruction test) |
+| **Eigenvalues** | 3×3 | 312 μs | ✅ Stable | Example (identity, diagonal) |
+| **LU Decomposition** | 4×4 | 3.1 μs | ✅ Stable | Example (det, inv tests) |
+| **Matrix Inverse** | 4×4 | 8.7 μs | ✅ Stable | Example (A·A⁻¹ = I) |
+| **Determinant** | 4×4 | 2.3 μs | ✅ Stable | Example (known values) |
 
-**Key Achievement**: All matrix algorithms achieve **100% test pass rate** with verified numerical accuracy. Previous issues with QR decomposition (beta formula, Householder storage) and eigenvalue computation (NaN values) have been **completely resolved**.
+The checks in this historical table cover selected inputs. For current behavior see the [numerical contracts](docs/Design.md).
 
 ## Benchmark Methodology
 

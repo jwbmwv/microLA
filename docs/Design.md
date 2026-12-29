@@ -62,7 +62,7 @@ source tree.
 | Performance | Bounded small-matrix work; measurable resource use | Universal speedups or a hardware-independent WCET |
 | Safety | Checked APIs where specified; explicit fusion metadata | Safety certification or automatic recovery from arbitrary misuse |
 | Sensors | Attitude and relative angles from accel/IMU samples | Position estimation, gravity-free tilt, or drift-free 6-axis yaw |
-| Dependencies | Standard library for the scalar library | Mandatory units, ETL, Eigen, GLM, or an RTOS dependency |
+| Dependencies | C++20 standard library and microUtil core | Mandatory units, ETL, Eigen, GLM, or an RTOS dependency |
 | Interoperability | Contiguous data access and layout traits | Portable serialization of raw object bytes |
 
 “No allocation” applies to the fixed-size core and estimator working paths, not
@@ -429,11 +429,12 @@ Public inverse variants:
   errors `Singular,IllConditioned`.
 
 Require square dimensions and inversion payload strictly below 16384 bytes.
-Handle output/source aliasing with a source copy. For floating input, reject
-non-finite/all-zero values; divide by maximum magnitude, invert normalized matrix,
-then rescale inverse. Use explicit 2x2 adjugate, 3x3 cofactors, 4x4 minors/cofactors,
-and partial-pivot augmented Gauss-Jordan otherwise, including 1x1.
-Return false on zero determinant/pivot or non-finite result.
+Floating-point inversion factors the scaled matrix with pivoted LU, then
+solves X A = I with the same right-side solver used by innovation updates.
+It rejects nonfinite coefficients, zero rows and numerically singular pivots.
+The factors are computed before writing the result, so the output may alias
+the input. The separate integral path uses a copy for aliasing and may
+truncate fractional results. Use floating-point coefficients for inversion.
 
 Unchecked boolean inversion can modify output before detecting final failure.
 Checked inversion computes a private candidate and preserves output on rejection.
@@ -461,7 +462,8 @@ in new checked application paths.
 | `cholesky()` | Optional lower triangular `L`, `A=L*transpose(L)` |
 | `qr()` | Square Householder `(Q,R)`, `A=Q*R` |
 | `svd(maxIterations=100,tolerance=1e-9,converged=nullptr)` | Full `(U,S,V)`, `A=U*S*transpose(V)` |
-| `pseudoinverse(tolerance=1e-9)` | `V*S_plus*transpose(U)` |
+| `pseudoinverse(tolerance=1e-9)` | Checked SVD; throws on failure, or returns zero when exceptions are disabled |
+| `pseudoinverse_checked(out, tolerance=1e-9, max_iterations=100)` | Reports SVD failure and leaves `out` unchanged |
 | `rank()` | Scaled pivoted elimination for floating input |
 
 LU begins `L=I,U=A,P=I`; row swaps also swap already populated L columns.
@@ -504,16 +506,23 @@ approximate factors. Full factors require `O(R^2+C^2+R*C)` storage. Sweeps cost
 `O(iterations*max(R,C)*min(R,C)^2)`; full basis completion can be substantially
 more expensive than the thin factorization.
 
-Pseudoinverse calls default SVD and applies the caller's tolerance only as an
-**absolute singular-value cutoff**, not as the Jacobi tolerance. It does not
-inspect convergence. Rank normalizes floating matrices and skips pivots at or
-below `100*epsilon`; non-finite/zero input returns zero. Integral rank uses
-truncating division, not fraction-free elimination.
+Pseudoinversion checks SVD convergence and uses the caller's absolute cutoff
+to skip singular values at or below the threshold. It accumulates the retained
+outer products directly. The Jacobi tolerance is independent of this cutoff.
+Floating-point rank normalizes by the largest magnitude and skips pivots at or
+below 100 times machine epsilon. Nonfinite or zero input returns zero rank.
+Integral rank uses elimination modulo distinct primes until full rank is found
+or the product of primes exceeds a bound on the relevant minors.
 
-**Next-version decision:** add an explicit convergence/error path before relying
-on pseudoinverse for critical workloads. There is no existing dedicated `solve`,
-triangular substitution, least-squares, reusable factor object, or eigenvector API.
-Inverse-times-vector is composition, not a stable solver promise.
+For square floating-point systems, `a.solve(b, out)` solves A X = B with
+scaled pivoted LU. Use a vector for a single right-hand side or a matrix for
+multiple columns. For repeated solves, call `LUSolver<T, N>::factor(a)` once
+on a solver instance and reuse its `solve(b, out)`. A failed factorization
+invalidates the solver. Solves return false on failure and preserve the output,
+which may alias the right-hand side. The internal factorization requires
+`N * N * sizeof(T) < 16384`. For symmetric positive-definite matrices, the non-embedded `CholeskySolver<T, N>` offers the same factor and solve interface. The separate `lu()` decomposition requires
+floating-point coefficients to represent fractional multipliers.
+`pseudoinverse_checked` reports SVD convergence failures.
 
 #### QR eigenvalues and allocation boundary
 
@@ -576,14 +585,10 @@ and scalar roll/pitch/yaw. Alias is `Quatf`; do not assume `Quatd` is provided.
 
 Norm and normalization use the same finite scale-safe strategy as vectors.
 Zero/non-finite quaternion normalization returns input unchanged.
-Unit inverse is simply conjugate. General scalar inverse divides conjugate by
-raw squared norm; zero yields NaNs after a debug assertion.
-
-**Next-version decision:** scalar `/0` returns a zero quaternion while `/=0`
-performs unchecked reciprocal multiplication; zero inverse can also differ in
-accelerated branches. Preserve this as documented legacy behavior until choosing
-a uniform checked/failure policy. General inverse is not as scale-safe as
-normalization.
+For unit quaternions the inverse equals the conjugate. For general floating-point
+input, `inverse()` scales by the maximum component magnitude, divides the
+scaled conjugate by its squared norm, then divides each component by the scale.
+A zero quaternion triggers a debug assertion and otherwise returns NaNs.
 
 Equality/approximate equality compare components with absolute epsilon;
 identity requires w near positive one and xyz near zero. Thus q and -q are
@@ -838,7 +843,7 @@ Measurement update:
 ```text
 y = z - H*x
 S = H*P*transpose(H) + R
-K = P*transpose(H)*inverse_checked(S)
+Solve K*S = P*transpose(H) using scaled pivoted LU
 x_next = x + K*y
 A = I - K*H
 P_joseph = A*P*transpose(A) + K*R*transpose(K)
@@ -849,12 +854,12 @@ The ordinary update uses Joseph covariance and explicit symmetrization.
 `update_simple` instead uses `P_next=(I-K*H)*P`, without the Joseph calculation
 or explicit symmetrization.
 
-Return `false` and preserve both estimates on non-finite input, failed checked
-inversion, or non-finite candidates. A small absolute determinant alone is not a
+Return `false` and preserve both estimates on non-finite input, failed innovation
+factorization or solve, or non-finite candidates. A small absolute determinant alone is not a
 sufficient reason to reject a well-conditioned, differently scaled `S`.
 
 NIS is `transpose(y)*inverse(S)*y`. Return infinity for invalid data,
-failed inversion, non-finite NIS, or negative NIS. NIS computation does **not**
+failed factorization, non-finite NIS, or negative NIS. NIS computation does **not**
 automatically gate `update`; the caller owns outlier policy.
 
 Aliases are `KalmanFilter1D<T>` = `(1,1)`, `KalmanFilter2D<T>` = `(2,1)`,
@@ -903,7 +908,7 @@ it is not the multiplicative quaternion estimator described next.
 ### 5.4 Resource and failure policy
 
 Dense prediction costs approximately `O(StateDim^3)`. Measurement updates add
-`O(MeasDim^3)` inversion and the corresponding rectangular products. Storage is
+`O(MeasDim^3)` factorization and the corresponding rectangular products. Storage is
 fixed `O(StateDim^2 + StateDim*MeasDim + MeasDim^2)`, with automatic scratch values.
 
 **Next-version decision:** preserve the legacy `void` prediction interface for
@@ -1580,7 +1585,7 @@ not a configurable namespace-name string.
 
 - `is_finite<T=float>` and `is_nan<T=float>`: IEEE-style bit classification for
   four/eight-byte floating representations.
-- `safe_divide(n,d,fallback=0)`: floating fallback for `abs(d)<machine_epsilon`;
+- `safe_divide(n,d,fallback=0)`: floating fallback for a zero divisor;
   integer fallback for zero divisor and signed minimum divided by minus one.
 - `safe_reciprocal(x,fallback=0)`: floating-only guarded `1/x`.
 - `safe_sqrt(x)`: existing NaN preserved, negative input NaN, otherwise sqrt.
@@ -1606,7 +1611,7 @@ Despite the name, `assert_finite` does not call an assertion handler.
 | `sin<T=float>(x)` | Bhaskara I on `[-pi,pi]`; standard sine for non-finite/out-of-domain input |
 | `cos<T=float>(x)` | Shifted approximate sine on `[-pi/2,pi/2]`; standard cosine otherwise |
 | `tan<T=float>(x)` | Ratio of fast sine/cosine; near-zero cosine yields signed infinity |
-| `rsqrt<Iterations=1>(float)` | Bit seed `0x5f3759df-(bits>>1)` plus 0-3 Newton iterations |
+| `rsqrt<Iterations=1>(float)` | Scale positive subnormals by 2²⁴ before the bit seed and 0–3 Newton iterations, then rescale by 2¹² |
 | `sqrt<Iterations=1>(float)` | `x<=0` returns zero; otherwise `x*rsqrt(x)` |
 | `atan2<T=float>(y,x)` | Rational approximation and quadrant correction |
 | `exp<T=float>(x)` | Base-2 range reduction and Pade approximation |
@@ -1614,7 +1619,7 @@ Despite the name, `assert_finite` does not call an assertion handler.
 | `pow(float x,float y)` | `exp(y*ln(x))` only |
 | `abs(float)` | Clear sign bit |
 | `sign<T=float>(x)` | `(0<x)-(x<0)`; NaN zero |
-| `lerp<T=float>(a,b,t)` | `a+t*(b-a)`; no clamping |
+| `lerp<T=float>(a,b,t)` | Floating-point inputs use `std::lerp` to avoid overflow between finite endpoints. Other types use `a+t*(b-a)`. |
 | `smoothstep<T=float>(lo,hi,x)` | Clamp normalized parameter, then `t*t*(3-2*t)` |
 
 Sine formula for reduced magnitude `u=abs(x)`:
@@ -1628,8 +1633,8 @@ Restore the input sign. Reciprocal-square-root Newton step is
 Its raw API does not enforce a positive finite input.
 
 Atan uses `z/(1+0.28*z*z)` for `abs(z)<1` and the reciprocal identity otherwise.
-For `x=0`, atan2 chooses signed half-pi according to `y`, or zero. It does not
-fully reproduce standard signed-zero/NaN/infinity semantics.
+When either input is zero or nonfinite, `fast::atan2` calls `std::atan2`
+to preserve signed zeros and the standard quadrant and NaN behavior.
 
 For exp, choose `k=round(x/ln2)`, reduced argument `r=x-k*ln2`, approximate
 `(12+6*r+r*r)/(12-6*r+r*r)`, then restore with `ldexp`.
@@ -1790,25 +1795,21 @@ MSVC and IAR use their equivalents. Direct-header consumers must supply matching
 compiler flags themselves. AArch64 NEON uses architectural support; 32-bit Arm
 may need `-mfpu=neon`; reject non-Arm explicit NEON configuration.
 
-**Next-version decision:** the inspected long-double CMake definition is
-directory-scoped rather than exclusively target-scoped. Prefer interface target
-definitions so installed consumers and unrelated siblings receive the intended
-policy without accidental leakage.
-
-The root configuration minimum is CMake 3.13.1; enabling tests needs 3.14.
-The checked-in presets declare a 3.23 minimum and schema version 6; using those
-presets requires a CMake implementation that supports the schema, rather than
-assuming the low package minimum suffices.
+The precision definition propagates through the interface target. CMake
+requires a parent-provided `micro::core` or the microUtil 0.1.x package.
+Installed consumers also resolve this dependency. The root configuration
+requires CMake 3.13.1, tests require 3.14, microUtil source builds require
+3.20, and the schema 6 presets require 3.25.
 
 ### 10.2 Zephyr and package managers
 
 - Zephyr module integration conditionally creates the interface library under
-  `CONFIG_MICROLA`; Kconfig controls debug, NEON, CMSIS, MVE, and long-double
+  `CONFIG_MICROLA`, which depends on `CONFIG_MICROUTIL`. Kconfig controls debug, NEON, CMSIS, MVE, and long-double
   intermediates. Link against Zephyr's interface and CMSIS when configured.
 - Do not assume the Zephyr path automatically applies every standalone embedded
   CMake policy; applications must configure runtime/compiler restrictions.
 - Conan exposes tests, benchmarks, examples, NEON, and CMSIS options and exports
-  a header-only package with target name `microla::microla`.
+  a header-only package with target name `microla::microla`. Both Conan and vcpkg declare microUtil. See the [package instructions](RELEASE_CONTRACT.md#package-consumers).
 - vcpkg metadata declares the version, Apache-2.0 license, packaging helpers,
   and optional tests/benchmarks/NEON/CMSIS features.
 - Keep package metadata and public version queries synchronized with `VERSION`.

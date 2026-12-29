@@ -31,6 +31,7 @@ Thank you for your interest in contributing to MicroLA! This document provides g
 
 - C++20 or later compiler (GCC 10+, Clang 10+, MSVC 2019 16.11+, IAR EWARM 9.30+)
 - CMake 3.25 or later for the shipped preset-driven flow (3.13.1+ for manual library configuration)
+- [microUtil core setup](README.md#microutil-dependency) for CMake and snippet verification
 - Ninja, Bash, and Git for the shared contributor workflow
 
 ### Setting Up Development Environment
@@ -108,7 +109,7 @@ packaging, and compatibility requirements; hosted tests are not hardware proof.
 
 MicroLA enforces a baseline set of automated static-analysis checks. The full baseline and the deviation process are documented in `COMPLIANCE.md`.
 
-- CI runs the `.clang-tidy` policy against the public umbrella header and the shipped examples.
+- CI runs the `.clang-tidy` policy against the public umbrella header and examples. GoogleTest sources use `tests/.clang-tidy` with warnings treated as errors.
 - CI runs `cppcheck` (`warning,performance,portability`) with `--force` so the header set is checked across more preprocessor configurations.
 - `clang-format` is enforced via `scripts/format.sh --check` and CI formatting checks.
 
@@ -116,10 +117,11 @@ Common local validation commands:
 
 ```bash
 ./scripts/format.sh --check
-cmake --preset static-analysis
+cmake --preset static-analysis -DMICROLA_LINEAR_BUILD_TESTS=ON -DMICROLA_USE_SYSTEM_GTEST=ON
 BUILD_DIR=build/static-analysis \
 TIDY_INCLUDE_REGEX='.*/examples/.*[.](cpp|c)$' \
 ./scripts/tidy.sh --config-file="$PWD/.clang-tidy" --header-filter='^$' --warnings-as-errors='*'
+BUILD_DIR=build/static-analysis CLANG_TIDY=clang-tidy-18 TIDY_INCLUDE_REGEX='/tests/google/' bash scripts/tidy.sh --warnings-as-errors='*'
 ```
 
 If a rule requires an exception, include a short justification in the PR, add an inline comment next to the deviation, and record the deviation in `COMPLIANCE.md`.
@@ -433,7 +435,7 @@ Example:
 /// **Performance:** O(N) scalar operations
 ///
 /// **SIMD:** Optimized with ARM NEON when available
-MICROLA_CONSTEXPR T dot(const Vec<T, N>& other) const
+constexpr T dot(const Vec<T, N>& other) const
 {
     // Implementation
 }
@@ -462,14 +464,8 @@ int main()
     using namespace microla;
 
     Vec3f v(1, 2, 3);
-    float len = v.norm();
-
-    return 0;
+    return v.length() > 0.0F ? 0 : 1;
 }
-
-// ❌ Incomplete fragment
-Vec3f v(1, 2, 3);
-float len = v.norm();
 ```
 
 ---

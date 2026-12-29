@@ -1,14 +1,11 @@
-# Local clang-tidy config for tests
-# Keep core static-analysis checks but disable two noisy readability checks
-# that are common and acceptable in short benchmark code (short loop
-# variable names, literal numeric constants used for test vectors, etc.).
----
-# Local clang-tidy config for tests
-# Keep core static-analysis checks but disable noisy readability and
-# magic-number checks that are common and acceptable in short test
-# and benchmark code.
-Checks: 'cppcoreguidelines-*,bugprone-*,modernize-*,performance-*,-readability-magic-numbers,-readability-identifier-length,-cppcoreguidelines-avoid-magic-numbers'
-CheckOptions: []
-...
-CheckOptions: []
-...
+# GoogleTest fixtures share protected members. Raw buffer and alignment tests
+# exercise the same C interfaces allowed by the library's root configuration.
+Checks: >
+  cppcoreguidelines-*,bugprone-*,modernize-*,performance-*,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-non-private-member-variables-in-classes,
+  -cppcoreguidelines-avoid-c-arrays,-modernize-avoid-c-arrays,
+  -cppcoreguidelines-pro-bounds-array-to-pointer-decay,
+  -cppcoreguidelines-pro-bounds-constant-array-index,
+  -cppcoreguidelines-pro-bounds-pointer-arithmetic,
+  -cppcoreguidelines-pro-type-reinterpret-cast

@@ -19,6 +19,17 @@ include(GNUInstallDirs)
 
 # Interface library (header-only)
 add_library(microla INTERFACE)
+
+# microUtil is a public dependency of the header-only library.
+if(NOT TARGET micro::core)
+    find_package(microUtil 0.1.0 CONFIG REQUIRED)
+endif()
+# Keep the installed dependency name intact even when micro::core is an alias
+# for a target supplied by a parent build.
+target_link_libraries(microla INTERFACE
+    "$<BUILD_INTERFACE:micro::core>"
+    "$<INSTALL_INTERFACE:$<1:micro::core>>"
+)
 add_library(microla::microla ALIAS microla)
 
 # Include directories

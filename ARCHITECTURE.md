@@ -56,7 +56,8 @@ Leverage compile-time type checking:
 
 ### 4. **Units and Dependency Discipline**
 
-Keep the core library easy to integrate on embedded toolchains:
+The public CMake target links microUtil 0.1.x core. Safe integer arithmetic and scalar sign use its checked, saturating and numeric helpers where supported.
+
 - Sensor-fusion APIs use explicit SI scalar conventions (seconds, rad/s, m/s^2, and consistent magnetic-field units)
 - `mp-units` is not a required dependency because the library stays header-only, compile-time-cost sensitive, and easy to integrate into existing embedded builds
 - Projects that already use `mp-units` can convert to MicroLA's scalar SI inputs at the API boundary
@@ -128,14 +129,14 @@ microla.hpp (convenience header — includes all except geometry.hpp and version
 
 ### Stack Allocation
 
-All types use fixed-size stack arrays:
+Owning vectors, matrices and quaternions store fixed-size arrays inline. Their storage duration follows the owning object.
 
 ```cpp
 template<typename T, size_t N>
 class Vec
 {
-private:
-    T data[N];  // Stack array, no heap allocation
+public:
+    T data[N];  // Inline storage
 };
 ```
 
@@ -151,7 +152,7 @@ All functions marked inline or constexpr:
 
 ```cpp
 // Always inlined in release builds
-MICROLA_CONSTEXPR Vec3f cross(const Vec3f& other) const
+constexpr Vec3f cross(const Vec3f& other) const
 {
     return Vec3f(
         y() * other.z() - z() * other.y(),
@@ -292,7 +293,7 @@ using Mat4f = SquareMat<float, 4>;
 ├─────────────────────────────────────┤
 │  #if defined(CONFIG_MICROLA_NEON)  │
 │  #elif defined(CONFIG_MICROLA_RISCV)│
-│  #elif defined(__SSE__)             │
+│  #elif defined(CONFIG_MICROLA_AVX)  │
 │  #else // Scalar fallback           │
 └──────────────────┬──────────────────┘
                    │
@@ -309,7 +310,7 @@ using Mat4f = SquareMat<float, 4>;
 │  • RISC-V V (vfloat32m1_t)         │
 │    - vle32_v_f32m1, vfadd_vv_f32m1 │
 │    - vfmul_vv_f32m1, vfredsum...   │
-│  • x86 SSE/AVX (future)            │
+│  • x86 AVX and AVX-512             │
 └──────────────────┬──────────────────┘
                    │
                    ▼
@@ -323,47 +324,19 @@ using Mat4f = SquareMat<float, 4>;
 
 **CMSIS-DSP** is ARM's optimized DSP library for Cortex-M processors, providing hardware-accelerated math functions.
 
-```cpp
-// CMSIS-DSP optimized matrix multiply
-#if defined(CONFIG_MICROLA_CMSIS) && std::is_same<T, float>::value
-    Mat<float, R, OtherC> operator*(const Mat<float, C, OtherC>& other) const
-    {
-        Mat<float, R, OtherC> result;
-
-        // Initialize CMSIS-DSP matrix instances
-        arm_matrix_instance_f32 src1, src2, dst;
-        arm_mat_init_f32(&src1, R, C, const_cast<float*>(data));
-        arm_mat_init_f32(&src2, C, OtherC, const_cast<float*>(other.data));
-        arm_mat_init_f32(&dst, R, OtherC, result.data);
-
-        // Hardware-accelerated multiplication
-        arm_mat_mult_f32(&src1, &src2, &dst);
-
-        return result;
-    }
-#else
-    // Scalar fallback...
-#endif
-```
-
-**CMSIS-DSP Benefits:**
-- **Cortex-M4/M7/M33 Optimized**: Leverages DSP instructions (MAC, SIMD)
-- **Power Efficient**: Hardware acceleration = lower energy consumption
-- **Vendor Tested**: Extensively validated by ARM and silicon vendors
-- **Fixed & Float Support**: Q15, Q31 fixed-point + float32 operations
-
-**Typical Performance (Cortex-M7 @ 216 MHz):**
-- Matrix 4×4 multiply: **2.9× faster** than scalar
-- Vector dot product: **1.6× faster**
-- Matrix transpose: **1.9× faster**
-- Quaternion normalize: **1.8× faster**
+When `CONFIG_MICROLA_CMSIS` is defined, the matrix product uses
+`if constexpr (std::is_same_v<T, float>)` to select `arm_mat_mult_f32`
+after any applicable architecture-specific fast path. The application must
+provide CMSIS-DSP headers and linkage. Fixed-point operations available in
+CMSIS-DSP itself are outside this matrix dispatch. Measure energy and cycle
+costs on the target with the actual compiler flags.
 
 **Integration Pattern:**
 
 ```cpp
 #ifdef CONFIG_MICROLA_CMSIS
     // Use CMSIS-DSP for float operations
-    if (std::is_same<T, float>::value)
+    if constexpr (std::is_same_v<T, float>)
     {
         // CMSIS-DSP path...
         return result;
@@ -471,52 +444,14 @@ using Mat4f = SquareMat<float, 4>;
 - SIMD: CMSIS-DSP, ARM MVE
 - Testing: STM32, nRF52, Zephyr QEMU
 
-### Compiler Compatibility
+### Compiler compatibility
 
-```cpp
-// Detect compiler and version
-#if defined(__clang__)
-    #define MICROLA_COMPILER_CLANG
-    #define MICROLA_COMPILER_VERSION __clang_major__
-#elif defined(__GNUC__)
-    #define MICROLA_COMPILER_GCC
-    #define MICROLA_COMPILER_VERSION __GNUC__
-#elif defined(_MSC_VER)
-    #define MICROLA_COMPILER_MSVC
-    #define MICROLA_COMPILER_VERSION _MSC_VER
-#elif defined(__ICCARM__)
-    #define MICROLA_COMPILER_IAR
-    #define MICROLA_COMPILER_VERSION __VER__
-#endif
-
-// Feature detection (preferred over __cplusplus for IAR and mixed-mode toolchains)
-#if defined(__cpp_concepts) && (__cpp_concepts >= 201907L)
-    #define MICROLA_HAS_CONCEPTS 1
-#endif
-
-#if defined(__cpp_consteval) && (__cpp_consteval >= 201811L)
-    #define MICROLA_HAS_CONSTEVAL 1
-#endif
-
-#if defined(__cpp_lib_bit_cast) && (__cpp_lib_bit_cast >= 201806L)
-    #define MICROLA_HAS_STD_BIT_CAST 1
-#endif
-```
-
-### Compatibility Macros
-
-```cpp
-// constexpr handling
-#define MICROLA_CONSTEXPR constexpr
-
-// if constexpr handling
-#define MICROLA_IF_CONSTEXPR if constexpr
-
-// [[nodiscard]] attribute
-#define MICROLA_NODISCARD [[nodiscard]]
-```
-
----
+Use the feature macros in [compiler_features.hpp](include/microla/compiler_features.hpp).
+`MICROLA_CONSTEXPR20` is constexpr on the supported baseline.
+`MICROLA_IF_CONSTEVAL` falls back to `std::is_constant_evaluated()` when
+language support is absent. `MICROLA_CONSTEXPR_TRIG` depends on library
+support for constexpr math. Use C++20 `if constexpr` and `[[nodiscard]]`
+directly.
 
 ## Type System
 
@@ -629,20 +564,9 @@ struct Quatf
 ### constexpr Functions
 
 ```cpp
-// Compile-time rotation matrix
-MICROLA_CONSTEXPR Mat3f rotateZ(float angle)
-{
-    // Requires constexpr cos/sin in C++26
-    // For now: compile-time for constant angles
-    return Mat3f(
-        std::cos(angle), -std::sin(angle), 0,
-        std::sin(angle),  std::cos(angle), 0,
-        0, 0, 1
-    );
-}
-
-// Use at compile time
-constexpr Mat3f rot90 = rotateZ(1.5707963f);  // π/2
+// Exact quarter-turn coefficients are usable in C++20.
+constexpr microla::Mat3f rot90{0, -1, 0, 1, 0, 0, 0, 0, 1};
+static_assert(rot90(0, 1) == -1);
 ```
 
 ### Template Metaprogramming
@@ -661,15 +585,15 @@ struct Factorial<0>
     static constexpr size_t value = 1;
 };
 
-// Compile-time matrix power
+// Runtime matrix power with a compile-time exponent
 template<size_t N>
-MICROLA_CONSTEXPR Mat4f matrixPower(const Mat4f& m)
+Mat4f matrixPower(const Mat4f& m)
 {
-    MICROLA_IF_CONSTEXPR (N == 0)
+    if constexpr (N == 0)
     {
         return Mat4f::identity();
     }
-    MICROLA_IF_CONSTEXPR (N == 1)
+    else if constexpr (N == 1)
     {
         return m;
     }
@@ -677,7 +601,7 @@ MICROLA_CONSTEXPR Mat4f matrixPower(const Mat4f& m)
     {
         Mat4f half = matrixPower<N/2>(m);
         Mat4f result = half * half;
-        MICROLA_IF_CONSTEXPR (N % 2 == 1)
+        if constexpr (N % 2 == 1)
         {
             result = result * m;
         }
@@ -838,7 +762,7 @@ store(result, c);
 
 - [PlantUML Diagrams](design/) - Visual architecture diagrams
 - [PERFORMANCE.md](PERFORMANCE.md) - Detailed benchmarks
-- [SAFETY_IMPROVEMENTS.md](SAFETY_IMPROVEMENTS.md) - Safety features
+- [Release contract](docs/RELEASE_CONTRACT.md) - Safety features
 - [docs/SIMD_Optimizations.md](docs/SIMD_Optimizations.md) - SIMD implementation details
 
 ---

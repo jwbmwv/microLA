@@ -14,6 +14,23 @@ TEST(SafeMath, SafeDivideSignedOverflow)
     EXPECT_EQ(safe_divide(std::numeric_limits<long long>::min(), -1LL, 42LL), 42LL);
 }
 
+TEST(SafeMath, IntegerWrappersPreserveBoundaryBehavior)
+{
+    static_assert(safe_divide(12, 3, -1) == 4);
+    static_assert(safe_divide(12, 0, -1) == -1);
+    static_assert(saturating_add<unsigned char>(255, 1) == 255);
+    static_assert(saturating_sub<unsigned char>(0, 1) == 0);
+    static_assert(saturating_mul<signed char>(-128, -1) == 127);
+    EXPECT_EQ(safe_divide(12, 3, -1), 4);
+    EXPECT_EQ(safe_divide(12, 0, -1), -1);
+    EXPECT_EQ(saturating_add<unsigned char>(255, 1), 255);
+    EXPECT_EQ(saturating_sub<unsigned char>(0, 1), 0);
+    EXPECT_EQ(saturating_mul<signed char>(-128, -1), 127);
+    // microUtil excludes the character and bool types from saturation.
+    EXPECT_EQ(saturating_add<char>(std::numeric_limits<char>::max(), 1), std::numeric_limits<char>::max());
+    EXPECT_TRUE(saturating_add<bool>(true, true));
+}
+
 TEST(SafeMath, SafeDivideNormalCases)
 {
     float result = safe_divide(10.0F, 2.0F);
@@ -34,11 +51,9 @@ TEST(SafeMath, SafeDivideByZero)
 
 TEST(SafeMath, SafeDivideByVerySmall)
 {
-    float epsilon = std::numeric_limits<float>::epsilon();
-
-    // Very small divisor should fall back to default
-    float result = safe_divide(10.0F, epsilon * 0.1F);
-    EXPECT_FLOAT_EQ(result, 0.0F);
+    const float small = std::numeric_limits<float>::min();
+    EXPECT_FLOAT_EQ(safe_divide(small, small, 42.0F), 1.0F);
+    EXPECT_FLOAT_EQ(safe_divide(1.0F, -0.0F, 42.0F), 42.0F);
 }
 
 TEST(SafeMath, SafeDivideWithCustomFallback)

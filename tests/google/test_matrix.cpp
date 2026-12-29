@@ -634,7 +634,10 @@ TEST_F(MatrixTest, CholeskyDecomposition)
     });
     // clang-format on
     auto l_result = m.cholesky();
-    ASSERT_TRUE(l_result.has_value());
+    if (!l_result)
+    {
+        FAIL();
+    }
     Mat<float, 3, 3> L = *l_result;
     Mat<float, 3, 3> reconstructed = L * L.transpose();
 
@@ -787,6 +790,52 @@ TEST_F(MatrixTest, Pseudoinverse)
     EXPECT_NEAR(product(0, 0), 1.0F, 0.01F);
     EXPECT_NEAR(product(1, 1), 1.0F, 0.01F);
 }
+TEST_F(MatrixTest, CheckedPseudoinverseReportsFailuresAndPreservesOutput)
+{
+    Mat<double, 2, 2> matrix({{1.0, 2.0}, {3.0, 4.0}});
+    Mat<double, 2, 2> out = Mat<double, 2, 2>::identity();
+    EXPECT_FALSE(matrix.pseudoinverse_checked(out, 1e-9, 0));
+    EXPECT_TRUE(out.is_identity());
+    EXPECT_FALSE(matrix.pseudoinverse_checked(out, -1.0));
+    EXPECT_TRUE(out.is_identity());
+    const double max = std::numeric_limits<double>::max();
+    const Mat<double, 2, 2> too_large({{max, max}, {max, max}});
+    EXPECT_FALSE(too_large.pseudoinverse_checked(out));
+    EXPECT_TRUE(out.is_identity());
+    matrix(0, 0) = std::numeric_limits<double>::quiet_NaN();
+    EXPECT_FALSE(matrix.pseudoinverse_checked(out));
+    EXPECT_TRUE(out.is_identity());
+#if MICROLA_HAS_EXCEPTIONS
+    EXPECT_THROW((void)matrix.pseudoinverse(), std::runtime_error);
+#endif
+}
+
+TEST_F(MatrixTest, CheckedPseudoinverseTallMatrix)
+{
+    Mat<double, 3, 2> matrix({{1.0, 0.0}, {0.0, 2.0}, {0.0, 0.0}});
+    Mat<double, 2, 3> out;
+    ASSERT_TRUE(matrix.pseudoinverse_checked(out));
+    EXPECT_NEAR(out(0, 0), 1.0, 1e-10);
+    EXPECT_NEAR(out(1, 1), 0.5, 1e-10);
+    EXPECT_NEAR(out(0, 2), 0.0, 1e-10);
+    EXPECT_NEAR(out(1, 2), 0.0, 1e-10);
+}
+
+TEST_F(MatrixTest, CheckedPseudoinverseRankDeficientAndAliased)
+{
+    Mat<double, 2, 2> matrix({{1.0, 2.0}, {2.0, 4.0}});
+    const auto original = matrix;
+    ASSERT_TRUE(matrix.pseudoinverse_checked(matrix));
+    const auto reconstructed = original * matrix * original;
+    for (std::size_t i = 0; i < 2; ++i)
+    {
+        for (std::size_t j = 0; j < 2; ++j)
+        {
+            EXPECT_NEAR(reconstructed(i, j), original(i, j), 1e-8);
+        }
+    }
+}
+
 #endif
 
 // ===== Static Factory Methods =====
@@ -902,4 +951,75 @@ TEST(MatrixEdgeCaseTest, LargeMatrix)
     Mat<float, 10, 10> m = Mat<float, 10, 10>::identity();
     EXPECT_FLOAT_EQ(m(5, 5), 1.0F);
     EXPECT_FLOAT_EQ(m(5, 6), 0.0F);
+}
+
+template<class M>
+concept HasLU = requires(M m) { m.lu(); };
+static_assert(!HasLU<microla::Mat<int, 2, 2>>);
+
+TEST(LinearSolve, PivotReuseAliasingAndFailure)
+{
+    using Matrix = microla::Mat<double, 2, 2>;
+    using Vector = microla::Vec<double, 2>;
+    const Matrix a({{0., 2.}, {3., 1.}});
+    Vector b(4., 5.);
+    microla::LUSolver<double, 2> solver;
+    EXPECT_FALSE(solver.solve(b, b));
+    ASSERT_TRUE(a.solve(b, b));
+    EXPECT_DOUBLE_EQ(b[0], 1.);
+    EXPECT_DOUBLE_EQ(b[1], 2.);
+    ASSERT_TRUE(solver.factor(a));
+    Matrix rhs = Matrix::identity();
+    ASSERT_TRUE(solver.solve(rhs, rhs));
+    EXPECT_TRUE((a * rhs).is_identity());
+    ASSERT_TRUE(solver.solve(b, b));
+    EXPECT_DOUBLE_EQ(b[0], 0.5);
+    EXPECT_DOUBLE_EQ(b[1], 0.5);
+    EXPECT_FALSE(solver.factor(Matrix::zero()));
+    EXPECT_FALSE(solver.solve(b, b));
+    EXPECT_DOUBLE_EQ(b[0], 0.5);
+    const auto before = rhs;
+    EXPECT_FALSE(Matrix::zero().solve(rhs, rhs));
+    EXPECT_EQ(before, rhs);
+}
+
+#ifndef MICROLA_EMBEDDED
+TEST(LinearSolve, CholeskyReuseAndInvalidation)
+{
+    using Matrix = microla::Mat<double, 2, 2>;
+    microla::CholeskySolver<double, 2> solver;
+    const Matrix a({{4., 2.}, {2., 5.}});
+    ASSERT_TRUE(solver.factor(a));
+    microla::Vec<double, 2> b(8., 12.);
+    ASSERT_TRUE(solver.solve(b, b));
+    EXPECT_DOUBLE_EQ(b[0], 1.);
+    EXPECT_DOUBLE_EQ(b[1], 2.);
+    Matrix rhs = Matrix::identity();
+    ASSERT_TRUE(solver.solve(rhs, rhs));
+    EXPECT_TRUE((a * rhs).is_identity());
+    EXPECT_FALSE(solver.factor(Matrix::zero()));
+    EXPECT_FALSE(solver.solve(b, b));
+    EXPECT_DOUBLE_EQ(b[0], 1.);
+}
+#endif
+
+TEST(LinearSolve, RectangularRightHandSideIsCommittedOnlyOnSuccess)
+{
+    const microla::Mat<double, 2, 2> a({{2., 1.}, {1., 3.}});
+    using Batch = microla::Mat<double, 2, 3>;
+    const Batch expected({{1., 2., 3.}, {4., 5., 6.}});
+    Batch rhs = a * expected;
+    ASSERT_TRUE(a.solve(rhs, rhs));
+    EXPECT_EQ(rhs, expected);
+
+    rhs(1, 2) = std::numeric_limits<double>::infinity();
+    Batch out = expected;
+    EXPECT_FALSE(a.solve(rhs, out));
+    EXPECT_EQ(out, expected);
+#ifndef MICROLA_EMBEDDED
+    microla::CholeskySolver<double, 2> solver;
+    ASSERT_TRUE(solver.factor(a));
+    EXPECT_FALSE(solver.solve(rhs, out));
+    EXPECT_EQ(out, expected);
+#endif
 }

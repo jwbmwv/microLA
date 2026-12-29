@@ -40,6 +40,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - uses: ./.github/actions/setup-microutil
+
       - name: Cache CMake FetchContent (_deps)
         uses: actions/cache@v4
         with:
@@ -137,13 +139,15 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - uses: ./.github/actions/setup-microutil
+
       - name: Install Arm GNU toolchain
         run: |
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build ${{ matrix.toolchain_package }}
 
       - name: Configure target smoke
-        run: cmake --preset ${{ matrix.preset }}
+        run: cmake --preset ${{ matrix.preset }} -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH
 
       - name: Compile target smoke and report static resources
         run: cmake --build --preset ${{ matrix.preset }} --parallel 2
@@ -165,6 +169,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
+
+      - uses: ./.github/actions/setup-microutil
 
       - name: Cache CMake FetchContent (_deps)
         uses: actions/cache@v4
@@ -209,6 +215,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - uses: ./.github/actions/setup-microutil
+
       - name: Cache CMake FetchContent (_deps)
         uses: actions/cache@v4
         with:
@@ -246,6 +254,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - uses: ./.github/actions/setup-microutil
+
       - name: Cache CMake FetchContent (_deps)
         uses: actions/cache@v4
         with:
@@ -274,6 +284,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
+
+      - uses: ./.github/actions/setup-microutil
 
       - name: Install Dependencies
         run: |
@@ -339,6 +351,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
+
+      - uses: ./.github/actions/setup-microutil
 
       - name: Install dependencies
         run: |
@@ -436,6 +450,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - uses: ./.github/actions/setup-microutil
+
       - name: Cache CMake FetchContent (_deps)
         uses: actions/cache@v4
         with:
@@ -447,10 +463,10 @@ jobs:
       - name: Install Tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y "$CLANG_TIDY" cppcheck cmake ninja-build
+          sudo apt-get install -y "$CLANG_TIDY" cppcheck cmake ninja-build libgtest-dev
 
       - name: Configure CMake (for clang-tidy)
-        run: cmake --preset static-analysis
+        run: cmake --preset static-analysis -DMICROLA_LINEAR_BUILD_TESTS=ON -DMICROLA_USE_SYSTEM_GTEST=ON
 
       - name: Run clang-tidy
         env:
@@ -473,6 +489,7 @@ jobs:
             --warnings-as-errors='*' \
             -- \
             -I"${GITHUB_WORKSPACE}/include" \
+            -isystem "$RUNNER_TEMP/microutil-install/include" \
             -std=c++20
 
           # 2) Examples gate: run clang-tidy using compile_commands.json.
@@ -483,6 +500,13 @@ jobs:
             --config-file="${GITHUB_WORKSPACE}/.clang-tidy" \
             --header-filter='^$' \
             --warnings-as-errors='*'
+
+      - name: Check GoogleTest sources with clang-tidy
+        env:
+          BUILD_DIR: build/static-analysis
+          TIDY_INCLUDE_REGEX: '/tests/google/'
+          TIDY_JOBS: 2
+        run: bash scripts/tidy.sh --warnings-as-errors='*'
 
       - name: Run cppcheck
         run: |
@@ -508,6 +532,7 @@ jobs:
         standard: [23, 26]
     steps:
       - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup-microutil
       - uses: actions/setup-python@v5
         if: matrix.standard == 26
         with:
@@ -534,6 +559,7 @@ jobs:
         with:
           # Expose the checkout as <overlay-root>/microla for vcpkg.
           path: microla
+      - uses: ./microla/.github/actions/setup-microutil
       - name: Check release metadata
         run: |
           version=$(cat VERSION)
@@ -555,8 +581,10 @@ jobs:
         env:
           CONAN_HOME: ${{ runner.temp }}/conan
         run: |
+          unset microUtil_DIR
           python -m pip install 'conan>=2,<3'
           conan profile detect
+          conan create packaging/conan/microutil --no-remote -s compiler.cppstd=20
           conan create . --no-remote -s compiler.cppstd=20
           conan install --requires="microla/$(cat VERSION)" --no-remote -s compiler.cppstd=20 \
             -g CMakeDeps -g CMakeToolchain -of "$RUNNER_TEMP/conandeps"
@@ -564,7 +592,8 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="$RUNNER_TEMP/conandeps/conan_toolchain.cmake"
       - name: Install and consume the vcpkg overlay
         run: |
-          "$VCPKG_INSTALLATION_ROOT/vcpkg" install microla --classic --overlay-ports="$GITHUB_WORKSPACE" --triplet=x64-linux
+          unset microUtil_DIR
+          "$VCPKG_INSTALLATION_ROOT/vcpkg" install microla --classic --overlay-ports="$GITHUB_WORKSPACE" --overlay-ports="$PWD/packaging/vcpkg" --triplet=x64-linux
           cmake -S tests/consumer -B build/from-vcpkg -DVCPKG_MANIFEST_MODE=OFF \
             -DCMAKE_TOOLCHAIN_FILE="$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
       - name: Build and run consumers
@@ -580,6 +609,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
+
+      - uses: ./.github/actions/setup-microutil
 
       - name: Cache CMake FetchContent (_deps)
         uses: actions/cache@v4
@@ -650,6 +681,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0  # Need history for comparison
+      - uses: ./.github/actions/setup-microutil
 
       - name: Install Dependencies
         run: |
@@ -692,6 +724,9 @@ jobs:
               json.dump(merged, f)
           EOF
 
+      - name: Test benchmark validation
+        run: python3 tests/test_compare_benchmarks.py
+
       - name: Fetch Baseline From Latest Main CI Run
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -707,34 +742,9 @@ jobs:
 
       - name: Compare Results
         run: |
-          python3 << 'EOF'
-          import json
-          import os
-
-          if os.path.exists('baseline/current_results.json'):
-            with open('baseline/current_results.json') as f:
-              baseline = json.load(f)
-            with open('build/benchmark-ci/benchmarks/current_results.json') as f:
-              current = json.load(f)
-
-            print("Benchmark comparison:")
-            # Simple comparison logic
-            for bench in current.get('benchmarks', []):
-              name = bench.get('name', '')
-              current_time = bench.get('real_time', 0)
-              # Find corresponding baseline
-              baseline_bench = next((b for b in baseline.get('benchmarks', []) if b.get('name') == name), None)
-              if baseline_bench:
-                baseline_time = baseline_bench.get('real_time', 0)
-                if baseline_time > 0:
-                  ratio = current_time / baseline_time
-                  if ratio > 1.1:  # 10% slower
-                    print(f"⚠️  {name}: {ratio:.2f}x slower ({current_time:.1f}ns vs {baseline_time:.1f}ns)")
-                  elif ratio < 0.9:  # 10% faster
-                    print(f"✅ {name}: {ratio:.2f}x faster ({current_time:.1f}ns vs {baseline_time:.1f}ns)")
-          else:
-            print("No baseline found, this will become the new baseline")
-          EOF
+          mkdir current
+          cp build/benchmark-ci/benchmarks/current_results.json current/
+          python3 scripts/compare_benchmarks.py --baseline baseline --current current --bootstrap --threshold 1.20
 
       - name: Upload Current as Baseline
         if: github.ref == 'refs/heads/main'

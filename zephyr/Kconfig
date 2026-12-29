@@ -3,6 +3,7 @@
 
 config MICROLA
 	bool "MicroLA - Linear Algebra Library"
+	depends on MICROUTIL
 	help
 	  Enable MicroLA header-only linear algebra library.
 	  Provides Vec, Mat, SquareMat, and Quaternion classes
@@ -44,7 +45,7 @@ config MICROLA_CMSIS
 
 config MICROLA_MVE
 	bool "Enable ARM MVE (Helium) optimizations"
-	depends on CPU_CORTEX_M
+	depends on ARMV8_1_M_MVEI
 	help
 	  Enable ARM MVE (Helium) SIMD acceleration for vector,
 	  matrix, and quaternion operations on Cortex-M processors

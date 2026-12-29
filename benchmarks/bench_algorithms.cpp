@@ -241,4 +241,50 @@ static void bm_qr_then_eigenvalues_3x3(benchmark::State& state)
 }
 BENCHMARK(bm_qr_then_eigenvalues_3x3);
 
+// Track SVD and diagonal accumulation together for a rectangular pseudoinverse.
+static void bm_pseudoinverse_4x3(benchmark::State& state)
+{
+    const Mat<double, 4, 3> matrix({{1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}, {7.0, 8.0, 10.0}, {2.0, -1.0, 3.0}});
+    for (auto _ : state)  // NOLINT(readability-identifier-length)
+    {
+        auto result = matrix.pseudoinverse();
+        benchmark::DoNotOptimize(result);
+    }
+}
+BENCHMARK(bm_pseudoinverse_4x3);
+
+// Compare refactoring for every right-hand side with reusing a single factor.
+template<bool Reuse>
+static void bm_solve_3x3(benchmark::State& state)
+{
+    Mat<double, 3, 3> a({{4., 1., 2.}, {1., 5., 1.}, {2., 1., 6.}});
+    Vec<double, 3> b(1., 2., 3.);
+    Vec<double, 3> result;
+    LUSolver<double, 3> solver;
+    if constexpr (Reuse)
+    {
+        if (!solver.factor(a))
+        {
+            state.SkipWithError("LU factorization failed");
+            return;
+        }
+    }
+    for (auto _ : state)
+    {
+        benchmark::DoNotOptimize(b);
+        if constexpr (!Reuse)
+        {
+            benchmark::DoNotOptimize(a);
+        }
+        if (!(Reuse ? solver.solve(b, result) : a.solve(b, result)))
+        {
+            state.SkipWithError("Solve failed");
+            break;
+        }
+        benchmark::DoNotOptimize(result);
+    }
+}
+BENCHMARK_TEMPLATE(bm_solve_3x3, false);
+BENCHMARK_TEMPLATE(bm_solve_3x3, true);
+
 BENCHMARK_MAIN();

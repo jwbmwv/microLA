@@ -1,5 +1,6 @@
 // test_compiler_features.cpp - Unit tests for compiler_features.hpp
 #include <gtest/gtest.h>
+#include <cmath>
 #include "../../include/microla/compiler_features.hpp"
 #include "../../include/microla/vector.hpp"
 #include "../../include/microla/matrix.hpp"
@@ -20,7 +21,7 @@ static_assert(!MICROLA_HAS_EXCEPTIONS && !MICROLA_HAS_RTTI && !MICROLA_HAS_DYNAM
 #endif
 
 // Helper for nodiscard test: define at file scope so attribute applies to a function
-[[nodiscard]] int nodiscard_helper()
+[[nodiscard]] auto nodiscard_helper() -> int
 {
     return 42;
 }
@@ -52,7 +53,7 @@ TEST(CompilerFeatures, CacheAlignedAllocation)
         float data[16];
     };
 
-    CacheAlignedData aligned_data;
+    CacheAlignedData aligned_data{};
     aligned_data.data[0] = 1.0F;
 
     // Verify alignment
@@ -68,7 +69,7 @@ TEST(CompilerFeatures, DMAAlignedAllocation)
         float data[256];
     };
 
-    DMABuffer buffer;
+    DMABuffer buffer{};
     buffer.data[0] = 1.0F;
 
     // Verify DMA alignment (typically 32 or 64 bytes)
@@ -211,7 +212,7 @@ TEST(CompilerFeatures, IfConstexpr)
     {
         if constexpr (std::is_floating_point_v<decltype(value)>)
         {
-            return static_cast<int>(value + 0.5);
+            return static_cast<int>(std::round(value));
         }
         else
         {
@@ -309,9 +310,9 @@ TEST(CompilerFeatures, PODCompatibility)
 {
     // Verify types are trivially copyable (safe for memcpy, DMA)
     // Use bool variables to avoid macro expansion issues with commas
-    bool vec_is_pod = std::is_trivially_copyable<Vec<float, 3>>::value;
-    bool mat_is_pod = std::is_trivially_copyable<Mat<float, 4, 4>>::value;
-    bool quat_is_pod = std::is_trivially_copyable<Quaternion<float>>::value;
+    bool vec_is_pod = std::is_trivially_copyable_v<Vec<float, 3>>;
+    bool mat_is_pod = std::is_trivially_copyable_v<Mat<float, 4, 4>>;
+    bool quat_is_pod = std::is_trivially_copyable_v<Quaternion<float>>;
 
     EXPECT_TRUE(vec_is_pod);
     EXPECT_TRUE(mat_is_pod);

@@ -17,6 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - uses: ./.github/actions/setup-microutil
+
       - name: Cache CMake FetchContent (_deps)
         uses: actions/cache@v4
         with:

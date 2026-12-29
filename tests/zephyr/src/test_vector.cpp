@@ -6,6 +6,7 @@
 #include <zephyr/ztest.h>
 #include <microla/microla.hpp>
 #include <cmath>
+#include <cstdint>
 
 using namespace microla;
 
@@ -125,6 +126,12 @@ ZTEST(microla_vector, test_scalar_division)
 }
 
 // ===== Vector Operations =====
+
+ZTEST(microla_vector, test_wide_pcm_energy)
+{
+    const Vec<std::int16_t, 3> samples(-32768, -32768, -32768);
+    zassert_equal(samples.dot_as<std::int64_t>(samples), 3'221'225'472LL);
+}
 
 ZTEST(microla_vector, test_dot_product)
 {

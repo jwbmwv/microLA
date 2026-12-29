@@ -1,5 +1,7 @@
 # Quick Start Guide
 
+Before using the presets, follow the [microUtil setup](README.md#microutil-dependency).
+
 ## Repository Structure
 
 ```
@@ -9,11 +11,10 @@ microla/
 ├── VERSION                # Version number (1.0.0-rc.1)
 ├── CMakeLists.txt         # Main CMake configuration
 ├── .gitignore             # Git ignore rules
-├── .ai-generation-prompt.md  # AI regeneration prompt
 │
 ├── include/microla/     # Public headers
-│   ├── compiler_features.hpp  # C++ feature detection macros (MICROLA_CONSTEXPR, etc.)
-│   ├── microla.hpp    # Convenience header (includes all components)
+│   ├── compiler_features.hpp  # C++ feature detection macros (MICROLA_CONSTEXPR20, etc.)
+│   ├── microla.hpp    # Convenience header (excludes geometry and version)
 │   ├── constants.hpp      # Mathematical constants (independent)
 │   ├── vector.hpp         # Generic Vec<T,N> template
 │   ├── vector_view.hpp    # Non-owning vector view
@@ -23,6 +24,7 @@ microla/
 │   ├── geometry.hpp       # AABB, Sphere, Ray, Plane, Frustum
 │   ├── kalman.hpp         # Kalman filter
 │   ├── extended_kalman.hpp # Extended Kalman filter (EKF)
+│   ├── sensor_fusion.hpp  # Orientation and relative angles
 │   ├── fast_math.hpp      # Fast approximate math functions
 │   ├── safe_math.hpp      # Numerically safe math operations
 │   ├── numerical_stability.hpp # Kahan summation, condition numbers
@@ -39,7 +41,7 @@ microla/
 │   └── CMakeLists.txt
 │
 ├── tests/                 # Unit tests
-│   ├── README.md
+│   ├── TEST_COVERAGE.md
 │   ├── CMakeLists.txt
 │   ├── google/            # Google Test suite
 │   └── zephyr/            # Zephyr ztest suite
@@ -76,10 +78,16 @@ int main()
 ### Method 1: Git Submodule (Generic Projects)
 
 ```bash
-# Add submodule
+# Add both libraries
+git submodule add https://github.com/jwbmwv/microUtil.git external/microUtil
 git submodule add https://github.com/jwbmwv/microla.git external/microla
 
-# In your CMakeLists.txt
+```
+
+```cmake
+set(MICROUTIL_WITH_ETL OFF CACHE BOOL "")
+set(MICROUTIL_WITH_MDSPAN OFF CACHE BOOL "")
+add_subdirectory(external/microUtil)
 add_subdirectory(external/microla)
 target_link_libraries(your_app PUBLIC microla)
 ```
@@ -91,21 +99,37 @@ Add to `west.yml`:
 ```yaml
 manifest:
   projects:
+    - name: microutil
+      url: https://github.com/jwbmwv/microUtil.git
+      revision: 9885f27782da96ac0e41484c7546da9034278109
+      path: modules/lib/microutil
     - name: microla
       url: https://github.com/jwbmwv/microla.git
+      revision: main
       path: modules/lib/microla
 ```
 
 Enable in `prj.conf`:
 
 ```
-CONFIG_MICROLA_LINEAR=y
+CONFIG_MICROUTIL=y
+CONFIG_MICROUTIL_ETL=n
+CONFIG_MICROUTIL_MDSPAN=n
+CONFIG_MICROLA=y
 ```
 
 ### Method 3: CMake FetchContent
 
 ```cmake
 include(FetchContent)
+set(MICROUTIL_WITH_ETL OFF CACHE BOOL "")
+set(MICROUTIL_WITH_MDSPAN OFF CACHE BOOL "")
+FetchContent_Declare(microUtil
+  GIT_REPOSITORY https://github.com/jwbmwv/microUtil.git
+  GIT_TAG 9885f27782da96ac0e41484c7546da9034278109
+  GIT_SUBMODULES ""
+)
+FetchContent_MakeAvailable(microUtil)
 FetchContent_Declare(
   microla
   GIT_REPOSITORY https://github.com/jwbmwv/microla.git
@@ -117,7 +141,7 @@ target_link_libraries(your_app PUBLIC microla)
 
 ### Method 4: Direct Copy
 
-Just copy `include/microla/` to your project's include path.
+Expose both `microla/include` and `microUtil/include` to the compiler.
 
 ### Method 5: IAR Embedded Workbench for ARM
 
@@ -125,7 +149,7 @@ Just copy `include/microla/` to your project's include path.
 
 1. In IAR Embedded Workbench, right-click your project → **Options**
 2. Navigate to **C/C++ Compiler** → **Preprocessor** → **Additional include directories**
-3. Add the path to `microla/include`
+3. Add `microla/include` and `microUtil/include`
 4. In your source files:
    ```cpp
    // Option 1: Include everything
@@ -178,7 +202,7 @@ set(CMAKE_CXX_COMPILER_WORKS 1)
 **Compiler Settings:**
 - **Language**: C++20 or later (Options → C/C++ Compiler → Language → C++ → C++20)
 - **Optimization**: High for performance (Options → C/C++ Compiler → Optimizations)
-- **NEON**: Enable VFPv4_sp for NEON support (Options → C/C++ Compiler → Code)
+- **NEON**: Select an Advanced SIMD capable target. A scalar VFP setting alone does not enable NEON.
 
 **Preprocessor Defines:**
 
@@ -227,7 +251,7 @@ target_compile_definitions(your_target PRIVATE MICROLA_AUTODETECT_SIMD)
 ```cmake
 # Option 1: Use the shipped preset
 cmake --preset neon
-cmake --build --preset neon
+cmake --build build/neon
 
 # Option 2: In your CMakeLists.txt
 target_compile_definitions(your_app PRIVATE CONFIG_MICROLA_NEON)
@@ -238,7 +262,7 @@ target_compile_definitions(your_app PRIVATE CONFIG_MICROLA_NEON)
 ```cmake
 # Option 1: Use the shipped preset
 cmake --preset cmsis
-cmake --build --preset cmsis
+cmake --build build/cmsis
 
 # Option 2: In your CMakeLists.txt
 target_compile_definitions(your_app PRIVATE CONFIG_MICROLA_CMSIS)
@@ -249,10 +273,13 @@ target_link_libraries(your_app PRIVATE CMSIS::DSP)
 
 ```ini
 # In prj.conf
-CONFIG_MICROLA_LINEAR=y
-CONFIG_MICROLA_NEON=y   # For Cortex-A/ARM64
-CONFIG_MICROLA_CMSIS=y  # For Cortex-M
-CONFIG_MICROLA_MVE=y    # For Cortex-M55/M85 (Helium)
+CONFIG_MICROUTIL=y
+CONFIG_MICROUTIL_ETL=n
+CONFIG_MICROUTIL_MDSPAN=n
+CONFIG_MICROLA=y
+# CONFIG_MICROLA_NEON=y   # For Cortex-A/ARM64
+# CONFIG_MICROLA_CMSIS=y  # For Cortex-M
+# CONFIG_MICROLA_MVE=y    # For Cortex-M55/M85 (Helium)
 ```
 
 ## Testing
@@ -273,7 +300,7 @@ cmake --build --preset embedded-tests
 ctest --preset embedded-tests
 ```
 
-The repository also includes a GitHub Actions workflow `.github/workflows/embedded-build.yml` which performs the same steps on push and pull requests to `main`.
+The host/embedded matrix in `.github/workflows/ci.yml` runs the embedded tests. The separate embedded-build workflow builds examples.
 
 ## First Program
 
@@ -317,7 +344,7 @@ int main() {
 - [README.md](README.md) - Overview and quick start
 - [docs/API_Documentation.md](docs/API_Documentation.md) - Complete API reference
 - [zephyr/README.md](zephyr/README.md) - Zephyr integration guide
-- [tests/README.md](tests/README.md) - Testing guide
+- [tests/TEST_COVERAGE.md](tests/TEST_COVERAGE.md) - Testing guide
 
 ## Requirements
 
@@ -325,7 +352,7 @@ int main() {
 - CMake 3.13.1+ for manual library configuration; 3.25+ for presets
 - Optional: ARM NEON (for Cortex-A/ARM64 optimization)
 - Optional: CMSIS-DSP (for Cortex-M optimization)
-- Optional: Zephyr RTOS 3.0+ (for Zephyr integration)
+- Optional: Zephyr RTOS (v4.3.0 in the root west manifest) (for Zephyr integration)
 
 ## Version
 

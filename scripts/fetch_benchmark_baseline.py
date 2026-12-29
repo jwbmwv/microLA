@@ -116,8 +116,8 @@ def main() -> int:
     repo = os.environ.get("GITHUB_REPOSITORY")
 
     if not token or not repo:
-        print("GitHub token or repository context missing; skipping baseline download.")
-        return 0
+        print("GitHub token or repository context missing; cannot fetch baseline.")
+        return 1
 
     try:
         archive_url, artifact_id = find_artifact_download_url(
@@ -131,10 +131,10 @@ def main() -> int:
         )
     except urllib.error.HTTPError as error:
         print(f"Unable to query workflow runs for baseline artifact: HTTP {error.code}")
-        return 0
+        return 1
     except urllib.error.URLError as error:
         print(f"Unable to query workflow runs for baseline artifact: {error.reason}")
-        return 0
+        return 1
 
     if not archive_url or artifact_id is None:
         print(f"No non-expired '{args.artifact}' artifact found on successful '{args.branch}' runs.")
@@ -144,10 +144,10 @@ def main() -> int:
         archive_bytes = get_bytes(archive_url, token)
     except urllib.error.HTTPError as error:
         print(f"Unable to download artifact {artifact_id}: HTTP {error.code}")
-        return 0
+        return 1
     except urllib.error.URLError as error:
         print(f"Unable to download artifact {artifact_id}: {error.reason}")
-        return 0
+        return 1
 
     output_dir = Path(args.output_dir)
     extract_archive(archive_bytes, output_dir)

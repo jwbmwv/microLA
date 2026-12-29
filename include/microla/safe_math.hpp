@@ -7,6 +7,9 @@
 
 #pragma once
 
+#include <microutil/checked.hpp>
+#include <microutil/saturation.hpp>
+
 #include "compiler_features.hpp"
 #include <cmath>
 #include <limits>
@@ -87,7 +90,7 @@ inline auto is_nan(T value) noexcept -> bool
 /// @param numerator Numerator
 /// @param denominator Denominator
 /// @param default_value Value to return if denominator is zero (default: 0)
-/// @return numerator / denominator, or default_value if denominator is zero
+/// @return numerator / denominator, or default_value if denominator is zero or signed division overflows
 template<typename T>
 #if defined(_MSC_VER)
 #pragma warning(push)
@@ -98,10 +101,15 @@ constexpr auto safe_divide(T numerator, T denominator, T default_value = T(0)) n
     static_assert(std::is_arithmetic_v<T>, "safe_divide requires arithmetic type");
     if constexpr (std::is_floating_point_v<T>)
     {
-        if (std::abs(denominator) < std::numeric_limits<T>::epsilon()) [[unlikely]]
+        if (denominator == T(0)) [[unlikely]]
         {
             return default_value;
         }
+    }
+    else if constexpr (requires(T result) { micro::util::checked_div(numerator, denominator, result); })
+    {
+        T quotient{};
+        return micro::util::checked_div(numerator, denominator, quotient) ? default_value : quotient;
     }
     else
     {
@@ -127,7 +135,7 @@ constexpr auto safe_divide(T numerator, T denominator, T default_value = T(0)) n
 /// @tparam T Floating-point type
 /// @param value Input value
 /// @param default_value Value to return if input is zero (default: 0)
-/// @return 1/value, or default_value if value is near zero
+/// @return 1/value, or default_value if value is zero
 template<typename T>
 constexpr auto safe_reciprocal(T value, T default_value = T(0)) noexcept -> T
 {
@@ -277,6 +285,10 @@ constexpr auto is_well_conditioned(T /*unused*/, T /*unused*/ = T(1e6)) noexcept
 template<typename T>
 constexpr auto saturating_add(T a, T b) noexcept -> T
 {
+    if constexpr (requires { micro::util::add_sat(a, b); })
+    {
+        return micro::util::add_sat(a, b);
+    }
     static_assert(std::is_integral_v<T>, "saturating_add requires integral type");
     if constexpr (std::is_signed_v<T>)
     {
@@ -307,6 +319,10 @@ constexpr auto saturating_add(T a, T b) noexcept -> T
 template<typename T>
 constexpr auto saturating_sub(T a, T b) noexcept -> T
 {
+    if constexpr (requires { micro::util::sub_sat(a, b); })
+    {
+        return micro::util::sub_sat(a, b);
+    }
     static_assert(std::is_integral_v<T>, "saturating_sub requires integral type");
     if constexpr (std::is_signed_v<T>)
     {
@@ -337,6 +353,10 @@ constexpr auto saturating_sub(T a, T b) noexcept -> T
 template<typename T>
 constexpr auto saturating_mul(T a, T b) noexcept -> T
 {
+    if constexpr (requires { micro::util::mul_sat(a, b); })
+    {
+        return micro::util::mul_sat(a, b);
+    }
     static_assert(std::is_integral_v<T>, "saturating_mul requires integral type");
     if (a == 0 || b == 0)
     {

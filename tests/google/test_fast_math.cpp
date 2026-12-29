@@ -29,8 +29,9 @@ TEST(FastMath, FastSinBasicAngles)
 TEST(FastMath, FastSinAccuracy)
 {
     // Test accuracy across range
-    for (float x = -3.14F; x <= 3.14F; x += 0.1F)
+    for (int x_index = 0; x_index <= 62; ++x_index)
     {
+        const float x = -3.14F + static_cast<float>(x_index) * 0.1F;
         float fast_result = fast::sin(x);
         float std_result = std::sin(x);
         float error = std::abs(fast_result - std_result);
@@ -49,8 +50,9 @@ TEST(FastMath, FastCosBasicAngles)
 
 TEST(FastMath, FastCosAccuracy)
 {
-    for (float x = -3.14F; x <= 3.14F; x += 0.1F)
+    for (int x_index = 0; x_index <= 62; ++x_index)
     {
+        const float x = -3.14F + static_cast<float>(x_index) * 0.1F;
         float fast_result = fast::cos(x);
         float std_result = std::cos(x);
         float error = std::abs(fast_result - std_result);
@@ -69,13 +71,40 @@ TEST(FastMath, FastTanBasicAngles)
 TEST(FastMath, FastTanAccuracy)
 {
     // Avoid near-singularities at ±π/2
-    for (float x = -1.4F; x <= 1.4F; x += 0.1F)
+    for (int x_index = 0; x_index <= 28; ++x_index)
     {
+        const float x = -1.4F + static_cast<float>(x_index) * 0.1F;
         float fast_result = fast::tan(x);
         float std_result = std::tan(x);
+        if (std_result == 0.0F)
+        {
+            EXPECT_FLOAT_EQ(fast_result, 0.0F);
+            continue;
+        }
         float rel_error = std::abs((fast_result - std_result) / std_result);
         EXPECT_LT(rel_error, 0.02F) << "At x=" << x;  // Relaxed tolerance
     }
+}
+
+TEST(FastMath, Atan2IeeeSpecialCases)
+{
+    const float inf = std::numeric_limits<float>::infinity();
+    const float nan = std::numeric_limits<float>::quiet_NaN();
+    for (float y : {0.0F, -0.0F, 1.0F, -1.0F, inf, -inf})
+    {
+        for (float x : {0.0F, -0.0F, 1.0F, -1.0F, inf, -inf})
+        {
+            if (x == 0.0F || y == 0.0F || !std::isfinite(x) || !std::isfinite(y))
+            {
+                const float actual = fast::atan2(y, x);
+                const float expected = std::atan2(y, x);
+                EXPECT_FLOAT_EQ(actual, expected);
+                EXPECT_EQ(std::signbit(actual), std::signbit(expected));
+            }
+        }
+    }
+    EXPECT_TRUE(std::isnan(fast::atan2(nan, 1.0F)));
+    EXPECT_TRUE(std::isnan(fast::atan2(1.0F, nan)));
 }
 
 // Test fast::atan2
@@ -95,10 +124,12 @@ TEST(FastMath, FastAtan2Accuracy)
 {
     // Fast atan2 has very loose approximation, especially for certain quadrants
     // Only test positive quadrant where it's more accurate
-    for (float y = 0.5F; y <= 2.0F; y += 0.5F)
+    for (int y_index = 0; y_index <= 3; ++y_index)
     {
-        for (float x = 0.5F; x <= 2.0F; x += 0.5F)
+        const float y = 0.5F + static_cast<float>(y_index) * 0.5F;
+        for (int x_index = 0; x_index <= 3; ++x_index)
         {
+            const float x = 0.5F + static_cast<float>(x_index) * 0.5F;
             float fast_result = fast::atan2(y, x);
             float std_result = std::atan2(y, x);
             float error = std::abs(fast_result - std_result);
@@ -118,8 +149,9 @@ TEST(FastMath, FastRsqrtBasicValues)
 
 TEST(FastMath, FastRsqrtAccuracy)
 {
-    for (float x = 0.1F; x <= 100.0F; x *= 1.5F)
+    for (int x_index = 0; x_index <= 17; ++x_index)
     {
+        const float x = 0.1F * std::pow(1.5F, static_cast<float>(x_index));
         float fast_result = fast::rsqrt(x);
         float std_result = 1.0F / std::sqrt(x);
         float rel_error = std::abs((fast_result - std_result) / std_result);
@@ -139,8 +171,9 @@ TEST(FastMath, FastSqrtBasicValues)
 
 TEST(FastMath, FastSqrtAccuracy)
 {
-    for (float x = 0.1F; x <= 100.0F; x *= 1.5F)
+    for (int x_index = 0; x_index <= 17; ++x_index)
     {
+        const float x = 0.1F * std::pow(1.5F, static_cast<float>(x_index));
         float fast_result = fast::sqrt(x);
         float std_result = std::sqrt(x);
         float rel_error = std::abs((fast_result - std_result) / std_result);
@@ -160,8 +193,9 @@ TEST(FastMath, FastExpBasicValues)
 TEST(FastMath, FastExpAccuracy)
 {
     // Test range suitable for fast approximation
-    for (float x = -2.0F; x <= 2.0F; x += 0.2F)
+    for (int x_index = 0; x_index <= 20; ++x_index)
     {
+        const float x = -2.0F + static_cast<float>(x_index) * 0.2F;
         float fast_result = fast::exp(x);
         float std_result = std::exp(x);
         float rel_error = std::abs((fast_result - std_result) / std_result);
@@ -180,8 +214,9 @@ TEST(FastMath, FastLnBasicValues)
 
 TEST(FastMath, FastLnAccuracy)
 {
-    for (float x = 0.5F; x <= 10.0F; x += 0.5F)
+    for (int x_index = 0; x_index <= 19; ++x_index)
     {
+        const float x = 0.5F + static_cast<float>(x_index) * 0.5F;
         float fast_result = fast::ln(x);
         float std_result = std::log(x);
         float error = std::abs(fast_result - std_result);
@@ -201,10 +236,12 @@ TEST(FastMath, FastPowBasicValues)
 
 TEST(FastMath, FastPowAccuracy)
 {
-    for (float base = 1.5F; base <= 3.0F; base += 0.5F)
+    for (int base_index = 0; base_index <= 3; ++base_index)
     {
-        for (float exp = 0.5F; exp <= 2.0F; exp += 0.5F)
+        const float base = 1.5F + static_cast<float>(base_index) * 0.5F;
+        for (int exp_index = 0; exp_index <= 3; ++exp_index)
         {
+            const float exp = 0.5F + static_cast<float>(exp_index) * 0.5F;
             float fast_result = fast::pow(base, exp);
             float std_result = std::pow(base, exp);
             float rel_error = std::abs((fast_result - std_result) / std_result);
@@ -303,4 +340,18 @@ TEST(FastMath, PerformanceCharacteristics)
         sum += fast::sin(x) + fast::cos(x) + fast::sqrt(x + 1.0F);
     }
     EXPECT_TRUE(std::isfinite(sum));
+}
+
+TEST(FastMath, ExtremeFiniteInputs)
+{
+    const float tiny = std::numeric_limits<float>::denorm_min();
+    const float limit = std::numeric_limits<float>::max();
+    for (const float x :
+         {tiny, std::numeric_limits<float>::min() / 2.0F, std::nextafter(std::numeric_limits<float>::min(), 0.0F)})
+    {
+        EXPECT_NEAR(fast::rsqrt(x) * std::sqrt(x), 1.0F, 0.002F);
+        EXPECT_NEAR(fast::sqrt(x) / std::sqrt(x), 1.0F, 0.002F);
+    }
+    EXPECT_FLOAT_EQ(fast::lerp(-limit, limit, 0.5F), 0.0F);
+    EXPECT_FLOAT_EQ(fast::lerp(-limit, limit, 1.0F), limit);
 }

@@ -99,6 +99,9 @@ def compile_snippet(snippet: CodeSnippet, include_dir: Path, compiler: str = 'g+
             print(f"  Skipping incomplete snippet at {snippet.file}:{snippet.line}")
         return True, "Skipped (incomplete, no main())"
 
+    if '#include <zephyr/' in snippet.code:
+        return True, "Skipped (requires a configured Zephyr application)"
+
     # Create temporary file
     with tempfile.NamedTemporaryFile(mode='w', suffix='.cpp', delete=False) as f:
         temp_file = Path(f.name)

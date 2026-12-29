@@ -1033,6 +1033,22 @@ public:
         return *this;
     }
 
+    /// \brief Compute a dot product with both operands converted before multiplication.
+    /// \tparam Accumulator Arithmetic type with enough range for every product and partial sum.
+    /// \param other The other vector.
+    /// \return The accumulated value without saturation or conversion back to T.
+    template<typename Accumulator>
+        requires std::is_arithmetic_v<Accumulator>
+    [[nodiscard]] constexpr auto dot_as(const Vec& other) const noexcept -> Accumulator
+    {
+        Accumulator result{};
+        for (std::size_t index = 0; index < N; ++index)
+        {
+            result += static_cast<Accumulator>(data[index]) * static_cast<Accumulator>(other.data[index]);
+        }
+        return result;
+    }
+
     /// \brief Dot product.
     /// \param other The other vector.
     /// \return The dot product.

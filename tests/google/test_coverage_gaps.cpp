@@ -312,7 +312,10 @@ TEST(MatrixOps, TryInverseSuccess)
 {
     Mat<float, 2, 2> m({4.0F, 7.0F, 2.0F, 6.0F});
     auto result = m.try_inverse();
-    ASSERT_TRUE(result.has_value());
+    if (!result)
+    {
+        FAIL();
+    }
     Mat<float, 2, 2> product = m * (*result);
     EXPECT_NEAR(product(0, 0), 1.0F, 1e-5F);
     EXPECT_NEAR(product(0, 1), 0.0F, 1e-5F);
@@ -438,7 +441,7 @@ TEST(MatrixOps, StaticScale)
 TEST(MatrixOps, MoveConstructor)
 {
     Mat<float, 2, 2> original({1.0F, 2.0F, 3.0F, 4.0F});
-    Mat<float, 2, 2> moved(std::move(original));
+    Mat<float, 2, 2> moved(std::move(original));  // NOLINT(performance-move-const-arg) Exercise move construction.
     EXPECT_FLOAT_EQ(moved(0, 0), 1.0F);
     EXPECT_FLOAT_EQ(moved(1, 1), 4.0F);
 }
@@ -447,7 +450,7 @@ TEST(MatrixOps, MoveAssignment)
 {
     Mat<float, 2, 2> original({1.0F, 2.0F, 3.0F, 4.0F});
     Mat<float, 2, 2> target;
-    target = std::move(original);
+    target = std::move(original);  // NOLINT(performance-move-const-arg) Exercise move assignment.
     EXPECT_FLOAT_EQ(target(0, 0), 1.0F);
     EXPECT_FLOAT_EQ(target(1, 1), 4.0F);
 }
@@ -704,9 +707,9 @@ TEST(VectorOps, BeginEnd)
 {
     Vec<float, 3> v(1.0F, 2.0F, 3.0F);
     float sum = 0.0F;
-    for (auto it = v.begin(); it != v.end(); ++it)
+    for (float& it : v)
     {
-        sum += *it;
+        sum += it;
     }
     EXPECT_FLOAT_EQ(sum, 6.0F);
 
@@ -848,11 +851,11 @@ TEST(VectorOps, AdditionalSwizzles)
 
 TEST(NumericalStability, Epsilon)
 {
-    float ef = numerical::epsilon<float>();
+    auto ef = numerical::epsilon<float>();
     EXPECT_GT(ef, 0.0F);
     EXPECT_LT(ef, 1.0F);
 
-    double ed = numerical::epsilon<double>();
+    auto ed = numerical::epsilon<double>();
     EXPECT_GT(ed, 0.0);
     EXPECT_LT(ed, 1.0);
     EXPECT_LT(ed, ef);  // double epsilon is smaller

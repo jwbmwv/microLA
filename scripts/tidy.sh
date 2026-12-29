@@ -27,18 +27,27 @@ FILES=()
 while IFS= read -r file; do
     FILES+=("$file")
 done < <(
-    sed -n 's/^[[:space:]]*"file": "\(.*\)",$/\1/p' "$BUILD_DIR/compile_commands.json" \
-        | awk -v repo_root="$REPO_ROOT/" -v build_root="$BUILD_DIR/" -v include_regex="$TIDY_INCLUDE_REGEX" '
-            index($0, repo_root) == 1 && index($0, build_root) != 1 && $0 ~ /\.(cpp|c)$/ && (include_regex == "" || $0 ~ include_regex) {
-                print
-            }
-        ' \
-        | sort -u
+    python3 - "$BUILD_DIR/compile_commands.json" "$REPO_ROOT" "$BUILD_DIR" "$TIDY_INCLUDE_REGEX" <<'PYTHON'
+import json
+from pathlib import Path
+import re
+import sys
+
+database, root, build, pattern = sys.argv[1:]
+sources = set()
+for entry in json.loads(Path(database).read_text(encoding="utf-8")):
+    path = (Path(entry["directory"]) / entry["file"]).resolve()
+    if (Path(root) in path.parents and Path(build) not in path.parents
+            and path.suffix in (".cpp", ".c") and re.search(pattern, str(path))):
+        sources.add(str(path))
+for source in sorted(sources):
+    print(source)
+PYTHON
 )
 
 if [[ ${#FILES[@]} -eq 0 ]]; then
     echo "No translation units from compile_commands.json matched the repository source tree."
-    exit 0
+    exit 1
 fi
 
 if [[ -z "$TIDY_JOBS" ]]; then

@@ -11,7 +11,7 @@ The benchmark suite currently builds 13 executables that cover low-level SIMD ke
 - `bench_constexpr.cpp`: Compile-time versus runtime construction and lookup costs.
 - `bench_vector_ops.cpp`: Vec arithmetic, normalization, interpolation, and batch-style vector workloads.
 - `bench_quaternion.cpp`: Quaternion composition, normalization, interpolation, and rotation costs.
-- `bench_algorithms.cpp`: Core numerical routines such as decomposition and solver-oriented workflows.
+- `bench_algorithms.cpp`: Core numerical routines such as decomposition and one-shot and reused LU solves, and rectangular pseudoinversion.
 - `bench_geometry.cpp`: Geometry intersection and containment checks.
 - `bench_large_matrices.cpp`: Larger fixed-size matrix workloads and cache-sensitive access patterns.
 - `bench_safe_math.cpp`: Safe-math utility overhead and edge-case handling.
@@ -31,7 +31,7 @@ The benchmark suite currently builds 13 executables that cover low-level SIMD ke
 ### Run all benchmarks
 
 ```bash
-cd build/benchmarks
+cd build/benchmark-ci/benchmarks
 ./bench_matrix_multiply
 ./bench_simd
 ./bench_constexpr

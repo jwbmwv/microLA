@@ -30,8 +30,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y g++ cmake
 
+      - uses: ./.github/actions/setup-microutil
+
       - name: Verify code snippets compile
         run: |
+          export CPLUS_INCLUDE_PATH="$RUNNER_TEMP/microutil-install/include"
           python3 scripts/verify_snippets.py --verbose --require-compiled-in \
             README.md QUICKSTART.md QUICK_REFERENCE.md docs/SENSOR_FUSION.md
 

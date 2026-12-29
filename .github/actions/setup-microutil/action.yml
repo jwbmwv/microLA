@@ -1,0 +1,12 @@
+name: Install microUtil core
+description: Install the pinned microUtil CMake package for microLA builds
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        git clone https://github.com/jwbmwv/microUtil.git "$RUNNER_TEMP/microutil-src"
+        git -C "$RUNNER_TEMP/microutil-src" checkout 9885f27782da96ac0e41484c7546da9034278109
+        cmake -S "$RUNNER_TEMP/microutil-src" -B "$RUNNER_TEMP/microutil-build" -DMICROUTIL_WITH_ETL=OFF -DMICROUTIL_WITH_MDSPAN=OFF -DMICROUTIL_BUILD_TESTS=OFF -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/microutil-install"
+        cmake --install "$RUNNER_TEMP/microutil-build"
+        echo "microUtil_DIR=$RUNNER_TEMP/microutil-install/lib/cmake/microUtil" >> "$GITHUB_ENV"

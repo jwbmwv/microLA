@@ -13,15 +13,15 @@ using microla::Vec;
 
 TEST(Traits, VecIsTriviallyCopyableAndAligned)
 {
-    EXPECT_TRUE((std::is_trivially_copyable<Vec<float, 3>>::value));
-    EXPECT_TRUE((std::is_standard_layout<Vec<float, 3>>::value));
+    EXPECT_TRUE((std::is_trivially_copyable_v<Vec<float, 3>>));
+    EXPECT_TRUE((std::is_standard_layout_v<Vec<float, 3>>));
     EXPECT_EQ(alignof(Vec<float, 3>), MICROLA_DATA_ALIGNMENT);
 }
 
 TEST(Traits, QuaternionTraits)
 {
-    EXPECT_TRUE((std::is_trivially_copyable<Quaternion<float>>::value));
-    EXPECT_TRUE((std::is_standard_layout<Quaternion<float>>::value));
+    EXPECT_TRUE((std::is_trivially_copyable_v<Quaternion<float>>));
+    EXPECT_TRUE((std::is_standard_layout_v<Quaternion<float>>));
     EXPECT_EQ(alignof(Quaternion<float>), MICROLA_DATA_ALIGNMENT);
 }
 

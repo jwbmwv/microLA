@@ -100,7 +100,7 @@ struct OffsetHingeConfig : DefaultRelativeAngleConfig<double>
 {
     static constexpr bool apply_reference_pose = true;
     static constexpr PrimaryScalarOutput default_output = PrimaryScalarOutput::hinge_twist;
-    static auto hinge_axis_left() noexcept -> Vec<double, 3> { return Vec<double, 3>(1, 0, 0); }
+    static auto hinge_axis_left() noexcept -> Vec<double, 3> { return {1, 0, 0}; }
     static auto hinge_axis_right() noexcept -> Vec<double, 3>
     {
         return Opposed ? Vec<double, 3>(-1, 1, 0) : Vec<double, 3>(1, -1, 0);
@@ -147,7 +147,7 @@ TEST(SensorFusionOrientationTest, DisabledMekfBiasEstimationPreservesBiasAndCros
 {
     struct Config : DefaultImu6EkfConfig<double>
     {
-        enum
+        enum : unsigned char
         {
             estimate_gyro_bias = false
         };
@@ -175,7 +175,7 @@ TEST(SensorFusionOrientationTest, DisabledMahonyAccelCorrectionHoldsAttitudeDuri
 {
     struct Config : DefaultImu6MahonyConfig<double>
     {
-        enum
+        enum : unsigned char
         {
             enable_accel_correction = false,
             estimate_gyro_bias = false

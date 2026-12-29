@@ -29,15 +29,21 @@ A lightweight, header-only C++20 linear algebra library optimized for embedded s
 
 ## Quick Start
 
+Use C++20 and [microUtil core](#microutil-dependency). For standalone builds, set up the dependency before running any preset.
+
 ### As a Git Submodule
 
 ```bash
-# Add to your project
+# Add both dependencies to your project
+git submodule add https://github.com/jwbmwv/microUtil.git external/microUtil
 git submodule add https://github.com/jwbmwv/microla.git external/microla
 git submodule update --init --recursive
 ```
 
 ```cmake
+set(MICROUTIL_WITH_ETL OFF CACHE BOOL "")
+set(MICROUTIL_WITH_MDSPAN OFF CACHE BOOL "")
+add_subdirectory(external/microUtil) # provides micro::core
 add_subdirectory(external/microla)
 target_link_libraries(your_target PUBLIC microla::microla)
 ```
@@ -45,13 +51,25 @@ target_link_libraries(your_target PUBLIC microla::microla)
 ### Installed CMake package
 
 ```bash
-cmake -S . -B build/package -DCMAKE_INSTALL_PREFIX="$PWD/build/install"
+cmake -S . -B build/package -DCMAKE_PREFIX_PATH=/path/to/microUtil/install -DCMAKE_INSTALL_PREFIX="$PWD/build/install"
 cmake --install build/package
 ```
 
-Configure the consuming project with `-DCMAKE_PREFIX_PATH=/absolute/path/to/build/install`.
-The same target is available through Conan 2 with CMakeDeps and the local vcpkg
-overlay. See the [release contract](docs/RELEASE_CONTRACT.md#package-consumers).
+Configure the consumer with both installation prefixes, for example
+`-DCMAKE_PREFIX_PATH="/absolute/path/to/build/install;/path/to/microUtil/install"`.
+The Conan recipe and local vcpkg overlay declare microUtil as a transitive
+dependency. From this checkout, create the Conan dependency and microLA packages:
+
+```bash
+conan create packaging/conan/microutil -s compiler.cppstd=20
+conan create . -s compiler.cppstd=20
+```
+
+For vcpkg classic mode, provide both overlay directories:
+
+```bash
+vcpkg install microla --classic --overlay-ports="$PWD" --overlay-ports="$PWD/packaging/vcpkg"
+```
 
 ```cmake
 find_package(microla CONFIG REQUIRED)
@@ -65,13 +83,17 @@ target_link_libraries(your_target PRIVATE microla::microla)
 ```yaml
 manifest:
   projects:
+    - name: microutil
+      url: https://github.com/jwbmwv/microUtil.git
+      revision: 9885f27782da96ac0e41484c7546da9034278109
+      path: modules/lib/microutil
     - name: microla
       url: https://github.com/jwbmwv/microla.git
       revision: main
       path: modules/lib/microla
 ```
 
-2. In your application's `CMakeLists.txt`:
+2. Enable both modules in [prj.conf](#integration-with-zephyr) and link the target in your application's `CMakeLists.txt`.
 
 ```cmake
 # MicroLA is automatically available as a Zephyr module
@@ -80,12 +102,12 @@ target_link_libraries(app PUBLIC microla)
 
 ### Direct Include
 
-For simple projects, just copy `include/microla/` to your include path:
+Add both microLA `include/` and microUtil `include/` to your include path:
 
 ```cpp
-// Option 1: Include everything (convenience)
+// Option 1: Core API plus explicit version and geometry headers
 #include <microla/microla.hpp>   // Includes all vector/matrix components
-#include <microla/quaternion.hpp>
+#include <microla/geometry.hpp>
 #include <microla/version.hpp>
 
 // Option 2: Modular includes (faster compile times)
@@ -261,53 +283,57 @@ constexpr auto R = SquareMat<float, 3>::rotation_z(1.234f);  // Any angle!
 
 using namespace microla;
 
-// Standard Kalman Filter - 1D position tracking
-KalmanFilter<float, 2, 1> kf;  // 2 states (pos, vel), 1 measurement
+int main() {
+    // Standard Kalman Filter - 1D position tracking
+    KalmanFilter<float, 2, 1> kf;  // 2 states (pos, vel), 1 measurement
 
-// Configure state transition: x_k = F * x_{k-1}
-auto F = Mat<float, 2, 2>::identity();
-F(0, 1) = dt;  // Position += velocity * dt
-kf.set_state_transition(F);
+    // Configure state transition: x_k = F * x_{k-1}
+    const float dt = 0.01f, sensor_reading = 1.0f;
+    auto F = Mat<float, 2, 2>::identity();
+    F(0, 1) = dt;  // Position += velocity * dt
+    kf.set_state_transition(F);
 
-// Configure measurement matrix: z = H * x
-auto H = Mat<float, 1, 2>();
-H(0, 0) = 1.0f;  // Measure position only
-kf.set_measurement_matrix(H);
+    // Configure measurement matrix: z = H * x
+    auto H = Mat<float, 1, 2>();
+    H(0, 0) = 1.0f;  // Measure position only
+    kf.set_measurement_matrix(H);
 
-// Configure noise covariances
-kf.set_process_noise(Mat<float, 2, 2>::identity() * 0.01f);
-auto R = Mat<float, 1, 1>();
-R(0, 0) = 1.0f;
-kf.set_measurement_noise(R);
+    // Configure noise covariances
+    kf.set_process_noise(Mat<float, 2, 2>::identity() * 0.01f);
+    auto R = Mat<float, 1, 1>();
+    R(0, 0) = 1.0f;
+    kf.set_measurement_noise(R);
 
-kf.predict();
-Vec<float, 1> measurement(sensor_reading);
-kf.update(measurement);
-float estimated_position = kf.get_state(0);
+    kf.predict();
+    Vec<float, 1> measurement(sensor_reading);
+    const bool accepted = kf.update(measurement);
+    float estimated_position = kf.get_state(0);
 
-// Extended Kalman Filter - nonlinear systems with Jacobians
-// Define function pointers for state transition and measurement
-auto state_func = [](const Vec<float, 2>& x, float dt) -> Vec<float, 2> {
-    return x;  // Replace with nonlinear f(x, dt)
-};
-auto meas_func = [](const Vec<float, 2>& x) -> Vec<float, 1> {
-    return Vec<float, 1>(x[0]);  // Replace with nonlinear h(x)
-};
-auto state_jac = [](const Vec<float, 2>& x, float dt) -> Mat<float, 2, 2> {
-    return Mat<float, 2, 2>::identity();  // Replace with df/dx
-};
-auto meas_jac = [](const Vec<float, 2>& x) -> Mat<float, 1, 2> {
-    auto H = Mat<float, 1, 2>(); H(0,0) = 1.0f; return H;  // Replace with dh/dx
-};
+    // Extended Kalman Filter - nonlinear systems with Jacobians
+    // Define function pointers for state transition and measurement
+    auto state_func = [](const Vec<float, 2>& x, float dt) -> Vec<float, 2> {
+        return x;  // Replace with nonlinear f(x, dt)
+    };
+    auto meas_func = [](const Vec<float, 2>& x) -> Vec<float, 1> {
+        return Vec<float, 1>(x[0]);  // Replace with nonlinear h(x)
+    };
+    auto state_jac = [](const Vec<float, 2>& x, float dt) -> Mat<float, 2, 2> {
+        return Mat<float, 2, 2>::identity();  // Replace with df/dx
+    };
+    auto meas_jac = [](const Vec<float, 2>& x) -> Mat<float, 1, 2> {
+        auto H = Mat<float, 1, 2>(); H(0,0) = 1.0f; return H;  // Replace with dh/dx
+    };
 
-ExtendedKalmanFilter<float, 2, 1> ekf(
-    state_func, meas_func, state_jac, meas_jac,
-    Mat<float, 2, 2>::identity() * 0.01f,  // Q
-    Mat<float, 1, 1>::identity() * 0.1f    // R
-);
+    ExtendedKalmanFilter<float, 2, 1> ekf(
+        state_func, meas_func, state_jac, meas_jac,
+        Mat<float, 2, 2>::identity() * 0.01f,  // Q
+        Mat<float, 1, 1>::identity() * 0.1f    // R
+    );
 
-ekf.predict(dt);
-ekf.update(measurement);
+    ekf.predict(dt);
+    const bool ekf_accepted = ekf.update(measurement);
+    return accepted && ekf_accepted && estimated_position > 0.0f ? 0 : 1;
+}
 ```
 
 ### Safe Math (Safety-Critical Systems)
@@ -337,23 +363,17 @@ int main() {
 ```cpp
 #include <microla/fast_math.hpp>
 
-using namespace microla::fast;
-
-// Bhaskara I sine approximation (~0.17% error, 3-4× faster)
-float s = sin(angle);
-float c = cos(angle);
-
-// Quake III fast inverse square root (2-3× faster)
-float inv_len = rsqrt(x*x + y*y + z*z);
-
-// Fast polynomial approximations
-float e = exp(x);      // 2-3× faster
-float l = ln(x);       // 2-3× faster
-float p = pow(base, exponent);  // 4-5× faster
-
-// Smooth interpolation
-float lerp_val = lerp(a, b, t);
-float smooth_val = smoothstep(edge0, edge1, x);  // Hermite interpolation
+namespace fast = microla::fast;
+const float angle = 0.5f, x = 0.75f;
+// Bhaskara I approximation on [-pi, pi], absolute error below 0.002
+float s = fast::sin(angle);
+float c = fast::cos(angle);
+float inv_len = fast::rsqrt(x * x + 1.0f);
+float e = fast::exp(x);
+float l = fast::ln(x);
+float p = fast::pow(x, 2.0f);
+float lerp_val = fast::lerp(1.0f, 2.0f, x);
+float smooth_val = fast::smoothstep(0.0f, 1.0f, x);
 ```
 
 ### Numerical Stability
@@ -402,7 +422,7 @@ Fundamental operations: vectors, matrices, quaternions, transformations.
 
 ### Sensor Fusion (`sensor_fusion.cpp`)
 
-Relative angle estimation between mixed sensor packages using the public `microla::fusion` API:
+This fragment uses the configuration types from [sensor_fusion.cpp](examples/sensor_fusion.cpp) and assumes an IMU9 anchor sample and an IMU6 follower sample.
 
 ```cpp
 using JointEstimator = microla::fusion::RelativeAngleEstimator<
@@ -468,8 +488,8 @@ The `benchmarks/` directory provides Google Benchmark-based performance tests:
 cmake --preset benchmark
 cmake --build --preset benchmark
 ./build/benchmark-native/benchmarks/bench_matrix_multiply
-./build/benchmark-native/benchmarks/bench_simd --benchmark_filter=Vec3.*
-./build/benchmark-native/benchmarks/bench_sensor_fusion --benchmark_filter=bm_sensor_fusion_.*
+./build/benchmark-native/benchmarks/bench_simd --benchmark_filter='bm_vec3_.*'
+./build/benchmark-native/benchmarks/bench_sensor_fusion --benchmark_filter='bm_sensor_fusion_.*'
 ```
 
 See [benchmarks/README.md](benchmarks/README.md) for detailed results and optimization tips.
@@ -481,7 +501,6 @@ For detailed performance comparisons with other libraries, see [PERFORMANCE.md](
 - **[Reconstruction Design](docs/Design.md)** - Implementation-ready specification for recreating the library
 - **[Quick Reference](QUICK_REFERENCE.md)** - Compact API cheat sheet
 - **[API Documentation](docs/API_Documentation.md)** - Complete API reference
-- **[Migration Guide](MIGRATION.md)** - Switch from Eigen, GLM, or custom code
 - **[Performance Comparison](PERFORMANCE.md)** - Benchmarks vs. alternatives
 - **[C++ Optimizations](docs/Cpp_Standard_Optimizations.md)** - C++20-26 feature usage
 - **[Doxygen](docs/doxygen/html/index.html)** - Generated API docs (run `bash scripts/generate_docs.sh`)
@@ -496,8 +515,8 @@ For detailed performance comparisons with other libraries, see [PERFORMANCE.md](
 Enable NEON optimizations for high-performance ARM processors:
 
 ```cmake
-# In CMakeLists.txt
-cmake -DMICROLA_ENABLE_NEON=ON ..
+# From the repository root with a NEON-capable toolchain
+cmake -S . -B build/arm-neon -DMICROLA_ENABLE_NEON=ON
 ```
 
 Optimized operations for `Vec<float, 2/3/4>` and `Quaternion<float>`:
@@ -525,7 +544,7 @@ Comprehensive CMSIS-DSP optimizations for `float` types:
 - Addition/subtraction: `arm_add_f32`, `arm_sub_f32`
 - Scalar operations: `arm_scale_f32`, `arm_negate_f32`
 - Dot product: `arm_dot_prod_f32`
-- Normalization: `arm_sqrt_f32` + `arm_scale_f32`
+- Normalization scales by the largest component before computing the norm.
 
 **Matrix operations:**
 - Matrix arithmetic: `arm_mat_add_f32`, `arm_mat_sub_f32`, `arm_mat_scale_f32`
@@ -534,17 +553,12 @@ Comprehensive CMSIS-DSP optimizations for `float` types:
 - Matrix-vector: Uses `arm_mat_mult_f32` with column vector
 
 **Quaternion operations:**
-- Normalization: `arm_sqrt_f32` + `arm_scale_f32`
+- Normalization scales by the largest component before computing the norm.
 - Conjugate: `arm_negate_f32` (imaginary parts)
 - Norm calculation: `arm_dot_prod_f32`
 
-**Performance benefits:**
-- Cortex-M7: 1.8-3.0× speedup (matrix ops best)
-- Cortex-M4F: 1.3-2.0× speedup
-- Power efficient: Hardware DSP instructions, lower energy consumption
-- Optimized for: Motor control, IMU fusion, robotics, audio processing
-
-**Performance**: Three-tier optimization strategy (NEON → CMSIS-DSP → Generic) provides optimal performance across the entire ARM ecosystem.
+Benchmark on the target before selecting a backend. For kernel coverage and
+configuration see the [SIMD guide](docs/SIMD_Optimizations.md).
 
 ## Additional Documentation
 
@@ -611,10 +625,32 @@ The library uses a modular header structure for flexibility:
 - Runtime version checking: `get_version_string()`, `get_version_number()`
 - Compatibility checking: `version_at_least(major, minor, patch)`
 
+## Solving linear systems
+
+For a square floating-point matrix, use `a.solve(b, x)` to solve A x = b.
+For repeated solves with the same coefficients, factor once and reuse the solver.
+
+```cpp
+#include <microla/microla.hpp>
+
+bool solve_pair(microla::Vec<double, 2>& x, microla::Vec<double, 2>& y)
+{
+    const microla::Mat<double, 2, 2> a({{4.0, 2.0}, {2.0, 5.0}});
+    microla::LUSolver<double, 2> solver;
+    return solver.factor(a) && solver.solve({8.0, 12.0}, x) && solver.solve({4.0, 2.0}, y);
+}
+```
+
+Each solve accepts a vector or a matrix with one right-hand side per column.
+The output can alias the input and remains unchanged on failure. A failed
+factorization invalidates the previous factors. LU requires
+`N * N * sizeof(T) < 16384`. For symmetric positive-definite matrices,
+non-embedded builds also provide `CholeskySolver<T, N>` with the same interface.
+
 ## Requirements
 
 - **C++ Standard**: C++20 or later
-- **Dependencies**: None (NEON/CMSIS-DSP optional for ARM targets)
+- **Dependencies**: microUtil 0.1.x (version 0.1.0 or newer) (NEON/CMSIS-DSP optional for ARM targets)
 - **Compiler Support**: GCC, Clang, MSVC, ARM Compiler 6, IAR Embedded Workbench for ARM
 - **Tested Platforms**:
   - ARM Cortex-A (with NEON)
@@ -622,12 +658,11 @@ The library uses a modular header structure for flexibility:
   - Apple Silicon M1/M2/M3 (with NEON)
   - ARM Cortex-M0/M0+/M3/M4/M7/M33 (with CMSIS-DSP)
   - x86/x64 desktop platforms
-  - Zephyr RTOS 3.0+
+  - Zephyr RTOS (root west manifest pins v4.3.0)
 
 ## Performance
 
-All types are POD (Plain Old Data) with the following characteristics:
-- Zero runtime overhead for abstractions
+Owning vectors, matrices and quaternions use fixed-size inline storage.
 - Inline-friendly for compiler optimization
 - Cache-friendly contiguous memory layout
 - Configurable alignment: 16 bytes by default on hosts, 4 for scalar embedded floats
@@ -647,14 +682,19 @@ ctest --preset debug
 
 MicroLA integrates seamlessly with Zephyr RTOS:
 
-```c
-// prj.conf
+```conf
+# prj.conf
+CONFIG_MICROUTIL=y
+CONFIG_MICROUTIL_ETL=n
+CONFIG_MICROUTIL_MDSPAN=n
 CONFIG_MICROLA=y
-CONFIG_MICROLA_NEON=y   # Optional: Enable NEON (Cortex-A/ARM64)
-CONFIG_MICROLA_CMSIS=y  # Optional: Enable CMSIS-DSP (Cortex-M)
-CONFIG_MICROLA_MVE=y    # Optional: Enable MVE/Helium (Cortex-M55/M85)
+# CONFIG_MICROLA_NEON=y   # Optional: Enable NEON (Cortex-A/ARM64)
+# CONFIG_MICROLA_CMSIS=y  # Optional: Enable CMSIS-DSP (Cortex-M)
+# CONFIG_MICROLA_MVE=y    # Optional: Enable MVE/Helium (Cortex-M55/M85)
 
-// CMakeLists.txt
+```
+
+```cmake
 target_link_libraries(app PUBLIC microla)
 ```
 
@@ -682,7 +722,7 @@ Tests include:
 **Zephyr Test Suite** (for embedded targets):
 
 ```bash
-west build -b nrf52840dk_nrf52840 tests/zephyr
+west build -b nrf52840dk/nrf52840 tests/zephyr
 west flash
 ```
 
@@ -696,7 +736,7 @@ cmake --build --preset sanitizers-ci
 ctest --preset sanitizers-ci
 ```
 
-Passes in repository CI: AddressSanitizer (ASan) and UndefinedBehaviorSanitizer (UBSan)
+The sanitizer workflow enables AddressSanitizer (ASan) and UndefinedBehaviorSanitizer (UBSan)
 
 MemorySanitizer is not currently part of the checked-in CI workflow.
 
@@ -706,21 +746,22 @@ The repository ships helper scripts for the local formatting and clang-tidy flow
 
 ```bash
 ./scripts/format.sh --check
-cmake --preset static-analysis
+cmake --preset static-analysis -DMICROLA_LINEAR_BUILD_TESTS=ON -DMICROLA_USE_SYSTEM_GTEST=ON
 BUILD_DIR=build/static-analysis \
 TIDY_INCLUDE_REGEX='.*/examples/.*[.](cpp|c)$' \
 ./scripts/tidy.sh --config-file="$PWD/.clang-tidy" --header-filter='^$' --warnings-as-errors='*'
+BUILD_DIR=build/static-analysis CLANG_TIDY=clang-tidy-18 TIDY_INCLUDE_REGEX='/tests/google/' bash scripts/tidy.sh --warnings-as-errors='*'
 ```
 
 ## Using with IAR Embedded Workbench
 
-MicroLA is fully compatible with IAR Embedded Workbench for ARM:
+For IAR Embedded Workbench, verify C++20 library support on the selected target.
 
 **Quick Setup:**
-1. Add `microla/include` to your project's include paths
+1. Add `microla/include` and `microUtil/include` to your project's include paths
 2. Enable C++20: Project Options → C/C++ Compiler → Language → C++ → C++20
-3. For NEON optimization: Project Options → C/C++ Compiler → Code → FPU: VFPv4_sp
-4. Add preprocessor define: `CONFIG_MICROLA_NEON`
+3. Select NEON only on an Arm target with Advanced SIMD support.
+4. Define `CONFIG_MICROLA_NEON` only for that NEON build.
 
 **Example:**
 
@@ -747,8 +788,6 @@ This library was developed with assistance from **GitHub Copilot** using the **C
 - Documentation and comments
 - SIMD optimization implementation (NEON/CMSIS-DSP)
 - Test coverage and examples
-
-See [.ai-generation-prompt.md](.ai-generation-prompt.md) for the regeneration prompt.
 
 ## License
 
@@ -777,3 +816,26 @@ Contributions are welcome! Please feel free to submit pull requests or open issu
 ## Version
 
 Current Version: 1.0.0-rc.1
+
+## microUtil dependency
+
+microLA requires microUtil core 0.1.x. A parent project may provide
+`micro::core` before adding microLA. For standalone presets, run these
+commands from the microLA checkout with microUtil in a sibling directory.
+Building microUtil from source requires CMake 3.20 or newer.
+
+```bash
+cmake -S ../microUtil -B build/microutil -DMICROUTIL_WITH_ETL=OFF \
+  -DMICROUTIL_WITH_MDSPAN=OFF -DMICROUTIL_BUILD_TESTS=OFF \
+  -DCMAKE_INSTALL_PREFIX="$PWD/build/microutil-install"
+cmake --install build/microutil
+export CMAKE_PREFIX_PATH="$PWD/build/microutil-install${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
+export CPLUS_INCLUDE_PATH="$PWD/build/microutil-install/include${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}"
+```
+
+The second environment variable lets GCC and Clang find microUtil when
+checking documentation examples outside CMake.
+
+Installed microLA CMake consumers also need the microUtil package. For Zephyr,
+include and enable the microUtil module (`CONFIG_MICROUTIL=y`); its optional
+ETL and mdspan integrations are not needed by microLA.

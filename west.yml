@@ -9,6 +9,11 @@ manifest:
       url-base: https://github.com/zephyrproject-rtos
 
   projects:
+    - name: microutil
+      url: https://github.com/jwbmwv/microUtil.git
+      revision: 9885f27782da96ac0e41484c7546da9034278109
+      path: modules/lib/microutil
+
     - name: zephyr
       remote: zephyrproject
       revision: v4.3.0

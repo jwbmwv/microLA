@@ -11,11 +11,16 @@ concurrency:
 
 jobs:
   linux-bench:
+    permissions:
+      actions: read
+      contents: read
     name: Linux benchmarks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+
+      - uses: ./.github/actions/setup-microutil
 
       - name: Install dependencies
         run: |
@@ -62,9 +67,11 @@ jobs:
             build/benchmark-ci/benchmarks/benchmark-environment.txt
 
       - name: Compare against baseline
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python3 scripts/compare_benchmarks.py --baseline benchmarks/baseline --current build/benchmark-ci/benchmarks/results --threshold 1.05
-
+          python3 scripts/fetch_benchmark_baseline.py --workflow benchmarks.yml --artifact benchmark-results --branch main --output-dir baseline
+          python3 scripts/compare_benchmarks.py --baseline baseline --current build/benchmark-ci/benchmarks/results --threshold 1.05 --bootstrap
 
   windows-build:
     name: Windows build & tests
@@ -72,6 +79,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+
+      - uses: ./.github/actions/setup-microutil
 
       - name: Configure (MSVC)
         shell: cmd

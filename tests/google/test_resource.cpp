@@ -181,13 +181,13 @@ TEST(ResourceChecks, TypeTraits)
 {
     // Standard layout is required for DMA and C compatibility
     // Note: is_trivially_copyable may be false if constructors are present
-    EXPECT_TRUE((std::is_standard_layout<Vec<float, 3>>::value));
+    EXPECT_TRUE((std::is_standard_layout_v<Vec<float, 3>>));
 
     // Mat should be standard layout
-    EXPECT_TRUE((std::is_standard_layout<Mat<float, 4, 4>>::value));
+    EXPECT_TRUE((std::is_standard_layout_v<Mat<float, 4, 4>>));
 
     // Quaternion should be standard layout
-    EXPECT_TRUE((std::is_standard_layout<Quaternion<float>>::value));
+    EXPECT_TRUE((std::is_standard_layout_v<Quaternion<float>>));
 }
 
 // Test memory layout for C interop
@@ -229,9 +229,9 @@ TEST(ResourceChecks, MemoryFootprint)
 TEST(ResourceChecks, StandardLayout)
 {
     // Standard layout types can be safely passed to C
-    EXPECT_TRUE((std::is_standard_layout<Vec<float, 3>>::value));
-    EXPECT_TRUE((std::is_standard_layout<Mat<float, 4, 4>>::value));
-    EXPECT_TRUE((std::is_standard_layout<Quaternion<float>>::value));
+    EXPECT_TRUE((std::is_standard_layout_v<Vec<float, 3>>));
+    EXPECT_TRUE((std::is_standard_layout_v<Mat<float, 4, 4>>));
+    EXPECT_TRUE((std::is_standard_layout_v<Quaternion<float>>));
 }
 
 // Only the tail padding required by the configured alignment is allowed.

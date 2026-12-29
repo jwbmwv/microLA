@@ -816,6 +816,26 @@ public:
         }
     }
 
+    /// @brief Solve A x = b with scaled pivoted LU. On failure out is unchanged.
+    /// @param b Right-hand side or matrix of right-hand side columns.
+    /// @param out Solution storage, which may alias b.
+    /// @return Whether the system was solved.
+    /// @retval true The solution was written to out.
+    /// @retval false Factorization or substitution failed and out is unchanged.
+    [[nodiscard]] auto solve(const Vec<T, R>& b, Vec<T, R>& out) const noexcept -> bool
+        requires(R == C && std::is_floating_point_v<T>);
+
+    /// @brief Solve A X = B for multiple columns. On failure out is unchanged.
+    /// @tparam K Number of right-hand sides.
+    /// @param b Right-hand side or matrix of right-hand side columns.
+    /// @param out Solution storage, which may alias b.
+    /// @return Whether the system was solved.
+    /// @retval true The solution was written to out.
+    /// @retval false Factorization or substitution failed and out is unchanged.
+    template<std::size_t K>
+    [[nodiscard]] auto solve(const Mat<T, R, K>& b, Mat<T, R, K>& out) const noexcept -> bool
+        requires(R == C && std::is_floating_point_v<T>);
+
     /// @brief Computes a scale-aware checked inverse into caller-owned storage.
     /// @param out Destination, assigned only on success; may alias this matrix.
     /// @param threshold Maximum accepted infinity-norm condition estimate; must be at least one.
@@ -893,71 +913,79 @@ public:
         return *inv_mat;
     }
 
-    /// @brief Computes the Moore-Penrose pseudoinverse
-    /// @param tolerance Tolerance for considering singular values as zero (default: 1e-9)
-    /// @return The pseudoinverse A+ such that A * A+ * A = A and A+ * A * A+ = A+
-    /// @details The pseudoinverse is computed using SVD: A = U * S * V^T, then A+ = V * S+ * U^T
-    ///          where S+ is computed by taking the reciprocal of non-zero singular values.
-    ///          Works for both square and non-square matrices, and handles rank-deficient matrices.
-    ///          For full-rank square matrices, this equals the regular inverse.
-    /// @note This is useful for solving least-squares problems and working with non-square matrices.
-    [[nodiscard]] auto pseudoinverse(T tolerance = 1e-9) const -> Mat<T, C, R>
+    /// @brief Computes a checked Moore-Penrose pseudoinverse.
+    /// @param out Destination, assigned only on success; may alias this matrix.
+    /// @param tolerance Absolute threshold at or below which singular values are discarded; finite and nonnegative.
+    /// @param max_iterations Maximum number of Jacobi sweeps.
+    /// @return True if the decomposition converged and the result is finite.
+    /// @retval true The finite pseudoinverse was committed.
+    /// @retval false Invalid input, nonconvergence or overflow left out unchanged.
+    [[nodiscard]] auto pseudoinverse_checked(Mat<T, C, R>& out, T tolerance = T(1e-9),
+                                             std::size_t max_iterations = 100) const -> bool
     {
-        // Compute SVD: A = U * S * V^T
-        auto [U, S, V] = svd();
-
-        // Compute S+ (pseudoinverse of S, which is R×C)
-        Mat<T, C, R> s_plus;  // Note: dimensions are transposed
-        for (std::size_t i = 0; i < std::min(R, C); ++i)
+        if (!std::isfinite(tolerance) || tolerance < T(0))
         {
-            T sigma = S(i, i);
-            if (std::abs(sigma) > tolerance)
-            {
-                s_plus(i, i) = static_cast<T>(1) / sigma;
-            }
-            else
-            {
-                s_plus(i, i) = static_cast<T>(0);
-            }
+            return false;
+        }
+        bool converged = false;
+        auto [u, singular, v] = svd(max_iterations, T(1e-9), &converged);
+        if (!converged)
+        {
+            return false;
         }
 
-        // Compute A+ = V * S+ * U^T
-        // First compute S+ * U^T
-        Mat<T, C, R> temp;
-        for (std::size_t i = 0; i < C; ++i)
+        // Accumulate V[:, k] * U[:, k]^T / sigma directly; S+ is diagonal.
+        Mat<T, C, R> candidate;
+        for (std::size_t k = 0; k < std::min(R, C); ++k)
         {
-            for (std::size_t j = 0; j < R; ++j)
+            const T sigma = singular(k, k);
+            if (!std::isfinite(sigma))
             {
-                T sum = static_cast<T>(0);
-                for (std::size_t k = 0; k < std::min(C, R); ++k)
+                return false;
+            }
+            if (sigma <= tolerance)
+            {
+                continue;
+            }
+            for (std::size_t i = 0; i < C; ++i)
+            {
+                const T scaled = v(i, k) / sigma;
+                for (std::size_t j = 0; j < R; ++j)
                 {
-                    sum += s_plus(i, k) * U(j, k);  // U^T means we access U(j, k) not U(k, j)
+                    candidate(i, j) += scaled * u(j, k);
                 }
-                temp(i, j) = sum;
             }
         }
+        if (!candidate.is_finite())
+        {
+            return false;
+        }
+        out = candidate;
+        return true;
+    }
 
-        // Now compute V * temp
+    /// @brief Computes the Moore-Penrose pseudoinverse using SVD.
+    /// @param tolerance Absolute threshold for discarding singular values; finite and nonnegative.
+    /// @return The pseudoinverse. When exceptions are disabled, returns zero on failure.
+    /// @throws std::runtime_error if SVD does not converge or the input or result is invalid.
+    /// @note Use pseudoinverse_checked to report failures without exceptions.
+    [[nodiscard]] auto pseudoinverse(T tolerance = T(1e-9)) const -> Mat<T, C, R>
+    {
         Mat<T, C, R> result;
-        for (std::size_t i = 0; i < C; ++i)
+        if (!pseudoinverse_checked(result, tolerance))
         {
-            for (std::size_t j = 0; j < R; ++j)
-            {
-                T sum = static_cast<T>(0);
-                for (std::size_t k = 0; k < C; ++k)
-                {
-                    sum += V(i, k) * temp(k, j);
-                }
-                result(i, j) = sum;
-            }
+#if MICROLA_HAS_EXCEPTIONS
+            throw std::runtime_error("Matrix pseudoinverse failed: invalid input or SVD did not converge.");
+#else
+            return Mat<T, C, R>::zero();
+#endif
         }
-
         return result;
     }
 #endif  // !MICROLA_EMBEDDED
 
     /// @brief Equality comparison operator
-    /// @retval true All entries pass absolute machine-epsilon comparison, or exact comparison for integral T.
+    /// @retval true All entries pass absolute or relative tolerance, or exact comparison for integral T.
     /// @retval false At least one entry comparison fails.
     /// @param other The matrix to compare with
     /// @return true if all elements are equal, false otherwise
@@ -1888,8 +1916,9 @@ public:
     ///          - L: Lower triangular matrix with 1s on diagonal
     ///          - U: Upper triangular matrix
     ///          - P: Permutation matrix
-    ///          Only available for square matrices (R == C).
+    ///          Only available for square floating-point matrices.
     [[nodiscard]] auto lu() const -> std::tuple<Mat, Mat, Mat>
+        requires(R == C && std::is_floating_point_v<T>)
     {
         static_assert(R == C, "LU decomposition is only defined for square matrices.");
         Mat l = identity();
@@ -2763,6 +2792,187 @@ public:
     }
 };
 }  // namespace detail
+
+/// @brief Reusable scaled, pivoted LU for A X = B. A failed factor invalidates previous factors.
+/// @tparam T Floating-point scalar.
+/// @tparam N Order of the square matrix.
+template<typename T, std::size_t N>
+    requires std::is_floating_point_v<T>
+class LUSolver
+{
+    detail::RightSolver<T, N> solver_{};
+    bool ready_ = false;
+
+public:
+    /// @brief Factor A once. Returns false for singular or nonfinite coefficients.
+    /// @param a Square coefficient matrix.
+    /// @return Whether factorization succeeded.
+    /// @retval true Factors are ready for repeated solves.
+    /// @retval false The matrix was rejected and previous factors are invalid.
+    [[nodiscard]] auto factor(const Mat<T, N, N>& a) noexcept -> bool
+    {
+        // X^T A^T = B^T lets us reuse the innovation solver.
+        ready_ = solver_.factor(a.transpose());
+        return ready_;
+    }
+
+    /// @brief Solve for each column of b. Supports aliasing and leaves out unchanged on failure.
+    /// @tparam K Number of right-hand sides.
+    /// @param b Right-hand side or matrix of right-hand side columns.
+    /// @param out Solution storage, which may alias b.
+    /// @return Whether the system was solved.
+    /// @retval true The solution was written to out.
+    /// @retval false Factorization or substitution failed and out is unchanged.
+    template<std::size_t K>
+    [[nodiscard]] auto solve(const Mat<T, N, K>& b, Mat<T, N, K>& out) const noexcept -> bool
+    {
+        if (!ready_)
+        {
+            return false;
+        }
+        auto work = b.transpose();
+        if (!solver_.solve_right(work))
+        {
+            return false;
+        }
+        out = work.transpose();
+        return true;
+    }
+
+    /// @brief Solve for a single vector. Supports aliasing and leaves out unchanged on failure.
+    /// @param b Right-hand side or matrix of right-hand side columns.
+    /// @param out Solution storage, which may alias b.
+    /// @return Whether the system was solved.
+    /// @retval true The solution was written to out.
+    /// @retval false Factorization or substitution failed and out is unchanged.
+    [[nodiscard]] auto solve(const Vec<T, N>& b, Vec<T, N>& out) const noexcept -> bool
+    {
+        Mat<T, 1, N> work;
+        std::copy_n(b.data, N, work.data);
+        if (!ready_ || !solver_.solve_right(work))
+        {
+            return false;
+        }
+        std::copy_n(work.data, N, out.data);
+        return true;
+    }
+};
+
+template<typename T, std::size_t R, std::size_t C>
+auto Mat<T, R, C>::solve(const Vec<T, R>& b, Vec<T, R>& out) const noexcept -> bool
+    requires(R == C && std::is_floating_point_v<T>)
+{
+    LUSolver<T, R> solver;
+    return solver.factor(*this) && solver.solve(b, out);
+}
+
+template<typename T, std::size_t R, std::size_t C>
+template<std::size_t K>
+auto Mat<T, R, C>::solve(const Mat<T, R, K>& b, Mat<T, R, K>& out) const noexcept -> bool
+    requires(R == C && std::is_floating_point_v<T>)
+{
+    LUSolver<T, R> solver;
+    return solver.factor(*this) && solver.solve(b, out);
+}
+
+#ifndef MICROLA_EMBEDDED
+/// @brief Reusable Cholesky factorization for symmetric positive-definite systems.
+/// @tparam T Floating-point scalar.
+/// @tparam N Order of the coefficient matrix.
+template<typename T, std::size_t N>
+    requires std::is_floating_point_v<T>
+class CholeskySolver
+{
+    std::optional<Mat<T, N, N>> lower_;
+
+public:
+    /// @brief Factor A = L L^T. Failure clears any previous factor.
+    /// @param a Square coefficient matrix.
+    /// @return Whether factorization succeeded.
+    /// @retval true Factors are ready for repeated solves.
+    /// @retval false The matrix was rejected and previous factors are invalid.
+    [[nodiscard]] auto factor(const Mat<T, N, N>& a) noexcept -> bool
+    {
+        lower_ = a.cholesky();
+        return lower_.has_value();
+    }
+
+    /// @brief Solve A x = b by substitution. Failure leaves out unchanged.
+    /// @param b Right-hand side or matrix of right-hand side columns.
+    /// @param out Solution storage, which may alias b.
+    /// @return Whether the system was solved.
+    /// @retval true The solution was written to out.
+    /// @retval false Factorization or substitution failed and out is unchanged.
+    [[nodiscard]] auto solve(const Vec<T, N>& b, Vec<T, N>& out) const noexcept -> bool
+    {
+        if (!lower_)
+        {
+            return false;
+        }
+        const auto& l = *lower_;
+        using Work = detail::hi_t<T>;
+        std::array<Work, N> x{};
+        for (std::size_t i = 0; i < N; ++i)
+        {
+            Work sum = b[i];
+            for (std::size_t j = 0; j < i; ++j)
+            {
+                sum -= l(i, j) * x[j];
+            }
+            x[i] = sum / l(i, i);
+        }
+        for (std::size_t i = N; i-- > 0;)
+        {
+            Work sum = x[i];
+            for (std::size_t j = i + 1; j < N; ++j)
+            {
+                sum -= l(j, i) * x[j];
+            }
+            x[i] = sum / l(i, i);
+            if (!(std::abs(x[i]) <= std::numeric_limits<T>::max()))
+            {
+                return false;
+            }
+        }
+        for (std::size_t i = 0; i < N; ++i)
+        {
+            out[i] = static_cast<T>(x[i]);
+        }
+        return true;
+    }
+
+    /// @brief Solve A X = B column by column. Failure leaves out unchanged.
+    /// @tparam K Number of right-hand sides.
+    /// @param b Right-hand side or matrix of right-hand side columns.
+    /// @param out Solution storage, which may alias b.
+    /// @return Whether the system was solved.
+    /// @retval true The solution was written to out.
+    /// @retval false Factorization or substitution failed and out is unchanged.
+    template<std::size_t K>
+    [[nodiscard]] auto solve(const Mat<T, N, K>& b, Mat<T, N, K>& out) const noexcept -> bool
+    {
+        Mat<T, N, K> result;
+        for (std::size_t col = 0; col < K; ++col)
+        {
+            Vec<T, N> rhs;
+            for (std::size_t row = 0; row < N; ++row)
+            {
+                rhs[row] = b(row, col);
+            }
+            if (!solve(rhs, rhs))
+            {
+                return false;
+            }
+            for (std::size_t row = 0; row < N; ++row)
+            {
+                result(row, col) = rhs[row];
+            }
+        }
+        out = result;
+        return true;
+    }
+};
+#endif
 
 // ============================================================================
 // Identity Matrix Helper

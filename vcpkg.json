@@ -6,6 +6,7 @@
   "homepage": "https://github.com/jwbmwv/microla",
   "license": "Apache-2.0",
   "dependencies": [
+    "microutil",
     {
       "name": "vcpkg-cmake",
       "host": true

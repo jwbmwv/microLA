@@ -32,6 +32,7 @@ class MicroLAConan(ConanFile):
     no_copy_source = True
 
     def requirements(self):
+        self.requires("microutil/0.1.0", transitive_headers=True)
         if self.options.enable_tests:
             self.requires("gtest/1.14.0")
 
@@ -69,6 +70,7 @@ class MicroLAConan(ConanFile):
     def package_info(self):
         self.cpp_info.set_property("cmake_file_name", "microla")
         self.cpp_info.set_property("cmake_target_name", "microla::microla")
+        self.cpp_info.requires = ["microutil::microutil"]
         self.cpp_info.bindirs = []
         self.cpp_info.libdirs = []
         self.cpp_info.defines = ["MICROLA_AUTODETECT_SIMD", "MICROLA_USE_LONG_DOUBLE_INTERMEDIATES=1"]

@@ -2,6 +2,11 @@
 
 set(microla_VERSION "@MICROLA_VERSION@")
 
+include(CMakeFindDependencyMacro)
+if(NOT TARGET micro::core)
+    find_dependency(microUtil 0.1.0 CONFIG)
+endif()
+
 include("${CMAKE_CURRENT_LIST_DIR}/microla-targets.cmake")
 
 check_required_components(microla)

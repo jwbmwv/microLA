@@ -56,3 +56,5 @@ zephyr/.cache/
 
 # vcpkg package manager (users should install separately)
 vcpkg/
+
+graphify-out/*

@@ -52,7 +52,7 @@ This directory contains comprehensive tests for the MicroLA header-only linear a
 
 1. **Zephyr SDK** installed and configured
 2. **West** tool installed
-3. **MicroLA** as a Zephyr module (see [../../zephyr/README.md](../../zephyr/README.md))
+3. **microUtil and MicroLA** as a Zephyr module (see [../../zephyr/README.md](../../zephyr/README.md))
 
 ### Quick Start
 
@@ -62,8 +62,8 @@ This directory contains comprehensive tests for the MicroLA header-only linear a
 # Navigate to the test directory
 cd tests/zephyr
 
-# Build for native_posix (runs on your host machine)
-west build -b native_posix
+# Build for native_sim (runs on your host machine)
+west build -b native_sim -- -DCONF_FILE=prj_native_sim.conf
 
 # Run the tests
 west build -t run
@@ -113,16 +113,16 @@ Twister is Zephyr's test runner that can execute tests across multiple platforms
 
 ```bash
 # Run all MicroLA tests on available platforms
-twister -T tests/zephyr
+west twister -T tests/zephyr
 
 # Run on specific platform
-twister -T tests/zephyr -p qemu_cortex_m3
+west twister -T tests/zephyr -p qemu_cortex_m3
 
 # Run with verbose output
-twister -T tests/zephyr -v
+west twister -T tests/zephyr -v
 
 # Generate test report
-twister -T tests/zephyr --report-name microla_test_report
+west twister -T tests/zephyr --report-name microla_test_report
 ```
 
 ## Configuration Options
@@ -137,8 +137,8 @@ MicroLA requires the full C++ standard library (including `<type_traits>`, `<lim
 CONFIG_CPP=y                         # Enable C++ support
 CONFIG_STD_CPP20=y                   # Use C++20 standard
 CONFIG_REQUIRES_FULL_LIBCPP=y        # Required: Enable full C++ stdlib
-CONFIG_EXCEPTIONS=n                  # Disable exceptions (embedded)
-CONFIG_RTTI=n                        # Disable RTTI (embedded)
+CONFIG_CPP_EXCEPTIONS=n                  # Disable exceptions (embedded)
+CONFIG_CPP_RTTI=n                        # Disable RTTI (embedded)
 ```
 
 **Note:** By default, Zephyr uses a minimal C++ library. `CONFIG_REQUIRES_FULL_LIBCPP=y` is required to provide the standard headers MicroLA needs.
@@ -228,18 +228,18 @@ PROJECT EXECUTION SUCCESSFUL
 
 The tests are configured to run on:
 
-- **native_posix** - Linux/macOS host emulation (easiest for development)
-- **native_sim** - Newer native simulator
+- **native_sim** - Linux host simulation (easiest for development)
 - **qemu_cortex_m3** - ARM Cortex-M3 emulation
 - **qemu_cortex_m0** - ARM Cortex-M0 emulation
 - **qemu_cortex_a53** - ARM Cortex-A53 emulation
 - **nrf52840dk/nrf52840** - Cortex-M4F nRF52840 SoC simulation through Renode
-- Any Zephyr-supported hardware board with sufficient resources
 
-### Minimum Hardware Requirements
+Other boards can be tried with a direct `west build`. Twister uses the platform allowlists in `testcase.yaml`.
 
-- **RAM**: 32 KB minimum
-- **Flash**: 64 KB minimum
+### Twister resource filters
+
+- QEMU and native_sim require 32 KB RAM and 64 KB flash in the board metadata.
+- The Renode scenario requires 64 KB RAM and 256 KB flash in the board metadata.
 - **FPU**: Recommended for performance (software fallback available)
 - **C++20**: Required compiler support
 
@@ -286,18 +286,7 @@ CONFIG_HEAP_MEM_POOL_SIZE=32768
 
 ### Platform-Specific Issues
 
-**native_posix**: If tests hang, check console output settings
-
-```conf
-CONFIG_UART_CONSOLE=y
-CONFIG_CONSOLE=y
-```
-
-**QEMU**: If QEMU doesn't exit after tests, add to CMakeLists.txt:
-
-```cmake
-set_property(TARGET app PROPERTY PROPERTY QEMU_EXTRA_FLAGS "-nographic")
-```
+For an interactive QEMU run, check the final ztest summary before exiting. In the default multiplexed console, press Ctrl+A followed by X to quit QEMU.
 
 ## Adding Tests
 
@@ -328,7 +317,7 @@ To add test cases:
 
 4. **Rebuild and test**:
    ```bash
-   west build -b native_posix -p
+   west build -b native_sim -p -- -DCONF_FILE=prj_native_sim.conf
    west build -t run
    ```
 
@@ -338,7 +327,7 @@ For CI pipelines, use Twister with JSON output:
 
 ```bash
 # Run tests and generate JSON report
-twister -T tests/zephyr --json-report -o test-results
+west twister -T tests/zephyr --outdir test-results
 
 # Parse results
 cat test-results/twister.json | jq '.testsuites[] | select(.status != "passed")'

@@ -5,9 +5,9 @@
 
 ## Summary
 
-MicroLA's current host-side Google Test surface is green in a clean C++20 build. The host preset validates the shipped library headers, integration scenarios, view types, numerical helpers, embedded-contract checks, and the `sensor_fusion.hpp` API surface.
+The C++20 host preset covers the shipped library headers, integration scenarios, view types, numerical helpers, embedded-contract checks, and the `sensor_fusion.hpp` API surface.
 
-The release-style CI preset extends that proof surface further:
+The release preset adds an executable smoke test.
 
 - `ci-release-cxx20`: runs the host suite plus `sensor_fusion_example_smoke`
 
@@ -39,9 +39,7 @@ The maintained `examples/sensor_fusion.cpp` program is also executed in release 
 
 ## Validation Notes
 
-- The host test count in this file reflects the dedicated `host-tests` preset.
-- Local reruns in this workspace also passed for `embedded-tests`, `ci-release-cxx20`, `coverage-ci`, `sanitizers-ci`, `constexpr-cxx20`, and the exact CI-style `static-analysis` lane after the latest modernization cleanup.
-- Windows, macOS, and Zephyr-QEMU workflows were not rerun in this Linux workspace.
+Run `ctest --preset host-tests -N` after building to list the configured tests. Use the latest CI results for platform-specific pass and failure counts.
 
 For the full lane matrix, see [../TEST_COVERAGE.md](../TEST_COVERAGE.md).
 

@@ -7,6 +7,7 @@
 #include <microla/kalman.hpp>
 #include <microla/extended_kalman.hpp>
 #include <cmath>
+#include <numbers>
 
 using namespace microla;
 
@@ -152,7 +153,7 @@ TEST(KalmanFilterTest, ConstantVelocityTracking)
     // Simulate 10 steps with constant velocity
     for (int i = 0; i < 10; ++i)
     {
-        float true_pos = 1.0F * i * dt;
+        float true_pos = static_cast<float>(i) * dt;
 
         kf.predict();
         kf.update(Vec<float, 1>({true_pos}));
@@ -375,6 +376,7 @@ TEST(ExtendedKalmanFilterTest, ScaleAwareUpdatesAndWrappedResidual)
     EXPECT_FALSE(filter.update_joseph(invalid));
     EXPECT_EQ(filter.get_state(), state);
     EXPECT_EQ(filter.get_covariance(), covariance);
+    // NOLINTNEXTLINE(bugprone-easily-swappable-parameters) Callback signature fixed by the filter.
     filter.set_residual_function(+[](const Filter::MeasVec& measured, const Filter::MeasVec& predicted) {
         return Filter::MeasVec{std::remainder(measured[0] - predicted[0], constants::two_pi<float>())};
     });
@@ -521,7 +523,7 @@ TEST(ExtendedKalmanFilterTest, NonlinearTracking)
         ekf.predict(dt);
 
         // Simulated measurement
-        float meas = std::sqrt(2.0F) + 0.1F * i;
+        float meas = std::numbers::sqrt2_v<float> + 0.1F * static_cast<float>(i);
         ekf.update(Vec<float, 1>({meas}));
     }
 

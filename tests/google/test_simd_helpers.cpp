@@ -3,6 +3,7 @@
 #include "../../include/microla/simd_helpers.hpp"
 #include <cmath>
 #include <algorithm>
+#include <numbers>
 #include <vector>
 
 using namespace microla::simd;
@@ -15,9 +16,9 @@ TEST(SIMDHelpers, FillFloat)
 
     fill_float(data, 100, 3.14F);
 
-    for (int i = 0; i < 100; ++i)
+    for (float i : data)
     {
-        EXPECT_FLOAT_EQ(data[i], 3.14F);
+        EXPECT_FLOAT_EQ(i, 3.14F);
     }
 }
 
@@ -191,11 +192,11 @@ TEST(SIMDHelpers, FillDouble)
     double data[100];
     std::fill(std::begin(data), std::end(data), 0.0);
 
-    fill_double(data, 100, 2.718281828);
+    fill_double(data, 100, std::numbers::e);
 
-    for (int i = 0; i < 100; ++i)
+    for (double i : data)
     {
-        EXPECT_DOUBLE_EQ(data[i], 2.718281828);
+        EXPECT_DOUBLE_EQ(i, std::numbers::e);
     }
 }
 
@@ -203,12 +204,12 @@ TEST(SIMDHelpers, FillDoublePartial)
 {
     double data[10] = {0};
 
-    fill_double(data, 7, 1.414213562);
+    fill_double(data, 7, std::numbers::sqrt2);
 
     // First 7 should be filled
     for (int i = 0; i < 7; ++i)
     {
-        EXPECT_DOUBLE_EQ(data[i], 1.414213562);
+        EXPECT_DOUBLE_EQ(data[i], std::numbers::sqrt2);
     }
 
     // Rest should be zero
@@ -223,11 +224,11 @@ TEST(SIMDHelpers, FillDoubleNonAligned)
     // Test with size not divisible by SIMD width (4 for AVX, 2 for NEON)
     double data[17];
 
-    fill_double(data, 17, 3.14159265358979);
+    fill_double(data, 17, std::numbers::pi);
 
-    for (int i = 0; i < 17; ++i)
+    for (double i : data)
     {
-        EXPECT_DOUBLE_EQ(data[i], 3.14159265358979);
+        EXPECT_DOUBLE_EQ(i, std::numbers::pi);
     }
 }
 
@@ -284,16 +285,16 @@ TEST(SIMDHelpers, CopyNDoubleSmall)
 TEST(SIMDHelpers, DoublePrecisionAccuracy)
 {
     // Verify double precision is preserved through SIMD operations
-    const double PI = 3.141592653589793238;
-    const double E = 2.718281828459045235;
+    const double PI = std::numbers::pi;
+    const double E = std::numbers::e;
 
     double data[10];
     fill_double(data, 10, PI);
 
     double sum = 0.0;
-    for (int i = 0; i < 10; ++i)
+    for (double i : data)
     {
-        sum += data[i];
+        sum += i;
     }
 
     EXPECT_NEAR(sum, PI * 10.0, 1e-15);
@@ -353,9 +354,9 @@ TEST(SIMDHelpers, GenericFillFloat)
     float data[50];
     fill(data, 50, 7.5F);
 
-    for (int i = 0; i < 50; ++i)
+    for (float i : data)
     {
-        EXPECT_FLOAT_EQ(data[i], 7.5F);
+        EXPECT_FLOAT_EQ(i, 7.5F);
     }
 }
 
@@ -383,9 +384,9 @@ TEST(SIMDHelpers, GenericFillInt)
     int data[50];
     fill(data, 50, 42);
 
-    for (int i = 0; i < 50; ++i)
+    for (int i : data)
     {
-        EXPECT_EQ(data[i], 42);
+        EXPECT_EQ(i, 42);
     }
 }
 

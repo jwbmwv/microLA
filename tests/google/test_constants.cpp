@@ -84,13 +84,13 @@ TEST(ConstantsTest, ConversionRoundTrip)
 
 TEST(ConstantsTypeTest, FloatConstants)
 {
-    EXPECT_TRUE((std::is_same<decltype(constants::pi<float>()), float>::value));
+    EXPECT_TRUE((std::is_same_v<decltype(constants::pi<float>()), float>));
     EXPECT_TRUE(std::isfinite(constants::pi<float>()));
 }
 
 TEST(ConstantsTypeTest, DoubleConstants)
 {
-    EXPECT_TRUE((std::is_same<decltype(constants::pi<double>()), double>::value));
+    EXPECT_TRUE((std::is_same_v<decltype(constants::pi<double>()), double>));
     EXPECT_TRUE(std::isfinite(constants::pi<double>()));
 }
 

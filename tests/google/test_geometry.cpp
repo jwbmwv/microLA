@@ -16,7 +16,10 @@ TEST(GeometryRegressionTest, SphereRayIntervalExcludesBehindOriginAndClampsInsid
     const Sphere<double> sphere(Vec<double, 3>(), 1.0);
     EXPECT_FALSE(sphere.intersect(Ray<double>(Vec<double, 3>(0, 0, 5), Vec<double, 3>(0, 0, 1))));
     const auto inside = sphere.intersect(Ray<double>(Vec<double, 3>(), Vec<double, 3>(0, 0, 1)));
-    ASSERT_TRUE(inside);
+    if (!inside)
+    {
+        FAIL();
+    }
     EXPECT_DOUBLE_EQ(inside->first, 0.0);
     EXPECT_DOUBLE_EQ(inside->second, 1.0);
 }
@@ -32,8 +35,14 @@ TEST(GeometryRegressionTest, TriangleRayIntersectionIsScaleRelative)
                                  Vec<float, 3>(0, 0, -direction_scale));
             const auto member = triangle.intersect(ray);
             const auto free_hit = intersect(ray, triangle);
-            ASSERT_TRUE(member) << scale << ", " << direction_scale;
-            ASSERT_TRUE(free_hit) << scale << ", " << direction_scale;
+            if (!member)
+            {
+                FAIL() << scale << ", " << direction_scale;
+            }
+            if (!free_hit)
+            {
+                FAIL() << scale << ", " << direction_scale;
+            }
             EXPECT_NEAR(*member * direction_scale / scale, 1.0F, 1e-5F);
             EXPECT_NEAR(std::get<0>(*free_hit) * direction_scale / scale, 1.0F, 1e-5F);
             EXPECT_NEAR(std::get<1>(*free_hit), 0.2F, 1e-5F);

@@ -8,10 +8,14 @@
 
 #pragma once
 
+#include <microutil/numeric.hpp>
+
 #include "compiler_features.hpp"
 #include "constants.hpp"
 #include <cmath>
 #include <cstdint>
+#include <limits>
+#include <type_traits>
 
 namespace microla
 {
@@ -130,6 +134,11 @@ MICROLA_CONSTEXPR20 auto rsqrt(float x) noexcept -> float
 {
     static_assert(Iterations >= 0 && Iterations <= 3, "Iterations must be 0-3");
 
+    // Normalize subnormals with an even power of two before the bit estimate.
+    if (x > 0 && x < std::numeric_limits<float>::min())
+    {
+        return rsqrt<Iterations>(x * 0x1p24F) * 0x1p12F;
+    }
     // Quake III fast inverse square root
     auto bits = MICROLA_BIT_CAST(std::uint32_t, x);
     bits = RSQRT_MAGIC_CONSTANT - (bits >> 1);
@@ -181,18 +190,10 @@ inline auto atan2(T y, T x) noexcept -> T
     const T pi = constants::pi<T>();
     const T half_pi = constants::half_pi<T>();
 
-    // Handle special cases
-    if (x == T(0))
+    // Delegate IEEE special values and signed-zero quadrants to the standard library.
+    if (x == T(0) || y == T(0) || !std::isfinite(x) || !std::isfinite(y))
     {
-        if (y > T(0))
-        {
-            return half_pi;
-        }
-        if (y < T(0))
-        {
-            return -half_pi;
-        }
-        return T(0);
+        return std::atan2(y, x);
     }
 
     // Compute atan(y/x) using polynomial approximation
@@ -314,6 +315,10 @@ MICROLA_CONSTEXPR20 auto abs(float x) noexcept -> float
 template<typename T = float>
 constexpr auto sign(T x) noexcept -> T
 {
+    if constexpr (requires { micro::util::sign(x); })
+    {
+        return micro::util::sign(x);
+    }
     return T((T(0) < x) - (x < T(0)));
 }
 
@@ -326,6 +331,10 @@ constexpr auto sign(T x) noexcept -> T
 template<typename T = float>
 constexpr auto lerp(T a, T b, T t) noexcept -> T
 {
+    if constexpr (std::is_floating_point_v<T>)
+    {
+        return std::lerp(a, b, t);
+    }
     return a + t * (b - a);
 }
 

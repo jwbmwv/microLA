@@ -4,7 +4,7 @@ Comprehensive test suite for MicroLA using Google Test framework.
 
 ## Test Structure
 
-The test suite is organized into the following test files:
+Selected test files are listed below. See [tests/CMakeLists.txt](../CMakeLists.txt) for the full source list.
 
 ### Core Component Tests
 
@@ -74,7 +74,8 @@ The test suite is organized into the following test files:
 ### Prerequisites
 
 - CMake 3.25 or higher for the shipped preset-driven flow
-- Google Test library
+- [microUtil core](../../README.md#microutil-dependency)
+- GoogleTest is fetched by default. Set `MICROLA_USE_SYSTEM_GTEST=ON` to use an installed package.
 - C++20 or higher compiler
 
 ### Building

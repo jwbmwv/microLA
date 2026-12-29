@@ -6,38 +6,8 @@ This directory contains performance benchmarks for MicroLA using [Google Benchma
 
 ### Prerequisites
 
-Install Google Benchmark:
-
-- CMake 3.25 or later for the shipped benchmark presets
-
-**Ubuntu/Debian:**
-
-```bash
-sudo apt install libbenchmark-dev
-```
-
-**macOS:**
-
-```bash
-brew install google-benchmark
-```
-
-**Windows (vcpkg):**
-
-```bash
-vcpkg install benchmark
-```
-
-**From source:**
-
-```bash
-git clone https://github.com/google/benchmark.git
-cd benchmark
-cmake -E make_directory "build"
-cmake -E chdir "build" cmake -DBENCHMARK_DOWNLOAD_DEPENDENCIES=on -DCMAKE_BUILD_TYPE=Release ../
-cmake --build "build" --config Release
-cmake --build "build" --config Release --target install
-```
+Use CMake 3.25+, Ninja, Git, a C++20 compiler and [microUtil core](../README.md#microutil-dependency).
+CMake fetches pinned Google Benchmark 1.8.3 sources during configuration.
 
 ### Build Commands
 
@@ -66,7 +36,7 @@ cmake --build --preset benchmark
 ./build/benchmark-native/benchmarks/bench_memory_threaded
 
 # Run with specific filters
-./build/benchmark-native/benchmarks/bench_matrix_multiply --benchmark_filter=BM_Matrix4x4.*
+./build/benchmark-native/benchmarks/bench_matrix_multiply --benchmark_filter='bm_matrix4x4_.*'
 
 # Run with custom time unit
 ./build/benchmark-native/benchmarks/bench_vector_ops --benchmark_time_unit=us
@@ -136,10 +106,10 @@ Lower times are better. Compare SIMD vs non-SIMD builds to see optimization bene
 2. **Enable SIMD:**
    ```bash
    cmake --preset neon   # For ARM NEON builds
-   cmake --build --preset neon
+   cmake --build build/neon
 
    cmake --preset cmsis  # For Cortex-M CMSIS-DSP builds
-   cmake --build --preset cmsis
+   cmake --build build/cmsis
    ```
 
 3. **Reproduce the CI benchmark lane:**
@@ -154,12 +124,18 @@ Lower times are better. Compare SIMD vs non-SIMD builds to see optimization bene
    perf report
    ```
 
-## Expected Performance
+## Checking for regressions
 
-On typical hardware (x86_64, ARM Cortex-A):
-- 4x4 matrix multiply: ~50-200 ns
-- Vec3 dot product: ~5-20 ns
-- Vec3 normalize: ~20-100 ns
-- Constexpr initialization: ~1-5 ns (compile-time optimized)
+Compare Google Benchmark JSON from matching hardware and compiler settings.
+The validator searches both directories recursively, converts timing units to
+nanoseconds and uses the median for repeated measurements.
 
-SIMD builds should show 2-4x speedup for float operations.
+```bash
+python3 scripts/compare_benchmarks.py --baseline baseline --current results --threshold 1.05
+```
+
+Exit 1 means invalid or missing measurements. Exit 2 means at least one
+measurement exceeded the threshold. With `--bootstrap` and no baseline
+directory, only the current results are validated.
+
+Measure SIMD gains on the target. Use the `bm_solve_3x3` filter on `bench_algorithms` to compare fresh and reused LU factorizations.

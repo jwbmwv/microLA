@@ -17,8 +17,12 @@ In your application's `west.yml`:
 ```yaml
 manifest:
   projects:
+    - name: microutil
+      url: https://github.com/jwbmwv/microUtil.git
+      revision: 9885f27782da96ac0e41484c7546da9034278109
+      path: modules/lib/microutil
     - name: microla
-      url: https://github.com/microla/microla.git
+      url: https://github.com/jwbmwv/microla.git
       revision: main
       path: modules/lib/microla
 ```
@@ -33,40 +37,36 @@ west update
 
 ```conf
 # Enable MicroLA
+CONFIG_MICROUTIL=y
+CONFIG_MICROUTIL_ETL=n
+CONFIG_MICROUTIL_MDSPAN=n
 CONFIG_MICROLA=y
 
 # Optional: Enable ARM NEON optimizations (Cortex-A/ARM64 only)
-CONFIG_MICROLA_NEON=y
+# CONFIG_MICROLA_NEON=y
 
 # Optional: Enable CMSIS-DSP optimizations (Cortex-M only)
-CONFIG_MICROLA_CMSIS=y
-CONFIG_CMSIS_DSP=y
+# CONFIG_MICROLA_CMSIS=y
+# CONFIG_CMSIS_DSP=y
 
 # Optional: Enable ARM MVE (Helium) optimizations (Cortex-M55/M85)
-CONFIG_MICROLA_MVE=y
+# CONFIG_MICROLA_MVE=y
 ```
 
 ### 3. Use in Your Application
 
-```c
-// In CMakeLists.txt
-target_link_libraries(app PUBLIC microla)
+Enable C++20 and a full C++ standard library in `prj.conf`. The example
+uses floating-point formatting, which also needs the corresponding printk
+formatting support.
 
-// In your source code
-#include <microla/microla.hpp>
-#include <microla/quaternion.hpp>
-#include <microla/version.hpp>
-
-using namespace microla;
-
-void main(void) {
-    printk("MicroLA %s\n", get_version_string().c_str());
-
-    Vec<float, 3> v(1.0F, 2.0F, 3.0F);
-    float len = v.length();
-    printk("Vector length: %f\n", len);
-}
+```conf
+CONFIG_CPP=y
+CONFIG_STD_CPP20=y
+CONFIG_REQUIRES_FULL_LIBCPP=y
+CONFIG_CBPRINTF_FP_SUPPORT=y
 ```
+
+See the [example application](#example-application) for the build and source files.
 
 ## Configuration Options
 
@@ -78,9 +78,9 @@ Enable the MicroLA library. This adds the include path and makes the library ava
 
 Enable ARM NEON SIMD optimizations. Requires:
 - ARM Cortex-A processor or ARM64/AArch64
-- Automatically adds `-mfpu=neon` compiler flag
+- Zephyr toolchain and board settings that enable NEON
 
-When enabled, vector and quaternion operations for `Vec<float, 2/3/4>` and `Quaternion<float>` use ARM NEON intrinsics for 2-4x performance improvement.
+Selected float vector, matrix and quaternion operations use NEON intrinsics.
 
 ### CONFIG_MICROLA_CMSIS
 
@@ -88,13 +88,15 @@ Enable CMSIS-DSP hardware acceleration. Requires:
 - ARM Cortex-M processor
 - CONFIG_CMSIS_DSP=y
 
-When enabled, vector, matrix, and quaternion operations automatically use optimized CMSIS-DSP functions for `float` types.
+Selected float operations dispatch to CMSIS-DSP. Enable the CMSIS-DSP components used by the application.
 
 ### CONFIG_MICROLA_MVE
 
 Enable ARM MVE (Helium) optimizations. Requires:
-- ARM Cortex-M55 or Cortex-M85 processor.
-- Automatically adds `-march=armv8.1-m.main+mve` compiler flag.
+- Zephyr `CONFIG_ARMV8_1_M_MVEI` support on the selected target (e.g. a
+  Helium-equipped Cortex-M55 or M85). Cortex-M33 does not provide MVE.
+
+Zephyr supplies the architecture flags; the module adds the MVE feature definitions.
 
 When enabled, MicroLA can compile MVE-specific paths where available. (MVE kernels are currently reserved for future optimization work.)
 
@@ -124,9 +126,9 @@ target_link_libraries(app PUBLIC microla)
 
 using namespace microla;
 
-void main(void)
+int main(void)
 {
-    printk("MicroLA %s Demo\n", get_version_string().c_str());
+    printk("MicroLA %s Demo\n", get_version_string());
 
     // Vector operations
     Vec<float, 3> a(1.0F, 0.0F, 0.0F);
@@ -140,6 +142,7 @@ void main(void)
     Vec<float, 3> rotated = q.rotate(a);
 
     printk("Rotated: (%f, %f, %f)\n", rotated[0], rotated[1], rotated[2]);
+    return 0;
 }
 ```
 
@@ -151,9 +154,6 @@ MicroLA is optimized for embedded systems:
 - Optional CMSIS-DSP acceleration on ARM
 - Minimal flash/RAM footprint
 
-Typical footprint (ARM Cortex-M4F, -Os):
-- Vec operations: ~100-500 bytes
-- Matrix operations: ~500-2000 bytes
-- Quaternion operations: ~300-1000 bytes
-
-With CMSIS-DSP, operations can be 2-5× faster while using the same or less code space.
+Measure linked image size and stack use with the target configuration.
+The [resource probes](../PERFORMANCE.md#compile-only-target-resources)
+provide compile-only estimates.

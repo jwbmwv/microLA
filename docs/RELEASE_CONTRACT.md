@@ -48,6 +48,7 @@ supported.
 ## Package Consumers
 
 Link `microla::microla` from `add_subdirectory` or `find_package(microla CONFIG REQUIRED)`.
+The target links `micro::core`. Install [microUtil 0.1.x](../README.md#microutil-dependency) or provide the target from a parent project.
 The target forwards `MICROLA_USE_LONG_DOUBLE_INTERMEDIATES` (default ON; OFF in
 the embedded presets). Direct includes without this definition use `double`.
 The CMake install includes `LICENSE` and `NOTICE` under `share/doc/microla` by default.
@@ -56,15 +57,16 @@ Build packages from this checkout; these commands do not assume a registry relea
 
 ```bash
 # Conan 2 with a configured profile; use CMakeDeps in the consuming project.
+conan create packaging/conan/microutil --no-remote -s compiler.cppstd=20
 conan create . --no-remote -s compiler.cppstd=20
 
 # Local vcpkg overlay in classic mode, run from the repository root.
-vcpkg install microla --classic --overlay-ports="$PWD"
+vcpkg install microla --classic --overlay-ports="$PWD" --overlay-ports="$PWD/packaging/vcpkg"
 ```
 
 The checkout itself is a single vcpkg port. For a directory of overlay ports,
 place the checkout at `<overlay-root>/microla` and pass `--overlay-ports=<overlay-root>`,
-as CI does. Both layouts build the same local sources.
+keeping the second overlay for microUtil as CI does. Both layouts build the same local sources.
 
 For `1.0.0-rc.1`, use unversioned `find_package(microla CONFIG REQUIRED)` and
 check the exported `microla_VERSION` or `<microla/version.hpp>` string. CMake's
@@ -73,7 +75,7 @@ strings; the RC package intentionally rejects version-qualified discovery so it
 cannot satisfy a request for stable `1.0.0`.
 
 The [consumer test](../tests/consumer) checks package discovery, version,
-precision settings and a checked inverse. CI covers default Conan and vcpkg
+precision settings, arithmetic, an in-place linear solve and a checked inverse. CI covers default Conan and vcpkg
 packages on Linux, not every optional backend or triplet.
 
 ## Ownership, Timing, and ISR Use

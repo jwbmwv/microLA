@@ -27,7 +27,7 @@
 | [COOKBOOK.md](docs/COOKBOOK.md) | Common use cases and code examples |
 | [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Solutions to common issues |
 | [SIMD_Optimizations.md](docs/SIMD_Optimizations.md) | NEON and CMSIS-DSP optimization details |
-| [Cpp_Standard_Optimizations.md](docs/Cpp_Standard_Optimizations.md) | C++17-C++26 feature usage |
+| [Cpp_Standard_Optimizations.md](docs/Cpp_Standard_Optimizations.md) | C++20-C++26 feature usage |
 | [SENSOR_FUSION.md](docs/SENSOR_FUSION.md) | Relative sensor fusion, observability, and tuning knobs |
 | [RELEASE_CONTRACT.md](docs/RELEASE_CONTRACT.md) | Supported configurations, resource checks, and release validation scope |
 
@@ -39,7 +39,7 @@ All diagrams use PlantUML format and document system architecture:
 |---------|---------|
 | [class_hierarchy.puml](design/class_hierarchy.puml) | Classes, relationships, and interfaces |
 | [simd_optimization.puml](design/simd_optimization.puml) | Three-tier SIMD strategy (NEON/CMSIS/Generic) |
-| [cpp_standard_features.puml](design/cpp_standard_features.puml) | C++17-C++26 progressive enhancement |
+| [cpp_standard_features.puml](design/cpp_standard_features.puml) | C++20-C++26 progressive enhancement |
 | [memory_layout.puml](design/memory_layout.puml) | Memory organization and alignment |
 | [module_structure.puml](design/module_structure.puml) | Header dependencies and build integration |
 
@@ -127,13 +127,12 @@ cmake --build --preset benchmark
 - **Package Managers:** [Local vcpkg overlay and Conan 2](docs/RELEASE_CONTRACT.md#package-consumers)
 - **Embedded:** Zephyr RTOS module available
 
-## 📊 Documentation Statistics
+## Verification
 
-- **Total Markdown Files:** 14 (project-specific)
-- **PlantUML Diagrams:** 14
-- **Example Programs:** 6
-- **Documentation Words:** ~25,000
-- **Code Examples:** 100+
+Start with the [microUtil setup](README.md#microutil-dependency). From the repository root run
+`python3 scripts/verify_snippets.py --require-compiled` for root and docs examples,
+and `python3 scripts/check_doxygen.py --generate` for public API signature coverage.
+The snippet checker reports incomplete fragments separately.
 
 ## 🔄 Maintenance
 

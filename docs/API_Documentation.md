@@ -23,7 +23,7 @@ See [RELEASE_CONTRACT.md](RELEASE_CONTRACT.md) for supported profiles and qualif
 
 ## Including the Library
 
-### Option 1: All-in-One Include
+### Option 1: Umbrella header plus explicit extensions
 
 ```cpp
 #include <microla/microla.hpp>   // Includes all vector/matrix components
@@ -90,7 +90,7 @@ double default_pi = constants::pi<>;  // Convert the constant proxy to double
 
 // In expressions
 float angle = constants::half_pi<float>;
-float degrees = radians * constants::rad_to_deg<float>;
+float degrees = angle * constants::rad_to_deg<float>;
 ```
 
 ### Available Constants
@@ -204,8 +204,8 @@ float x = v[0];              // 1.0
 float y = v[Vec<float,3>::Y]; // 2.0
 
 // Named accessors (for N >= 1,2,3,4)
-float x = v.x();  // 1.0
-float y = v.y();  // 2.0
+float named_x = v.x();  // 1.0
+float named_y = v.y();  // 2.0
 float z = v.z();  // 3.0
 ```
 
@@ -246,6 +246,10 @@ Vec<float, 3> b(0.0f, 1.0f, 0.0f);
 float dot = a.dot(b);                // 0.0
 float dot_alt = a | b;               // Operator form
 
+// Widen before multiplication, not just after summation.
+Vec<std::int16_t, 3> pcm(-32768, -32768, -32768);
+auto energy = pcm.dot_as<std::int64_t>(pcm);  // 3221225472
+
 // Cross product (3D only)
 Vec<float, 3> cross = a.cross(b);    // (0, 0, 1)
 cross = a ^ b;                       // Operator form
@@ -256,6 +260,10 @@ float len = a.length();              // 1.0
 // Normalization
 Vec<float, 3> unit = a.normalized(); // Unit vector
 ```
+
+`dot_as<Accumulator>` is a scalar, allocation-free operation. Choose a type
+that can represent the operands, products and intermediate sums. It does not
+clip or saturate. `dot` and `operator|` still return the vector element type.
 
 ### Advanced Operations
 
@@ -301,6 +309,7 @@ float max_elem = a.max_element();        // 3.0
 
 // Interpolation
 Vec<float, 3> interp = a.lerp(b, 0.5f);              // Linear interpolation
+const Vec3f t1{}, t2{}, p0{}, p2{};
 Vec<float, 3> cubic = a.cubic_hermite(b, t1, t2, 0.5f);  // Cubic Hermite spline
 Vec<float, 3> catmull = a.catmull_rom(b, p0, p2, 0.5f);  // Catmull-Rom spline
 
@@ -356,6 +365,8 @@ VectorView<float,4> whole(base.data, /*parent_size=*/4, /*start_index=*/0);
 ```
 
 ### Element Access
+
+The access and operation examples use the strided view `v` constructed above.
 
 ```cpp
 float x = v[0];   // read
@@ -447,7 +458,8 @@ Mat<float, 3, 3> m1;
 float arr[] = {1, 0, 0,
                0, 1, 0,
                0, 0, 1};
-Mat<float, 3, 3> m2(arr);
+Mat<float, 3, 3> m2;
+std::copy_n(arr, m2.size(), m2.data);
 
 // Static constructors
 Mat<float, 3, 3> zeros = Mat<float, 3, 3>::zero();
@@ -468,8 +480,8 @@ m[1][2] = 5.0f;
 float val = m(0, 0);        // 1.0; caller must supply in-range indices
 
 // Row and column extraction
-Vec<float, 3> row0 = m.row(0);
-Vec<float, 3> col1 = m.col(1);
+Mat<float, 1, 3> row0 = m.row(0);
+Mat<float, 3, 1> col1 = m.col(1);
 ```
 
 ### Arithmetic Operations
@@ -534,6 +546,17 @@ bool equal = A == B;
 ## SquareMat Class
 
 `SquareMat<T, N>` is an alias for `Mat<T, N, N>`, not a derived class.
+
+### Solving systems
+
+For floating-point square matrices, `A.solve(b, out)` returns a boolean and
+preserves `out` on failure. Both vectors and matrices with one right-hand side
+per column support in-place solves. [Reusable LU and Cholesky examples](../README.md#solving-linear-systems)
+describe the factorization interface. `lu()` requires floating-point entries.
+Hosted `pseudoinverse_checked(out, tolerance, max_iterations)` rejects invalid
+inputs, failed convergence and nonfinite results. The default absolute cutoff
+is 1e-9 and the sweep limit is 100. The value overload throws on failure or
+returns zero with exceptions disabled.
 
 ### Additional Operations
 
@@ -706,7 +729,7 @@ Quaternion<float> neg = -q1;
 
 ```cpp
 
-Quaternion<float> q(axis, angle);
+Quaternion<float> q(Vec3f::unit_z(), 0.5f);
 
 // Conjugate (inverse rotation for unit quaternions)
 Quaternion<float> conj = q.conjugate();
@@ -721,7 +744,7 @@ Quaternion<float> unit = q.normalized();
 Quaternion<float> inv = q.inverse();
 
 // Dot product
-float dot = q1.dot(q2);
+float dot = q.dot(unit);
 
 // Convert to rotation matrix
 Mat<float, 3, 3> R = q.to_matrix();
@@ -857,8 +880,7 @@ namespace microla {
 
 ## SIMD Optimizations
 
-The library supports hardware acceleration on ARM processors with a three-tier optimization strategy:
-**NEON** (Cortex-A/ARM64) → **CMSIS-DSP** (Cortex-M) → **Generic C++**
+The implementation selects accelerated kernels per operation and target. See the [SIMD guide](SIMD_Optimizations.md) for backend coverage.
 
 ### ARM NEON Optimizations
 
@@ -981,10 +1003,10 @@ All library components are in the `microla` namespace:
 microla::Vec<float, 3> v;
 microla::Quaternion<float> q;
 
-// Option 2: Using namespace (recommended)
+// Option 2: Import names in a local scope
 using namespace microla;
-Vec<float, 3> v;
-Quaternion<float> q;
+Vec<float, 3> other_vector;
+Quaternion<float> other_rotation;
 
 ```
 
@@ -1065,7 +1087,7 @@ Vec<float, 3> axis(0.0f, 1.0f, 0.0f);  // Y-axis
 float angle = 0.785f;                   // 45 degrees
 
 // Create quaternion
-Quaternion<float> q(axis, angle);
+Quaternion<float> q(Vec3f::unit_z(), 0.5f);
 
 // Rotate multiple points
 Vec<float, 3> point1(1.0f, 0.0f, 0.0f);
@@ -1147,7 +1169,7 @@ for (int i = 0; i <= 100; ++i) {
 
 ```
 
-### Working with POD Types
+### Working with contiguous element storage
 
 ```cpp
 
@@ -1159,7 +1181,8 @@ float* raw_ptr = data.data;
 // Send raw_ptr to hardware...
 
 // Size information
-std::size_t byte_size = sizeof(data);        // 16 bytes (aligned)
+std::size_t byte_size = sizeof(data);        // Includes any ABI-dependent padding
+std::size_t payload = data.size() * sizeof(float);  // Element bytes for DMA
 std::size_t element_count = data.size();     // 3
 
 // Matrix data access
@@ -1199,7 +1222,7 @@ namespace microla {
 ## Build Requirements
 
 - **C++ Standard**: C++20 or later
-- **Dependencies**: None (ARM NEON/CMSIS-DSP optional)
+- **Dependencies**: microUtil core 0.1.x (ARM NEON/CMSIS-DSP optional)
 - **Compiler Support**: GCC, Clang, MSVC, ARM Compiler 6, IAR Embedded Workbench for ARM
 - **SIMD Support**: ARM NEON (Cortex-A/ARM64), CMSIS-DSP (Cortex-M)
 - **IDE Support**: Visual Studio, CLion, Eclipse, IAR Embedded Workbench, VS Code
