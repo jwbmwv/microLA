@@ -110,7 +110,7 @@ Table of Contents</h1>
 Compilation Issues</h1>
 <h2><a class="anchor" id="error-no-member-named-microla_constexpr-in-namespace-microla"></a>
 Error: "no member named 'MICROLA_CONSTEXPR' in namespace 'microla'"</h2>
-<p><b>Cause</b>: Using a C++ standard below C++20.</p>
+<p><b>Cause</b>: The library has no <code>microla::MICROLA_CONSTEXPR</code> member. Use the C++20 <code>constexpr</code> keyword and enable the required language standard.</p>
 <p><b>Solution</b>:</p>
 <div class="fragment"><div class="line"># CMakeLists.txt</div>
 <div class="line">target_compile_features(your_target PRIVATE cxx_std_20)</div>
@@ -256,7 +256,7 @@ Error: "undefined reference to 'microla::version()'"</h2>
 <div class="line">target_link_libraries(your_target PRIVATE microla::microla)</div>
 <div class="line"> </div>
 <div class="line"># Or just include directories</div>
-<div class="line">target_include_directories(your_target PRIVATE ${MICROLA_INCLUDE_DIR})</div>
+<div class="line">target_include_directories(your_target PRIVATE ${MICROLA_INCLUDE_DIR} ${MICROUTIL_INCLUDE_DIR})</div>
 </div><!-- fragment --><hr  />
 <h2><a class="anchor" id="error-multiple-definition-of-microlaconstantspi"></a>
 Error: "multiple definition of 'microla::constants::pi'"</h2>
@@ -347,7 +347,7 @@ NaN (Not-a-Number) propagation</h2>
 <div class="line"><span class="keywordflow">if</span> (vec.length() &gt; std::numeric_limits&lt;float&gt;::epsilon()) {</div>
 <div class="line">    Vec3f normalized = vec.<a class="code hl_function" href="classmicrola_1_1Vec.html#aded023c517385c0133facdd871bfbdeb">normalized</a>();</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_aded023c517385c0133facdd871bfbdeb"><div class="ttname"><a href="classmicrola_1_1Vec.html#aded023c517385c0133facdd871bfbdeb">microla::Vec::normalized</a></div><div class="ttdeci">auto normalized() const noexcept -&gt; Vec</div><div class="ttdoc">Normalized vector.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01209">vector.hpp:1209</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_aded023c517385c0133facdd871bfbdeb"><div class="ttname"><a href="classmicrola_1_1Vec.html#aded023c517385c0133facdd871bfbdeb">microla::Vec::normalized</a></div><div class="ttdeci">auto normalized() const noexcept -&gt; Vec</div><div class="ttdoc">Normalized vector.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01225">vector.hpp:1225</a></div></div>
 </div><!-- fragment --><hr  />
 <h2><a class="anchor" id="incorrect-rotation-results"></a>
 Incorrect rotation results</h2>
@@ -527,7 +527,8 @@ Build System Integration</h1>
 <h2><a class="anchor" id="cmake-target-microla-not-found"></a>
 CMake: "Target 'microla' not found"</h2>
 <p><b>Solution</b>:</p>
-<div class="fragment"><div class="line"># Option 1: add_subdirectory</div>
+<div class="fragment"><div class="line"># Options 1 and 2 require installed microUtil or an existing micro::core.</div>
+<div class="line"># Option 1: add_subdirectory</div>
 <div class="line">add_subdirectory(external/microla)</div>
 <div class="line">target_link_libraries(your_target PRIVATE microla::microla)</div>
 <div class="line"> </div>
@@ -541,7 +542,7 @@ CMake: "Target 'microla' not found"</h2>
 <div class="line">target_link_libraries(your_target PRIVATE microla::microla)</div>
 <div class="line"> </div>
 <div class="line"># Option 3: Manual include</div>
-<div class="line">target_include_directories(your_target PRIVATE ${MICROLA_ROOT}/include)</div>
+<div class="line">target_include_directories(your_target PRIVATE ${MICROLA_ROOT}/include ${MICROUTIL_ROOT}/include)</div>
 </div><!-- fragment --><hr  />
 <h2><a class="anchor" id="zephyr-module-microla-not-found"></a>
 Zephyr: "module 'microla' not found"</h2>
@@ -549,6 +550,10 @@ Zephyr: "module 'microla' not found"</h2>
 <div class="fragment"><div class="line"># west.yml</div>
 <div class="line">manifest:</div>
 <div class="line">  projects:</div>
+<div class="line">    - name: microutil</div>
+<div class="line">      url: https://github.com/jwbmwv/microUtil.git</div>
+<div class="line">      revision: 9885f27782da96ac0e41484c7546da9034278109</div>
+<div class="line">      path: modules/lib/microutil</div>
 <div class="line">    - name: microla</div>
 <div class="line">      url: https://github.com/jwbmwv/microla.git</div>
 <div class="line">      revision: main</div>
@@ -556,8 +561,11 @@ Zephyr: "module 'microla' not found"</h2>
 </div><!-- fragment --><p>Then:</p>
 <div class="fragment"><div class="line">west update</div>
 </div><!-- fragment --><p>In <code>prj.conf</code>:</p>
-<div class="fragment"><div class="line">CONFIG_MICROLA=y</div>
-<div class="line">CONFIG_MICROLA_NEON=y  # If ARM with NEON</div>
+<div class="fragment"><div class="line">CONFIG_MICROUTIL=y</div>
+<div class="line">CONFIG_MICROUTIL_ETL=n</div>
+<div class="line">CONFIG_MICROUTIL_MDSPAN=n</div>
+<div class="line">CONFIG_MICROLA=y</div>
+<div class="line"># CONFIG_MICROLA_NEON=y  # If ARM with NEON</div>
 </div><!-- fragment --><hr  />
 <h2><a class="anchor" id="platformio--arduino-integration"></a>
 PlatformIO / Arduino integration</h2>
@@ -565,12 +573,13 @@ PlatformIO / Arduino integration</h2>
 <div class="fragment"><div class="line">; platformio.ini</div>
 <div class="line">[env:myboard]</div>
 <div class="line">lib_deps =</div>
+<div class="line">    https://github.com/jwbmwv/microUtil.git</div>
 <div class="line">    https://github.com/jwbmwv/microla.git</div>
 <div class="line"> </div>
 <div class="line">build_flags =</div>
 <div class="line">    -std=c++20</div>
 <div class="line">    -I include</div>
-</div><!-- fragment --><p>Or manually copy <code>include/microla/</code> to your project's <code>lib/</code> folder.</p>
+</div><!-- fragment --><p>For direct inclusion, add both libraries’ <code>include/</code> directories to the compiler search path.</p>
 <hr  />
 <h1><a class="anchor" id="debugging-techniques"></a>
 Debugging Techniques</h1>
@@ -674,7 +683,7 @@ Bug Report Template</h2>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated on Mon Dec 21 2026 04:56:36 for MicroLA by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

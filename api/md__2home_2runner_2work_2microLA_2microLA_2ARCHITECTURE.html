@@ -125,7 +125,7 @@ Design Philosophy</h1>
 <div class="line"><span class="keywordtype">float</span> result_x = a.y * b.z - a.z * b.y;</div>
 <div class="line"><span class="keywordtype">float</span> result_y = a.z * b.x - a.x * b.z;</div>
 <div class="line"><span class="keywordtype">float</span> result_z = a.x * b.y - a.y * b.x;</div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_aae3ac1e8153dc726a84aed26ce716516"><div class="ttname"><a href="classmicrola_1_1Vec.html#aae3ac1e8153dc726a84aed26ce716516">microla::Vec::cross</a></div><div class="ttdeci">constexpr auto cross(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Cross product (only for 3D vectors).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01119">vector.hpp:1119</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_aae3ac1e8153dc726a84aed26ce716516"><div class="ttname"><a href="classmicrola_1_1Vec.html#aae3ac1e8153dc726a84aed26ce716516">microla::Vec::cross</a></div><div class="ttdeci">constexpr auto cross(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Cross product (only for 3D vectors).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01135">vector.hpp:1135</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="autotoc_md2-embedded-first"></a>
 2. &lt;strong&gt;Embedded-First&lt;/strong&gt;</h2>
 <p>Designed for resource-constrained systems:</p><ul>
@@ -144,7 +144,8 @@ Design Philosophy</h1>
 </ul>
 <h2><a class="anchor" id="autotoc_md4-units-and-dependency-discipline"></a>
 4. &lt;strong&gt;Units and Dependency Discipline&lt;/strong&gt;</h2>
-<p>Keep the core library easy to integrate on embedded toolchains:</p><ul>
+<p>The public CMake target links microUtil 0.1.x core. Safe integer arithmetic and scalar sign use its checked, saturating and numeric helpers where supported.</p>
+<ul>
 <li>Sensor-fusion APIs use explicit SI scalar conventions (seconds, rad/s, m/s^2, and consistent magnetic-field units)</li>
 <li><code>mp-units</code> is not a required dependency because the library stays header-only, compile-time-cost sensitive, and easy to integrate into existing embedded builds</li>
 <li>Projects that already use <code>mp-units</code> can convert to MicroLA's scalar SI inputs at the API boundary</li>
@@ -208,12 +209,12 @@ Dependency Graph</h2>
 Zero-Overhead Abstraction Strategy</h1>
 <h2><a class="anchor" id="stack-allocation"></a>
 Stack Allocation</h2>
-<p>All types use fixed-size stack arrays:</p>
+<p>Owning vectors, matrices and quaternions store fixed-size arrays inline. Their storage duration follows the owning object.</p>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keywordtype">size_t</span> N&gt;</div>
 <div class="line"><span class="keyword">class </span>Vec</div>
 <div class="line">{</div>
-<div class="line"><span class="keyword">private</span>:</div>
-<div class="line">    T data[N];  <span class="comment">// Stack array, no heap allocation</span></div>
+<div class="line"><span class="keyword">public</span>:</div>
+<div class="line">    T data[N];  <span class="comment">// Inline storage</span></div>
 <div class="line">};</div>
 </div><!-- fragment --><p><b>Benefits:</b></p><ul>
 <li>No allocation overhead</li>
@@ -225,7 +226,7 @@ Stack Allocation</h2>
 Inlining Strategy</h2>
 <p>All functions marked inline or constexpr:</p>
 <div class="fragment"><div class="line"><span class="comment">// Always inlined in release builds</span></div>
-<div class="line">MICROLA_CONSTEXPR Vec3f cross(<span class="keyword">const</span> Vec3f&amp; other)<span class="keyword"> const</span></div>
+<div class="line"><span class="keyword">constexpr</span> Vec3f cross(<span class="keyword">const</span> Vec3f&amp; other)<span class="keyword"> const</span></div>
 <div class="line"><span class="keyword"></span>{</div>
 <div class="line">    <span class="keywordflow">return</span> Vec3f(</div>
 <div class="line">        y() * other.z() - z() * other.y(),</div>
@@ -336,7 +337,7 @@ Multi-Level Optimization Strategy</h2>
 <div class="line">├─────────────────────────────────────┤</div>
 <div class="line">│  #if defined(CONFIG_MICROLA_NEON)  │</div>
 <div class="line">│  #elif defined(CONFIG_MICROLA_RISCV)│</div>
-<div class="line">│  #elif defined(__SSE__)             │</div>
+<div class="line">│  #elif defined(CONFIG_MICROLA_AVX)  │</div>
 <div class="line">│  #else // Scalar fallback           │</div>
 <div class="line">└──────────────────┬──────────────────┘</div>
 <div class="line">                   │</div>
@@ -353,7 +354,7 @@ Multi-Level Optimization Strategy</h2>
 <div class="line">│  • RISC-V V (vfloat32m1_t)         │</div>
 <div class="line">│    - vle32_v_f32m1, vfadd_vv_f32m1 │</div>
 <div class="line">│    - vfmul_vv_f32m1, vfredsum...   │</div>
-<div class="line">│  • x86 SSE/AVX (future)            │</div>
+<div class="line">│  • x86 AVX and AVX-512             │</div>
 <div class="line">└──────────────────┬──────────────────┘</div>
 <div class="line">                   │</div>
 <div class="line">                   ▼</div>
@@ -364,42 +365,11 @@ Multi-Level Optimization Strategy</h2>
 </div><!-- fragment --><h2><a class="anchor" id="cmsis-dsp-integration"></a>
 CMSIS-DSP Integration</h2>
 <p><b>CMSIS-DSP</b> is ARM's optimized DSP library for Cortex-M processors, providing hardware-accelerated math functions.</p>
-<div class="fragment"><div class="line"><span class="comment">// CMSIS-DSP optimized matrix multiply</span></div>
-<div class="line"><span class="preprocessor">#if defined(CONFIG_MICROLA_CMSIS) &amp;&amp; std::is_same&lt;T, float&gt;::value</span></div>
-<div class="line">    Mat&lt;float, R, OtherC&gt; operator*(<span class="keyword">const</span> Mat&lt;float, C, OtherC&gt;&amp; other)<span class="keyword"> const</span></div>
-<div class="line"><span class="keyword">    </span>{</div>
-<div class="line">        Mat&lt;float, R, OtherC&gt; result;</div>
-<div class="line"> </div>
-<div class="line">        <span class="comment">// Initialize CMSIS-DSP matrix instances</span></div>
-<div class="line">        arm_matrix_instance_f32 src1, src2, dst;</div>
-<div class="line">        arm_mat_init_f32(&amp;src1, R, C, <span class="keyword">const_cast&lt;</span><span class="keywordtype">float</span>*<span class="keyword">&gt;</span>(data));</div>
-<div class="line">        arm_mat_init_f32(&amp;src2, C, OtherC, <span class="keyword">const_cast&lt;</span><span class="keywordtype">float</span>*<span class="keyword">&gt;</span>(other.data));</div>
-<div class="line">        arm_mat_init_f32(&amp;dst, R, OtherC, result.data);</div>
-<div class="line"> </div>
-<div class="line">        <span class="comment">// Hardware-accelerated multiplication</span></div>
-<div class="line">        arm_mat_mult_f32(&amp;src1, &amp;src2, &amp;dst);</div>
-<div class="line"> </div>
-<div class="line">        <span class="keywordflow">return</span> result;</div>
-<div class="line">    }</div>
-<div class="line"><span class="preprocessor">#else</span></div>
-<div class="line">    <span class="comment">// Scalar fallback...</span></div>
-<div class="line"><span class="preprocessor">#endif</span></div>
-</div><!-- fragment --><p><b>CMSIS-DSP Benefits:</b></p><ul>
-<li><b>Cortex-M4/M7/M33 Optimized</b>: Leverages DSP instructions (MAC, SIMD)</li>
-<li><b>Power Efficient</b>: Hardware acceleration = lower energy consumption</li>
-<li><b>Vendor Tested</b>: Extensively validated by ARM and silicon vendors</li>
-<li><b>Fixed &amp; Float Support</b>: Q15, Q31 fixed-point + float32 operations</li>
-</ul>
-<p><b>Typical Performance (Cortex-M7 @ 216 MHz):</b></p><ul>
-<li>Matrix 4×4 multiply: <b>2.9× faster</b> than scalar</li>
-<li>Vector dot product: <b>1.6× faster</b></li>
-<li>Matrix transpose: <b>1.9× faster</b></li>
-<li>Quaternion normalize: <b>1.8× faster</b></li>
-</ul>
+<p>When <code>CONFIG_MICROLA_CMSIS</code> is defined, the matrix product uses <code>if constexpr (std::is_same_v&lt;T, float&gt;)</code> to select <code>arm_mat_mult_f32</code> after any applicable architecture-specific fast path. The application must provide CMSIS-DSP headers and linkage. Fixed-point operations available in CMSIS-DSP itself are outside this matrix dispatch. Measure energy and cycle costs on the target with the actual compiler flags.</p>
 <p><b>Integration Pattern:</b></p>
 <div class="fragment"><div class="line"><span class="preprocessor">#ifdef CONFIG_MICROLA_CMSIS</span></div>
 <div class="line">    <span class="comment">// Use CMSIS-DSP for float operations</span></div>
-<div class="line">    <span class="keywordflow">if</span> (std::is_same&lt;T, float&gt;::value)</div>
+<div class="line">    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::is_same_v&lt;T, float&gt;)</div>
 <div class="line">    {</div>
 <div class="line">        <span class="comment">// CMSIS-DSP path...</span></div>
 <div class="line">        <span class="keywordflow">return</span> result;</div>
@@ -503,45 +473,8 @@ Tier 3: Microcontrollers (ARM Cortex-M)</h3>
 <li>Testing: STM32, nRF52, Zephyr QEMU</li>
 </ul>
 <h2><a class="anchor" id="compiler-compatibility"></a>
-Compiler Compatibility</h2>
-<div class="fragment"><div class="line"><span class="comment">// Detect compiler and version</span></div>
-<div class="line"><span class="preprocessor">#if defined(__clang__)</span></div>
-<div class="line"><span class="preprocessor">    #define MICROLA_COMPILER_CLANG</span></div>
-<div class="line"><span class="preprocessor">    #define MICROLA_COMPILER_VERSION __clang_major__</span></div>
-<div class="line"><span class="preprocessor">#elif defined(__GNUC__)</span></div>
-<div class="line"><span class="preprocessor">    #define MICROLA_COMPILER_GCC</span></div>
-<div class="line"><span class="preprocessor">    #define MICROLA_COMPILER_VERSION __GNUC__</span></div>
-<div class="line"><span class="preprocessor">#elif defined(_MSC_VER)</span></div>
-<div class="line"><span class="preprocessor">    #define MICROLA_COMPILER_MSVC</span></div>
-<div class="line"><span class="preprocessor">    #define MICROLA_COMPILER_VERSION _MSC_VER</span></div>
-<div class="line"><span class="preprocessor">#elif defined(__ICCARM__)</span></div>
-<div class="line"><span class="preprocessor">    #define MICROLA_COMPILER_IAR</span></div>
-<div class="line"><span class="preprocessor">    #define MICROLA_COMPILER_VERSION __VER__</span></div>
-<div class="line"><span class="preprocessor">#endif</span></div>
-<div class="line"> </div>
-<div class="line"><span class="comment">// Feature detection (preferred over __cplusplus for IAR and mixed-mode toolchains)</span></div>
-<div class="line"><span class="preprocessor">#if defined(__cpp_concepts) &amp;&amp; (__cpp_concepts &gt;= 201907L)</span></div>
-<div class="line"><span class="preprocessor">    #define MICROLA_HAS_CONCEPTS 1</span></div>
-<div class="line"><span class="preprocessor">#endif</span></div>
-<div class="line"> </div>
-<div class="line"><span class="preprocessor">#if defined(__cpp_consteval) &amp;&amp; (__cpp_consteval &gt;= 201811L)</span></div>
-<div class="line"><span class="preprocessor">    #define MICROLA_HAS_CONSTEVAL 1</span></div>
-<div class="line"><span class="preprocessor">#endif</span></div>
-<div class="line"> </div>
-<div class="line"><span class="preprocessor">#if defined(__cpp_lib_bit_cast) &amp;&amp; (__cpp_lib_bit_cast &gt;= 201806L)</span></div>
-<div class="line"><span class="preprocessor">    #define MICROLA_HAS_STD_BIT_CAST 1</span></div>
-<div class="line"><span class="preprocessor">#endif</span></div>
-</div><!-- fragment --><h2><a class="anchor" id="compatibility-macros"></a>
-Compatibility Macros</h2>
-<div class="fragment"><div class="line"><span class="comment">// constexpr handling</span></div>
-<div class="line"><span class="preprocessor">#define MICROLA_CONSTEXPR constexpr</span></div>
-<div class="line"> </div>
-<div class="line"><span class="comment">// if constexpr handling</span></div>
-<div class="line"><span class="preprocessor">#define MICROLA_IF_CONSTEXPR if constexpr</span></div>
-<div class="line"> </div>
-<div class="line"><span class="comment">// [[nodiscard]] attribute</span></div>
-<div class="line"><span class="preprocessor">#define MICROLA_NODISCARD [[nodiscard]]</span></div>
-</div><!-- fragment --><hr  />
+Compiler compatibility</h2>
+<p>Use the feature macros in <a href="include/microla/compiler_features.hpp">compiler_features.hpp</a>. <code>MICROLA_CONSTEXPR20</code> is constexpr on the supported baseline. <code>MICROLA_IF_CONSTEVAL</code> falls back to <code>std::is_constant_evaluated()</code> when language support is absent. <code>MICROLA_CONSTEXPR_TRIG</code> depends on library support for constexpr math. Use C++20 <code>if constexpr</code> and <code>[[nodiscard]]</code> directly.</p>
 <h1><a class="anchor" id="type-system"></a>
 Type System</h1>
 <h2><a class="anchor" id="scalar-type-requirements"></a>
@@ -637,20 +570,10 @@ Structure Layout</h2>
 Compile-Time Computation</h1>
 <h2><a class="anchor" id="constexpr-functions"></a>
 constexpr Functions</h2>
-<div class="fragment"><div class="line"><span class="comment">// Compile-time rotation matrix</span></div>
-<div class="line">MICROLA_CONSTEXPR Mat3f rotateZ(<span class="keywordtype">float</span> angle)</div>
-<div class="line">{</div>
-<div class="line">    <span class="comment">// Requires constexpr cos/sin in C++26</span></div>
-<div class="line">    <span class="comment">// For now: compile-time for constant angles</span></div>
-<div class="line">    <span class="keywordflow">return</span> Mat3f(</div>
-<div class="line">        std::cos(angle), -std::sin(angle), 0,</div>
-<div class="line">        std::sin(angle),  std::cos(angle), 0,</div>
-<div class="line">        0, 0, 1</div>
-<div class="line">    );</div>
-<div class="line">}</div>
-<div class="line"> </div>
-<div class="line"><span class="comment">// Use at compile time</span></div>
-<div class="line"><span class="keyword">constexpr</span> Mat3f rot90 = rotateZ(1.5707963f);  <span class="comment">// π/2</span></div>
+<div class="fragment"><div class="line"><span class="comment">// Exact quarter-turn coefficients are usable in C++20.</span></div>
+<div class="line"><span class="keyword">constexpr</span> <a class="code hl_class" href="classmicrola_1_1Mat.html">microla::Mat3f</a> rot90{0, -1, 0, 1, 0, 0, 0, 0, 1};</div>
+<div class="line"><span class="keyword">static_assert</span>(rot90(0, 1) == -1);</div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html"><div class="ttname"><a href="classmicrola_1_1Mat.html">microla::Mat</a></div><div class="ttdoc">Generic matrix class template with fixed dimensions at compile time.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00119">matrix.hpp:120</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="template-metaprogramming-1"></a>
 Template Metaprogramming</h2>
 <div class="fragment"><div class="line"><span class="comment">// Compile-time factorial</span></div>
@@ -666,15 +589,15 @@ Template Metaprogramming</h2>
 <div class="line">    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> value = 1;</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// Compile-time matrix power</span></div>
+<div class="line"><span class="comment">// Runtime matrix power with a compile-time exponent</span></div>
 <div class="line"><span class="keyword">template</span>&lt;<span class="keywordtype">size_t</span> N&gt;</div>
-<div class="line">MICROLA_CONSTEXPR <a class="code hl_typedef" href="namespacemicrola.html#a686065fa9f75df7b2d2f390913c1d1c0">Mat4f</a> matrixPower(<span class="keyword">const</span> Mat4f&amp; m)</div>
+<div class="line"><a class="code hl_typedef" href="namespacemicrola.html#a686065fa9f75df7b2d2f390913c1d1c0">Mat4f</a> matrixPower(<span class="keyword">const</span> Mat4f&amp; m)</div>
 <div class="line">{</div>
-<div class="line">    MICROLA_IF_CONSTEXPR (N == 0)</div>
+<div class="line">    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (N == 0)</div>
 <div class="line">    {</div>
 <div class="line">        <span class="keywordflow">return</span> Mat4f::identity();</div>
 <div class="line">    }</div>
-<div class="line">    MICROLA_IF_CONSTEXPR (N == 1)</div>
+<div class="line">    <span class="keywordflow">else</span> <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (N == 1)</div>
 <div class="line">    {</div>
 <div class="line">        <span class="keywordflow">return</span> m;</div>
 <div class="line">    }</div>
@@ -682,14 +605,14 @@ Template Metaprogramming</h2>
 <div class="line">    {</div>
 <div class="line">        <a class="code hl_typedef" href="namespacemicrola.html#a686065fa9f75df7b2d2f390913c1d1c0">Mat4f</a> half = matrixPower&lt;N/2&gt;(m);</div>
 <div class="line">        <a class="code hl_typedef" href="namespacemicrola.html#a686065fa9f75df7b2d2f390913c1d1c0">Mat4f</a> result = half * half;</div>
-<div class="line">        MICROLA_IF_CONSTEXPR (N % 2 == 1)</div>
+<div class="line">        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (N % 2 == 1)</div>
 <div class="line">        {</div>
 <div class="line">            result = result * m;</div>
 <div class="line">        }</div>
 <div class="line">        <span class="keywordflow">return</span> result;</div>
 <div class="line">    }</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacemicrola_html_a686065fa9f75df7b2d2f390913c1d1c0"><div class="ttname"><a href="namespacemicrola.html#a686065fa9f75df7b2d2f390913c1d1c0">microla::Mat4f</a></div><div class="ttdeci">Mat&lt; float, 4, 4 &gt; Mat4f</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l02815">matrix.hpp:2815</a></div></div>
+<div class="ttc" id="anamespacemicrola_html_a686065fa9f75df7b2d2f390913c1d1c0"><div class="ttname"><a href="namespacemicrola.html#a686065fa9f75df7b2d2f390913c1d1c0">microla::Mat4f</a></div><div class="ttdeci">Mat&lt; float, 4, 4 &gt; Mat4f</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l03025">matrix.hpp:3025</a></div></div>
 </div><!-- fragment --><hr  />
 <h1><a class="anchor" id="safety-architecture"></a>
 Safety Architecture</h1>
@@ -789,7 +712,7 @@ Matrix Views (Planned)</h2>
 Selected constexpr math (C++26, library-dependent)</h2>
 <div class="fragment"><div class="line"><span class="comment">// Enabled when __cpp_lib_constexpr_cmath &gt;= 202306L</span></div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> rotation = <a class="code hl_function" href="classmicrola_1_1Mat.html#a93aab342b8bb0834e17792dd0c9ebb2f">microla::Mat&lt;float, 3, 3&gt;::rotation_z</a>(0.25F);</div>
-<div class="ttc" id="aclassmicrola_1_1Mat_html_a93aab342b8bb0834e17792dd0c9ebb2f"><div class="ttname"><a href="classmicrola_1_1Mat.html#a93aab342b8bb0834e17792dd0c9ebb2f">microla::Mat::rotation_z</a></div><div class="ttdeci">static MICROLA_CONSTEXPR_TRIG auto rotation_z(T angle) -&gt; Mat</div><div class="ttdoc">Creates a 3D rotation matrix around the Z-axis.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l01569">matrix.hpp:1569</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html_a93aab342b8bb0834e17792dd0c9ebb2f"><div class="ttname"><a href="classmicrola_1_1Mat.html#a93aab342b8bb0834e17792dd0c9ebb2f">microla::Mat::rotation_z</a></div><div class="ttdeci">static MICROLA_CONSTEXPR_TRIG auto rotation_z(T angle) -&gt; Mat</div><div class="ttdoc">Creates a 3D rotation matrix around the Z-axis.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l01597">matrix.hpp:1597</a></div></div>
 </div><!-- fragment --><p>This gate enables selected trigonometric APIs at compile time. It does not make the entire matrix, geometry, or sensor-fusion API constexpr.</p>
 <h2><a class="anchor" id="simd-abstraction-layer"></a>
 SIMD Abstraction Layer</h2>
@@ -824,7 +747,7 @@ References</h1>
 <ul>
 <li><a href="design/">PlantUML Diagrams</a> - Visual architecture diagrams</li>
 <li><a class="el" href="md__2home_2runner_2work_2microLA_2microLA_2PERFORMANCE.html">PERFORMANCE.md</a> - Detailed benchmarks</li>
-<li>SAFETY_IMPROVEMENTS.md - Safety features</li>
+<li><a class="el" href="md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html">Release contract</a> - Safety features</li>
 <li><a class="el" href="md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html">docs/SIMD_Optimizations.md</a> - SIMD implementation details</li>
 </ul>
 <hr  />
@@ -835,7 +758,7 @@ References</h1>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated on Mon Dec 21 2026 04:56:36 for MicroLA by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

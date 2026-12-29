@@ -193,7 +193,7 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The original value without validation. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00254">254</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00262">262</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
 
 </div>
 </div>
@@ -242,7 +242,7 @@ template&lt;typename T &gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00244">244</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00252">252</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
 
 </div>
 </div>
@@ -295,7 +295,7 @@ template&lt;typename T  = float&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00030">30</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00033">33</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="compiler__features_8hpp_source.html#l00136">MICROLA_UNREACHABLE</a>.</p>
 
@@ -350,11 +350,11 @@ template&lt;typename T  = float&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00059">59</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00062">62</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="compiler__features_8hpp_source.html#l00136">MICROLA_UNREACHABLE</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="safe__math_8hpp_source.html#l00143">safe_sqrt()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="safe__math_8hpp_source.html#l00151">safe_sqrt()</a>.</p>
 
 </div>
 </div>
@@ -411,7 +411,7 @@ template&lt;typename T &gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00265">265</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00273">273</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
 
 </div>
 </div>
@@ -457,7 +457,7 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>acos(clamp(value, -1, 1)) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00164">164</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00172">172</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
 
 </div>
 </div>
@@ -503,7 +503,7 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>asin(clamp(value, -1, 1)) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00183">183</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00191">191</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
 
 </div>
 </div>
@@ -565,11 +565,11 @@ template&lt;typename T &gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>numerator / denominator, or default_value if denominator is zero </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>numerator / denominator, or default_value if denominator is zero or signed division overflows </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00096">96</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00099">99</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="safe__math_8hpp_source.html#l00132">safe_reciprocal()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="safe__math_8hpp_source.html#l00140">safe_reciprocal()</a>.</p>
 
 </div>
 </div>
@@ -624,11 +624,11 @@ template&lt;typename T &gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>1/value, or default_value if value is near zero </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>1/value, or default_value if value is zero </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00132">132</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00140">140</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="safe__math_8hpp_source.html#l00096">safe_divide()</a>.</p>
+<p class="reference">References <a class="el" href="safe__math_8hpp_source.html#l00099">safe_divide()</a>.</p>
 
 </div>
 </div>
@@ -674,9 +674,9 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>sqrt(value) if value &gt;= 0, NaN if value &lt; 0, preserves existing NaN </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00143">143</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00151">151</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="safe__math_8hpp_source.html#l00059">is_nan()</a>.</p>
+<p class="reference">References <a class="el" href="safe__math_8hpp_source.html#l00062">is_nan()</a>.</p>
 
 </div>
 </div>
@@ -733,7 +733,7 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Saturated sum clamped to [min, max] of type T </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00278">278</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00286">286</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
 
 </div>
 </div>
@@ -790,7 +790,7 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Saturated product clamped to [min, max] of type T </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00338">338</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00354">354</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
 
 </div>
 </div>
@@ -847,7 +847,7 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Saturated difference clamped to [min, max] of type T </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00308">308</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="safe__math_8hpp_source.html#l00320">320</a> of file <a class="el" href="safe__math_8hpp_source.html">safe_math.hpp</a>.</p>
 
 </div>
 </div>
@@ -857,7 +857,7 @@ template&lt;typename T &gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacemicrola.html">microla</a></li><li class="navelem"><a class="el" href="namespacemicrola_1_1safe.html">safe</a></li>
-    <li class="footer">Generated on Mon Dec 21 2026 04:56:36 for MicroLA by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

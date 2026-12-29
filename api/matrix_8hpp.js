@@ -3,6 +3,8 @@ var matrix_8hpp =
     [ "microla::mat_traits< T, R, C >", "structmicrola_1_1mat__traits.html", "structmicrola_1_1mat__traits" ],
     [ "microla::Mat< T, R, C >", "classmicrola_1_1Mat.html", "classmicrola_1_1Mat" ],
     [ "microla::detail::RightSolver< T, N >", "classmicrola_1_1detail_1_1RightSolver.html", "classmicrola_1_1detail_1_1RightSolver" ],
+    [ "microla::LUSolver< T, N >", "classmicrola_1_1LUSolver.html", "classmicrola_1_1LUSolver" ],
+    [ "microla::CholeskySolver< T, N >", "classmicrola_1_1CholeskySolver.html", "classmicrola_1_1CholeskySolver" ],
     [ "microla::IdentityHelper< T, R, C, Enable >", "structmicrola_1_1IdentityHelper.html", "structmicrola_1_1IdentityHelper" ],
     [ "Mat2d", "matrix_8hpp.html#ae39e2956aefb52b5042d333d5cbf77b6", null ],
     [ "Mat2f", "matrix_8hpp.html#a361cd2c92c1dc67f79735e54fe97f628", null ],

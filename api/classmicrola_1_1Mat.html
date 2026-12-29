@@ -196,6 +196,13 @@ requires (sizeof...(U) == (R * C))</td></tr>
 <tr class="memitem:ad446e68d6ba611cd684eed345c0f521e" id="r_ad446e68d6ba611cd684eed345c0f521e"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Mat.html#ad446e68d6ba611cd684eed345c0f521e">inverse</a> (<a class="el" href="classmicrola_1_1Mat.html">Mat</a> &amp;out) const noexcept -&gt; bool</td></tr>
 <tr class="memdesc:ad446e68d6ba611cd684eed345c0f521e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute a non-throwing inverse into caller-owned storage.  <br /></td></tr>
 <tr class="separator:ad446e68d6ba611cd684eed345c0f521e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52b85a72abfc909ea67540d6474bc851" id="r_a52b85a72abfc909ea67540d6474bc851"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Mat.html#a52b85a72abfc909ea67540d6474bc851">solve</a> (const <a class="el" href="classmicrola_1_1Vec.html">Vec</a>&lt; T, R &gt; &amp;b, <a class="el" href="classmicrola_1_1Vec.html">Vec</a>&lt; T, R &gt; &amp;out) const noexcept -&gt; bool requires(R==C &amp;&amp;std::is_floating_point_v&lt; T &gt;)</td></tr>
+<tr class="memdesc:a52b85a72abfc909ea67540d6474bc851"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solve A x = b with scaled pivoted LU.  <br /></td></tr>
+<tr class="separator:a52b85a72abfc909ea67540d6474bc851"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abde9ade3e8ef831404c7b9c105f180e7" id="r_abde9ade3e8ef831404c7b9c105f180e7"><td class="memTemplParams" colspan="2">template&lt;std::size_t K&gt; </td></tr>
+<tr class="memitem:abde9ade3e8ef831404c7b9c105f180e7"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Mat.html#abde9ade3e8ef831404c7b9c105f180e7">solve</a> (const <a class="el" href="classmicrola_1_1Mat.html">Mat</a>&lt; T, R, K &gt; &amp;b, <a class="el" href="classmicrola_1_1Mat.html">Mat</a>&lt; T, R, K &gt; &amp;out) const noexcept -&gt; bool requires(R==C &amp;&amp;std::is_floating_point_v&lt; T &gt;)</td></tr>
+<tr class="memdesc:abde9ade3e8ef831404c7b9c105f180e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solve A X = B for multiple columns.  <br /></td></tr>
+<tr class="separator:abde9ade3e8ef831404c7b9c105f180e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af06039940ed99273f73ffc0efaf07b35" id="r_af06039940ed99273f73ffc0efaf07b35"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Mat.html#af06039940ed99273f73ffc0efaf07b35">inverse_checked</a> (<a class="el" href="classmicrola_1_1Mat.html">Mat</a> &amp;out, T threshold=T(1e6)) const noexcept -&gt; bool</td></tr>
 <tr class="memdesc:af06039940ed99273f73ffc0efaf07b35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes a scale-aware checked inverse into caller-owned storage.  <br /></td></tr>
 <tr class="separator:af06039940ed99273f73ffc0efaf07b35"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -208,9 +215,12 @@ requires (sizeof...(U) == (R * C))</td></tr>
 <tr class="memitem:a53b6c92e90cd758ccbbbcb785e673185" id="r_a53b6c92e90cd758ccbbbcb785e673185"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Mat.html#a53b6c92e90cd758ccbbbcb785e673185">inverse_checked</a> (T threshold=T(1e6)) const noexcept -&gt; std::variant&lt; <a class="el" href="classmicrola_1_1Mat.html">Mat</a>, <a class="el" href="classmicrola_1_1Mat.html#af413276a795704ecdca81e03b35fe23d">InverseError</a> &gt;</td></tr>
 <tr class="memdesc:a53b6c92e90cd758ccbbbcb785e673185"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the inverse with condition number checking.  <br /></td></tr>
 <tr class="separator:a53b6c92e90cd758ccbbbcb785e673185"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7001d339bafa2cc6d83b5f60c32491f1" id="r_a7001d339bafa2cc6d83b5f60c32491f1"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Mat.html#a7001d339bafa2cc6d83b5f60c32491f1">pseudoinverse</a> (T tolerance=1e-9) const -&gt; <a class="el" href="classmicrola_1_1Mat.html">Mat</a>&lt; T, C, R &gt;</td></tr>
-<tr class="memdesc:a7001d339bafa2cc6d83b5f60c32491f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the Moore-Penrose pseudoinverse.  <br /></td></tr>
-<tr class="separator:a7001d339bafa2cc6d83b5f60c32491f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad827cd142d02fadb556f30c4239f99d9" id="r_ad827cd142d02fadb556f30c4239f99d9"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Mat.html#ad827cd142d02fadb556f30c4239f99d9">pseudoinverse_checked</a> (<a class="el" href="classmicrola_1_1Mat.html">Mat</a>&lt; T, C, R &gt; &amp;out, T tolerance=T(1e-9), std::size_t max_iterations=100) const -&gt; bool</td></tr>
+<tr class="memdesc:ad827cd142d02fadb556f30c4239f99d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes a checked Moore-Penrose pseudoinverse.  <br /></td></tr>
+<tr class="separator:ad827cd142d02fadb556f30c4239f99d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9dae9f4233db087c7f670a443080fc5" id="r_aa9dae9f4233db087c7f670a443080fc5"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Mat.html#aa9dae9f4233db087c7f670a443080fc5">pseudoinverse</a> (T tolerance=T(1e-9)) const -&gt; <a class="el" href="classmicrola_1_1Mat.html">Mat</a>&lt; T, C, R &gt;</td></tr>
+<tr class="memdesc:aa9dae9f4233db087c7f670a443080fc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the Moore-Penrose pseudoinverse using SVD.  <br /></td></tr>
+<tr class="separator:aa9dae9f4233db087c7f670a443080fc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa1534bef3a8a8c394ec3b53e9234086f" id="r_aa1534bef3a8a8c394ec3b53e9234086f"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Mat.html#aa1534bef3a8a8c394ec3b53e9234086f">operator==</a> (const <a class="el" href="classmicrola_1_1Mat.html">Mat</a> &amp;other) const noexcept -&gt; bool</td></tr>
 <tr class="memdesc:aa1534bef3a8a8c394ec3b53e9234086f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Equality comparison operator.  <br /></td></tr>
 <tr class="separator:aa1534bef3a8a8c394ec3b53e9234086f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -284,9 +294,9 @@ requires (RR == CC)</td></tr>
 <tr class="memitem:aeba6b145e81d0444bae2f2fbc15110ec" id="r_aeba6b145e81d0444bae2f2fbc15110ec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="compiler__features_8hpp.html#a1a4386ad69e638a1ceaf695af1f72175">MICROLA_CONSTEXPR_TRIG</a> auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Mat.html#aeba6b145e81d0444bae2f2fbc15110ec">euler_angles</a> () const -&gt; <a class="el" href="classmicrola_1_1Vec.html">Vec</a>&lt; T, 3 &gt;</td></tr>
 <tr class="memdesc:aeba6b145e81d0444bae2f2fbc15110ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extracts Euler angles from a rotation matrix.  <br /></td></tr>
 <tr class="separator:aeba6b145e81d0444bae2f2fbc15110ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa245e923e0c9c01b3487b0b07da08c39" id="r_aa245e923e0c9c01b3487b0b07da08c39"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Mat.html#aa245e923e0c9c01b3487b0b07da08c39">lu</a> () const -&gt; std::tuple&lt; <a class="el" href="classmicrola_1_1Mat.html">Mat</a>, <a class="el" href="classmicrola_1_1Mat.html">Mat</a>, <a class="el" href="classmicrola_1_1Mat.html">Mat</a> &gt;</td></tr>
-<tr class="memdesc:aa245e923e0c9c01b3487b0b07da08c39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs LU decomposition with partial pivoting.  <br /></td></tr>
-<tr class="separator:aa245e923e0c9c01b3487b0b07da08c39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30459b9a61c7550915e4f9ba0ecd6378" id="r_a30459b9a61c7550915e4f9ba0ecd6378"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Mat.html#a30459b9a61c7550915e4f9ba0ecd6378">lu</a> () const -&gt; std::tuple&lt; <a class="el" href="classmicrola_1_1Mat.html">Mat</a>, <a class="el" href="classmicrola_1_1Mat.html">Mat</a>, <a class="el" href="classmicrola_1_1Mat.html">Mat</a> &gt; requires(R==C &amp;&amp;std::is_floating_point_v&lt; T &gt;)</td></tr>
+<tr class="memdesc:a30459b9a61c7550915e4f9ba0ecd6378"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs LU decomposition with partial pivoting.  <br /></td></tr>
+<tr class="separator:a30459b9a61c7550915e4f9ba0ecd6378"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a251573018fbffc67b876a9d3dee067a0" id="r_a251573018fbffc67b876a9d3dee067a0"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Mat.html#a251573018fbffc67b876a9d3dee067a0">cholesky</a> () const noexcept -&gt; std::optional&lt; <a class="el" href="classmicrola_1_1Mat.html">Mat</a> &gt;</td></tr>
 <tr class="memdesc:a251573018fbffc67b876a9d3dee067a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs Cholesky decomposition for symmetric positive-definite matrices.  <br /></td></tr>
 <tr class="separator:a251573018fbffc67b876a9d3dee067a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -803,9 +813,9 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>Lower triangular matrix L such that A = L * L^T, or std::nullopt on failure</dd></dl>
 <p>Decomposes a symmetric positive-definite matrix into: A = L * L^T where L is lower triangular. This is more efficient than LU decomposition for this special case. Only available for square matrices (R == C). </p><dl class="section note"><dt>Note</dt><dd>Matrix must be symmetric and positive-definite for this decomposition to succeed. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01945">1945</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01974">1974</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00433">microla::Mat&lt; T, R, C &gt;::col()</a>, <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>, <a class="el" href="matrix_8hpp_source.html#l01047">microla::Mat&lt; T, R, C &gt;::is_finite()</a>, <a class="el" href="matrix_8hpp_source.html#l00410">microla::Mat&lt; T, R, C &gt;::row()</a>, and <a class="el" href="matrix_8hpp_source.html#l01856">microla::Mat&lt; T, R, C &gt;::scale()</a>.</p>
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00433">microla::Mat&lt; T, R, C &gt;::col()</a>, <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>, <a class="el" href="matrix_8hpp_source.html#l01075">microla::Mat&lt; T, R, C &gt;::is_finite()</a>, <a class="el" href="matrix_8hpp_source.html#l00410">microla::Mat&lt; T, R, C &gt;::row()</a>, and <a class="el" href="matrix_8hpp_source.html#l01884">microla::Mat&lt; T, R, C &gt;::scale()</a>.</p>
 
 </div>
 </div>
@@ -850,7 +860,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>, and <a class="el" href="simd__helpers_8hpp_source.html#l00579">microla::simd::gather_strided_float()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01945">microla::Mat&lt; T, R, C &gt;::cholesky()</a>, <a class="el" href="matrix_8hpp_source.html#l01019">microla::Mat&lt; T, R, C &gt;::is_identity()</a>, <a class="el" href="matrix_8hpp_source.html#l00330">microla::Mat&lt; T, R, C &gt;::operator()()</a>, <a class="el" href="matrix_8hpp_source.html#l00320">microla::Mat&lt; T, R, C &gt;::operator()()</a>, and <a class="el" href="matrix_8hpp_source.html#l01125">microla::Mat&lt; T, R, C &gt;::operator*()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01974">microla::Mat&lt; T, R, C &gt;::cholesky()</a>, <a class="el" href="matrix_8hpp_source.html#l01047">microla::Mat&lt; T, R, C &gt;::is_identity()</a>, <a class="el" href="matrix_8hpp_source.html#l00330">microla::Mat&lt; T, R, C &gt;::operator()()</a>, <a class="el" href="matrix_8hpp_source.html#l00320">microla::Mat&lt; T, R, C &gt;::operator()()</a>, and <a class="el" href="matrix_8hpp_source.html#l01153">microla::Mat&lt; T, R, C &gt;::operator*()</a>.</p>
 
 </div>
 </div>
@@ -922,9 +932,9 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>Without exceptions, inversion failure returns infinity for floating-point types. This requires computing the inverse, so it's relatively expensive. For large matrices, consider iterative estimation methods. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01831">1831</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01859">1859</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00844">microla::Mat&lt; T, R, C &gt;::inverse()</a>, and <a class="el" href="matrix_8hpp_source.html#l01779">microla::Mat&lt; T, R, C &gt;::norm_inf()</a>.</p>
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00864">microla::Mat&lt; T, R, C &gt;::inverse()</a>, and <a class="el" href="matrix_8hpp_source.html#l01807">microla::Mat&lt; T, R, C &gt;::norm_inf()</a>.</p>
 
 </div>
 </div>
@@ -1152,7 +1162,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l02027">2027</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l02056">2056</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>, and <a class="el" href="matrix_8hpp_source.html#l00410">microla::Mat&lt; T, R, C &gt;::row()</a>.</p>
 
@@ -1193,7 +1203,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01874">1874</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01902">1902</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
@@ -1229,7 +1239,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The Frobenius norm (square root of sum of squared elements)</dd></dl>
 <p>The Frobenius norm is: ||A||_F = sqrt(sum(a_ij^2)) This is the matrix equivalent of the Euclidean vector norm. Useful for measuring matrix "size" and convergence in iterative algorithms. In C++26+, this function is constexpr when the matrix is known at compile-time. </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01744">1744</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01772">1772</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>, <a class="el" href="simd__helpers_8hpp_source.html#l00403">microla::simd::fma4_accumulate()</a>, <a class="el" href="simd__helpers_8hpp_source.html#l00302">microla::simd::load_padded4()</a>, and <a class="el" href="vector_8hpp_source.html#l00108">microla::detail::norm_from_squared()</a>.</p>
 
@@ -1266,9 +1276,9 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00226">226</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l02781">microla::IdentityHelper&lt; T, R, C, Enable &gt;::create()</a>.</p>
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l02991">microla::IdentityHelper&lt; T, R, C, Enable &gt;::create()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sensor__fusion_8hpp_source.html#l01263">microla::fusion::detail::diagonal_covariance()</a>, <a class="el" href="matrix_8hpp_source.html#l00628">microla::Mat&lt; T, R, C &gt;::inverse()</a>, <a class="el" href="matrix_8hpp_source.html#l01892">microla::Mat&lt; T, R, C &gt;::lu()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00273">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::reset()</a>, <a class="el" href="kalman_8hpp_source.html#l00274">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::reset()</a>, <a class="el" href="sensor__fusion_8hpp_source.html#l01430">microla::fusion::OrientationEstimator&lt; T, Config &gt;::reset()</a>, <a class="el" href="matrix_8hpp_source.html#l01586">microla::Mat&lt; T, R, C &gt;::rotation()</a>, <a class="el" href="matrix_8hpp_source.html#l01639">microla::Mat&lt; T, R, C &gt;::rotation_from_to()</a>, <a class="el" href="matrix_8hpp_source.html#l01535">microla::Mat&lt; T, R, C &gt;::rotation_x()</a>, <a class="el" href="matrix_8hpp_source.html#l01552">microla::Mat&lt; T, R, C &gt;::rotation_y()</a>, <a class="el" href="matrix_8hpp_source.html#l01569">microla::Mat&lt; T, R, C &gt;::rotation_z()</a>, <a class="el" href="matrix_8hpp_source.html#l02134">microla::Mat&lt; T, R, C &gt;::svd()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00126">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="kalman_8hpp_source.html#l00110">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00176">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update_joseph()</a>, and <a class="el" href="kalman_8hpp_source.html#l00156">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update_simple()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sensor__fusion_8hpp_source.html#l01263">microla::fusion::detail::diagonal_covariance()</a>, <a class="el" href="matrix_8hpp_source.html#l00628">microla::Mat&lt; T, R, C &gt;::inverse()</a>, <a class="el" href="matrix_8hpp_source.html#l01920">microla::Mat&lt; T, R, C &gt;::lu()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00273">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::reset()</a>, <a class="el" href="kalman_8hpp_source.html#l00274">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::reset()</a>, <a class="el" href="sensor__fusion_8hpp_source.html#l01430">microla::fusion::OrientationEstimator&lt; T, Config &gt;::reset()</a>, <a class="el" href="matrix_8hpp_source.html#l01614">microla::Mat&lt; T, R, C &gt;::rotation()</a>, <a class="el" href="matrix_8hpp_source.html#l01667">microla::Mat&lt; T, R, C &gt;::rotation_from_to()</a>, <a class="el" href="matrix_8hpp_source.html#l01563">microla::Mat&lt; T, R, C &gt;::rotation_x()</a>, <a class="el" href="matrix_8hpp_source.html#l01580">microla::Mat&lt; T, R, C &gt;::rotation_y()</a>, <a class="el" href="matrix_8hpp_source.html#l01597">microla::Mat&lt; T, R, C &gt;::rotation_z()</a>, <a class="el" href="matrix_8hpp_source.html#l02163">microla::Mat&lt; T, R, C &gt;::svd()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00126">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="kalman_8hpp_source.html#l00110">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00176">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update_joseph()</a>, and <a class="el" href="kalman_8hpp_source.html#l00156">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update_simple()</a>.</p>
 
 </div>
 </div>
@@ -1304,7 +1314,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00235">235</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l02781">microla::IdentityHelper&lt; T, R, C, Enable &gt;::create()</a>.</p>
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l02991">microla::IdentityHelper&lt; T, R, C, Enable &gt;::create()</a>.</p>
 
 </div>
 </div>
@@ -1336,9 +1346,9 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <p>Alias for <a class="el" href="classmicrola_1_1Mat.html#a9e2a31877bbaec9a850e27ce677a86bd" title="Computes the infinity norm (maximum absolute row sum)">norm_inf()</a> - computes the infinity norm. </p>
 <dl class="section return"><dt>Returns</dt><dd>The infinity norm ||A||_∞ </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01815">1815</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01843">1843</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l01779">microla::Mat&lt; T, R, C &gt;::norm_inf()</a>.</p>
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l01807">microla::Mat&lt; T, R, C &gt;::norm_inf()</a>.</p>
 
 </div>
 </div>
@@ -1377,11 +1387,11 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00844">844</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00864">864</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00844">microla::Mat&lt; T, R, C &gt;::inverse()</a>, and <a class="el" href="matrix_8hpp_source.html#l00245">microla::Mat&lt; T, R, C &gt;::zero()</a>.</p>
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00864">microla::Mat&lt; T, R, C &gt;::inverse()</a>, and <a class="el" href="matrix_8hpp_source.html#l00245">microla::Mat&lt; T, R, C &gt;::zero()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01831">microla::Mat&lt; T, R, C &gt;::condition_number()</a>, <a class="el" href="matrix_8hpp_source.html#l00844">microla::Mat&lt; T, R, C &gt;::inverse()</a>, <a class="el" href="matrix_8hpp_source.html#l00825">microla::Mat&lt; T, R, C &gt;::inverse_checked()</a>, and <a class="el" href="matrix_8hpp_source.html#l00861">microla::Mat&lt; T, R, C &gt;::try_inverse()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01859">microla::Mat&lt; T, R, C &gt;::condition_number()</a>, <a class="el" href="matrix_8hpp_source.html#l00864">microla::Mat&lt; T, R, C &gt;::inverse()</a>, <a class="el" href="matrix_8hpp_source.html#l00845">microla::Mat&lt; T, R, C &gt;::inverse_checked()</a>, and <a class="el" href="matrix_8hpp_source.html#l00881">microla::Mat&lt; T, R, C &gt;::try_inverse()</a>.</p>
 
 </div>
 </div>
@@ -1431,7 +1441,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00628">628</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>, <a class="el" href="matrix_8hpp_source.html#l02627">microla::detail::RightSolver&lt; T, N &gt;::factor()</a>, <a class="el" href="matrix_8hpp_source.html#l00226">microla::Mat&lt; T, R, C &gt;::identity()</a>, <a class="el" href="matrix_8hpp_source.html#l00628">microla::Mat&lt; T, R, C &gt;::inverse()</a>, and <a class="el" href="matrix_8hpp_source.html#l02729">microla::detail::RightSolver&lt; T, N &gt;::solve_right()</a>.</p>
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>, <a class="el" href="matrix_8hpp_source.html#l02656">microla::detail::RightSolver&lt; T, N &gt;::factor()</a>, <a class="el" href="matrix_8hpp_source.html#l00226">microla::Mat&lt; T, R, C &gt;::identity()</a>, <a class="el" href="matrix_8hpp_source.html#l00628">microla::Mat&lt; T, R, C &gt;::inverse()</a>, and <a class="el" href="matrix_8hpp_source.html#l02758">microla::detail::RightSolver&lt; T, N &gt;::solve_right()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l00628">microla::Mat&lt; T, R, C &gt;::inverse()</a>.</p>
 
@@ -1491,9 +1501,9 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00825">825</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00845">845</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00844">microla::Mat&lt; T, R, C &gt;::inverse()</a>.</p>
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00864">microla::Mat&lt; T, R, C &gt;::inverse()</a>.</p>
 
 </div>
 </div>
@@ -1534,9 +1544,9 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>Inverse matrix on success, or an InverseError on failure</dd></dl>
 <p>Checks the infinity-norm condition estimate of the computed inverse. </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00875">875</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00895">895</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="classmicrola_1_1Mat.html#af413276a795704ecdca81e03b35fe23da6444dc224258c7d8175ff39c5979e9b3">microla::Mat&lt; T, R, C &gt;::IllConditioned</a>, <a class="el" href="classmicrola_1_1Mat.html#af413276a795704ecdca81e03b35fe23dad8d948ef62e0cd4caec19ca9c0e29438">microla::Mat&lt; T, R, C &gt;::Singular</a>, and <a class="el" href="matrix_8hpp_source.html#l00861">microla::Mat&lt; T, R, C &gt;::try_inverse()</a>.</p>
+<p class="reference">References <a class="el" href="classmicrola_1_1Mat.html#af413276a795704ecdca81e03b35fe23da6444dc224258c7d8175ff39c5979e9b3">microla::Mat&lt; T, R, C &gt;::IllConditioned</a>, <a class="el" href="classmicrola_1_1Mat.html#af413276a795704ecdca81e03b35fe23dad8d948ef62e0cd4caec19ca9c0e29438">microla::Mat&lt; T, R, C &gt;::Singular</a>, and <a class="el" href="matrix_8hpp_source.html#l00881">microla::Mat&lt; T, R, C &gt;::try_inverse()</a>.</p>
 
 </div>
 </div>
@@ -1576,11 +1586,11 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01047">1047</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01075">1075</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01945">microla::Mat&lt; T, R, C &gt;::cholesky()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00304">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::compute_nis()</a>, <a class="el" href="kalman_8hpp_source.html#l00303">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::compute_nis()</a>, <a class="el" href="kalman_8hpp_source.html#l00063">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="kalman_8hpp_source.html#l00084">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00091">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00126">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="kalman_8hpp_source.html#l00110">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00176">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update_joseph()</a>, and <a class="el" href="kalman_8hpp_source.html#l00156">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update_simple()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01974">microla::Mat&lt; T, R, C &gt;::cholesky()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00304">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::compute_nis()</a>, <a class="el" href="kalman_8hpp_source.html#l00303">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::compute_nis()</a>, <a class="el" href="kalman_8hpp_source.html#l00063">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="kalman_8hpp_source.html#l00084">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00091">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="matrix_8hpp_source.html#l00923">microla::Mat&lt; T, R, C &gt;::pseudoinverse_checked()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00126">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="kalman_8hpp_source.html#l00110">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00176">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update_joseph()</a>, and <a class="el" href="kalman_8hpp_source.html#l00156">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update_simple()</a>.</p>
 
 </div>
 </div>
@@ -1637,7 +1647,7 @@ requires (RR == CC)</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if diagonal entries are approximately one and off-diagonal entries are approximately zero. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01019">1019</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01047">1047</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00433">microla::Mat&lt; T, R, C &gt;::col()</a>, and <a class="el" href="matrix_8hpp_source.html#l00410">microla::Mat&lt; T, R, C &gt;::row()</a>.</p>
 
@@ -1691,14 +1701,14 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A 3x3 rotation matrix</dd></dl>
 <p>Creates a rotation matrix for orienting towards a target with a specified up direction. Commonly used in graphics applications for camera orientation. Rows form a right-handed basis mapping the target to positive Z and up toward positive Y. In C++26+, this function is constexpr when parameters are known at compile-time. </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01692">1692</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01720">1720</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01119">microla::Vec&lt; T, N &gt;::cross()</a>, and <a class="el" href="vector_8hpp_source.html#l01209">microla::Vec&lt; T, N &gt;::normalized()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01135">microla::Vec&lt; T, N &gt;::cross()</a>, and <a class="el" href="vector_8hpp_source.html#l01225">microla::Vec&lt; T, N &gt;::normalized()</a>.</p>
 
 </div>
 </div>
-<a id="aa245e923e0c9c01b3487b0b07da08c39" name="aa245e923e0c9c01b3487b0b07da08c39"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa245e923e0c9c01b3487b0b07da08c39">&#9670;&#160;</a></span>lu()</h2>
+<a id="a30459b9a61c7550915e4f9ba0ecd6378" name="a30459b9a61c7550915e4f9ba0ecd6378"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30459b9a61c7550915e4f9ba0ecd6378">&#9670;&#160;</a></span>lu()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1713,6 +1723,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const -&gt; std::tuple&lt;<a class="el" href="classmicrola_1_1Mat.html">Mat</a>, <a class="el" href="classmicrola_1_1Mat.html">Mat</a>, <a class="el" href="classmicrola_1_1Mat.html">Mat</a>&gt;
+        requires(R == C &amp;&amp; std::is_floating_point_v&lt;T&gt;)
     </td>
         </tr>
       </table>
@@ -1728,10 +1739,10 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <p>Decomposes the matrix into:</p><ul>
 <li>L: Lower triangular matrix with 1s on diagonal</li>
 <li>U: Upper triangular matrix</li>
-<li>P: Permutation matrix Only available for square matrices (R == C). </li>
+<li>P: Permutation matrix Only available for square floating-point matrices. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01892">1892</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01920">1920</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>, and <a class="el" href="matrix_8hpp_source.html#l00226">microla::Mat&lt; T, R, C &gt;::identity()</a>.</p>
 
@@ -1772,7 +1783,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 </ul>
 <p>Performs QR decomposition using Householder reflections </p><dl class="section return"><dt>Returns</dt><dd>A tuple containing (Q, R) where A = QR </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l02087">2087</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l02116">2116</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -1806,9 +1817,9 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The 1-norm ||A||_1</dd></dl>
 <p>The 1-norm is: ||A||_1 = max_j(sum_i(|a_ij|)) This represents the maximum absolute column sum. </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01798">1798</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01826">1826</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01819">microla::Mat&lt; T, R, C &gt;::one_norm()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01847">microla::Mat&lt; T, R, C &gt;::one_norm()</a>.</p>
 
 </div>
 </div>
@@ -1842,9 +1853,9 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The infinity norm ||A||_∞</dd></dl>
 <p>The infinity norm is: ||A||_∞ = max_i(sum_j(|a_ij|)) This represents the maximum absolute row sum. </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01779">1779</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01807">1807</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01831">microla::Mat&lt; T, R, C &gt;::condition_number()</a>, and <a class="el" href="matrix_8hpp_source.html#l01815">microla::Mat&lt; T, R, C &gt;::infinity_norm()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01859">microla::Mat&lt; T, R, C &gt;::condition_number()</a>, and <a class="el" href="matrix_8hpp_source.html#l01843">microla::Mat&lt; T, R, C &gt;::infinity_norm()</a>.</p>
 
 </div>
 </div>
@@ -1876,9 +1887,9 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <p>Alias for <a class="el" href="classmicrola_1_1Mat.html#adf9a47ecac075ec8ca0868ee30e37b9b" title="Computes the 1-norm (maximum absolute column sum)">norm_1()</a> - computes the 1-norm. </p>
 <dl class="section return"><dt>Returns</dt><dd>The 1-norm ||A||_1 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01819">1819</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01847">1847</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l01798">microla::Mat&lt; T, R, C &gt;::norm_1()</a>.</p>
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l01826">microla::Mat&lt; T, R, C &gt;::norm_1()</a>.</p>
 
 </div>
 </div>
@@ -1961,7 +1972,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>True if matrices are not equal, false otherwise</dd></dl>
 <p>Performs element-wise inequality comparison </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01008">1008</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01036">1036</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -2118,7 +2129,7 @@ template&lt;std::size_t OtherC&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A new matrix of dimensions R x OtherC</dd></dl>
 <p>Performs standard matrix multiplication. The number of columns in this matrix must equal the number of rows in the other matrix. Includes SIMD optimizations for float matrices when available. </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01125">1125</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01153">1153</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00433">microla::Mat&lt; T, R, C &gt;::col()</a>, <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>, and <a class="el" href="matrix_8hpp_source.html#l00410">microla::Mat&lt; T, R, C &gt;::row()</a>.</p>
 
@@ -2169,7 +2180,7 @@ template&lt;std::size_t VecSize&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A new vector of size R</dd></dl>
 <p>Performs matrix-vector multiplication. The matrix must have C columns matching the vector size. Includes SIMD optimizations when available. </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01285">1285</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01313">1313</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>, and <a class="el" href="matrix_8hpp_source.html#l00410">microla::Mat&lt; T, R, C &gt;::row()</a>.</p>
 
@@ -2212,7 +2223,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A new matrix with all elements multiplied by the scalar</dd></dl>
 <p>Performs element-wise scalar multiplication: result[i][j] = this[i][j] * scalar </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01407">1407</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01435">1435</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
@@ -2255,7 +2266,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>Reference to this matrix after multiplication</dd></dl>
 <p>Performs in-place element-wise scalar multiplication: this[i][j] *= scalar </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01458">1458</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01486">1486</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
@@ -2298,7 +2309,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A new matrix containing the element-wise sum</dd></dl>
 <p>Performs element-wise addition: result[i][j] = this[i][j] + other[i][j] </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01063">1063</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01091">1091</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
@@ -2341,7 +2352,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>Reference to this matrix after addition</dd></dl>
 <p>Performs in-place element-wise addition: this[i][j] += other[i][j] </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01432">1432</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01460">1460</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
@@ -2384,7 +2395,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A new matrix containing the element-wise difference</dd></dl>
 <p>Performs element-wise subtraction: result[i][j] = this[i][j] - other[i][j] </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01092">1092</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01120">1120</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
@@ -2427,7 +2438,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>Reference to this matrix after subtraction</dd></dl>
 <p>Performs in-place element-wise subtraction: this[i][j] -= other[i][j] </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01445">1445</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01473">1473</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
@@ -2470,7 +2481,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A new matrix with all elements divided by the scalar</dd></dl>
 <p>Performs element-wise scalar division: result[i][j] = this[i][j] / scalar </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01471">1471</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01499">1499</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
@@ -2513,7 +2524,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>Reference to this matrix after division</dd></dl>
 <p>Performs in-place element-wise scalar division: this[i][j] /= scalar </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01485">1485</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01513">1513</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
@@ -2623,7 +2634,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <p>Equality comparison operator. </p>
 <dl class="retval"><dt>Return values</dt><dd>
   <table class="retval">
-    <tr><td class="paramname">true</td><td>All entries pass absolute machine-epsilon comparison, or exact comparison for integral T. </td></tr>
+    <tr><td class="paramname">true</td><td>All entries pass absolute or relative tolerance, or exact comparison for integral T. </td></tr>
     <tr><td class="paramname">false</td><td>At least one entry comparison fails. </td></tr>
   </table>
   </dd>
@@ -2637,7 +2648,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>true if all elements are equal, false otherwise</dd></dl>
 <p>Performs element-wise comparison of all matrix elements </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00965">965</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00993">993</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
@@ -2727,8 +2738,8 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 
 </div>
 </div>
-<a id="a7001d339bafa2cc6d83b5f60c32491f1" name="a7001d339bafa2cc6d83b5f60c32491f1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7001d339bafa2cc6d83b5f60c32491f1">&#9670;&#160;</a></span>pseudoinverse()</h2>
+<a id="aa9dae9f4233db087c7f670a443080fc5" name="aa9dae9f4233db087c7f670a443080fc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9dae9f4233db087c7f670a443080fc5">&#9670;&#160;</a></span>pseudoinverse()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -2742,7 +2753,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
           <td class="memname">auto <a class="el" href="classmicrola_1_1Mat.html">microla::Mat</a>&lt; T, R, C &gt;::pseudoinverse </td>
           <td>(</td>
           <td class="paramtype">T&#160;</td>
-          <td class="paramname"><em>tolerance</em> = <code>1e-9</code></td><td>)</td>
+          <td class="paramname"><em>tolerance</em> = <code>T(1e-9)</code></td><td>)</td>
           <td> const -&gt; <a class="el" href="classmicrola_1_1Mat.html">Mat</a>&lt;T, C, R&gt;
     </td>
         </tr>
@@ -2754,19 +2765,94 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Computes the Moore-Penrose pseudoinverse. </p>
+<p>Computes the Moore-Penrose pseudoinverse using SVD. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">tolerance</td><td>Tolerance for considering singular values as zero (default: 1e-9) </td></tr>
+    <tr><td class="paramname">tolerance</td><td>Absolute threshold for discarding singular values; finite and nonnegative. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The pseudoinverse A+ such that A * A+ * A = A and A+ * A * A+ = A+</dd></dl>
-<p>The pseudoinverse is computed using SVD: A = U * S * V^T, then A+ = V * S+ * U^T where S+ is computed by taking the reciprocal of non-zero singular values. Works for both square and non-square matrices, and handles rank-deficient matrices. For full-rank square matrices, this equals the regular inverse. </p><dl class="section note"><dt>Note</dt><dd>This is useful for solving least-squares problems and working with non-square matrices. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The pseudoinverse. When exceptions are disabled, returns zero on failure. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if SVD does not converge or the input or result is invalid. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Use pseudoinverse_checked to report failures without exceptions. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00904">904</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00972">972</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l02134">microla::Mat&lt; T, R, C &gt;::svd()</a>.</p>
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00923">microla::Mat&lt; T, R, C &gt;::pseudoinverse_checked()</a>, and <a class="el" href="matrix_8hpp_source.html#l00245">microla::Mat&lt; T, R, C &gt;::zero()</a>.</p>
+
+</div>
+</div>
+<a id="ad827cd142d02fadb556f30c4239f99d9" name="ad827cd142d02fadb556f30c4239f99d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad827cd142d02fadb556f30c4239f99d9">&#9670;&#160;</a></span>pseudoinverse_checked()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto <a class="el" href="classmicrola_1_1Mat.html">microla::Mat</a>&lt; T, R, C &gt;::pseudoinverse_checked </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classmicrola_1_1Mat.html">Mat</a>&lt; T, C, R &gt; &amp;&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T&#160;</td>
+          <td class="paramname"><em>tolerance</em> = <code>T(1e-9)</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>max_iterations</em> = <code>100</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const -&gt; bool
+    </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Computes a checked Moore-Penrose pseudoinverse. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>Destination, assigned only on success; may alias this matrix. </td></tr>
+    <tr><td class="paramname">tolerance</td><td>Absolute threshold at or below which singular values are discarded; finite and nonnegative. </td></tr>
+    <tr><td class="paramname">max_iterations</td><td>Maximum number of Jacobi sweeps. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the decomposition converged and the result is finite. </dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>The finite pseudoinverse was committed. </td></tr>
+    <tr><td class="paramname">false</td><td>Invalid input, nonconvergence or overflow left out unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00923">923</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l01075">microla::Mat&lt; T, R, C &gt;::is_finite()</a>, and <a class="el" href="matrix_8hpp_source.html#l02163">microla::Mat&lt; T, R, C &gt;::svd()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l00972">microla::Mat&lt; T, R, C &gt;::pseudoinverse()</a>.</p>
 
 </div>
 </div>
@@ -2800,7 +2886,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The rank (number of linearly independent rows/columns)</dd></dl>
 <p>Uses exact modular elimination for integers and scaled pivoting for floating-point inputs. </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l02317">2317</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l02346">2346</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
@@ -2843,7 +2929,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A 2x2 rotation matrix</dd></dl>
 <p>Creates a standard 2D rotation matrix using cos and sin. Positive angles rotate counter-clockwise. In C++26+, this function is constexpr when angle is known at compile-time. </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01586">1586</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01614">1614</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00226">microla::Mat&lt; T, R, C &gt;::identity()</a>.</p>
 
@@ -2897,11 +2983,11 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A 3x3 rotation matrix</dd></dl>
 <p>Implements Rodrigues' rotation formula for rotation around an arbitrary axis. R = I + sin(θ)K + (1-cos(θ))K², where K is the skew-symmetric cross-product matrix. In C++26+, this function is constexpr when parameters are known at compile-time. </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01603">1603</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01631">1631</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01209">microla::Vec&lt; T, N &gt;::normalized()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01225">microla::Vec&lt; T, N &gt;::normalized()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01639">microla::Mat&lt; T, R, C &gt;::rotation_from_to()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01667">microla::Mat&lt; T, R, C &gt;::rotation_from_to()</a>.</p>
 
 </div>
 </div>
@@ -2953,9 +3039,9 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A 3x3 rotation matrix</dd></dl>
 <p>Computes the rotation matrix that transforms the 'from' vector to the 'to' vector. Uses the axis-angle approach: axis = from × to, angle = acos(from · to). Handles the special cases of parallel and antiparallel vectors. In C++26+, this function is constexpr when parameters are known at compile-time. </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01639">1639</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01667">1667</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01119">microla::Vec&lt; T, N &gt;::cross()</a>, <a class="el" href="vector_8hpp_source.html#l01039">microla::Vec&lt; T, N &gt;::dot()</a>, <a class="el" href="matrix_8hpp_source.html#l00226">microla::Mat&lt; T, R, C &gt;::identity()</a>, <a class="el" href="vector_8hpp_source.html#l01209">microla::Vec&lt; T, N &gt;::normalized()</a>, <a class="el" href="constants_8hpp_source.html#l00225">microla::constants::pi</a>, and <a class="el" href="matrix_8hpp_source.html#l01603">microla::Mat&lt; T, R, C &gt;::rotation_axis_angle()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01135">microla::Vec&lt; T, N &gt;::cross()</a>, <a class="el" href="vector_8hpp_source.html#l01055">microla::Vec&lt; T, N &gt;::dot()</a>, <a class="el" href="matrix_8hpp_source.html#l00226">microla::Mat&lt; T, R, C &gt;::identity()</a>, <a class="el" href="vector_8hpp_source.html#l01225">microla::Vec&lt; T, N &gt;::normalized()</a>, <a class="el" href="constants_8hpp_source.html#l00225">microla::constants::pi</a>, and <a class="el" href="matrix_8hpp_source.html#l01631">microla::Mat&lt; T, R, C &gt;::rotation_axis_angle()</a>.</p>
 
 </div>
 </div>
@@ -2997,7 +3083,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A 3x3 rotation matrix for rotation around the X-axis</dd></dl>
 <p>Only available for 3x3 matrices. Uses right-hand rule convention. In C++26+, this function is constexpr when angle is known at compile-time. </p><dl class="section note"><dt>Note</dt><dd>Requires R == 3 and C == 3 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01535">1535</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01563">1563</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00226">microla::Mat&lt; T, R, C &gt;::identity()</a>.</p>
 
@@ -3040,7 +3126,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A 3x3 rotation matrix for rotation around the Y-axis</dd></dl>
 <p>Only available for 3x3 matrices. Uses right-hand rule convention. In C++26+, this function is constexpr when angle is known at compile-time. </p><dl class="section note"><dt>Note</dt><dd>Requires R == 3 and C == 3 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01552">1552</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01580">1580</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00226">microla::Mat&lt; T, R, C &gt;::identity()</a>.</p>
 
@@ -3083,7 +3169,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A 3x3 rotation matrix for rotation around the Z-axis</dd></dl>
 <p>Only available for 3x3 matrices. Uses right-hand rule convention. In C++26+, this function is constexpr when angle is known at compile-time. </p><dl class="section note"><dt>Note</dt><dd>Requires R == 3 and C == 3 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01569">1569</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01597">1597</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00226">microla::Mat&lt; T, R, C &gt;::identity()</a>.</p>
 
@@ -3130,7 +3216,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 
 <p class="reference">References <a class="el" href="simd__helpers_8hpp_source.html#l00119">microla::simd::copy_n_float()</a>, and <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01945">microla::Mat&lt; T, R, C &gt;::cholesky()</a>, <a class="el" href="matrix_8hpp_source.html#l00503">microla::Mat&lt; T, R, C &gt;::determinant()</a>, <a class="el" href="matrix_8hpp_source.html#l02027">microla::Mat&lt; T, R, C &gt;::eigenvalues_qr()</a>, <a class="el" href="matrix_8hpp_source.html#l01019">microla::Mat&lt; T, R, C &gt;::is_identity()</a>, <a class="el" href="matrix_8hpp_source.html#l00204">microla::Mat&lt; T, R, C &gt;::Mat()</a>, <a class="el" href="matrix_8hpp_source.html#l00330">microla::Mat&lt; T, R, C &gt;::operator()()</a>, <a class="el" href="matrix_8hpp_source.html#l00320">microla::Mat&lt; T, R, C &gt;::operator()()</a>, <a class="el" href="matrix_8hpp_source.html#l01125">microla::Mat&lt; T, R, C &gt;::operator*()</a>, <a class="el" href="matrix_8hpp_source.html#l01285">microla::Mat&lt; T, R, C &gt;::operator*()</a>, <a class="el" href="matrix_8hpp_source.html#l00313">microla::Mat&lt; T, R, C &gt;::operator[]()</a>, and <a class="el" href="matrix_8hpp_source.html#l00307">microla::Mat&lt; T, R, C &gt;::operator[]()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01974">microla::Mat&lt; T, R, C &gt;::cholesky()</a>, <a class="el" href="matrix_8hpp_source.html#l00503">microla::Mat&lt; T, R, C &gt;::determinant()</a>, <a class="el" href="matrix_8hpp_source.html#l02056">microla::Mat&lt; T, R, C &gt;::eigenvalues_qr()</a>, <a class="el" href="matrix_8hpp_source.html#l01047">microla::Mat&lt; T, R, C &gt;::is_identity()</a>, <a class="el" href="matrix_8hpp_source.html#l00204">microla::Mat&lt; T, R, C &gt;::Mat()</a>, <a class="el" href="matrix_8hpp_source.html#l00330">microla::Mat&lt; T, R, C &gt;::operator()()</a>, <a class="el" href="matrix_8hpp_source.html#l00320">microla::Mat&lt; T, R, C &gt;::operator()()</a>, <a class="el" href="matrix_8hpp_source.html#l01153">microla::Mat&lt; T, R, C &gt;::operator*()</a>, <a class="el" href="matrix_8hpp_source.html#l01313">microla::Mat&lt; T, R, C &gt;::operator*()</a>, <a class="el" href="matrix_8hpp_source.html#l00313">microla::Mat&lt; T, R, C &gt;::operator[]()</a>, and <a class="el" href="matrix_8hpp_source.html#l00307">microla::Mat&lt; T, R, C &gt;::operator[]()</a>.</p>
 
 </div>
 </div>
@@ -3216,11 +3302,11 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A new matrix with all elements multiplied by the scalar</dd></dl>
 <p>Static helper function for scaling matrices: result[i][j] = m[i][j] * scalar </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01856">1856</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01884">1884</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01945">microla::Mat&lt; T, R, C &gt;::cholesky()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l01974">microla::Mat&lt; T, R, C &gt;::cholesky()</a>.</p>
 
 </div>
 </div>
@@ -3424,7 +3510,135 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <p>Returns the total number of elements in the matrix. </p>
 <dl class="section return"><dt>Returns</dt><dd>The total number of elements (R * C) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01523">1523</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01551">1551</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+
+</div>
+</div>
+<a id="abde9ade3e8ef831404c7b9c105f180e7" name="abde9ade3e8ef831404c7b9c105f180e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abde9ade3e8ef831404c7b9c105f180e7">&#9670;&#160;</a></span>solve() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , std::size_t R, std::size_t C&gt; </div>
+<div class="memtemplate">
+template&lt;std::size_t K&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto <a class="el" href="classmicrola_1_1Mat.html">microla::Mat</a>&lt; T, R, C &gt;::solve </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmicrola_1_1Mat.html">Mat</a>&lt; T, R, K &gt; &amp;&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmicrola_1_1Mat.html">Mat</a>&lt; T, R, K &gt; &amp;&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const -&gt; bool
+        requires(R == C &amp;&amp; std::is_floating_point_v&lt;T&gt;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Solve A X = B for multiple columns. </p>
+<p>On failure out is unchanged. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">K</td><td>Number of right-hand sides. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">b</td><td>Right-hand side or matrix of right-hand side columns. </td></tr>
+    <tr><td class="paramname">out</td><td>Solution storage, which may alias b. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Whether the system was solved. </dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>The solution was written to out. </td></tr>
+    <tr><td class="paramname">false</td><td>Factorization or substitution failed and out is unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l02871">2871</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l02812">microla::LUSolver&lt; T, N &gt;::factor()</a>, and <a class="el" href="matrix_8hpp_source.html#l02827">microla::LUSolver&lt; T, N &gt;::solve()</a>.</p>
+
+</div>
+</div>
+<a id="a52b85a72abfc909ea67540d6474bc851" name="a52b85a72abfc909ea67540d6474bc851"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52b85a72abfc909ea67540d6474bc851">&#9670;&#160;</a></span>solve() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , std::size_t R, std::size_t C&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto <a class="el" href="classmicrola_1_1Mat.html">microla::Mat</a>&lt; T, R, C &gt;::solve </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmicrola_1_1Vec.html">Vec</a>&lt; T, R &gt; &amp;&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmicrola_1_1Vec.html">Vec</a>&lt; T, R &gt; &amp;&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const -&gt; bool
+        requires(R == C &amp;&amp; std::is_floating_point_v&lt;T&gt;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Solve A x = b with scaled pivoted LU. </p>
+<p>On failure out is unchanged. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">b</td><td>Right-hand side or matrix of right-hand side columns. </td></tr>
+    <tr><td class="paramname">out</td><td>Solution storage, which may alias b. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Whether the system was solved. </dd></dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">true</td><td>The solution was written to out. </td></tr>
+    <tr><td class="paramname">false</td><td>Factorization or substitution failed and out is unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l02862">2862</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l02812">microla::LUSolver&lt; T, N &gt;::factor()</a>, and <a class="el" href="matrix_8hpp_source.html#l02827">microla::LUSolver&lt; T, N &gt;::solve()</a>.</p>
 
 </div>
 </div>
@@ -3493,11 +3707,11 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l02134">2134</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l02163">2163</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>, <a class="el" href="matrix_8hpp_source.html#l00226">microla::Mat&lt; T, R, C &gt;::identity()</a>, <a class="el" href="matrix_8hpp_source.html#l02134">microla::Mat&lt; T, R, C &gt;::svd()</a>, and <a class="el" href="matrix_8hpp_source.html#l00245">microla::Mat&lt; T, R, C &gt;::zero()</a>.</p>
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>, <a class="el" href="matrix_8hpp_source.html#l00226">microla::Mat&lt; T, R, C &gt;::identity()</a>, <a class="el" href="matrix_8hpp_source.html#l02163">microla::Mat&lt; T, R, C &gt;::svd()</a>, and <a class="el" href="matrix_8hpp_source.html#l00245">microla::Mat&lt; T, R, C &gt;::zero()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l00904">microla::Mat&lt; T, R, C &gt;::pseudoinverse()</a>, and <a class="el" href="matrix_8hpp_source.html#l02134">microla::Mat&lt; T, R, C &gt;::svd()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l00923">microla::Mat&lt; T, R, C &gt;::pseudoinverse_checked()</a>, and <a class="el" href="matrix_8hpp_source.html#l02163">microla::Mat&lt; T, R, C &gt;::svd()</a>.</p>
 
 </div>
 </div>
@@ -3531,7 +3745,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The sum of diagonal elements</dd></dl>
 <p>The trace is the sum of the diagonal elements: sum(M[i][i]) Only available for square matrices (R == C). </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01727">1727</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01755">1755</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
@@ -3567,11 +3781,11 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>A new matrix of dimensions C x R that is the transpose of this matrix</dd></dl>
 <p>The transpose swaps rows and columns: result[j][i] = this[i][j] </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01497">1497</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l01525">1525</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="kalman_8hpp_source.html#l00296">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::compute_innovation_covariance()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00304">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::compute_nis()</a>, <a class="el" href="kalman_8hpp_source.html#l00063">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="kalman_8hpp_source.html#l00084">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00091">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00126">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="kalman_8hpp_source.html#l00110">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00176">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update_joseph()</a>, and <a class="el" href="kalman_8hpp_source.html#l00156">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update_simple()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="kalman_8hpp_source.html#l00296">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::compute_innovation_covariance()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00304">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::compute_nis()</a>, <a class="el" href="kalman_8hpp_source.html#l00063">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="kalman_8hpp_source.html#l00084">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00091">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="matrix_8hpp_source.html#l02827">microla::LUSolver&lt; T, N &gt;::solve()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00126">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="kalman_8hpp_source.html#l00110">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00176">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update_joseph()</a>, and <a class="el" href="kalman_8hpp_source.html#l00156">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update_simple()</a>.</p>
 
 </div>
 </div>
@@ -3604,11 +3818,11 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <p>Computes the inverse in a non-throwing way. </p>
 <dl class="section return"><dt>Returns</dt><dd>Inverse matrix on success, std::nullopt if singular </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00861">861</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00881">881</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00844">microla::Mat&lt; T, R, C &gt;::inverse()</a>.</p>
+<p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00864">microla::Mat&lt; T, R, C &gt;::inverse()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l00875">microla::Mat&lt; T, R, C &gt;::inverse_checked()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l00895">microla::Mat&lt; T, R, C &gt;::inverse_checked()</a>.</p>
 
 </div>
 </div>
@@ -3646,7 +3860,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 
 <p class="reference">References <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>, and <a class="el" href="simd__helpers_8hpp_source.html#l00055">microla::simd::fill_float()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l00291">microla::Mat&lt; T, R, C &gt;::diagonal()</a>, <a class="el" href="sensor__fusion_8hpp_source.html#l01275">microla::fusion::detail::diagonal_process_covariance()</a>, <a class="el" href="matrix_8hpp_source.html#l00844">microla::Mat&lt; T, R, C &gt;::inverse()</a>, and <a class="el" href="matrix_8hpp_source.html#l02134">microla::Mat&lt; T, R, C &gt;::svd()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l00291">microla::Mat&lt; T, R, C &gt;::diagonal()</a>, <a class="el" href="sensor__fusion_8hpp_source.html#l01275">microla::fusion::detail::diagonal_process_covariance()</a>, <a class="el" href="matrix_8hpp_source.html#l00864">microla::Mat&lt; T, R, C &gt;::inverse()</a>, <a class="el" href="matrix_8hpp_source.html#l00972">microla::Mat&lt; T, R, C &gt;::pseudoinverse()</a>, and <a class="el" href="matrix_8hpp_source.html#l02163">microla::Mat&lt; T, R, C &gt;::svd()</a>.</p>
 
 </div>
 </div>
@@ -3670,7 +3884,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l00136">136</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l00345">microla::Mat&lt; T, R, C &gt;::block()</a>, <a class="el" href="matrix_8hpp_source.html#l01945">microla::Mat&lt; T, R, C &gt;::cholesky()</a>, <a class="el" href="matrix_8hpp_source.html#l00433">microla::Mat&lt; T, R, C &gt;::col()</a>, <a class="el" href="matrix_8hpp_source.html#l00152">microla::Mat&lt; T, R, C &gt;::data_ptr()</a>, <a class="el" href="matrix_8hpp_source.html#l00148">microla::Mat&lt; T, R, C &gt;::data_ptr()</a>, <a class="el" href="matrix_8hpp_source.html#l00503">microla::Mat&lt; T, R, C &gt;::determinant()</a>, <a class="el" href="matrix_8hpp_source.html#l02027">microla::Mat&lt; T, R, C &gt;::eigenvalues_qr()</a>, <a class="el" href="matrix_8hpp_source.html#l01874">microla::Mat&lt; T, R, C &gt;::euler_angles()</a>, <a class="el" href="matrix_8hpp_source.html#l01744">microla::Mat&lt; T, R, C &gt;::frobenius_norm()</a>, <a class="el" href="matrix_8hpp_source.html#l00628">microla::Mat&lt; T, R, C &gt;::inverse()</a>, <a class="el" href="matrix_8hpp_source.html#l01047">microla::Mat&lt; T, R, C &gt;::is_finite()</a>, <a class="el" href="matrix_8hpp_source.html#l01892">microla::Mat&lt; T, R, C &gt;::lu()</a>, <a class="el" href="matrix_8hpp_source.html#l00204">microla::Mat&lt; T, R, C &gt;::Mat()</a>, <a class="el" href="matrix_8hpp_source.html#l00195">microla::Mat&lt; T, R, C &gt;::Mat()</a>, <a class="el" href="matrix_8hpp_source.html#l00267">microla::Mat&lt; T, R, C &gt;::ones()</a>, <a class="el" href="matrix_8hpp_source.html#l00330">microla::Mat&lt; T, R, C &gt;::operator()()</a>, <a class="el" href="matrix_8hpp_source.html#l00320">microla::Mat&lt; T, R, C &gt;::operator()()</a>, <a class="el" href="matrix_8hpp_source.html#l01125">microla::Mat&lt; T, R, C &gt;::operator*()</a>, <a class="el" href="matrix_8hpp_source.html#l01285">microla::Mat&lt; T, R, C &gt;::operator*()</a>, <a class="el" href="matrix_8hpp_source.html#l01407">microla::Mat&lt; T, R, C &gt;::operator*()</a>, <a class="el" href="matrix_8hpp_source.html#l01458">microla::Mat&lt; T, R, C &gt;::operator*=()</a>, <a class="el" href="matrix_8hpp_source.html#l01063">microla::Mat&lt; T, R, C &gt;::operator+()</a>, <a class="el" href="matrix_8hpp_source.html#l01432">microla::Mat&lt; T, R, C &gt;::operator+=()</a>, <a class="el" href="matrix_8hpp_source.html#l01092">microla::Mat&lt; T, R, C &gt;::operator-()</a>, <a class="el" href="matrix_8hpp_source.html#l01445">microla::Mat&lt; T, R, C &gt;::operator-=()</a>, <a class="el" href="matrix_8hpp_source.html#l01471">microla::Mat&lt; T, R, C &gt;::operator/()</a>, <a class="el" href="matrix_8hpp_source.html#l01485">microla::Mat&lt; T, R, C &gt;::operator/=()</a>, <a class="el" href="matrix_8hpp_source.html#l00965">microla::Mat&lt; T, R, C &gt;::operator==()</a>, <a class="el" href="matrix_8hpp_source.html#l00313">microla::Mat&lt; T, R, C &gt;::operator[]()</a>, <a class="el" href="matrix_8hpp_source.html#l00307">microla::Mat&lt; T, R, C &gt;::operator[]()</a>, <a class="el" href="matrix_8hpp_source.html#l02317">microla::Mat&lt; T, R, C &gt;::rank()</a>, <a class="el" href="matrix_8hpp_source.html#l00410">microla::Mat&lt; T, R, C &gt;::row()</a>, <a class="el" href="matrix_8hpp_source.html#l01856">microla::Mat&lt; T, R, C &gt;::scale()</a>, <a class="el" href="matrix_8hpp_source.html#l00381">microla::Mat&lt; T, R, C &gt;::set_block()</a>, <a class="el" href="matrix_8hpp_source.html#l00481">microla::Mat&lt; T, R, C &gt;::set_col()</a>, <a class="el" href="matrix_8hpp_source.html#l00458">microla::Mat&lt; T, R, C &gt;::set_row()</a>, <a class="el" href="matrix_8hpp_source.html#l02134">microla::Mat&lt; T, R, C &gt;::svd()</a>, <a class="el" href="matrix__view_8hpp_source.html#l00234">microla::MatrixView&lt; T, R, C &gt;::to_matrix()</a>, <a class="el" href="matrix__view_8hpp_source.html#l00333">microla::ConstMatrixView&lt; T, R, C &gt;::to_matrix()</a>, <a class="el" href="matrix_8hpp_source.html#l01727">microla::Mat&lt; T, R, C &gt;::trace()</a>, <a class="el" href="matrix_8hpp_source.html#l01497">microla::Mat&lt; T, R, C &gt;::transpose()</a>, and <a class="el" href="matrix_8hpp_source.html#l00245">microla::Mat&lt; T, R, C &gt;::zero()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="matrix_8hpp_source.html#l00345">microla::Mat&lt; T, R, C &gt;::block()</a>, <a class="el" href="matrix_8hpp_source.html#l01974">microla::Mat&lt; T, R, C &gt;::cholesky()</a>, <a class="el" href="matrix_8hpp_source.html#l00433">microla::Mat&lt; T, R, C &gt;::col()</a>, <a class="el" href="matrix_8hpp_source.html#l00152">microla::Mat&lt; T, R, C &gt;::data_ptr()</a>, <a class="el" href="matrix_8hpp_source.html#l00148">microla::Mat&lt; T, R, C &gt;::data_ptr()</a>, <a class="el" href="matrix_8hpp_source.html#l00503">microla::Mat&lt; T, R, C &gt;::determinant()</a>, <a class="el" href="matrix_8hpp_source.html#l02056">microla::Mat&lt; T, R, C &gt;::eigenvalues_qr()</a>, <a class="el" href="matrix_8hpp_source.html#l01902">microla::Mat&lt; T, R, C &gt;::euler_angles()</a>, <a class="el" href="matrix_8hpp_source.html#l01772">microla::Mat&lt; T, R, C &gt;::frobenius_norm()</a>, <a class="el" href="matrix_8hpp_source.html#l00628">microla::Mat&lt; T, R, C &gt;::inverse()</a>, <a class="el" href="matrix_8hpp_source.html#l01075">microla::Mat&lt; T, R, C &gt;::is_finite()</a>, <a class="el" href="matrix_8hpp_source.html#l01920">microla::Mat&lt; T, R, C &gt;::lu()</a>, <a class="el" href="matrix_8hpp_source.html#l00204">microla::Mat&lt; T, R, C &gt;::Mat()</a>, <a class="el" href="matrix_8hpp_source.html#l00195">microla::Mat&lt; T, R, C &gt;::Mat()</a>, <a class="el" href="matrix_8hpp_source.html#l00267">microla::Mat&lt; T, R, C &gt;::ones()</a>, <a class="el" href="matrix_8hpp_source.html#l00330">microla::Mat&lt; T, R, C &gt;::operator()()</a>, <a class="el" href="matrix_8hpp_source.html#l00320">microla::Mat&lt; T, R, C &gt;::operator()()</a>, <a class="el" href="matrix_8hpp_source.html#l01153">microla::Mat&lt; T, R, C &gt;::operator*()</a>, <a class="el" href="matrix_8hpp_source.html#l01313">microla::Mat&lt; T, R, C &gt;::operator*()</a>, <a class="el" href="matrix_8hpp_source.html#l01435">microla::Mat&lt; T, R, C &gt;::operator*()</a>, <a class="el" href="matrix_8hpp_source.html#l01486">microla::Mat&lt; T, R, C &gt;::operator*=()</a>, <a class="el" href="matrix_8hpp_source.html#l01091">microla::Mat&lt; T, R, C &gt;::operator+()</a>, <a class="el" href="matrix_8hpp_source.html#l01460">microla::Mat&lt; T, R, C &gt;::operator+=()</a>, <a class="el" href="matrix_8hpp_source.html#l01120">microla::Mat&lt; T, R, C &gt;::operator-()</a>, <a class="el" href="matrix_8hpp_source.html#l01473">microla::Mat&lt; T, R, C &gt;::operator-=()</a>, <a class="el" href="matrix_8hpp_source.html#l01499">microla::Mat&lt; T, R, C &gt;::operator/()</a>, <a class="el" href="matrix_8hpp_source.html#l01513">microla::Mat&lt; T, R, C &gt;::operator/=()</a>, <a class="el" href="matrix_8hpp_source.html#l00993">microla::Mat&lt; T, R, C &gt;::operator==()</a>, <a class="el" href="matrix_8hpp_source.html#l00313">microla::Mat&lt; T, R, C &gt;::operator[]()</a>, <a class="el" href="matrix_8hpp_source.html#l00307">microla::Mat&lt; T, R, C &gt;::operator[]()</a>, <a class="el" href="matrix_8hpp_source.html#l02346">microla::Mat&lt; T, R, C &gt;::rank()</a>, <a class="el" href="matrix_8hpp_source.html#l00410">microla::Mat&lt; T, R, C &gt;::row()</a>, <a class="el" href="matrix_8hpp_source.html#l01884">microla::Mat&lt; T, R, C &gt;::scale()</a>, <a class="el" href="matrix_8hpp_source.html#l00381">microla::Mat&lt; T, R, C &gt;::set_block()</a>, <a class="el" href="matrix_8hpp_source.html#l00481">microla::Mat&lt; T, R, C &gt;::set_col()</a>, <a class="el" href="matrix_8hpp_source.html#l00458">microla::Mat&lt; T, R, C &gt;::set_row()</a>, <a class="el" href="matrix_8hpp_source.html#l02848">microla::LUSolver&lt; T, N &gt;::solve()</a>, <a class="el" href="matrix_8hpp_source.html#l02163">microla::Mat&lt; T, R, C &gt;::svd()</a>, <a class="el" href="matrix__view_8hpp_source.html#l00234">microla::MatrixView&lt; T, R, C &gt;::to_matrix()</a>, <a class="el" href="matrix__view_8hpp_source.html#l00333">microla::ConstMatrixView&lt; T, R, C &gt;::to_matrix()</a>, <a class="el" href="matrix_8hpp_source.html#l01755">microla::Mat&lt; T, R, C &gt;::trace()</a>, <a class="el" href="matrix_8hpp_source.html#l01525">microla::Mat&lt; T, R, C &gt;::transpose()</a>, and <a class="el" href="matrix_8hpp_source.html#l00245">microla::Mat&lt; T, R, C &gt;::zero()</a>.</p>
 
 </div>
 </div>
@@ -3683,7 +3897,7 @@ template&lt;typename T  = float, std::size_t R = 4, std::size_t C = 4&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacemicrola.html">microla</a></li><li class="navelem"><a class="el" href="classmicrola_1_1Mat.html">Mat</a></li>
-    <li class="footer">Generated on Mon Dec 21 2026 04:56:36 for MicroLA by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

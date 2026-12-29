@@ -10,5 +10,5 @@ var searchData=
   ['load_5fpadded4_7',['load_padded4',['../namespacemicrola_1_1simd.html#afea0a87e53d926f9ef3c51b455cca5aa',1,'microla::simd']]],
   ['log1p_8',['log1p',['../namespacemicrola_1_1numerical.html#ad49ace142d2b245c4f3ca2dac20a284e',1,'microla::numerical']]],
   ['look_5fat_9',['look_at',['../classmicrola_1_1Mat.html#a4f8910fe457a5eaf84c22e7317a8b377',1,'microla::Mat']]],
-  ['lu_10',['lu',['../classmicrola_1_1Mat.html#aa245e923e0c9c01b3487b0b07da08c39',1,'microla::Mat']]]
+  ['lu_10',['lu',['../classmicrola_1_1Mat.html#a30459b9a61c7550915e4f9ba0ecd6378',1,'microla::Mat']]]
 ];

@@ -95,11 +95,13 @@ var namespacemicrola =
       [ "strided_copy_float", "namespacemicrola_1_1simd.html#a98a0fccf9871102db1c2d0add94ac36c", null ],
       [ "sub4", "namespacemicrola_1_1simd.html#a1c1b6d0d7c5beac9d9a33d2d09efd8f4", null ]
     ] ],
+    [ "CholeskySolver", "classmicrola_1_1CholeskySolver.html", "classmicrola_1_1CholeskySolver" ],
     [ "ConstMatrixView", "classmicrola_1_1ConstMatrixView.html", "classmicrola_1_1ConstMatrixView" ],
     [ "ConstVectorView", "classmicrola_1_1ConstVectorView.html", "classmicrola_1_1ConstVectorView" ],
     [ "ExtendedKalmanFilter", "classmicrola_1_1ExtendedKalmanFilter.html", "classmicrola_1_1ExtendedKalmanFilter" ],
     [ "IdentityHelper", "structmicrola_1_1IdentityHelper.html", "structmicrola_1_1IdentityHelper" ],
     [ "KalmanFilter", "classmicrola_1_1KalmanFilter.html", "classmicrola_1_1KalmanFilter" ],
+    [ "LUSolver", "classmicrola_1_1LUSolver.html", "classmicrola_1_1LUSolver" ],
     [ "Mat", "classmicrola_1_1Mat.html", "classmicrola_1_1Mat" ],
     [ "mat_traits", "structmicrola_1_1mat__traits.html", "structmicrola_1_1mat__traits" ],
     [ "MatrixView", "classmicrola_1_1MatrixView.html", "classmicrola_1_1MatrixView" ],

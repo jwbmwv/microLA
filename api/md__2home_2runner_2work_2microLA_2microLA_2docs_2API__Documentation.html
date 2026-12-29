@@ -121,8 +121,8 @@ Features</h1>
 <p>See <a class="el" href="md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html">RELEASE_CONTRACT.md</a> for supported profiles and qualification limits.</p>
 <h1><a class="anchor" id="including-the-library"></a>
 Including the Library</h1>
-<h2><a class="anchor" id="option-1-all-in-one-include"></a>
-Option 1: All-in-One Include</h2>
+<h2><a class="anchor" id="option-1-umbrella-header-plus-explicit-extensions"></a>
+Option 1: Umbrella header plus explicit extensions</h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="microla_8hpp.html">microla/microla.hpp</a>&gt;</span>   <span class="comment">// Includes all vector/matrix components</span></div>
 <div class="line"><span class="preprocessor">#include &lt;<a class="code" href="quaternion_8hpp.html">microla/quaternion.hpp</a>&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;<a class="code" href="version_8hpp.html">microla/version.hpp</a>&gt;</span></div>
@@ -188,7 +188,7 @@ Usage Example</h2>
 <div class="line"> </div>
 <div class="line"><span class="comment">// In expressions</span></div>
 <div class="line"><span class="keywordtype">float</span> angle = constants::half_pi&lt;float&gt;;</div>
-<div class="line"><span class="keywordtype">float</span> degrees = radians * constants::rad_to_deg&lt;float&gt;;</div>
+<div class="line"><span class="keywordtype">float</span> degrees = angle * constants::rad_to_deg&lt;float&gt;;</div>
 </div><!-- fragment --><h2><a class="anchor" id="available-constants"></a>
 Available Constants</h2>
 <p><b>Fundamental Mathematical Constants:</b></p><ul>
@@ -289,12 +289,12 @@ Component Access</h2>
 <div class="line"><span class="keywordtype">float</span> y = v[<a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float,3&gt;::Y</a>]; <span class="comment">// 2.0</span></div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Named accessors (for N &gt;= 1,2,3,4)</span></div>
-<div class="line"><span class="keywordtype">float</span> x = v.<a class="code hl_function" href="classmicrola_1_1Vec.html#aa500b382549781221d4b1f9566b51e04">x</a>();  <span class="comment">// 1.0</span></div>
-<div class="line"><span class="keywordtype">float</span> y = v.<a class="code hl_function" href="classmicrola_1_1Vec.html#a7313c29deb6e7443c0b4fc78fc7923c4">y</a>();  <span class="comment">// 2.0</span></div>
+<div class="line"><span class="keywordtype">float</span> named_x = v.<a class="code hl_function" href="classmicrola_1_1Vec.html#aa500b382549781221d4b1f9566b51e04">x</a>();  <span class="comment">// 1.0</span></div>
+<div class="line"><span class="keywordtype">float</span> named_y = v.<a class="code hl_function" href="classmicrola_1_1Vec.html#a7313c29deb6e7443c0b4fc78fc7923c4">y</a>();  <span class="comment">// 2.0</span></div>
 <div class="line"><span class="keywordtype">float</span> z = v.<a class="code hl_function" href="classmicrola_1_1Vec.html#a645442c8e2fe77d545d5b8f0e8f636f9">z</a>();  <span class="comment">// 3.0</span></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a645442c8e2fe77d545d5b8f0e8f636f9"><div class="ttname"><a href="classmicrola_1_1Vec.html#a645442c8e2fe77d545d5b8f0e8f636f9">microla::Vec::z</a></div><div class="ttdeci">auto z() noexcept -&gt; T &amp;</div><div class="ttdoc">Get z component (index 2).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01312">vector.hpp:1312</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a7313c29deb6e7443c0b4fc78fc7923c4"><div class="ttname"><a href="classmicrola_1_1Vec.html#a7313c29deb6e7443c0b4fc78fc7923c4">microla::Vec::y</a></div><div class="ttdeci">auto y() noexcept -&gt; T &amp;</div><div class="ttdoc">Get y component (index 1).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01293">vector.hpp:1293</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_aa500b382549781221d4b1f9566b51e04"><div class="ttname"><a href="classmicrola_1_1Vec.html#aa500b382549781221d4b1f9566b51e04">microla::Vec::x</a></div><div class="ttdeci">auto x() noexcept -&gt; T &amp;</div><div class="ttdoc">Get x component (index 0).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01274">vector.hpp:1274</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a645442c8e2fe77d545d5b8f0e8f636f9"><div class="ttname"><a href="classmicrola_1_1Vec.html#a645442c8e2fe77d545d5b8f0e8f636f9">microla::Vec::z</a></div><div class="ttdeci">auto z() noexcept -&gt; T &amp;</div><div class="ttdoc">Get z component (index 2).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01328">vector.hpp:1328</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a7313c29deb6e7443c0b4fc78fc7923c4"><div class="ttname"><a href="classmicrola_1_1Vec.html#a7313c29deb6e7443c0b4fc78fc7923c4">microla::Vec::y</a></div><div class="ttdeci">auto y() noexcept -&gt; T &amp;</div><div class="ttdoc">Get y component (index 1).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01309">vector.hpp:1309</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_aa500b382549781221d4b1f9566b51e04"><div class="ttname"><a href="classmicrola_1_1Vec.html#aa500b382549781221d4b1f9566b51e04">microla::Vec::x</a></div><div class="ttdeci">auto x() noexcept -&gt; T &amp;</div><div class="ttdoc">Get x component (index 0).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01290">vector.hpp:1290</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="arithmetic-operations"></a>
 Arithmetic Operations</h2>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> a(1.0f, 2.0f, 3.0f);</div>
@@ -328,19 +328,23 @@ Vector Operations</h2>
 <div class="line"><span class="keywordtype">float</span> dot = a.dot(b);                <span class="comment">// 0.0</span></div>
 <div class="line"><span class="keywordtype">float</span> dot_alt = a | b;               <span class="comment">// Operator form</span></div>
 <div class="line"> </div>
+<div class="line"><span class="comment">// Widen before multiplication, not just after summation.</span></div>
+<div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;std::int16_t, 3&gt;</a> pcm(-32768, -32768, -32768);</div>
+<div class="line"><span class="keyword">auto</span> energy = pcm.dot_as&lt;std::int64_t&gt;(pcm);  <span class="comment">// 3221225472</span></div>
+<div class="line"> </div>
 <div class="line"><span class="comment">// Cross product (3D only)</span></div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> cross = a.<a class="code hl_function" href="classmicrola_1_1Vec.html#aae3ac1e8153dc726a84aed26ce716516">cross</a>(b);    <span class="comment">// (0, 0, 1)</span></div>
 <div class="line">cross = a ^ b;                       <span class="comment">// Operator form</span></div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Length</span></div>
-<div class="line"><span class="keywordtype">float</span> len = a.<a class="code hl_function" href="classmicrola_1_1Vec.html#a1f2cef949f326ae2655f71c4d8dd4aa0">length</a>();              <span class="comment">// 1.0</span></div>
+<div class="line"><span class="keywordtype">float</span> len = a.length();              <span class="comment">// 1.0</span></div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Normalization</span></div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> unit = a.<a class="code hl_function" href="classmicrola_1_1Vec.html#aded023c517385c0133facdd871bfbdeb">normalized</a>(); <span class="comment">// Unit vector</span></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a1f2cef949f326ae2655f71c4d8dd4aa0"><div class="ttname"><a href="classmicrola_1_1Vec.html#a1f2cef949f326ae2655f71c4d8dd4aa0">microla::Vec::length</a></div><div class="ttdeci">MICROLA_CONSTEXPR_TRIG auto length() const noexcept -&gt; T</div><div class="ttdoc">Length of the vector.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01186">vector.hpp:1186</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_aae3ac1e8153dc726a84aed26ce716516"><div class="ttname"><a href="classmicrola_1_1Vec.html#aae3ac1e8153dc726a84aed26ce716516">microla::Vec::cross</a></div><div class="ttdeci">constexpr auto cross(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Cross product (only for 3D vectors).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01119">vector.hpp:1119</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_aded023c517385c0133facdd871bfbdeb"><div class="ttname"><a href="classmicrola_1_1Vec.html#aded023c517385c0133facdd871bfbdeb">microla::Vec::normalized</a></div><div class="ttdeci">auto normalized() const noexcept -&gt; Vec</div><div class="ttdoc">Normalized vector.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01209">vector.hpp:1209</a></div></div>
-</div><!-- fragment --><h2><a class="anchor" id="advanced-operations"></a>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_aae3ac1e8153dc726a84aed26ce716516"><div class="ttname"><a href="classmicrola_1_1Vec.html#aae3ac1e8153dc726a84aed26ce716516">microla::Vec::cross</a></div><div class="ttdeci">constexpr auto cross(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Cross product (only for 3D vectors).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01135">vector.hpp:1135</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_aded023c517385c0133facdd871bfbdeb"><div class="ttname"><a href="classmicrola_1_1Vec.html#aded023c517385c0133facdd871bfbdeb">microla::Vec::normalized</a></div><div class="ttdeci">auto normalized() const noexcept -&gt; Vec</div><div class="ttdoc">Normalized vector.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01225">vector.hpp:1225</a></div></div>
+</div><!-- fragment --><p><code>dot_as&lt;Accumulator&gt;</code> is a scalar, allocation-free operation. Choose a type that can represent the operands, products and intermediate sums. It does not clip or saturate. <code>dot</code> and <code>operator|</code> still return the vector element type.</p>
+<h2><a class="anchor" id="advanced-operations"></a>
 Advanced Operations</h2>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> a(3.0f, 4.0f, 0.0f);</div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> b(1.0f, 0.0f, 0.0f);</div>
@@ -364,9 +368,9 @@ Advanced Operations</h2>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> axis(0.0f, 0.0f, 1.0f);</div>
 <div class="line"><span class="keywordtype">float</span> rotation_angle = 1.57f;        <span class="comment">// 90 degrees</span></div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> rotated = a.<a class="code hl_function" href="classmicrola_1_1Vec.html#a65f0e1875970711a9dffb076baba4ec7">rotate</a>(axis, rotation_angle);</div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a2933236ccf41bff716834ec9330f4ade"><div class="ttname"><a href="classmicrola_1_1Vec.html#a2933236ccf41bff716834ec9330f4ade">microla::Vec::reject</a></div><div class="ttdeci">auto reject(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Reject this vector from another (perpendicular component).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01653">vector.hpp:1653</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a57a29ca300cdb01a800a6f9c789d1fc8"><div class="ttname"><a href="classmicrola_1_1Vec.html#a57a29ca300cdb01a800a6f9c789d1fc8">microla::Vec::project</a></div><div class="ttdeci">auto project(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Project this vector onto another vector.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01621">vector.hpp:1621</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a65f0e1875970711a9dffb076baba4ec7"><div class="ttname"><a href="classmicrola_1_1Vec.html#a65f0e1875970711a9dffb076baba4ec7">microla::Vec::rotate</a></div><div class="ttdeci">auto rotate(const Vec &amp;axis, T angle) const noexcept -&gt; Vec</div><div class="ttdoc">Rotate this vector around an axis by an angle (Rodrigues' rotation formula).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01687">vector.hpp:1687</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a2933236ccf41bff716834ec9330f4ade"><div class="ttname"><a href="classmicrola_1_1Vec.html#a2933236ccf41bff716834ec9330f4ade">microla::Vec::reject</a></div><div class="ttdeci">auto reject(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Reject this vector from another (perpendicular component).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01669">vector.hpp:1669</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a57a29ca300cdb01a800a6f9c789d1fc8"><div class="ttname"><a href="classmicrola_1_1Vec.html#a57a29ca300cdb01a800a6f9c789d1fc8">microla::Vec::project</a></div><div class="ttdeci">auto project(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Project this vector onto another vector.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01637">vector.hpp:1637</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a65f0e1875970711a9dffb076baba4ec7"><div class="ttname"><a href="classmicrola_1_1Vec.html#a65f0e1875970711a9dffb076baba4ec7">microla::Vec::rotate</a></div><div class="ttdeci">auto rotate(const Vec &amp;axis, T angle) const noexcept -&gt; Vec</div><div class="ttdoc">Rotate this vector around an axis by an angle (Rodrigues' rotation formula).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01703">vector.hpp:1703</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="utility-functions"></a>
 Utility Functions</h2>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> a(1.0f, -2.0f, 3.0f);</div>
@@ -383,6 +387,7 @@ Utility Functions</h2>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Interpolation</span></div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> interp = a.<a class="code hl_function" href="classmicrola_1_1Vec.html#ae1dba7634ed3f18ac00539003a2a58e7">lerp</a>(b, 0.5f);              <span class="comment">// Linear interpolation</span></div>
+<div class="line"><span class="keyword">const</span> <a class="code hl_class" href="classmicrola_1_1Vec.html">Vec3f</a> t1{}, t2{}, p0{}, p2{};</div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> cubic = a.<a class="code hl_function" href="classmicrola_1_1Vec.html#a9021758e8a4c5380741c5cf3992dd9b0">cubic_hermite</a>(b, t1, t2, 0.5f);  <span class="comment">// Cubic Hermite spline</span></div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> catmull = a.<a class="code hl_function" href="classmicrola_1_1Vec.html#a0fb19420f35cd357b3be249588f7bb07">catmull_rom</a>(b, p0, p2, 0.5f);  <span class="comment">// Catmull-Rom spline</span></div>
 <div class="line"> </div>
@@ -406,21 +411,21 @@ Utility Functions</h2>
 <div class="line"><span class="comment">// Comparison</span></div>
 <div class="line"><span class="keywordtype">bool</span> equal = a == b;                     <span class="comment">// Exact equality</span></div>
 <div class="line"><span class="keywordtype">bool</span> approx = a.approx_equal(b, 1e-6f);  <span class="comment">// Approximate equality</span></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a0ada2405bb78e702adfd8986bd2bcc01"><div class="ttname"><a href="classmicrola_1_1Vec.html#a0ada2405bb78e702adfd8986bd2bcc01">microla::Vec::max</a></div><div class="ttdeci">auto max(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Element-wise maximum with another vector.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01608">vector.hpp:1608</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a0fb19420f35cd357b3be249588f7bb07"><div class="ttname"><a href="classmicrola_1_1Vec.html#a0fb19420f35cd357b3be249588f7bb07">microla::Vec::catmull_rom</a></div><div class="ttdeci">auto catmull_rom(const Vec &amp;other, const Vec &amp;p0, const Vec &amp;p2, T t) const noexcept -&gt; Vec</div><div class="ttdoc">Catmull-Rom spline interpolation (passes through control points)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01466">vector.hpp:1466</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a18a1ffbe4430f1d75e63f09b41cea3bb"><div class="ttname"><a href="classmicrola_1_1Vec.html#a18a1ffbe4430f1d75e63f09b41cea3bb">microla::Vec::safe_normalized</a></div><div class="ttdeci">auto safe_normalized(T epsilon=std::numeric_limits&lt; T &gt;::epsilon()) const noexcept -&gt; Vec</div><div class="ttdoc">Safe normalization (returns zero vector if magnitude is too small)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01766">vector.hpp:1766</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a1d54b6d227c704fae6244da7bbff40a1"><div class="ttname"><a href="classmicrola_1_1Vec.html#a1d54b6d227c704fae6244da7bbff40a1">microla::Vec::saturated</a></div><div class="ttdeci">auto saturated() const noexcept -&gt; Vec</div><div class="ttdoc">Saturate all components to range [0, 1].</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01803">vector.hpp:1803</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a38ddcb01cfbab91aae2e741e83ba548f"><div class="ttname"><a href="classmicrola_1_1Vec.html#a38ddcb01cfbab91aae2e741e83ba548f">microla::Vec::xz</a></div><div class="ttdeci">auto xz() const noexcept -&gt; Vec&lt; T, 2 &gt;</div><div class="ttdoc">Get xz swizzle (only for N &gt;= 3)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01840">vector.hpp:1840</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a573feae10b8fcd86cf6f7f9d9a4fa37e"><div class="ttname"><a href="classmicrola_1_1Vec.html#a573feae10b8fcd86cf6f7f9d9a4fa37e">microla::Vec::to_homogeneous</a></div><div class="ttdeci">auto to_homogeneous() const noexcept -&gt; Vec&lt; T, N+1 &gt;</div><div class="ttdoc">Convert to homogeneous coordinates (add w=1 component)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01927">vector.hpp:1927</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a5c6530b64ee7960dc58ffd5b19851a50"><div class="ttname"><a href="classmicrola_1_1Vec.html#a5c6530b64ee7960dc58ffd5b19851a50">microla::Vec::from_homogeneous</a></div><div class="ttdeci">auto from_homogeneous() const noexcept -&gt; Vec&lt; T, N - 1 &gt;</div><div class="ttdoc">Convert from homogeneous coordinates (divide by w, drop w component)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01943">vector.hpp:1943</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a6ed6dd137d06c676b3bc6e20e0d6fdfe"><div class="ttname"><a href="classmicrola_1_1Vec.html#a6ed6dd137d06c676b3bc6e20e0d6fdfe">microla::Vec::hadamard</a></div><div class="ttdeci">auto hadamard(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Element-wise (Hadamard) product.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01484">vector.hpp:1484</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a731cc14040ecc10ee96c7b454ef377e5"><div class="ttname"><a href="classmicrola_1_1Vec.html#a731cc14040ecc10ee96c7b454ef377e5">microla::Vec::yz</a></div><div class="ttdeci">auto yz() const noexcept -&gt; Vec&lt; T, 2 &gt;</div><div class="ttdoc">Get yz swizzle (only for N &gt;= 3)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01850">vector.hpp:1850</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a9021758e8a4c5380741c5cf3992dd9b0"><div class="ttname"><a href="classmicrola_1_1Vec.html#a9021758e8a4c5380741c5cf3992dd9b0">microla::Vec::cubic_hermite</a></div><div class="ttdeci">auto cubic_hermite(const Vec &amp;other, const Vec &amp;tangent1, const Vec &amp;tangent2, T t) const noexcept -&gt; Vec</div><div class="ttdoc">Cubic Hermite interpolation between two vectors with tangents.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01442">vector.hpp:1442</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a9b9ba0999cb0c0c81faf901084693197"><div class="ttname"><a href="classmicrola_1_1Vec.html#a9b9ba0999cb0c0c81faf901084693197">microla::Vec::xy</a></div><div class="ttdeci">auto xy() const noexcept -&gt; Vec&lt; T, 2 &gt;</div><div class="ttdoc">Get 2D swizzle (only for N &gt;= 2)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01810">vector.hpp:1810</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_ab05bd1486839b877cba5b9d3c9256f57"><div class="ttname"><a href="classmicrola_1_1Vec.html#ab05bd1486839b877cba5b9d3c9256f57">microla::Vec::clamped</a></div><div class="ttdeci">auto clamped(T min, T max) const noexcept -&gt; Vec</div><div class="ttdoc">Clamp all components to range [min, max].</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01780">vector.hpp:1780</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_ac5a0034d7bde8f4de44f0adb84c49eb1"><div class="ttname"><a href="classmicrola_1_1Vec.html#ac5a0034d7bde8f4de44f0adb84c49eb1">microla::Vec::min</a></div><div class="ttdeci">auto min(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Element-wise minimum with another vector.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01595">vector.hpp:1595</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_ae1dba7634ed3f18ac00539003a2a58e7"><div class="ttname"><a href="classmicrola_1_1Vec.html#ae1dba7634ed3f18ac00539003a2a58e7">microla::Vec::lerp</a></div><div class="ttdeci">auto lerp(const Vec &amp;other, T t) const noexcept -&gt; Vec</div><div class="ttdoc">Linear interpolation between two vectors.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01426">vector.hpp:1426</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_ae4b1abfc7c82bc21535548f27b978e37"><div class="ttname"><a href="classmicrola_1_1Vec.html#ae4b1abfc7c82bc21535548f27b978e37">microla::Vec::xyz</a></div><div class="ttdeci">auto xyz() const noexcept -&gt; Vec&lt; T, 3 &gt;</div><div class="ttdoc">Get 3D swizzle (only for N &gt;= 3)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01830">vector.hpp:1830</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a0ada2405bb78e702adfd8986bd2bcc01"><div class="ttname"><a href="classmicrola_1_1Vec.html#a0ada2405bb78e702adfd8986bd2bcc01">microla::Vec::max</a></div><div class="ttdeci">auto max(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Element-wise maximum with another vector.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01624">vector.hpp:1624</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a0fb19420f35cd357b3be249588f7bb07"><div class="ttname"><a href="classmicrola_1_1Vec.html#a0fb19420f35cd357b3be249588f7bb07">microla::Vec::catmull_rom</a></div><div class="ttdeci">auto catmull_rom(const Vec &amp;other, const Vec &amp;p0, const Vec &amp;p2, T t) const noexcept -&gt; Vec</div><div class="ttdoc">Catmull-Rom spline interpolation (passes through control points)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01482">vector.hpp:1482</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a18a1ffbe4430f1d75e63f09b41cea3bb"><div class="ttname"><a href="classmicrola_1_1Vec.html#a18a1ffbe4430f1d75e63f09b41cea3bb">microla::Vec::safe_normalized</a></div><div class="ttdeci">auto safe_normalized(T epsilon=std::numeric_limits&lt; T &gt;::epsilon()) const noexcept -&gt; Vec</div><div class="ttdoc">Safe normalization (returns zero vector if magnitude is too small)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01782">vector.hpp:1782</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a1d54b6d227c704fae6244da7bbff40a1"><div class="ttname"><a href="classmicrola_1_1Vec.html#a1d54b6d227c704fae6244da7bbff40a1">microla::Vec::saturated</a></div><div class="ttdeci">auto saturated() const noexcept -&gt; Vec</div><div class="ttdoc">Saturate all components to range [0, 1].</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01819">vector.hpp:1819</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a38ddcb01cfbab91aae2e741e83ba548f"><div class="ttname"><a href="classmicrola_1_1Vec.html#a38ddcb01cfbab91aae2e741e83ba548f">microla::Vec::xz</a></div><div class="ttdeci">auto xz() const noexcept -&gt; Vec&lt; T, 2 &gt;</div><div class="ttdoc">Get xz swizzle (only for N &gt;= 3)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01856">vector.hpp:1856</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a573feae10b8fcd86cf6f7f9d9a4fa37e"><div class="ttname"><a href="classmicrola_1_1Vec.html#a573feae10b8fcd86cf6f7f9d9a4fa37e">microla::Vec::to_homogeneous</a></div><div class="ttdeci">auto to_homogeneous() const noexcept -&gt; Vec&lt; T, N+1 &gt;</div><div class="ttdoc">Convert to homogeneous coordinates (add w=1 component)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01943">vector.hpp:1943</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a5c6530b64ee7960dc58ffd5b19851a50"><div class="ttname"><a href="classmicrola_1_1Vec.html#a5c6530b64ee7960dc58ffd5b19851a50">microla::Vec::from_homogeneous</a></div><div class="ttdeci">auto from_homogeneous() const noexcept -&gt; Vec&lt; T, N - 1 &gt;</div><div class="ttdoc">Convert from homogeneous coordinates (divide by w, drop w component)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01959">vector.hpp:1959</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a6ed6dd137d06c676b3bc6e20e0d6fdfe"><div class="ttname"><a href="classmicrola_1_1Vec.html#a6ed6dd137d06c676b3bc6e20e0d6fdfe">microla::Vec::hadamard</a></div><div class="ttdeci">auto hadamard(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Element-wise (Hadamard) product.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01500">vector.hpp:1500</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a731cc14040ecc10ee96c7b454ef377e5"><div class="ttname"><a href="classmicrola_1_1Vec.html#a731cc14040ecc10ee96c7b454ef377e5">microla::Vec::yz</a></div><div class="ttdeci">auto yz() const noexcept -&gt; Vec&lt; T, 2 &gt;</div><div class="ttdoc">Get yz swizzle (only for N &gt;= 3)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01866">vector.hpp:1866</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a9021758e8a4c5380741c5cf3992dd9b0"><div class="ttname"><a href="classmicrola_1_1Vec.html#a9021758e8a4c5380741c5cf3992dd9b0">microla::Vec::cubic_hermite</a></div><div class="ttdeci">auto cubic_hermite(const Vec &amp;other, const Vec &amp;tangent1, const Vec &amp;tangent2, T t) const noexcept -&gt; Vec</div><div class="ttdoc">Cubic Hermite interpolation between two vectors with tangents.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01458">vector.hpp:1458</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a9b9ba0999cb0c0c81faf901084693197"><div class="ttname"><a href="classmicrola_1_1Vec.html#a9b9ba0999cb0c0c81faf901084693197">microla::Vec::xy</a></div><div class="ttdeci">auto xy() const noexcept -&gt; Vec&lt; T, 2 &gt;</div><div class="ttdoc">Get 2D swizzle (only for N &gt;= 2)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01826">vector.hpp:1826</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_ab05bd1486839b877cba5b9d3c9256f57"><div class="ttname"><a href="classmicrola_1_1Vec.html#ab05bd1486839b877cba5b9d3c9256f57">microla::Vec::clamped</a></div><div class="ttdeci">auto clamped(T min, T max) const noexcept -&gt; Vec</div><div class="ttdoc">Clamp all components to range [min, max].</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01796">vector.hpp:1796</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_ac5a0034d7bde8f4de44f0adb84c49eb1"><div class="ttname"><a href="classmicrola_1_1Vec.html#ac5a0034d7bde8f4de44f0adb84c49eb1">microla::Vec::min</a></div><div class="ttdeci">auto min(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Element-wise minimum with another vector.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01611">vector.hpp:1611</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_ae1dba7634ed3f18ac00539003a2a58e7"><div class="ttname"><a href="classmicrola_1_1Vec.html#ae1dba7634ed3f18ac00539003a2a58e7">microla::Vec::lerp</a></div><div class="ttdeci">auto lerp(const Vec &amp;other, T t) const noexcept -&gt; Vec</div><div class="ttdoc">Linear interpolation between two vectors.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01442">vector.hpp:1442</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_ae4b1abfc7c82bc21535548f27b978e37"><div class="ttname"><a href="classmicrola_1_1Vec.html#ae4b1abfc7c82bc21535548f27b978e37">microla::Vec::xyz</a></div><div class="ttdeci">auto xyz() const noexcept -&gt; Vec&lt; T, 3 &gt;</div><div class="ttdoc">Get 3D swizzle (only for N &gt;= 3)</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01846">vector.hpp:1846</a></div></div>
 </div><!-- fragment --><hr  />
 <h1><a class="anchor" id="vectorview-class"></a>
 VectorView Class</h1>
@@ -448,6 +453,7 @@ Construction</h2>
 <div class="ttc" id="aclassmicrola_1_1VectorView_html"><div class="ttname"><a href="classmicrola_1_1VectorView.html">microla::VectorView</a></div><div class="ttdoc">Mutable non-owning view of strided parent vector storage.</div><div class="ttdef"><b>Definition</b> <a href="vector__view_8hpp_source.html#l00024">vector_view.hpp:25</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="element-access"></a>
 Element Access</h2>
+<p>The access and operation examples use the strided view <code>v</code> constructed above.</p>
 <div class="fragment"><div class="line"><span class="keywordtype">float</span> x = v[0];   <span class="comment">// read</span></div>
 <div class="line">v[1] = 7.0f;      <span class="comment">// write (mutates underlying storage)</span></div>
 </div><!-- fragment --><h2><a class="anchor" id="operations"></a>
@@ -512,7 +518,7 @@ Query Methods</h2>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;Processing &quot;</span> &lt;&lt; m.<a class="code hl_function" href="classmicrola_1_1Mat.html#ad8f58b6e1fb022e6ec594b7c2ed800e6">rows</a>() &lt;&lt; <span class="stringliteral">&quot;x&quot;</span> &lt;&lt; m.<a class="code hl_function" href="classmicrola_1_1Mat.html#a7268a099573b1f6a906104948199fb1a">cols</a>() &lt;&lt; <span class="stringliteral">&quot; matrix\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="aclassmicrola_1_1Mat_html"><div class="ttname"><a href="classmicrola_1_1Mat.html">microla::Mat</a></div><div class="ttdoc">Generic matrix class template with fixed dimensions at compile time.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00119">matrix.hpp:120</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Mat_html_a70ff72ee853c3caca487aa756a1c6b6a"><div class="ttname"><a href="classmicrola_1_1Mat.html#a70ff72ee853c3caca487aa756a1c6b6a">microla::Mat::size</a></div><div class="ttdeci">static constexpr auto size() noexcept -&gt; std::size_t</div><div class="ttdoc">Returns the total number of elements in the matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l01523">matrix.hpp:1523</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html_a70ff72ee853c3caca487aa756a1c6b6a"><div class="ttname"><a href="classmicrola_1_1Mat.html#a70ff72ee853c3caca487aa756a1c6b6a">microla::Mat::size</a></div><div class="ttdeci">static constexpr auto size() noexcept -&gt; std::size_t</div><div class="ttdoc">Returns the total number of elements in the matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l01551">matrix.hpp:1551</a></div></div>
 <div class="ttc" id="aclassmicrola_1_1Mat_html_a7268a099573b1f6a906104948199fb1a"><div class="ttname"><a href="classmicrola_1_1Mat.html#a7268a099573b1f6a906104948199fb1a">microla::Mat::cols</a></div><div class="ttdeci">static constexpr auto cols() noexcept -&gt; std::size_t</div><div class="ttdoc">Number of columns (compile-time)</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00144">matrix.hpp:144</a></div></div>
 <div class="ttc" id="aclassmicrola_1_1Mat_html_ad8f58b6e1fb022e6ec594b7c2ed800e6"><div class="ttname"><a href="classmicrola_1_1Mat.html#ad8f58b6e1fb022e6ec594b7c2ed800e6">microla::Mat::rows</a></div><div class="ttdeci">static constexpr auto rows() noexcept -&gt; std::size_t</div><div class="ttdoc">Number of rows (compile-time)</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00140">matrix.hpp:140</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="construction-2"></a>
@@ -524,12 +530,14 @@ Construction</h2>
 <div class="line"><span class="keywordtype">float</span> arr[] = {1, 0, 0,</div>
 <div class="line">               0, 1, 0,</div>
 <div class="line">               0, 0, 1};</div>
-<div class="line"><a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 3, 3&gt;</a> m2(arr);</div>
+<div class="line"><a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 3, 3&gt;</a> m2;</div>
+<div class="line">std::copy_n(arr, m2.<a class="code hl_function" href="classmicrola_1_1Mat.html#a70ff72ee853c3caca487aa756a1c6b6a">size</a>(), m2.<a class="code hl_variable" href="classmicrola_1_1Mat.html#a4205d9ae096ab5388e9e35ee64d58c38">data</a>);</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Static constructors</span></div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 3, 3&gt;</a> zeros = <a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 3, 3&gt;::zero</a>();</div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 3, 3&gt;</a> ones = <a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 3, 3&gt;::ones</a>();</div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 3, 3&gt;</a> identity = <a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 3, 3&gt;::identity</a>();</div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html_a4205d9ae096ab5388e9e35ee64d58c38"><div class="ttname"><a href="classmicrola_1_1Mat.html#a4205d9ae096ab5388e9e35ee64d58c38">microla::Mat::data</a></div><div class="ttdeci">T data[R *C]</div><div class="ttdoc">Raw data storage for matrix elements in row-major order.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00136">matrix.hpp:136</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="element-access-1"></a>
 Element Access</h2>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 3, 3&gt;</a> m = <a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 3, 3&gt;::identity</a>();</div>
@@ -542,8 +550,8 @@ Element Access</h2>
 <div class="line"><span class="keywordtype">float</span> val = m(0, 0);        <span class="comment">// 1.0; caller must supply in-range indices</span></div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Row and column extraction</span></div>
-<div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> row0 = m.<a class="code hl_function" href="classmicrola_1_1Mat.html#ae7472d3d642439412e7cd3f8c0f16d3b">row</a>(0);</div>
-<div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> col1 = m.<a class="code hl_function" href="classmicrola_1_1Mat.html#ae987befbf1e7ce437509f175dafd5e5e">col</a>(1);</div>
+<div class="line"><a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 1, 3&gt;</a> row0 = m.<a class="code hl_function" href="classmicrola_1_1Mat.html#ae7472d3d642439412e7cd3f8c0f16d3b">row</a>(0);</div>
+<div class="line"><a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 3, 1&gt;</a> col1 = m.<a class="code hl_function" href="classmicrola_1_1Mat.html#ae987befbf1e7ce437509f175dafd5e5e">col</a>(1);</div>
 <div class="ttc" id="aclassmicrola_1_1Mat_html_ae7472d3d642439412e7cd3f8c0f16d3b"><div class="ttname"><a href="classmicrola_1_1Mat.html#ae7472d3d642439412e7cd3f8c0f16d3b">microla::Mat::row</a></div><div class="ttdeci">auto row(std::size_t row_idx) const -&gt; Mat&lt; T, 1, C &gt;</div><div class="ttdoc">Get a single row as a vector.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00410">matrix.hpp:410</a></div></div>
 <div class="ttc" id="aclassmicrola_1_1Mat_html_ae987befbf1e7ce437509f175dafd5e5e"><div class="ttname"><a href="classmicrola_1_1Mat.html#ae987befbf1e7ce437509f175dafd5e5e">microla::Mat::col</a></div><div class="ttdeci">auto col(std::size_t col_idx) const -&gt; Mat&lt; T, R, 1 &gt;</div><div class="ttdoc">Get a single column as a vector.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00433">matrix.hpp:433</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="arithmetic-operations-1"></a>
@@ -584,8 +592,8 @@ Matrix Operations</h2>
 <div class="line"><span class="keywordtype">float</span> norm = A.<a class="code hl_function" href="classmicrola_1_1Mat.html#a4682da3a494aca5c873de9caab320d42">frobenius_norm</a>();</div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 3, 3&gt;</a> scaled = A;</div>
 <div class="line"><span class="keywordflow">if</span> (norm &gt; 0.0f) scaled = A / norm;</div>
-<div class="ttc" id="aclassmicrola_1_1Mat_html_a4682da3a494aca5c873de9caab320d42"><div class="ttname"><a href="classmicrola_1_1Mat.html#a4682da3a494aca5c873de9caab320d42">microla::Mat::frobenius_norm</a></div><div class="ttdeci">MICROLA_CONSTEXPR_TRIG auto frobenius_norm() const noexcept -&gt; T</div><div class="ttdoc">Computes the Frobenius norm of the matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l01744">matrix.hpp:1744</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Mat_html_a55aca8641f50aff0df8b3e0e8c0f7f3b"><div class="ttname"><a href="classmicrola_1_1Mat.html#a55aca8641f50aff0df8b3e0e8c0f7f3b">microla::Mat::transpose</a></div><div class="ttdeci">constexpr auto transpose() const noexcept -&gt; Mat&lt; T, C, R &gt;</div><div class="ttdoc">Computes the transpose of the matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l01497">matrix.hpp:1497</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html_a4682da3a494aca5c873de9caab320d42"><div class="ttname"><a href="classmicrola_1_1Mat.html#a4682da3a494aca5c873de9caab320d42">microla::Mat::frobenius_norm</a></div><div class="ttdeci">MICROLA_CONSTEXPR_TRIG auto frobenius_norm() const noexcept -&gt; T</div><div class="ttdoc">Computes the Frobenius norm of the matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l01772">matrix.hpp:1772</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html_a55aca8641f50aff0df8b3e0e8c0f7f3b"><div class="ttname"><a href="classmicrola_1_1Mat.html#a55aca8641f50aff0df8b3e0e8c0f7f3b">microla::Mat::transpose</a></div><div class="ttdeci">constexpr auto transpose() const noexcept -&gt; Mat&lt; T, C, R &gt;</div><div class="ttdoc">Computes the transpose of the matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l01525">matrix.hpp:1525</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="utility-functions-1"></a>
 Utility Functions</h2>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 3, 3&gt;</a> A, B;</div>
@@ -596,11 +604,13 @@ Utility Functions</h2>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Floating-point equality uses the library&#39;s comparison tolerance</span></div>
 <div class="line"><span class="keywordtype">bool</span> equal = A == B;</div>
-<div class="ttc" id="aclassmicrola_1_1Mat_html_a4205d9ae096ab5388e9e35ee64d58c38"><div class="ttname"><a href="classmicrola_1_1Mat.html#a4205d9ae096ab5388e9e35ee64d58c38">microla::Mat::data</a></div><div class="ttdeci">T data[R *C]</div><div class="ttdoc">Raw data storage for matrix elements in row-major order.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00136">matrix.hpp:136</a></div></div>
 </div><!-- fragment --><hr  />
 <h1><a class="anchor" id="squaremat-class"></a>
 SquareMat Class</h1>
 <p><code>SquareMat&lt;T, N&gt;</code> is an alias for <code>Mat&lt;T, N, N&gt;</code>, not a derived class.</p>
+<h2><a class="anchor" id="solving-systems"></a>
+Solving systems</h2>
+<p>For floating-point square matrices, <code>A.solve(b, out)</code> returns a boolean and preserves <code>out</code> on failure. Both vectors and matrices with one right-hand side per column support in-place solves. <a href="../README.md#solving-linear-systems">Reusable LU and Cholesky examples</a> describe the factorization interface. <code>lu()</code> requires floating-point entries. Hosted <code>pseudoinverse_checked(out, tolerance, max_iterations)</code> rejects invalid inputs, failed convergence and nonfinite results. The default absolute cutoff is 1e-9 and the sweep limit is 100. The value overload throws on failure or returns zero with exceptions disabled.</p>
 <h2><a class="anchor" id="additional-operations"></a>
 Additional Operations</h2>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classmicrola_1_1Mat.html">SquareMat&lt;float, 3&gt;</a> A = <a class="code hl_class" href="classmicrola_1_1Mat.html">SquareMat&lt;float, 3&gt;::identity</a>();</div>
@@ -629,10 +639,10 @@ Additional Operations</h2>
 <div class="line"><span class="comment">// Rank</span></div>
 <div class="line">std::size_t rank = A.<a class="code hl_function" href="classmicrola_1_1Mat.html#ab90b4a87436189108b74852d5b46a5ec">rank</a>();  <span class="comment">// Hosted only, like Cholesky and QR below</span></div>
 <div class="ttc" id="aclassmicrola_1_1Mat_html_a9589dfe5cda14d303db9bb6ec6f0ac05"><div class="ttname"><a href="classmicrola_1_1Mat.html#a9589dfe5cda14d303db9bb6ec6f0ac05">microla::Mat::determinant</a></div><div class="ttdeci">auto determinant() const -&gt; T</div><div class="ttdoc">Computes the determinant of the matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00503">matrix.hpp:503</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Mat_html_ab90b4a87436189108b74852d5b46a5ec"><div class="ttname"><a href="classmicrola_1_1Mat.html#ab90b4a87436189108b74852d5b46a5ec">microla::Mat::rank</a></div><div class="ttdeci">constexpr auto rank() const -&gt; std::size_t</div><div class="ttdoc">Computes the rank of the matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l02317">matrix.hpp:2317</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html_ab90b4a87436189108b74852d5b46a5ec"><div class="ttname"><a href="classmicrola_1_1Mat.html#ab90b4a87436189108b74852d5b46a5ec">microla::Mat::rank</a></div><div class="ttdeci">constexpr auto rank() const -&gt; std::size_t</div><div class="ttdoc">Computes the rank of the matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l02346">matrix.hpp:2346</a></div></div>
 <div class="ttc" id="aclassmicrola_1_1Mat_html_ad446e68d6ba611cd684eed345c0f521e"><div class="ttname"><a href="classmicrola_1_1Mat.html#ad446e68d6ba611cd684eed345c0f521e">microla::Mat::inverse</a></div><div class="ttdeci">auto inverse(Mat &amp;out) const noexcept -&gt; bool</div><div class="ttdoc">Compute a non-throwing inverse into caller-owned storage.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00628">matrix.hpp:628</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Mat_html_adf4ecb4bc1209fd0969dfbd793f75aa2"><div class="ttname"><a href="classmicrola_1_1Mat.html#adf4ecb4bc1209fd0969dfbd793f75aa2">microla::Mat::trace</a></div><div class="ttdeci">constexpr auto trace() const noexcept -&gt; T</div><div class="ttdoc">Computes the trace of the matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l01727">matrix.hpp:1727</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Mat_html_af06039940ed99273f73ffc0efaf07b35"><div class="ttname"><a href="classmicrola_1_1Mat.html#af06039940ed99273f73ffc0efaf07b35">microla::Mat::inverse_checked</a></div><div class="ttdeci">auto inverse_checked(Mat &amp;out, T threshold=T(1e6)) const noexcept -&gt; bool</div><div class="ttdoc">Computes a scale-aware checked inverse into caller-owned storage.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00825">matrix.hpp:825</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html_adf4ecb4bc1209fd0969dfbd793f75aa2"><div class="ttname"><a href="classmicrola_1_1Mat.html#adf4ecb4bc1209fd0969dfbd793f75aa2">microla::Mat::trace</a></div><div class="ttdeci">constexpr auto trace() const noexcept -&gt; T</div><div class="ttdoc">Computes the trace of the matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l01755">matrix.hpp:1755</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html_af06039940ed99273f73ffc0efaf07b35"><div class="ttname"><a href="classmicrola_1_1Mat.html#af06039940ed99273f73ffc0efaf07b35">microla::Mat::inverse_checked</a></div><div class="ttdeci">auto inverse_checked(Mat &amp;out, T threshold=T(1e6)) const noexcept -&gt; bool</div><div class="ttdoc">Computes a scale-aware checked inverse into caller-owned storage.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00845">matrix.hpp:845</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="autotoc_md3d-rotation-matrices"></a>
 3D Rotation Matrices</h2>
 <div class="fragment"><div class="line"><span class="comment">// Runtime rotation around coordinate axes (arbitrary angles)</span></div>
@@ -659,7 +669,7 @@ Additional Operations</h2>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Extract Euler angles</span></div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> euler = R.<a class="code hl_function" href="classmicrola_1_1Mat.html#aeba6b145e81d0444bae2f2fbc15110ec">euler_angles</a>();  <span class="comment">// (roll, pitch, yaw)</span></div>
-<div class="ttc" id="aclassmicrola_1_1Mat_html_aeba6b145e81d0444bae2f2fbc15110ec"><div class="ttname"><a href="classmicrola_1_1Mat.html#aeba6b145e81d0444bae2f2fbc15110ec">microla::Mat::euler_angles</a></div><div class="ttdeci">MICROLA_CONSTEXPR_TRIG auto euler_angles() const -&gt; Vec&lt; T, 3 &gt;</div><div class="ttdoc">Extracts Euler angles from a rotation matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l01874">matrix.hpp:1874</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html_aeba6b145e81d0444bae2f2fbc15110ec"><div class="ttname"><a href="classmicrola_1_1Mat.html#aeba6b145e81d0444bae2f2fbc15110ec">microla::Mat::euler_angles</a></div><div class="ttdeci">MICROLA_CONSTEXPR_TRIG auto euler_angles() const -&gt; Vec&lt; T, 3 &gt;</div><div class="ttdoc">Extracts Euler angles from a rotation matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l01902">matrix.hpp:1902</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="scale-and-translation"></a>
 Scale and Translation</h2>
 <div class="fragment"><div class="line"><span class="comment">// Scale matrix</span></div>
@@ -748,7 +758,7 @@ Arithmetic Operations</h2>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Quaternion.html">Quaternion&lt;float&gt;</a> neg = -q1;</div>
 </div><!-- fragment --><h2><a class="anchor" id="quaternion-operations-1"></a>
 Quaternion Operations</h2>
-<div class="fragment"><div class="line"><a class="code hl_class" href="classmicrola_1_1Quaternion.html">Quaternion&lt;float&gt;</a> q(axis, angle);</div>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classmicrola_1_1Quaternion.html">Quaternion&lt;float&gt;</a> q(Vec3f::unit_z(), 0.5f);</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Conjugate (inverse rotation for unit quaternions)</span></div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Quaternion.html">Quaternion&lt;float&gt;</a> conj = q.<a class="code hl_function" href="classmicrola_1_1Quaternion.html#a3956ffb8b70391e30cc6e8f26ff3a651">conjugate</a>();</div>
@@ -763,12 +773,11 @@ Quaternion Operations</h2>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Quaternion.html">Quaternion&lt;float&gt;</a> inv = q.<a class="code hl_function" href="classmicrola_1_1Mat.html#ad446e68d6ba611cd684eed345c0f521e">inverse</a>();</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Dot product</span></div>
-<div class="line"><span class="keywordtype">float</span> dot = q1.<a class="code hl_function" href="classmicrola_1_1Quaternion.html#a40b034eedd81ba52825caac5901728e4">dot</a>(q2);</div>
+<div class="line"><span class="keywordtype">float</span> dot = q.dot(unit);</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Convert to rotation matrix</span></div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 3, 3&gt;</a> R = q.to_matrix();</div>
 <div class="ttc" id="aclassmicrola_1_1Quaternion_html_a3956ffb8b70391e30cc6e8f26ff3a651"><div class="ttname"><a href="classmicrola_1_1Quaternion.html#a3956ffb8b70391e30cc6e8f26ff3a651">microla::Quaternion::conjugate</a></div><div class="ttdeci">auto conjugate() const noexcept -&gt; Quaternion</div><div class="ttdoc">Conjugate of the quaternion.</div><div class="ttdef"><b>Definition</b> <a href="quaternion_8hpp_source.html#l00540">quaternion.hpp:540</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Quaternion_html_a40b034eedd81ba52825caac5901728e4"><div class="ttname"><a href="classmicrola_1_1Quaternion.html#a40b034eedd81ba52825caac5901728e4">microla::Quaternion::dot</a></div><div class="ttdeci">auto dot(const Quaternion &amp;other) const noexcept -&gt; T</div><div class="ttdoc">Dot product.</div><div class="ttdef"><b>Definition</b> <a href="quaternion_8hpp_source.html#l00770">quaternion.hpp:770</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="rotating-vectors"></a>
 Rotating Vectors</h2>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> axis(0.0f, 0.0f, 1.0f);</div>
@@ -878,7 +887,7 @@ Version Struct</h2>
 </div><!-- fragment --><hr  />
 <h1><a class="anchor" id="simd-optimizations-1"></a>
 SIMD Optimizations</h1>
-<p>The library supports hardware acceleration on ARM processors with a three-tier optimization strategy: <b>NEON</b> (Cortex-A/ARM64) → <b>CMSIS-DSP</b> (Cortex-M) → <b>Generic C++</b></p>
+<p>The implementation selects accelerated kernels per operation and target. See the <a class="el" href="md__2home_2runner_2work_2microLA_2microLA_2docs_2SIMD__Optimizations.html">SIMD guide</a> for backend coverage.</p>
 <h2><a class="anchor" id="arm-neon-optimizations"></a>
 ARM NEON Optimizations</h2>
 <p><b>Platforms:</b> ARM Cortex-A, ARM64/AArch64, Apple Silicon (M1/M2/M3)</p>
@@ -984,10 +993,10 @@ Namespace Usage</h2>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">microla::Vec&lt;float, 3&gt;</a> v;</div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Quaternion.html">microla::Quaternion&lt;float&gt;</a> q;</div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// Option 2: Using namespace (recommended)</span></div>
+<div class="line"><span class="comment">// Option 2: Import names in a local scope</span></div>
 <div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacemicrola.html">microla</a>;</div>
-<div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> v;</div>
-<div class="line"><a class="code hl_class" href="classmicrola_1_1Quaternion.html">Quaternion&lt;float&gt;</a> q;</div>
+<div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> other_vector;</div>
+<div class="line"><a class="code hl_class" href="classmicrola_1_1Quaternion.html">Quaternion&lt;float&gt;</a> other_rotation;</div>
 </div><!-- fragment --><hr  />
 <h1><a class="anchor" id="mathematical-utilities-1"></a>
 Mathematical Utilities</h1>
@@ -1045,7 +1054,7 @@ Common Patterns</h1>
 <div class="line"><span class="keywordtype">float</span> angle = 0.785f;                   <span class="comment">// 45 degrees</span></div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Create quaternion</span></div>
-<div class="line"><a class="code hl_class" href="classmicrola_1_1Quaternion.html">Quaternion&lt;float&gt;</a> q(axis, angle);</div>
+<div class="line"><a class="code hl_class" href="classmicrola_1_1Quaternion.html">Quaternion&lt;float&gt;</a> q(Vec3f::unit_z(), 0.5f);</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Rotate multiple points</span></div>
 <div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> point1(1.0f, 0.0f, 0.0f);</div>
@@ -1110,8 +1119,8 @@ Linear Interpolation Animation</h2>
 <div class="line">    <a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> animated = current.<a class="code hl_function" href="classmicrola_1_1Quaternion.html#a5067349f9e87e6a4eba33f9ba4e136ab">rotate</a>(point);</div>
 <div class="line">    <span class="comment">// Use animated position...</span></div>
 <div class="line">}</div>
-</div><!-- fragment --><h2><a class="anchor" id="working-with-pod-types"></a>
-Working with POD Types</h2>
+</div><!-- fragment --><h2><a class="anchor" id="working-with-contiguous-element-storage"></a>
+Working with contiguous element storage</h2>
 <div class="fragment"><div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacemicrola.html">microla</a>;</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Direct memory access for DMA transfers</span></div>
@@ -1120,7 +1129,8 @@ Working with POD Types</h2>
 <div class="line"><span class="comment">// Send raw_ptr to hardware...</span></div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Size information</span></div>
-<div class="line">std::size_t byte_size = <span class="keyword">sizeof</span>(data);        <span class="comment">// 16 bytes (aligned)</span></div>
+<div class="line">std::size_t byte_size = <span class="keyword">sizeof</span>(data);        <span class="comment">// Includes any ABI-dependent padding</span></div>
+<div class="line">std::size_t payload = data.<a class="code hl_function" href="classmicrola_1_1Vec.html#a09a2e778287e20c380e56c72f06b448b">size</a>() * <span class="keyword">sizeof</span>(float);  <span class="comment">// Element bytes for DMA</span></div>
 <div class="line">std::size_t element_count = data.<a class="code hl_function" href="classmicrola_1_1Vec.html#a09a2e778287e20c380e56c72f06b448b">size</a>();     <span class="comment">// 3</span></div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Matrix data access</span></div>
@@ -1152,7 +1162,7 @@ Type Aliases</h1>
 Build Requirements</h1>
 <ul>
 <li><b>C++ Standard</b>: C++20 or later</li>
-<li><b>Dependencies</b>: None (ARM NEON/CMSIS-DSP optional)</li>
+<li><b>Dependencies</b>: microUtil core 0.1.x (ARM NEON/CMSIS-DSP optional)</li>
 <li><b>Compiler Support</b>: GCC, Clang, MSVC, ARM Compiler 6, IAR Embedded Workbench for ARM</li>
 <li><b>SIMD Support</b>: ARM NEON (Cortex-A/ARM64), CMSIS-DSP (Cortex-M)</li>
 <li><b>IDE Support</b>: Visual Studio, CLion, Eclipse, IAR Embedded Workbench, VS Code</li>
@@ -1190,7 +1200,7 @@ Embedded-safe APIs</h1>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated on Mon Dec 21 2026 04:56:36 for MicroLA by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>
