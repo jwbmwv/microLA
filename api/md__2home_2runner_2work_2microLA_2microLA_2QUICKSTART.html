@@ -93,7 +93,7 @@ $(document).ready(function(){initNavTree('md__2home_2runner_2work_2microLA_2micr
   <div class="headertitle"><div class="title">Quick Start Guide</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="quick-start-guide"></a> Before using the presets, follow the <a href="README.md#microutil-dependency">microUtil setup</a>.</p>
+<div class="textblock"><p><a class="anchor" id="quick-start-guide"></a> </p>
 <h1><a class="anchor" id="repository-structure"></a>
 Repository Structure</h1>
 <div class="fragment"><div class="line">microla/</div>
@@ -102,10 +102,11 @@ Repository Structure</h1>
 <div class="line">├── VERSION                # Version number (1.0.0-rc.1)</div>
 <div class="line">├── CMakeLists.txt         # Main CMake configuration</div>
 <div class="line">├── .gitignore             # Git ignore rules</div>
+<div class="line">├── .ai-generation-prompt.md  # AI regeneration prompt</div>
 <div class="line">│</div>
 <div class="line">├── include/microla/     # Public headers</div>
-<div class="line">│   ├── compiler_features.hpp  # C++ feature detection macros (MICROLA_CONSTEXPR20, etc.)</div>
-<div class="line">│   ├── microla.hpp    # Convenience header (excludes geometry and version)</div>
+<div class="line">│   ├── compiler_features.hpp  # C++ feature detection macros (MICROLA_CONSTEXPR, etc.)</div>
+<div class="line">│   ├── microla.hpp    # Convenience header (includes all components)</div>
 <div class="line">│   ├── constants.hpp      # Mathematical constants (independent)</div>
 <div class="line">│   ├── vector.hpp         # Generic Vec&lt;T,N&gt; template</div>
 <div class="line">│   ├── vector_view.hpp    # Non-owning vector view</div>
@@ -115,7 +116,6 @@ Repository Structure</h1>
 <div class="line">│   ├── geometry.hpp       # AABB, Sphere, Ray, Plane, Frustum</div>
 <div class="line">│   ├── kalman.hpp         # Kalman filter</div>
 <div class="line">│   ├── extended_kalman.hpp # Extended Kalman filter (EKF)</div>
-<div class="line">│   ├── sensor_fusion.hpp  # Orientation and relative angles</div>
 <div class="line">│   ├── fast_math.hpp      # Fast approximate math functions</div>
 <div class="line">│   ├── safe_math.hpp      # Numerically safe math operations</div>
 <div class="line">│   ├── numerical_stability.hpp # Kahan summation, condition numbers</div>
@@ -132,7 +132,7 @@ Repository Structure</h1>
 <div class="line">│   └── CMakeLists.txt</div>
 <div class="line">│</div>
 <div class="line">├── tests/                 # Unit tests</div>
-<div class="line">│   ├── TEST_COVERAGE.md</div>
+<div class="line">│   ├── README.md</div>
 <div class="line">│   ├── CMakeLists.txt</div>
 <div class="line">│   ├── google/            # Google Test suite</div>
 <div class="line">│   └── zephyr/            # Zephyr ztest suite</div>
@@ -164,12 +164,10 @@ Compile-Checked Smoke Test</h1>
 Usage Methods</h1>
 <h2><a class="anchor" id="method-1-git-submodule-generic-projects"></a>
 Method 1: Git Submodule (Generic Projects)</h2>
-<div class="fragment"><div class="line"># Add both libraries</div>
-<div class="line">git submodule add https://github.com/jwbmwv/microUtil.git external/microUtil</div>
+<div class="fragment"><div class="line"># Add submodule</div>
 <div class="line">git submodule add https://github.com/jwbmwv/microla.git external/microla</div>
-</div><!-- fragment --><div class="fragment"><div class="line">set(MICROUTIL_WITH_ETL OFF CACHE BOOL &quot;&quot;)</div>
-<div class="line">set(MICROUTIL_WITH_MDSPAN OFF CACHE BOOL &quot;&quot;)</div>
-<div class="line">add_subdirectory(external/microUtil)</div>
+<div class="line"> </div>
+<div class="line"># In your CMakeLists.txt</div>
 <div class="line">add_subdirectory(external/microla)</div>
 <div class="line">target_link_libraries(your_app PUBLIC microla)</div>
 </div><!-- fragment --><h2><a class="anchor" id="method-2-zephyr-module"></a>
@@ -177,30 +175,14 @@ Method 2: Zephyr Module</h2>
 <p>Add to <code>west.yml</code>:</p>
 <div class="fragment"><div class="line">manifest:</div>
 <div class="line">  projects:</div>
-<div class="line">    - name: microutil</div>
-<div class="line">      url: https://github.com/jwbmwv/microUtil.git</div>
-<div class="line">      revision: 9885f27782da96ac0e41484c7546da9034278109</div>
-<div class="line">      path: modules/lib/microutil</div>
 <div class="line">    - name: microla</div>
 <div class="line">      url: https://github.com/jwbmwv/microla.git</div>
-<div class="line">      revision: main</div>
 <div class="line">      path: modules/lib/microla</div>
 </div><!-- fragment --><p>Enable in <code>prj.conf</code>:</p>
-<div class="fragment"><div class="line">CONFIG_MICROUTIL=y</div>
-<div class="line">CONFIG_MICROUTIL_ETL=n</div>
-<div class="line">CONFIG_MICROUTIL_MDSPAN=n</div>
-<div class="line">CONFIG_MICROLA=y</div>
+<div class="fragment"><div class="line">CONFIG_MICROLA_LINEAR=y</div>
 </div><!-- fragment --><h2><a class="anchor" id="method-3-cmake-fetchcontent"></a>
 Method 3: CMake FetchContent</h2>
 <div class="fragment"><div class="line">include(FetchContent)</div>
-<div class="line">set(MICROUTIL_WITH_ETL OFF CACHE BOOL &quot;&quot;)</div>
-<div class="line">set(MICROUTIL_WITH_MDSPAN OFF CACHE BOOL &quot;&quot;)</div>
-<div class="line">FetchContent_Declare(microUtil</div>
-<div class="line">  GIT_REPOSITORY https://github.com/jwbmwv/microUtil.git</div>
-<div class="line">  GIT_TAG 9885f27782da96ac0e41484c7546da9034278109</div>
-<div class="line">  GIT_SUBMODULES &quot;&quot;</div>
-<div class="line">)</div>
-<div class="line">FetchContent_MakeAvailable(microUtil)</div>
 <div class="line">FetchContent_Declare(</div>
 <div class="line">  microla</div>
 <div class="line">  GIT_REPOSITORY https://github.com/jwbmwv/microla.git</div>
@@ -210,7 +192,7 @@ Method 3: CMake FetchContent</h2>
 <div class="line">target_link_libraries(your_app PUBLIC microla)</div>
 </div><!-- fragment --><h2><a class="anchor" id="method-4-direct-copy"></a>
 Method 4: Direct Copy</h2>
-<p>Expose both <code>microla/include</code> and <code>microUtil/include</code> to the compiler.</p>
+<p>Just copy <code>include/microla/</code> to your project's include path.</p>
 <h2><a class="anchor" id="method-5-iar-embedded-workbench-for-arm"></a>
 Method 5: IAR Embedded Workbench for ARM</h2>
 <h3><a class="anchor" id="option-a-add-to-iar-project-directly"></a>
@@ -218,7 +200,7 @@ Option A: Add to IAR Project Directly</h3>
 <ol type="1">
 <li>In IAR Embedded Workbench, right-click your project → <b>Options</b></li>
 <li>Navigate to <b>C/C++ Compiler</b> → <b>Preprocessor</b> → <b>Additional include directories</b></li>
-<li>Add <code>microla/include</code> and <code>microUtil/include</code></li>
+<li>Add the path to <code>microla/include</code></li>
 <li>In your source files: <div class="fragment"><div class="line"> <span class="comment">// Option 1: Include everything</span></div>
 <div class="line"> </div>
 <div class="line"><span class="preprocessor"> #include &lt;<a class="code" href="microla_8hpp.html">microla/microla.hpp</a>&gt;</span></div>
@@ -266,7 +248,7 @@ IAR-Specific Configuration</h3>
 <p><b>Compiler Settings:</b></p><ul>
 <li><b>Language</b>: C++20 or later (Options → C/C++ Compiler → Language → C++ → C++20)</li>
 <li><b>Optimization</b>: High for performance (Options → C/C++ Compiler → Optimizations)</li>
-<li><b>NEON</b>: Select an Advanced SIMD capable target. A scalar VFP setting alone does not enable NEON.</li>
+<li><b>NEON</b>: Enable VFPv4_sp for NEON support (Options → C/C++ Compiler → Code)</li>
 </ul>
 <p><b>Preprocessor Defines:</b></p>
 <div class="fragment"><div class="line">CONFIG_MICROLA_NEON    // For NEON optimization</div>
@@ -295,7 +277,7 @@ Auto-detect (All Platforms)</h2>
 ARM NEON (Cortex-A, ARM64, Apple Silicon)</h2>
 <div class="fragment"><div class="line"># Option 1: Use the shipped preset</div>
 <div class="line">cmake --preset neon</div>
-<div class="line">cmake --build build/neon</div>
+<div class="line">cmake --build --preset neon</div>
 <div class="line"> </div>
 <div class="line"># Option 2: In your CMakeLists.txt</div>
 <div class="line">target_compile_definitions(your_app PRIVATE CONFIG_MICROLA_NEON)</div>
@@ -303,7 +285,7 @@ ARM NEON (Cortex-A, ARM64, Apple Silicon)</h2>
 CMSIS-DSP (Cortex-M, CMake Options)</h2>
 <div class="fragment"><div class="line"># Option 1: Use the shipped preset</div>
 <div class="line">cmake --preset cmsis</div>
-<div class="line">cmake --build build/cmsis</div>
+<div class="line">cmake --build --preset cmsis</div>
 <div class="line"> </div>
 <div class="line"># Option 2: In your CMakeLists.txt</div>
 <div class="line">target_compile_definitions(your_app PRIVATE CONFIG_MICROLA_CMSIS)</div>
@@ -311,13 +293,10 @@ CMSIS-DSP (Cortex-M, CMake Options)</h2>
 </div><!-- fragment --><h2><a class="anchor" id="zephyr-configuration"></a>
 Zephyr Configuration</h2>
 <div class="fragment"><div class="line"># In prj.conf</div>
-<div class="line">CONFIG_MICROUTIL=y</div>
-<div class="line">CONFIG_MICROUTIL_ETL=n</div>
-<div class="line">CONFIG_MICROUTIL_MDSPAN=n</div>
-<div class="line">CONFIG_MICROLA=y</div>
-<div class="line"># CONFIG_MICROLA_NEON=y   # For Cortex-A/ARM64</div>
-<div class="line"># CONFIG_MICROLA_CMSIS=y  # For Cortex-M</div>
-<div class="line"># CONFIG_MICROLA_MVE=y    # For Cortex-M55/M85 (Helium)</div>
+<div class="line">CONFIG_MICROLA_LINEAR=y</div>
+<div class="line">CONFIG_MICROLA_NEON=y   # For Cortex-A/ARM64</div>
+<div class="line">CONFIG_MICROLA_CMSIS=y  # For Cortex-M</div>
+<div class="line">CONFIG_MICROLA_MVE=y    # For Cortex-M55/M85 (Helium)</div>
 </div><!-- fragment --><h1><a class="anchor" id="testing-1"></a>
 Testing</h1>
 <div class="fragment"><div class="line">cmake --preset host-tests</div>
@@ -329,7 +308,7 @@ Embedded-style build (no exceptions, no dynamic allocation)</h2>
 <div class="fragment"><div class="line">cmake --preset embedded-tests</div>
 <div class="line">cmake --build --preset embedded-tests</div>
 <div class="line">ctest --preset embedded-tests</div>
-</div><!-- fragment --><p>The host/embedded matrix in <code>.github/workflows/ci.yml</code> runs the embedded tests. The separate embedded-build workflow builds examples.</p>
+</div><!-- fragment --><p>The repository also includes a GitHub Actions workflow <code>.github/workflows/embedded-build.yml</code> which performs the same steps on push and pull requests to <code>main</code>.</p>
 <h1><a class="anchor" id="first-program"></a>
 First Program</h1>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="microla_8hpp.html">microla/microla.hpp</a>&gt;</span>   <span class="comment">// Includes all vector/matrix components</span></div>
@@ -365,8 +344,8 @@ First Program</h1>
 <div class="line">    <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
 <div class="ttc" id="aclassmicrola_1_1Quaternion_html"><div class="ttname"><a href="classmicrola_1_1Quaternion.html">microla::Quaternion</a></div><div class="ttdoc">A quaternion class for 3D rotations, templated on type T.</div><div class="ttdef"><b>Definition</b> <a href="quaternion_8hpp_source.html#l00023">quaternion.hpp:24</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a65f0e1875970711a9dffb076baba4ec7"><div class="ttname"><a href="classmicrola_1_1Vec.html#a65f0e1875970711a9dffb076baba4ec7">microla::Vec::rotate</a></div><div class="ttdeci">auto rotate(const Vec &amp;axis, T angle) const noexcept -&gt; Vec</div><div class="ttdoc">Rotate this vector around an axis by an angle (Rodrigues' rotation formula).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01703">vector.hpp:1703</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_aae3ac1e8153dc726a84aed26ce716516"><div class="ttname"><a href="classmicrola_1_1Vec.html#aae3ac1e8153dc726a84aed26ce716516">microla::Vec::cross</a></div><div class="ttdeci">constexpr auto cross(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Cross product (only for 3D vectors).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01135">vector.hpp:1135</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a65f0e1875970711a9dffb076baba4ec7"><div class="ttname"><a href="classmicrola_1_1Vec.html#a65f0e1875970711a9dffb076baba4ec7">microla::Vec::rotate</a></div><div class="ttdeci">auto rotate(const Vec &amp;axis, T angle) const noexcept -&gt; Vec</div><div class="ttdoc">Rotate this vector around an axis by an angle (Rodrigues' rotation formula).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01687">vector.hpp:1687</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_aae3ac1e8153dc726a84aed26ce716516"><div class="ttname"><a href="classmicrola_1_1Vec.html#aae3ac1e8153dc726a84aed26ce716516">microla::Vec::cross</a></div><div class="ttdeci">constexpr auto cross(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Cross product (only for 3D vectors).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01119">vector.hpp:1119</a></div></div>
 <div class="ttc" id="aversion_8hpp_html"><div class="ttname"><a href="version_8hpp.html">version.hpp</a></div><div class="ttdoc">MicroLA version information and API.</div></div>
 </div><!-- fragment --><h1><a class="anchor" id="documentation-2"></a>
 Documentation</h1>
@@ -374,7 +353,7 @@ Documentation</h1>
 <li><a class="el" href="index.html#md__2home_2runner_2work_2microLA_2microLA_2README">README.md</a> - Overview and quick start</li>
 <li><a class="el" href="md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html">docs/API_Documentation.md</a> - Complete API reference</li>
 <li>zephyr/README.md - Zephyr integration guide</li>
-<li>tests/TEST_COVERAGE.md - Testing guide</li>
+<li>tests/README.md - Testing guide</li>
 </ul>
 <h1><a class="anchor" id="requirements-1"></a>
 Requirements</h1>
@@ -383,7 +362,7 @@ Requirements</h1>
 <li>CMake 3.13.1+ for manual library configuration; 3.25+ for presets</li>
 <li>Optional: ARM NEON (for Cortex-A/ARM64 optimization)</li>
 <li>Optional: CMSIS-DSP (for Cortex-M optimization)</li>
-<li>Optional: Zephyr RTOS (v4.3.0 in the root west manifest) (for Zephyr integration)</li>
+<li>Optional: Zephyr RTOS 3.0+ (for Zephyr integration)</li>
 </ul>
 <h1><a class="anchor" id="version-1"></a>
 Version</h1>
@@ -397,7 +376,7 @@ License</h1>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Tue Dec 29 2026 17:58:51 for MicroLA by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

@@ -8,9 +8,8 @@ var searchData=
   ['precision_5floss_5fbits_5',['precision_loss_bits',['../namespacemicrola_1_1numerical.html#a96cbc01357d0050a1c8ff28fd11206ba',1,'microla::numerical']]],
   ['predict_6',['predict',['../classmicrola_1_1ExtendedKalmanFilter.html#abfe70b7b6a098c45b0db48da08409056',1,'microla::ExtendedKalmanFilter::predict()'],['../classmicrola_1_1KalmanFilter.html#a44158cb884d1384e405dee08abfd36d4',1,'microla::KalmanFilter::predict() noexcept'],['../classmicrola_1_1KalmanFilter.html#ab61c0721452bcf6bdda41effc45ada4f',1,'microla::KalmanFilter::predict(const Vec&lt; T, CtrlDim &gt; &amp;u, const Mat&lt; T, StateDim, CtrlDim &gt; &amp;B) noexcept']]],
   ['predict_5forientation_7',['predict_orientation',['../classmicrola_1_1fusion_1_1OrientationEstimator.html#ac0529a29942d399207fdff640764f3a5',1,'microla::fusion::OrientationEstimator']]],
-  ['project_8',['project',['../structmicrola_1_1geometry_1_1Plane.html#ab9c3ae6b04367b32cfc0a6fde9ff70e7',1,'microla::geometry::Plane::project()'],['../classmicrola_1_1Vec.html#a57a29ca300cdb01a800a6f9c789d1fc8',1,'microla::Vec::project()']]],
+  ['project_8',['project',['../classmicrola_1_1Vec.html#a57a29ca300cdb01a800a6f9c789d1fc8',1,'microla::Vec::project()'],['../structmicrola_1_1geometry_1_1Plane.html#ab9c3ae6b04367b32cfc0a6fde9ff70e7',1,'microla::geometry::Plane::project()']]],
   ['project_5fonto_5fplane_9',['project_onto_plane',['../namespacemicrola_1_1fusion_1_1detail.html#af5852e0fad00db8442ec8f8ea7a12f2f',1,'microla::fusion::detail']]],
-  ['pseudoinverse_10',['pseudoinverse',['../classmicrola_1_1Mat.html#aa9dae9f4233db087c7f670a443080fc5',1,'microla::Mat']]],
-  ['pseudoinverse_5fchecked_11',['pseudoinverse_checked',['../classmicrola_1_1Mat.html#ad827cd142d02fadb556f30c4239f99d9',1,'microla::Mat']]],
-  ['ptr_12',['ptr',['../classmicrola_1_1Quaternion.html#afadc4e0909c53d2bc4fc88b11a1bf931',1,'microla::Quaternion::ptr() noexcept -&gt; T *'],['../classmicrola_1_1Quaternion.html#aeca15ad28577f075a3b328ce40405e79',1,'microla::Quaternion::ptr() const noexcept -&gt; const T *']]]
+  ['pseudoinverse_10',['pseudoinverse',['../classmicrola_1_1Mat.html#a7001d339bafa2cc6d83b5f60c32491f1',1,'microla::Mat']]],
+  ['ptr_11',['ptr',['../classmicrola_1_1Quaternion.html#afadc4e0909c53d2bc4fc88b11a1bf931',1,'microla::Quaternion::ptr() noexcept -&gt; T *'],['../classmicrola_1_1Quaternion.html#aeca15ad28577f075a3b328ce40405e79',1,'microla::Quaternion::ptr() const noexcept -&gt; const T *']]]
 ];

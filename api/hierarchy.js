@@ -2,7 +2,6 @@ var hierarchy =
 [
     [ "microla::geometry::AABB< T >", "structmicrola_1_1geometry_1_1AABB.html", null ],
     [ "microla::fusion::AccelSample< T >", "structmicrola_1_1fusion_1_1AccelSample.html", null ],
-    [ "microla::CholeskySolver< T, N >", "classmicrola_1_1CholeskySolver.html", null ],
     [ "microla::constants::detail::ConstantProxy< T, Fn >", "structmicrola_1_1constants_1_1detail_1_1ConstantProxy.html", null ],
     [ "microla::ConstMatrixView< T, R, C >", "classmicrola_1_1ConstMatrixView.html", null ],
     [ "microla::ConstVectorView< T, N >", "classmicrola_1_1ConstVectorView.html", null ],
@@ -13,7 +12,6 @@ var hierarchy =
     [ "microla::fusion::Imu9Sample< T >", "structmicrola_1_1fusion_1_1Imu9Sample.html", null ],
     [ "microla::detail::index_sequence< Is >", "structmicrola_1_1detail_1_1index__sequence.html", null ],
     [ "microla::KalmanFilter< T, StateDim, MeasDim >", "classmicrola_1_1KalmanFilter.html", null ],
-    [ "microla::LUSolver< T, N >", "classmicrola_1_1LUSolver.html", null ],
     [ "microla::fusion::detail::MagMeasurementEvaluation< T >", "structmicrola_1_1fusion_1_1detail_1_1MagMeasurementEvaluation.html", null ],
     [ "microla::detail::make_index_sequence_impl< N, Is >", "structmicrola_1_1detail_1_1make__index__sequence__impl.html", null ],
     [ "microla::detail::make_index_sequence_impl< 0, Is... >", "structmicrola_1_1detail_1_1make__index__sequence__impl_3_010_00_01Is_8_8_8_01_4.html", null ],

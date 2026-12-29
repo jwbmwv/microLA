@@ -1,8 +1,8 @@
 var searchData=
 [
-  ['quaternion_0',['Quaternion',['../classmicrola_1_1Quaternion.html',1,'microla']]],
-  ['quaternion_3c_20t_20_3e_1',['Quaternion&lt; T &gt;',['../classmicrola_1_1Quaternion.html',1,'microla']]],
-  ['quaterniondmacheck_2',['QuaternionDMACheck',['../structmicrola_1_1resource__checks_1_1QuaternionDMACheck.html',1,'microla::resource_checks']]],
-  ['quaternionlayoutcheck_3',['QuaternionLayoutCheck',['../structmicrola_1_1resource__checks_1_1QuaternionLayoutCheck.html',1,'microla::resource_checks']]],
-  ['quaternionsizeinfo_4',['QuaternionSizeInfo',['../structmicrola_1_1resource__checks_1_1QuaternionSizeInfo.html',1,'microla::resource_checks']]]
+  ['ray_0',['Ray',['../structmicrola_1_1geometry_1_1Ray.html',1,'microla::geometry']]],
+  ['relativeangleconfigbase_1',['RelativeAngleConfigBase',['../structmicrola_1_1fusion_1_1RelativeAngleConfigBase.html',1,'microla::fusion']]],
+  ['relativeangleestimator_2',['RelativeAngleEstimator',['../classmicrola_1_1fusion_1_1RelativeAngleEstimator.html',1,'microla::fusion']]],
+  ['relativeangleresult_3',['RelativeAngleResult',['../structmicrola_1_1fusion_1_1RelativeAngleResult.html',1,'microla::fusion']]],
+  ['rightsolver_4',['RightSolver',['../classmicrola_1_1detail_1_1RightSolver.html',1,'microla::detail']]]
 ];

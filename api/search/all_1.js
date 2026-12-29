@@ -37,8 +37,8 @@ var searchData=
   ['14_20evidence_20and_20maintenance_34',['14. Evidence and maintenance',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md14-evidence-and-maintenance',1,'']]],
   ['168_20mhz_20single_20precision_20fpu_35',['ARM Cortex-M4F (STM32F4, 168 MHz, single-precision FPU)',['../md__2home_2runner_2work_2microLA_2microLA_2PERFORMANCE.html#arm-cortex-m4f-stm32f4-168-mhz-single-precision-fpu',1,'']]],
   ['17_36',['Identity Matrix Creation (C++17+)',['../md__2home_2runner_2work_2microLA_2microLA_2PERFORMANCE.html#identity-matrix-creation-c17',1,'']]],
-  ['1_3a_20constant_20turn_20rate_20and_20velocity_20ctrv_20model_37',['Example 1: Constant Turn Rate and Velocity (CTRV) Model',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#example-1-constant-turn-rate-and-velocity-ctrv-model',1,'']]],
-  ['1_3a_20desktop_20server_20x86_5f64_20arm64_38',['Tier 1: Desktop/Server (x86_64, ARM64)',['../md__2home_2runner_2work_2microLA_2microLA_2ARCHITECTURE.html#tier-1-desktopserver-x86_64-arm64',1,'']]],
-  ['1_3a_20git_20submodule_20generic_20projects_39',['Method 1: Git Submodule (Generic Projects)',['../md__2home_2runner_2work_2microLA_2microLA_2QUICKSTART.html#method-1-git-submodule-generic-projects',1,'']]],
-  ['1_3a_20umbrella_20header_20plus_20explicit_20extensions_40',['Option 1: Umbrella header plus explicit extensions',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#option-1-umbrella-header-plus-explicit-extensions',1,'']]]
+  ['1_3a_20all_20in_20one_20include_37',['Option 1: All-in-One Include',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#option-1-all-in-one-include',1,'']]],
+  ['1_3a_20constant_20turn_20rate_20and_20velocity_20ctrv_20model_38',['Example 1: Constant Turn Rate and Velocity (CTRV) Model',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#example-1-constant-turn-rate-and-velocity-ctrv-model',1,'']]],
+  ['1_3a_20desktop_20server_20x86_5f64_20arm64_39',['Tier 1: Desktop/Server (x86_64, ARM64)',['../md__2home_2runner_2work_2microLA_2microLA_2ARCHITECTURE.html#tier-1-desktopserver-x86_64-arm64',1,'']]],
+  ['1_3a_20git_20submodule_20generic_20projects_40',['Method 1: Git Submodule (Generic Projects)',['../md__2home_2runner_2work_2microLA_2microLA_2QUICKSTART.html#method-1-git-submodule-generic-projects',1,'']]]
 ];

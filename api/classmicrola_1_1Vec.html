@@ -230,11 +230,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a61e42dd62b8064f695e8d58144924a13" id="r_a61e42dd62b8064f695e8d58144924a13"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Vec.html#a61e42dd62b8064f695e8d58144924a13">operator/=</a> (T scalar) noexcept -&gt; <a class="el" href="classmicrola_1_1Vec.html">Vec</a> &amp;</td></tr>
 <tr class="memdesc:a61e42dd62b8064f695e8d58144924a13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scalar division assignment operator.  <br /></td></tr>
 <tr class="separator:a61e42dd62b8064f695e8d58144924a13"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a44d7782d0f54fecc12cf35520fc999c9" id="r_a44d7782d0f54fecc12cf35520fc999c9"><td class="memTemplParams" colspan="2">template&lt;typename Accumulator &gt; <br />
-requires std::is_arithmetic_v&lt;Accumulator&gt;</td></tr>
-<tr class="memitem:a44d7782d0f54fecc12cf35520fc999c9"><td class="memTemplItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Vec.html#a44d7782d0f54fecc12cf35520fc999c9">dot_as</a> (const <a class="el" href="classmicrola_1_1Vec.html">Vec</a> &amp;other) const noexcept -&gt; Accumulator</td></tr>
-<tr class="memdesc:a44d7782d0f54fecc12cf35520fc999c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute a dot product with both operands converted before multiplication.  <br /></td></tr>
-<tr class="separator:a44d7782d0f54fecc12cf35520fc999c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9d08ad633c1acce43d4df9af323a500c" id="r_a9d08ad633c1acce43d4df9af323a500c"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmicrola_1_1Vec.html#a9d08ad633c1acce43d4df9af323a500c">dot</a> (const <a class="el" href="classmicrola_1_1Vec.html">Vec</a> &amp;other) const noexcept -&gt; T</td></tr>
 <tr class="memdesc:a9d08ad633c1acce43d4df9af323a500c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dot product.  <br /></td></tr>
 <tr class="separator:a9d08ad633c1acce43d4df9af323a500c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -664,7 +659,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 
 <p>Default constructor. </p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01637">microla::Vec&lt; T, N &gt;::project()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01621">microla::Vec&lt; T, N &gt;::project()</a>.</p>
 
 </div>
 </div>
@@ -933,7 +928,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 <p>Element-wise absolute value. </p>
 <dl class="section return"><dt>Returns</dt><dd>Vector with absolute values. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01584">1584</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01568">1568</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
@@ -975,11 +970,11 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The angle in radians, or zero if either vector is zero. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01248">1248</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01232">1232</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01055">microla::Vec&lt; T, N &gt;::dot()</a>, <a class="el" href="vector_8hpp_source.html#l00782">microla::Vec&lt; T, N &gt;::is_finite()</a>, <a class="el" href="vector_8hpp_source.html#l01385">microla::Vec&lt; T, N &gt;::is_zero()</a>, <a class="el" href="vector_8hpp_source.html#l01202">microla::Vec&lt; T, N &gt;::length()</a>, and <a class="el" href="vector_8hpp_source.html#l01225">microla::Vec&lt; T, N &gt;::normalized()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01039">microla::Vec&lt; T, N &gt;::dot()</a>, <a class="el" href="vector_8hpp_source.html#l00782">microla::Vec&lt; T, N &gt;::is_finite()</a>, <a class="el" href="vector_8hpp_source.html#l01369">microla::Vec&lt; T, N &gt;::is_zero()</a>, <a class="el" href="vector_8hpp_source.html#l01186">microla::Vec&lt; T, N &gt;::length()</a>, and <a class="el" href="vector_8hpp_source.html#l01209">microla::Vec&lt; T, N &gt;::normalized()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01703">microla::Vec&lt; T, N &gt;::rotate()</a>, and <a class="el" href="vector_8hpp_source.html#l01678">microla::Vec&lt; T, N &gt;::signed_angle()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01687">microla::Vec&lt; T, N &gt;::rotate()</a>, and <a class="el" href="vector_8hpp_source.html#l01662">microla::Vec&lt; T, N &gt;::signed_angle()</a>.</p>
 
 </div>
 </div>
@@ -1037,7 +1032,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01367">1367</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01351">1351</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
@@ -1258,7 +1253,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The interpolated vector </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01482">1482</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01466">1466</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
@@ -1379,7 +1374,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The clamped vector. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01598">1598</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01582">1582</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
@@ -1432,11 +1427,11 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Vector with clamped components </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01796">1796</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01780">1780</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l01624">microla::Vec&lt; T, N &gt;::max()</a>, and <a class="el" href="vector_8hpp_source.html#l01611">microla::Vec&lt; T, N &gt;::min()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l01608">microla::Vec&lt; T, N &gt;::max()</a>, and <a class="el" href="vector_8hpp_source.html#l01595">microla::Vec&lt; T, N &gt;::min()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01819">microla::Vec&lt; T, N &gt;::saturated()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01803">microla::Vec&lt; T, N &gt;::saturated()</a>.</p>
 
 </div>
 </div>
@@ -1485,11 +1480,11 @@ requires (NN == 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01135">1135</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01119">1119</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>, <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>, and <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="geometry_8hpp_source.html#l00614">microla::geometry::Triangle&lt; T &gt;::area()</a>, <a class="el" href="geometry_8hpp_source.html#l00091">microla::geometry::Plane&lt; T &gt;::from_points()</a>, <a class="el" href="quaternion_8hpp_source.html#l00673">microla::Quaternion&lt; T &gt;::from_two_vectors()</a>, <a class="el" href="sensor__fusion_8hpp_source.html#l00981">microla::fusion::detail::has_horizontal_component()</a>, <a class="el" href="geometry_8hpp_source.html#l00667">microla::geometry::Triangle&lt; T &gt;::intersect()</a>, <a class="el" href="geometry_8hpp_source.html#l00717">microla::geometry::intersect()</a>, <a class="el" href="matrix_8hpp_source.html#l01720">microla::Mat&lt; T, R, C &gt;::look_at()</a>, <a class="el" href="geometry_8hpp_source.html#l00605">microla::geometry::Triangle&lt; T &gt;::normal()</a>, <a class="el" href="quaternion_8hpp_source.html#l00486">microla::Quaternion&lt; T &gt;::operator*()</a>, <a class="el" href="vector_8hpp_source.html#l01194">microla::Vec&lt; T, N &gt;::operator^()</a>, <a class="el" href="vector_8hpp_source.html#l01703">microla::Vec&lt; T, N &gt;::rotate()</a>, <a class="el" href="quaternion_8hpp_source.html#l00813">microla::Quaternion&lt; T &gt;::rotate()</a>, <a class="el" href="quaternion_8hpp_source.html#l00825">microla::Quaternion&lt; T &gt;::rotate_inverse()</a>, <a class="el" href="matrix_8hpp_source.html#l01667">microla::Mat&lt; T, R, C &gt;::rotation_from_to()</a>, and <a class="el" href="vector_8hpp_source.html#l01678">microla::Vec&lt; T, N &gt;::signed_angle()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="geometry_8hpp_source.html#l00614">microla::geometry::Triangle&lt; T &gt;::area()</a>, <a class="el" href="geometry_8hpp_source.html#l00091">microla::geometry::Plane&lt; T &gt;::from_points()</a>, <a class="el" href="quaternion_8hpp_source.html#l00673">microla::Quaternion&lt; T &gt;::from_two_vectors()</a>, <a class="el" href="sensor__fusion_8hpp_source.html#l00981">microla::fusion::detail::has_horizontal_component()</a>, <a class="el" href="geometry_8hpp_source.html#l00667">microla::geometry::Triangle&lt; T &gt;::intersect()</a>, <a class="el" href="geometry_8hpp_source.html#l00717">microla::geometry::intersect()</a>, <a class="el" href="matrix_8hpp_source.html#l01692">microla::Mat&lt; T, R, C &gt;::look_at()</a>, <a class="el" href="geometry_8hpp_source.html#l00605">microla::geometry::Triangle&lt; T &gt;::normal()</a>, <a class="el" href="quaternion_8hpp_source.html#l00486">microla::Quaternion&lt; T &gt;::operator*()</a>, <a class="el" href="vector_8hpp_source.html#l01178">microla::Vec&lt; T, N &gt;::operator^()</a>, <a class="el" href="vector_8hpp_source.html#l01687">microla::Vec&lt; T, N &gt;::rotate()</a>, <a class="el" href="quaternion_8hpp_source.html#l00813">microla::Quaternion&lt; T &gt;::rotate()</a>, <a class="el" href="quaternion_8hpp_source.html#l00825">microla::Quaternion&lt; T &gt;::rotate_inverse()</a>, <a class="el" href="matrix_8hpp_source.html#l01639">microla::Mat&lt; T, R, C &gt;::rotation_from_to()</a>, and <a class="el" href="vector_8hpp_source.html#l01662">microla::Vec&lt; T, N &gt;::signed_angle()</a>.</p>
 
 </div>
 </div>
@@ -1554,7 +1549,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The interpolated vector </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01458">1458</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01442">1442</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
@@ -1664,7 +1659,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The distance. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01541">1541</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01525">1525</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
@@ -1706,62 +1701,11 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The dot product. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01055">1055</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01039">1039</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01248">microla::Vec&lt; T, N &gt;::angle()</a>, <a class="el" href="geometry_8hpp_source.html#l00448">microla::geometry::Sphere&lt; T &gt;::contains()</a>, <a class="el" href="geometry_8hpp_source.html#l00376">microla::geometry::Sphere&lt; T &gt;::contains()</a>, <a class="el" href="geometry_8hpp_source.html#l00643">microla::geometry::Triangle&lt; T &gt;::contains()</a>, <a class="el" href="quaternion_8hpp_source.html#l00770">microla::Quaternion&lt; T &gt;::dot()</a>, <a class="el" href="geometry_8hpp_source.html#l00080">microla::geometry::Plane&lt; T &gt;::from_point_normal()</a>, <a class="el" href="geometry_8hpp_source.html#l00091">microla::geometry::Plane&lt; T &gt;::from_points()</a>, <a class="el" href="quaternion_8hpp_source.html#l00673">microla::Quaternion&lt; T &gt;::from_two_vectors()</a>, <a class="el" href="geometry_8hpp_source.html#l00417">microla::geometry::Sphere&lt; T &gt;::intersect()</a>, <a class="el" href="geometry_8hpp_source.html#l00162">microla::geometry::Plane&lt; T &gt;::intersect()</a>, <a class="el" href="geometry_8hpp_source.html#l00667">microla::geometry::Triangle&lt; T &gt;::intersect()</a>, <a class="el" href="geometry_8hpp_source.html#l00483">microla::geometry::intersect()</a>, <a class="el" href="geometry_8hpp_source.html#l00717">microla::geometry::intersect()</a>, <a class="el" href="geometry_8hpp_source.html#l00460">microla::geometry::Sphere&lt; T &gt;::intersects()</a>, <a class="el" href="geometry_8hpp_source.html#l00387">microla::geometry::Sphere&lt; T &gt;::intersects()</a>, <a class="el" href="geometry_8hpp_source.html#l00574">microla::geometry::intersects()</a>, <a class="el" href="vector_8hpp_source.html#l01202">microla::Vec&lt; T, N &gt;::length()</a>, <a class="el" href="vector_8hpp_source.html#l01209">microla::Vec&lt; T, N &gt;::length_squared()</a>, <a class="el" href="quaternion_8hpp_source.html#l00616">microla::Quaternion&lt; T &gt;::norm_squared()</a>, <a class="el" href="vector_8hpp_source.html#l01225">microla::Vec&lt; T, N &gt;::normalized()</a>, <a class="el" href="vector_8hpp_source.html#l01186">microla::Vec&lt; T, N &gt;::operator|()</a>, <a class="el" href="vector_8hpp_source.html#l01637">microla::Vec&lt; T, N &gt;::project()</a>, <a class="el" href="sensor__fusion_8hpp_source.html#l00967">microla::fusion::detail::project_onto_plane()</a>, <a class="el" href="vector_8hpp_source.html#l01703">microla::Vec&lt; T, N &gt;::rotate()</a>, <a class="el" href="matrix_8hpp_source.html#l01667">microla::Mat&lt; T, R, C &gt;::rotation_from_to()</a>, <a class="el" href="vector_8hpp_source.html#l01678">microla::Vec&lt; T, N &gt;::signed_angle()</a>, and <a class="el" href="sensor__fusion_8hpp_source.html#l01009">microla::fusion::detail::twist_quaternion_about_axis()</a>.</p>
-
-</div>
-</div>
-<a id="a44d7782d0f54fecc12cf35520fc999c9" name="a44d7782d0f54fecc12cf35520fc999c9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a44d7782d0f54fecc12cf35520fc999c9">&#9670;&#160;</a></span>dot_as()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T  = float, std::size_t N = 3&gt; </div>
-<div class="memtemplate">
-template&lt;typename Accumulator &gt; <br />
-requires std::is_arithmetic_v&lt;Accumulator&gt;</div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">constexpr auto <a class="el" href="classmicrola_1_1Vec.html">microla::Vec</a>&lt; T, N &gt;::dot_as </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classmicrola_1_1Vec.html">Vec</a>&lt; T, N &gt; &amp;&#160;</td>
-          <td class="paramname"><em>other</em></td><td>)</td>
-          <td> const -&gt; Accumulator
-    </td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Compute a dot product with both operands converted before multiplication. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">Accumulator</td><td>Arithmetic type with enough range for every product and partial sum. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">other</td><td>The other vector. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The accumulated value without saturation or conversion back to T. </dd></dl>
-
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01042">1042</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
-
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01232">microla::Vec&lt; T, N &gt;::angle()</a>, <a class="el" href="geometry_8hpp_source.html#l00448">microla::geometry::Sphere&lt; T &gt;::contains()</a>, <a class="el" href="geometry_8hpp_source.html#l00376">microla::geometry::Sphere&lt; T &gt;::contains()</a>, <a class="el" href="geometry_8hpp_source.html#l00643">microla::geometry::Triangle&lt; T &gt;::contains()</a>, <a class="el" href="quaternion_8hpp_source.html#l00770">microla::Quaternion&lt; T &gt;::dot()</a>, <a class="el" href="geometry_8hpp_source.html#l00080">microla::geometry::Plane&lt; T &gt;::from_point_normal()</a>, <a class="el" href="geometry_8hpp_source.html#l00091">microla::geometry::Plane&lt; T &gt;::from_points()</a>, <a class="el" href="quaternion_8hpp_source.html#l00673">microla::Quaternion&lt; T &gt;::from_two_vectors()</a>, <a class="el" href="geometry_8hpp_source.html#l00417">microla::geometry::Sphere&lt; T &gt;::intersect()</a>, <a class="el" href="geometry_8hpp_source.html#l00162">microla::geometry::Plane&lt; T &gt;::intersect()</a>, <a class="el" href="geometry_8hpp_source.html#l00667">microla::geometry::Triangle&lt; T &gt;::intersect()</a>, <a class="el" href="geometry_8hpp_source.html#l00483">microla::geometry::intersect()</a>, <a class="el" href="geometry_8hpp_source.html#l00717">microla::geometry::intersect()</a>, <a class="el" href="geometry_8hpp_source.html#l00460">microla::geometry::Sphere&lt; T &gt;::intersects()</a>, <a class="el" href="geometry_8hpp_source.html#l00387">microla::geometry::Sphere&lt; T &gt;::intersects()</a>, <a class="el" href="geometry_8hpp_source.html#l00574">microla::geometry::intersects()</a>, <a class="el" href="vector_8hpp_source.html#l01186">microla::Vec&lt; T, N &gt;::length()</a>, <a class="el" href="vector_8hpp_source.html#l01193">microla::Vec&lt; T, N &gt;::length_squared()</a>, <a class="el" href="quaternion_8hpp_source.html#l00616">microla::Quaternion&lt; T &gt;::norm_squared()</a>, <a class="el" href="vector_8hpp_source.html#l01209">microla::Vec&lt; T, N &gt;::normalized()</a>, <a class="el" href="vector_8hpp_source.html#l01170">microla::Vec&lt; T, N &gt;::operator|()</a>, <a class="el" href="vector_8hpp_source.html#l01621">microla::Vec&lt; T, N &gt;::project()</a>, <a class="el" href="sensor__fusion_8hpp_source.html#l00967">microla::fusion::detail::project_onto_plane()</a>, <a class="el" href="vector_8hpp_source.html#l01687">microla::Vec&lt; T, N &gt;::rotate()</a>, <a class="el" href="matrix_8hpp_source.html#l01639">microla::Mat&lt; T, R, C &gt;::rotation_from_to()</a>, <a class="el" href="vector_8hpp_source.html#l01662">microla::Vec&lt; T, N &gt;::signed_angle()</a>, and <a class="el" href="sensor__fusion_8hpp_source.html#l01009">microla::fusion::detail::twist_quaternion_about_axis()</a>.</p>
 
 </div>
 </div>
@@ -1800,9 +1744,9 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The result vector. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01536">1536</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01520">1520</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01500">microla::Vec&lt; T, N &gt;::hadamard()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01484">microla::Vec&lt; T, N &gt;::hadamard()</a>.</p>
 
 </div>
 </div>
@@ -1910,9 +1854,9 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Vector containing N copies of value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01729">1729</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01713">1713</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01724">microla::Vec&lt; T, N &gt;::one()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01708">microla::Vec&lt; T, N &gt;::one()</a>.</p>
 
 </div>
 </div>
@@ -1963,7 +1907,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Result of (this * mul) + add, potentially using hardware FMA. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01986">1986</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01970">1970</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
@@ -2016,7 +1960,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Result of (this * scalar) + add. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02000">2000</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01984">1984</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
@@ -2060,9 +2004,9 @@ requires (NN &gt;= 2)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01959">1959</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01943">1943</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, and <a class="el" href="vector_8hpp_source.html#l01347">microla::Vec&lt; T, N &gt;::w()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, and <a class="el" href="vector_8hpp_source.html#l01331">microla::Vec&lt; T, N &gt;::w()</a>.</p>
 
 </div>
 </div>
@@ -2102,11 +2046,11 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The element-wise product. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01500">1500</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01484">1484</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="simd__helpers_8hpp_source.html#l00302">microla::simd::load_padded4()</a>, <a class="el" href="simd__helpers_8hpp_source.html#l00379">microla::simd::mul4()</a>, and <a class="el" href="simd__helpers_8hpp_source.html#l00319">microla::simd::store_extract4()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01536">microla::Vec&lt; T, N &gt;::elem_mult()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01520">microla::Vec&lt; T, N &gt;::elem_mult()</a>.</p>
 
 </div>
 </div>
@@ -2150,7 +2094,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01248">microla::Vec&lt; T, N &gt;::angle()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00304">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::compute_nis()</a>, <a class="el" href="kalman_8hpp_source.html#l00303">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::compute_nis()</a>, <a class="el" href="kalman_8hpp_source.html#l00063">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="kalman_8hpp_source.html#l00084">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00091">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00126">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="kalman_8hpp_source.html#l00110">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00176">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update_joseph()</a>, and <a class="el" href="kalman_8hpp_source.html#l00156">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update_simple()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01232">microla::Vec&lt; T, N &gt;::angle()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00304">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::compute_nis()</a>, <a class="el" href="kalman_8hpp_source.html#l00303">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::compute_nis()</a>, <a class="el" href="kalman_8hpp_source.html#l00063">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="kalman_8hpp_source.html#l00084">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00091">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::predict()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00126">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="kalman_8hpp_source.html#l00110">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update()</a>, <a class="el" href="extended__kalman_8hpp_source.html#l00176">microla::ExtendedKalmanFilter&lt; T, StateDim, MeasDim &gt;::update_joseph()</a>, and <a class="el" href="kalman_8hpp_source.html#l00156">microla::KalmanFilter&lt; T, StateDim, MeasDim &gt;::update_simple()</a>.</p>
 
 </div>
 </div>
@@ -2197,7 +2141,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01414">1414</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01398">1398</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
@@ -2246,11 +2190,11 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01385">1385</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01369">1369</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01248">microla::Vec&lt; T, N &gt;::angle()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01232">microla::Vec&lt; T, N &gt;::angle()</a>.</p>
 
 </div>
 </div>
@@ -2284,11 +2228,11 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The Euclidean length.</dd></dl>
 <p>In C++26+, this function is constexpr when the vector is known at compile-time. </p>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01202">1202</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01186">1186</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l01055">microla::Vec&lt; T, N &gt;::dot()</a>, and <a class="el" href="vector_8hpp_source.html#l00108">microla::detail::norm_from_squared()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l01039">microla::Vec&lt; T, N &gt;::dot()</a>, and <a class="el" href="vector_8hpp_source.html#l00108">microla::detail::norm_from_squared()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01248">microla::Vec&lt; T, N &gt;::angle()</a>, <a class="el" href="geometry_8hpp_source.html#l00667">microla::geometry::Triangle&lt; T &gt;::intersect()</a>, <a class="el" href="geometry_8hpp_source.html#l00717">microla::geometry::intersect()</a>, <a class="el" href="vector_8hpp_source.html#l01216">microla::Vec&lt; T, N &gt;::magnitude()</a>, <a class="el" href="vector_8hpp_source.html#l01782">microla::Vec&lt; T, N &gt;::safe_normalized()</a>, and <a class="el" href="vector_8hpp_source.html#l01678">microla::Vec&lt; T, N &gt;::signed_angle()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01232">microla::Vec&lt; T, N &gt;::angle()</a>, <a class="el" href="geometry_8hpp_source.html#l00667">microla::geometry::Triangle&lt; T &gt;::intersect()</a>, <a class="el" href="geometry_8hpp_source.html#l00717">microla::geometry::intersect()</a>, <a class="el" href="vector_8hpp_source.html#l01200">microla::Vec&lt; T, N &gt;::magnitude()</a>, <a class="el" href="vector_8hpp_source.html#l01766">microla::Vec&lt; T, N &gt;::safe_normalized()</a>, and <a class="el" href="vector_8hpp_source.html#l01662">microla::Vec&lt; T, N &gt;::signed_angle()</a>.</p>
 
 </div>
 </div>
@@ -2320,11 +2264,11 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 <p>Squared length of the vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>The squared Euclidean length. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01209">1209</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01193">1193</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01055">microla::Vec&lt; T, N &gt;::dot()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01039">microla::Vec&lt; T, N &gt;::dot()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="sensor__fusion_8hpp_source.html#l01073">microla::fusion::detail::apply_heading_alignment()</a>, <a class="el" href="sensor__fusion_8hpp_source.html#l00981">microla::fusion::detail::has_horizontal_component()</a>, and <a class="el" href="vector_8hpp_source.html#l01221">microla::Vec&lt; T, N &gt;::magnitude_squared()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="sensor__fusion_8hpp_source.html#l01073">microla::fusion::detail::apply_heading_alignment()</a>, <a class="el" href="sensor__fusion_8hpp_source.html#l00981">microla::fusion::detail::has_horizontal_component()</a>, and <a class="el" href="vector_8hpp_source.html#l01205">microla::Vec&lt; T, N &gt;::magnitude_squared()</a>.</p>
 
 </div>
 </div>
@@ -2375,7 +2319,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The interpolated vector. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01442">1442</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01426">1426</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
@@ -2410,11 +2354,11 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The Euclidean magnitude.</dd></dl>
 <p>Provided for API compatibility. Magnitude and length are synonymous for vectors - both return the Euclidean norm ||v||. In C++26+, this function is constexpr when the vector is known at compile-time. </p>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01216">1216</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01200">1200</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01202">microla::Vec&lt; T, N &gt;::length()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01186">microla::Vec&lt; T, N &gt;::length()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01678">microla::Vec&lt; T, N &gt;::signed_angle()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01662">microla::Vec&lt; T, N &gt;::signed_angle()</a>.</p>
 
 </div>
 </div>
@@ -2447,9 +2391,9 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 <dl class="section return"><dt>Returns</dt><dd>The squared Euclidean magnitude.</dd></dl>
 <p>Provided for API compatibility. Avoids the sqrt computation. </p>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01221">1221</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01205">1205</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01209">microla::Vec&lt; T, N &gt;::length_squared()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01193">microla::Vec&lt; T, N &gt;::length_squared()</a>.</p>
 
 </div>
 </div>
@@ -2489,11 +2433,11 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Vector with element-wise maximums. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01624">1624</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01608">1608</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01796">microla::Vec&lt; T, N &gt;::clamped()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01780">microla::Vec&lt; T, N &gt;::clamped()</a>.</p>
 
 </div>
 </div>
@@ -2526,7 +2470,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 <p>Get maximum element. </p>
 <dl class="section return"><dt>Returns</dt><dd>The maximum element value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01569">1569</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01553">1553</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, and <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>.</p>
 
@@ -2568,11 +2512,11 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Vector with element-wise minimums. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01611">1611</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01595">1595</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01796">microla::Vec&lt; T, N &gt;::clamped()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01780">microla::Vec&lt; T, N &gt;::clamped()</a>.</p>
 
 </div>
 </div>
@@ -2605,7 +2549,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 <p>Get minimum element. </p>
 <dl class="section return"><dt>Returns</dt><dd>The minimum element value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01554">1554</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01538">1538</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, and <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>.</p>
 
@@ -2640,11 +2584,11 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 <p>Normalized vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>The unit vector in the same direction. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01225">1225</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01209">1209</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l01055">microla::Vec&lt; T, N &gt;::dot()</a>, and <a class="el" href="vector_8hpp_source.html#l00080">microla::detail::scale_by_max()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l01039">microla::Vec&lt; T, N &gt;::dot()</a>, and <a class="el" href="vector_8hpp_source.html#l00080">microla::detail::scale_by_max()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01248">microla::Vec&lt; T, N &gt;::angle()</a>, <a class="el" href="geometry_8hpp_source.html#l00080">microla::geometry::Plane&lt; T &gt;::from_point_normal()</a>, <a class="el" href="quaternion_8hpp_source.html#l00673">microla::Quaternion&lt; T &gt;::from_two_vectors()</a>, <a class="el" href="matrix_8hpp_source.html#l01720">microla::Mat&lt; T, R, C &gt;::look_at()</a>, <a class="el" href="matrix_8hpp_source.html#l01631">microla::Mat&lt; T, R, C &gt;::rotation_axis_angle()</a>, and <a class="el" href="matrix_8hpp_source.html#l01667">microla::Mat&lt; T, R, C &gt;::rotation_from_to()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01232">microla::Vec&lt; T, N &gt;::angle()</a>, <a class="el" href="geometry_8hpp_source.html#l00080">microla::geometry::Plane&lt; T &gt;::from_point_normal()</a>, <a class="el" href="quaternion_8hpp_source.html#l00673">microla::Quaternion&lt; T &gt;::from_two_vectors()</a>, <a class="el" href="matrix_8hpp_source.html#l01692">microla::Mat&lt; T, R, C &gt;::look_at()</a>, <a class="el" href="matrix_8hpp_source.html#l01603">microla::Mat&lt; T, R, C &gt;::rotation_axis_angle()</a>, and <a class="el" href="matrix_8hpp_source.html#l01639">microla::Mat&lt; T, R, C &gt;::rotation_from_to()</a>.</p>
 
 </div>
 </div>
@@ -2676,9 +2620,9 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 <p>Static factory: create a vector with all components set to 1. </p>
 <dl class="section return"><dt>Returns</dt><dd>Vector with all components set to 1 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01724">1724</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01708">1708</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01729">microla::Vec&lt; T, N &gt;::filled()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01713">microla::Vec&lt; T, N &gt;::filled()</a>.</p>
 
 </div>
 </div>
@@ -3352,9 +3296,9 @@ requires (NN == 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01194">1194</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01178">1178</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01135">microla::Vec&lt; T, N &gt;::cross()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01119">microla::Vec&lt; T, N &gt;::cross()</a>.</p>
 
 </div>
 </div>
@@ -3393,9 +3337,9 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The dot product. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01186">1186</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01170">1170</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01055">microla::Vec&lt; T, N &gt;::dot()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01039">microla::Vec&lt; T, N &gt;::dot()</a>.</p>
 
 </div>
 </div>
@@ -3435,11 +3379,11 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The projection of this vector onto other, or zero for a zero target. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01637">1637</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01621">1621</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l01055">microla::Vec&lt; T, N &gt;::dot()</a>, <a class="el" href="vector_8hpp_source.html#l02013">microla::Vec&lt; T, N &gt;::scale()</a>, <a class="el" href="vector_8hpp_source.html#l00080">microla::detail::scale_by_max()</a>, and <a class="el" href="classmicrola_1_1Vec.html#a227e3a7f2704e6d0fd758b96e95c0b6f">microla::Vec&lt; T, N &gt;::Vec()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l01039">microla::Vec&lt; T, N &gt;::dot()</a>, <a class="el" href="vector_8hpp_source.html#l01997">microla::Vec&lt; T, N &gt;::scale()</a>, <a class="el" href="vector_8hpp_source.html#l00080">microla::detail::scale_by_max()</a>, and <a class="el" href="classmicrola_1_1Vec.html#a227e3a7f2704e6d0fd758b96e95c0b6f">microla::Vec&lt; T, N &gt;::Vec()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01669">microla::Vec&lt; T, N &gt;::reject()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01653">microla::Vec&lt; T, N &gt;::reject()</a>.</p>
 
 </div>
 </div>
@@ -3478,9 +3422,9 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The component of this vector perpendicular to other. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01669">1669</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01653">1653</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01637">microla::Vec&lt; T, N &gt;::project()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01621">microla::Vec&lt; T, N &gt;::project()</a>.</p>
 
 </div>
 </div>
@@ -3540,9 +3484,9 @@ requires (NN == 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01703">1703</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01687">1687</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01248">microla::Vec&lt; T, N &gt;::angle()</a>, <a class="el" href="vector_8hpp_source.html#l01135">microla::Vec&lt; T, N &gt;::cross()</a>, <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, and <a class="el" href="vector_8hpp_source.html#l01055">microla::Vec&lt; T, N &gt;::dot()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01232">microla::Vec&lt; T, N &gt;::angle()</a>, <a class="el" href="vector_8hpp_source.html#l01119">microla::Vec&lt; T, N &gt;::cross()</a>, <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, and <a class="el" href="vector_8hpp_source.html#l01039">microla::Vec&lt; T, N &gt;::dot()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="sensor__fusion_8hpp_source.html#l01073">microla::fusion::detail::apply_heading_alignment()</a>.</p>
 
@@ -3584,9 +3528,9 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Normalized vector, or zero vector if length &lt; epsilon </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01782">1782</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01766">1766</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01202">microla::Vec&lt; T, N &gt;::length()</a>, and <a class="el" href="vector_8hpp_source.html#l01720">microla::Vec&lt; T, N &gt;::zero()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01186">microla::Vec&lt; T, N &gt;::length()</a>, and <a class="el" href="vector_8hpp_source.html#l01704">microla::Vec&lt; T, N &gt;::zero()</a>.</p>
 
 </div>
 </div>
@@ -3618,9 +3562,9 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 <p>Saturate all components to range [0, 1]. </p>
 <dl class="section return"><dt>Returns</dt><dd>Vector with saturated components </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01819">1819</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01803">1803</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01796">microla::Vec&lt; T, N &gt;::clamped()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01780">microla::Vec&lt; T, N &gt;::clamped()</a>.</p>
 
 </div>
 </div>
@@ -3660,9 +3604,9 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A new vector scaled by the scalar. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02013">2013</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01997">1997</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01637">microla::Vec&lt; T, N &gt;::project()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01621">microla::Vec&lt; T, N &gt;::project()</a>.</p>
 
 </div>
 </div>
@@ -3722,9 +3666,9 @@ requires (NN == 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01678">1678</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01662">1662</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01248">microla::Vec&lt; T, N &gt;::angle()</a>, <a class="el" href="vector_8hpp_source.html#l01135">microla::Vec&lt; T, N &gt;::cross()</a>, <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l01055">microla::Vec&lt; T, N &gt;::dot()</a>, <a class="el" href="vector_8hpp_source.html#l01202">microla::Vec&lt; T, N &gt;::length()</a>, <a class="el" href="vector_8hpp_source.html#l01216">microla::Vec&lt; T, N &gt;::magnitude()</a>, and <a class="el" href="vector_8hpp_source.html#l00080">microla::detail::scale_by_max()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l01232">microla::Vec&lt; T, N &gt;::angle()</a>, <a class="el" href="vector_8hpp_source.html#l01119">microla::Vec&lt; T, N &gt;::cross()</a>, <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l01039">microla::Vec&lt; T, N &gt;::dot()</a>, <a class="el" href="vector_8hpp_source.html#l01186">microla::Vec&lt; T, N &gt;::length()</a>, <a class="el" href="vector_8hpp_source.html#l01200">microla::Vec&lt; T, N &gt;::magnitude()</a>, and <a class="el" href="vector_8hpp_source.html#l00080">microla::detail::scale_by_max()</a>.</p>
 
 </div>
 </div>
@@ -3789,7 +3733,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 <p>Convert to homogeneous coordinates (add w=1 component) </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="classmicrola_1_1Vec.html" title="Fixed-size vector used by matrix/vector operations.">Vec</a>&lt;T,N+1&gt; with w=1 appended </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01943">1943</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01927">1927</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
@@ -3833,9 +3777,9 @@ requires (NN &gt;= 4)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01772">1772</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01756">1756</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00143">microla::Vec&lt; T, N &gt;::W</a>, and <a class="el" href="vector_8hpp_source.html#l01720">microla::Vec&lt; T, N &gt;::zero()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00143">microla::Vec&lt; T, N &gt;::W</a>, and <a class="el" href="vector_8hpp_source.html#l01704">microla::Vec&lt; T, N &gt;::zero()</a>.</p>
 
 </div>
 </div>
@@ -3868,9 +3812,9 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 <p>Static factory: create unit vector along X axis (1, 0, 0, ...) </p>
 <dl class="section return"><dt>Returns</dt><dd>Unit X vector </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01736">1736</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01720">1720</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>, and <a class="el" href="vector_8hpp_source.html#l01720">microla::Vec&lt; T, N &gt;::zero()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>, and <a class="el" href="vector_8hpp_source.html#l01704">microla::Vec&lt; T, N &gt;::zero()</a>.</p>
 
 </div>
 </div>
@@ -3912,9 +3856,9 @@ requires (NN &gt;= 2)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01748">1748</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01732">1732</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>, and <a class="el" href="vector_8hpp_source.html#l01720">microla::Vec&lt; T, N &gt;::zero()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>, and <a class="el" href="vector_8hpp_source.html#l01704">microla::Vec&lt; T, N &gt;::zero()</a>.</p>
 
 </div>
 </div>
@@ -3956,9 +3900,9 @@ requires (NN &gt;= 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01760">1760</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01744">1744</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>, and <a class="el" href="vector_8hpp_source.html#l01720">microla::Vec&lt; T, N &gt;::zero()</a>.</p>
+<p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>, and <a class="el" href="vector_8hpp_source.html#l01704">microla::Vec&lt; T, N &gt;::zero()</a>.</p>
 
 </div>
 </div>
@@ -4000,7 +3944,7 @@ requires (NN &gt;= 4)</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Const reference to the w component. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01356">1356</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01340">1340</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, and <a class="el" href="vector_8hpp_source.html#l00143">microla::Vec&lt; T, N &gt;::W</a>.</p>
 
@@ -4044,11 +3988,11 @@ requires (NN &gt;= 4)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01347">1347</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01331">1331</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, and <a class="el" href="vector_8hpp_source.html#l00143">microla::Vec&lt; T, N &gt;::W</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01959">microla::Vec&lt; T, N &gt;::from_homogeneous()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01943">microla::Vec&lt; T, N &gt;::from_homogeneous()</a>.</p>
 
 </div>
 </div>
@@ -4090,7 +4034,7 @@ requires (NN &gt;= 1)</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Const reference to the x component. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01299">1299</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01283">1283</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, and <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>.</p>
 
@@ -4134,7 +4078,7 @@ requires (NN &gt;= 1)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01290">1290</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01274">1274</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, and <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>.</p>
 
@@ -4180,7 +4124,7 @@ requires (NN &gt;= 2)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01826">1826</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01810">1810</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>, and <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>.</p>
 
@@ -4224,7 +4168,7 @@ requires (NN &gt;= 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01846">1846</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01830">1830</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>, <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>, and <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>.</p>
 
@@ -4268,7 +4212,7 @@ requires (NN &gt;= 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01856">1856</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01840">1840</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>, and <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>.</p>
 
@@ -4312,7 +4256,7 @@ requires (NN &gt;= 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01896">1896</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01880">1880</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>, <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>, and <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>.</p>
 
@@ -4356,7 +4300,7 @@ requires (NN &gt;= 2)</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Const reference to the y component. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01318">1318</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01302">1302</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, and <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>.</p>
 
@@ -4400,7 +4344,7 @@ requires (NN &gt;= 2)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01309">1309</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01293">1293</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, and <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>.</p>
 
@@ -4446,7 +4390,7 @@ requires (NN &gt;= 2)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01836">1836</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01820">1820</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>, and <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>.</p>
 
@@ -4490,7 +4434,7 @@ requires (NN &gt;= 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01906">1906</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01890">1890</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>, <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>, and <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>.</p>
 
@@ -4534,7 +4478,7 @@ requires (NN &gt;= 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01866">1866</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01850">1850</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>, and <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>.</p>
 
@@ -4578,7 +4522,7 @@ requires (NN &gt;= 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01916">1916</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01900">1900</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>, <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>, and <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>.</p>
 
@@ -4622,7 +4566,7 @@ requires (NN &gt;= 3)</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Const reference to the z component. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01337">1337</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01321">1321</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, and <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>.</p>
 
@@ -4666,7 +4610,7 @@ requires (NN &gt;= 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01328">1328</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01312">1312</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, and <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>.</p>
 
@@ -4702,9 +4646,9 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 <p>Static factory: create a zero vector. </p>
 <dl class="section return"><dt>Returns</dt><dd>Zero vector with all components set to 0 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01720">1720</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01704">1704</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01782">microla::Vec&lt; T, N &gt;::safe_normalized()</a>, <a class="el" href="vector_8hpp_source.html#l01772">microla::Vec&lt; T, N &gt;::unit_w()</a>, <a class="el" href="vector_8hpp_source.html#l01736">microla::Vec&lt; T, N &gt;::unit_x()</a>, <a class="el" href="vector_8hpp_source.html#l01748">microla::Vec&lt; T, N &gt;::unit_y()</a>, and <a class="el" href="vector_8hpp_source.html#l01760">microla::Vec&lt; T, N &gt;::unit_z()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01766">microla::Vec&lt; T, N &gt;::safe_normalized()</a>, <a class="el" href="vector_8hpp_source.html#l01756">microla::Vec&lt; T, N &gt;::unit_w()</a>, <a class="el" href="vector_8hpp_source.html#l01720">microla::Vec&lt; T, N &gt;::unit_x()</a>, <a class="el" href="vector_8hpp_source.html#l01732">microla::Vec&lt; T, N &gt;::unit_y()</a>, and <a class="el" href="vector_8hpp_source.html#l01744">microla::Vec&lt; T, N &gt;::unit_z()</a>.</p>
 
 </div>
 </div>
@@ -4746,7 +4690,7 @@ requires (NN &gt;= 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01876">1876</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01860">1860</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>, and <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>.</p>
 
@@ -4790,7 +4734,7 @@ requires (NN &gt;= 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01926">1926</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01910">1910</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>, <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>, and <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>.</p>
 
@@ -4834,7 +4778,7 @@ requires (NN &gt;= 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01886">1886</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01870">1870</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>, and <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>.</p>
 
@@ -4878,7 +4822,7 @@ requires (NN &gt;= 3)</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01936">1936</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l01920">1920</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>, <a class="el" href="vector_8hpp_source.html#l00140">microla::Vec&lt; T, N &gt;::X</a>, <a class="el" href="vector_8hpp_source.html#l00141">microla::Vec&lt; T, N &gt;::Y</a>, and <a class="el" href="vector_8hpp_source.html#l00142">microla::Vec&lt; T, N &gt;::Z</a>.</p>
 
@@ -4901,7 +4845,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l00149">149</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01584">microla::Vec&lt; T, N &gt;::abs()</a>, <a class="el" href="vector_8hpp_source.html#l01367">microla::Vec&lt; T, N &gt;::approx_equal()</a>, <a class="el" href="vector_8hpp_source.html#l00341">microla::Vec&lt; T, N &gt;::at()</a>, <a class="el" href="vector_8hpp_source.html#l00329">microla::Vec&lt; T, N &gt;::at()</a>, <a class="el" href="vector_8hpp_source.html#l00369">microla::Vec&lt; T, N &gt;::begin()</a>, <a class="el" href="vector_8hpp_source.html#l00363">microla::Vec&lt; T, N &gt;::begin()</a>, <a class="el" href="vector_8hpp_source.html#l01482">microla::Vec&lt; T, N &gt;::catmull_rom()</a>, <a class="el" href="vector_8hpp_source.html#l00375">microla::Vec&lt; T, N &gt;::cbegin()</a>, <a class="el" href="vector_8hpp_source.html#l00378">microla::Vec&lt; T, N &gt;::cend()</a>, <a class="el" href="vector_8hpp_source.html#l01598">microla::Vec&lt; T, N &gt;::clamp()</a>, <a class="el" href="vector_8hpp_source.html#l01796">microla::Vec&lt; T, N &gt;::clamped()</a>, <a class="el" href="vector_8hpp_source.html#l01135">microla::Vec&lt; T, N &gt;::cross()</a>, <a class="el" href="vector_8hpp_source.html#l01458">microla::Vec&lt; T, N &gt;::cubic_hermite()</a>, <a class="el" href="vector_8hpp_source.html#l00359">microla::Vec&lt; T, N &gt;::data_ptr()</a>, <a class="el" href="vector_8hpp_source.html#l00355">microla::Vec&lt; T, N &gt;::data_ptr()</a>, <a class="el" href="vector_8hpp_source.html#l01541">microla::Vec&lt; T, N &gt;::distance()</a>, <a class="el" href="vector_8hpp_source.html#l01055">microla::Vec&lt; T, N &gt;::dot()</a>, <a class="el" href="vector_8hpp_source.html#l01042">microla::Vec&lt; T, N &gt;::dot_as()</a>, <a class="el" href="vector_8hpp_source.html#l00372">microla::Vec&lt; T, N &gt;::end()</a>, <a class="el" href="vector_8hpp_source.html#l00366">microla::Vec&lt; T, N &gt;::end()</a>, <a class="el" href="vector_8hpp_source.html#l01986">microla::Vec&lt; T, N &gt;::fma()</a>, <a class="el" href="vector_8hpp_source.html#l02000">microla::Vec&lt; T, N &gt;::fma()</a>, <a class="el" href="vector_8hpp_source.html#l01959">microla::Vec&lt; T, N &gt;::from_homogeneous()</a>, <a class="el" href="vector_8hpp_source.html#l01500">microla::Vec&lt; T, N &gt;::hadamard()</a>, <a class="el" href="vector_8hpp_source.html#l00782">microla::Vec&lt; T, N &gt;::is_finite()</a>, <a class="el" href="vector_8hpp_source.html#l01414">microla::Vec&lt; T, N &gt;::is_one()</a>, <a class="el" href="vector_8hpp_source.html#l01385">microla::Vec&lt; T, N &gt;::is_zero()</a>, <a class="el" href="vector_8hpp_source.html#l01202">microla::Vec&lt; T, N &gt;::length()</a>, <a class="el" href="vector_8hpp_source.html#l01442">microla::Vec&lt; T, N &gt;::lerp()</a>, <a class="el" href="vector_8hpp_source.html#l01624">microla::Vec&lt; T, N &gt;::max()</a>, <a class="el" href="vector_8hpp_source.html#l01569">microla::Vec&lt; T, N &gt;::max_element()</a>, <a class="el" href="vector_8hpp_source.html#l01611">microla::Vec&lt; T, N &gt;::min()</a>, <a class="el" href="vector_8hpp_source.html#l01554">microla::Vec&lt; T, N &gt;::min_element()</a>, <a class="el" href="vector_8hpp_source.html#l01225">microla::Vec&lt; T, N &gt;::normalized()</a>, <a class="el" href="matrix_8hpp_source.html#l01313">microla::Mat&lt; T, R, C &gt;::operator*()</a>, <a class="el" href="vector_8hpp_source.html#l00605">microla::Vec&lt; T, N &gt;::operator*()</a>, <a class="el" href="vector_8hpp_source.html#l00952">microla::Vec&lt; T, N &gt;::operator*=()</a>, <a class="el" href="vector_8hpp_source.html#l00383">microla::Vec&lt; T, N &gt;::operator+()</a>, <a class="el" href="vector_8hpp_source.html#l00886">microla::Vec&lt; T, N &gt;::operator+=()</a>, <a class="el" href="vector_8hpp_source.html#l00562">microla::Vec&lt; T, N &gt;::operator-()</a>, <a class="el" href="vector_8hpp_source.html#l00478">microla::Vec&lt; T, N &gt;::operator-()</a>, <a class="el" href="vector_8hpp_source.html#l00919">microla::Vec&lt; T, N &gt;::operator-=()</a>, <a class="el" href="vector_8hpp_source.html#l00690">microla::Vec&lt; T, N &gt;::operator/()</a>, <a class="el" href="vector_8hpp_source.html#l00987">microla::Vec&lt; T, N &gt;::operator/=()</a>, <a class="el" href="vector_8hpp_source.html#l00804">microla::Vec&lt; T, N &gt;::operator==()</a>, <a class="el" href="vector_8hpp_source.html#l00323">microla::Vec&lt; T, N &gt;::operator[]()</a>, <a class="el" href="vector_8hpp_source.html#l00318">microla::Vec&lt; T, N &gt;::operator[]()</a>, <a class="el" href="vector_8hpp_source.html#l01637">microla::Vec&lt; T, N &gt;::project()</a>, <a class="el" href="vector_8hpp_source.html#l01703">microla::Vec&lt; T, N &gt;::rotate()</a>, <a class="el" href="vector_8hpp_source.html#l01678">microla::Vec&lt; T, N &gt;::signed_angle()</a>, <a class="el" href="vector_8hpp_source.html#l01943">microla::Vec&lt; T, N &gt;::to_homogeneous()</a>, <a class="el" href="vector__view_8hpp_source.html#l00105">microla::VectorView&lt; T, N &gt;::to_vec()</a>, <a class="el" href="vector_8hpp_source.html#l01772">microla::Vec&lt; T, N &gt;::unit_w()</a>, <a class="el" href="vector_8hpp_source.html#l01736">microla::Vec&lt; T, N &gt;::unit_x()</a>, <a class="el" href="vector_8hpp_source.html#l01748">microla::Vec&lt; T, N &gt;::unit_y()</a>, <a class="el" href="vector_8hpp_source.html#l01760">microla::Vec&lt; T, N &gt;::unit_z()</a>, <a class="el" href="vector_8hpp_source.html#l00177">microla::Vec&lt; T, N &gt;::Vec()</a>, <a class="el" href="vector_8hpp_source.html#l00258">microla::Vec&lt; T, N &gt;::Vec()</a>, <a class="el" href="vector_8hpp_source.html#l00310">microla::Vec&lt; T, N &gt;::Vec()</a>, <a class="el" href="vector_8hpp_source.html#l00296">microla::Vec&lt; T, N &gt;::Vec()</a>, <a class="el" href="vector_8hpp_source.html#l00277">microla::Vec&lt; T, N &gt;::Vec()</a>, <a class="el" href="vector_8hpp_source.html#l01356">microla::Vec&lt; T, N &gt;::w()</a>, <a class="el" href="vector_8hpp_source.html#l01347">microla::Vec&lt; T, N &gt;::w()</a>, <a class="el" href="vector_8hpp_source.html#l01299">microla::Vec&lt; T, N &gt;::x()</a>, <a class="el" href="vector_8hpp_source.html#l01290">microla::Vec&lt; T, N &gt;::x()</a>, <a class="el" href="vector_8hpp_source.html#l01826">microla::Vec&lt; T, N &gt;::xy()</a>, <a class="el" href="vector_8hpp_source.html#l01846">microla::Vec&lt; T, N &gt;::xyz()</a>, <a class="el" href="vector_8hpp_source.html#l01856">microla::Vec&lt; T, N &gt;::xz()</a>, <a class="el" href="vector_8hpp_source.html#l01896">microla::Vec&lt; T, N &gt;::xzy()</a>, <a class="el" href="vector_8hpp_source.html#l01318">microla::Vec&lt; T, N &gt;::y()</a>, <a class="el" href="vector_8hpp_source.html#l01309">microla::Vec&lt; T, N &gt;::y()</a>, <a class="el" href="vector_8hpp_source.html#l01836">microla::Vec&lt; T, N &gt;::yx()</a>, <a class="el" href="vector_8hpp_source.html#l01906">microla::Vec&lt; T, N &gt;::yxz()</a>, <a class="el" href="vector_8hpp_source.html#l01866">microla::Vec&lt; T, N &gt;::yz()</a>, <a class="el" href="vector_8hpp_source.html#l01916">microla::Vec&lt; T, N &gt;::yzx()</a>, <a class="el" href="vector_8hpp_source.html#l01337">microla::Vec&lt; T, N &gt;::z()</a>, <a class="el" href="vector_8hpp_source.html#l01328">microla::Vec&lt; T, N &gt;::z()</a>, <a class="el" href="vector_8hpp_source.html#l01876">microla::Vec&lt; T, N &gt;::zx()</a>, <a class="el" href="vector_8hpp_source.html#l01926">microla::Vec&lt; T, N &gt;::zxy()</a>, <a class="el" href="vector_8hpp_source.html#l01886">microla::Vec&lt; T, N &gt;::zy()</a>, and <a class="el" href="vector_8hpp_source.html#l01936">microla::Vec&lt; T, N &gt;::zyx()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector_8hpp_source.html#l01568">microla::Vec&lt; T, N &gt;::abs()</a>, <a class="el" href="vector_8hpp_source.html#l01351">microla::Vec&lt; T, N &gt;::approx_equal()</a>, <a class="el" href="vector_8hpp_source.html#l00341">microla::Vec&lt; T, N &gt;::at()</a>, <a class="el" href="vector_8hpp_source.html#l00329">microla::Vec&lt; T, N &gt;::at()</a>, <a class="el" href="vector_8hpp_source.html#l00369">microla::Vec&lt; T, N &gt;::begin()</a>, <a class="el" href="vector_8hpp_source.html#l00363">microla::Vec&lt; T, N &gt;::begin()</a>, <a class="el" href="vector_8hpp_source.html#l01466">microla::Vec&lt; T, N &gt;::catmull_rom()</a>, <a class="el" href="vector_8hpp_source.html#l00375">microla::Vec&lt; T, N &gt;::cbegin()</a>, <a class="el" href="vector_8hpp_source.html#l00378">microla::Vec&lt; T, N &gt;::cend()</a>, <a class="el" href="vector_8hpp_source.html#l01582">microla::Vec&lt; T, N &gt;::clamp()</a>, <a class="el" href="vector_8hpp_source.html#l01780">microla::Vec&lt; T, N &gt;::clamped()</a>, <a class="el" href="vector_8hpp_source.html#l01119">microla::Vec&lt; T, N &gt;::cross()</a>, <a class="el" href="vector_8hpp_source.html#l01442">microla::Vec&lt; T, N &gt;::cubic_hermite()</a>, <a class="el" href="vector_8hpp_source.html#l00359">microla::Vec&lt; T, N &gt;::data_ptr()</a>, <a class="el" href="vector_8hpp_source.html#l00355">microla::Vec&lt; T, N &gt;::data_ptr()</a>, <a class="el" href="vector_8hpp_source.html#l01525">microla::Vec&lt; T, N &gt;::distance()</a>, <a class="el" href="vector_8hpp_source.html#l01039">microla::Vec&lt; T, N &gt;::dot()</a>, <a class="el" href="vector_8hpp_source.html#l00372">microla::Vec&lt; T, N &gt;::end()</a>, <a class="el" href="vector_8hpp_source.html#l00366">microla::Vec&lt; T, N &gt;::end()</a>, <a class="el" href="vector_8hpp_source.html#l01970">microla::Vec&lt; T, N &gt;::fma()</a>, <a class="el" href="vector_8hpp_source.html#l01984">microla::Vec&lt; T, N &gt;::fma()</a>, <a class="el" href="vector_8hpp_source.html#l01943">microla::Vec&lt; T, N &gt;::from_homogeneous()</a>, <a class="el" href="vector_8hpp_source.html#l01484">microla::Vec&lt; T, N &gt;::hadamard()</a>, <a class="el" href="vector_8hpp_source.html#l00782">microla::Vec&lt; T, N &gt;::is_finite()</a>, <a class="el" href="vector_8hpp_source.html#l01398">microla::Vec&lt; T, N &gt;::is_one()</a>, <a class="el" href="vector_8hpp_source.html#l01369">microla::Vec&lt; T, N &gt;::is_zero()</a>, <a class="el" href="vector_8hpp_source.html#l01186">microla::Vec&lt; T, N &gt;::length()</a>, <a class="el" href="vector_8hpp_source.html#l01426">microla::Vec&lt; T, N &gt;::lerp()</a>, <a class="el" href="vector_8hpp_source.html#l01608">microla::Vec&lt; T, N &gt;::max()</a>, <a class="el" href="vector_8hpp_source.html#l01553">microla::Vec&lt; T, N &gt;::max_element()</a>, <a class="el" href="vector_8hpp_source.html#l01595">microla::Vec&lt; T, N &gt;::min()</a>, <a class="el" href="vector_8hpp_source.html#l01538">microla::Vec&lt; T, N &gt;::min_element()</a>, <a class="el" href="vector_8hpp_source.html#l01209">microla::Vec&lt; T, N &gt;::normalized()</a>, <a class="el" href="matrix_8hpp_source.html#l01285">microla::Mat&lt; T, R, C &gt;::operator*()</a>, <a class="el" href="vector_8hpp_source.html#l00605">microla::Vec&lt; T, N &gt;::operator*()</a>, <a class="el" href="vector_8hpp_source.html#l00952">microla::Vec&lt; T, N &gt;::operator*=()</a>, <a class="el" href="vector_8hpp_source.html#l00383">microla::Vec&lt; T, N &gt;::operator+()</a>, <a class="el" href="vector_8hpp_source.html#l00886">microla::Vec&lt; T, N &gt;::operator+=()</a>, <a class="el" href="vector_8hpp_source.html#l00562">microla::Vec&lt; T, N &gt;::operator-()</a>, <a class="el" href="vector_8hpp_source.html#l00478">microla::Vec&lt; T, N &gt;::operator-()</a>, <a class="el" href="vector_8hpp_source.html#l00919">microla::Vec&lt; T, N &gt;::operator-=()</a>, <a class="el" href="vector_8hpp_source.html#l00690">microla::Vec&lt; T, N &gt;::operator/()</a>, <a class="el" href="vector_8hpp_source.html#l00987">microla::Vec&lt; T, N &gt;::operator/=()</a>, <a class="el" href="vector_8hpp_source.html#l00804">microla::Vec&lt; T, N &gt;::operator==()</a>, <a class="el" href="vector_8hpp_source.html#l00323">microla::Vec&lt; T, N &gt;::operator[]()</a>, <a class="el" href="vector_8hpp_source.html#l00318">microla::Vec&lt; T, N &gt;::operator[]()</a>, <a class="el" href="vector_8hpp_source.html#l01621">microla::Vec&lt; T, N &gt;::project()</a>, <a class="el" href="vector_8hpp_source.html#l01687">microla::Vec&lt; T, N &gt;::rotate()</a>, <a class="el" href="vector_8hpp_source.html#l01662">microla::Vec&lt; T, N &gt;::signed_angle()</a>, <a class="el" href="vector_8hpp_source.html#l01927">microla::Vec&lt; T, N &gt;::to_homogeneous()</a>, <a class="el" href="vector__view_8hpp_source.html#l00105">microla::VectorView&lt; T, N &gt;::to_vec()</a>, <a class="el" href="vector_8hpp_source.html#l01756">microla::Vec&lt; T, N &gt;::unit_w()</a>, <a class="el" href="vector_8hpp_source.html#l01720">microla::Vec&lt; T, N &gt;::unit_x()</a>, <a class="el" href="vector_8hpp_source.html#l01732">microla::Vec&lt; T, N &gt;::unit_y()</a>, <a class="el" href="vector_8hpp_source.html#l01744">microla::Vec&lt; T, N &gt;::unit_z()</a>, <a class="el" href="vector_8hpp_source.html#l00177">microla::Vec&lt; T, N &gt;::Vec()</a>, <a class="el" href="vector_8hpp_source.html#l00258">microla::Vec&lt; T, N &gt;::Vec()</a>, <a class="el" href="vector_8hpp_source.html#l00310">microla::Vec&lt; T, N &gt;::Vec()</a>, <a class="el" href="vector_8hpp_source.html#l00296">microla::Vec&lt; T, N &gt;::Vec()</a>, <a class="el" href="vector_8hpp_source.html#l00277">microla::Vec&lt; T, N &gt;::Vec()</a>, <a class="el" href="vector_8hpp_source.html#l01340">microla::Vec&lt; T, N &gt;::w()</a>, <a class="el" href="vector_8hpp_source.html#l01331">microla::Vec&lt; T, N &gt;::w()</a>, <a class="el" href="vector_8hpp_source.html#l01283">microla::Vec&lt; T, N &gt;::x()</a>, <a class="el" href="vector_8hpp_source.html#l01274">microla::Vec&lt; T, N &gt;::x()</a>, <a class="el" href="vector_8hpp_source.html#l01810">microla::Vec&lt; T, N &gt;::xy()</a>, <a class="el" href="vector_8hpp_source.html#l01830">microla::Vec&lt; T, N &gt;::xyz()</a>, <a class="el" href="vector_8hpp_source.html#l01840">microla::Vec&lt; T, N &gt;::xz()</a>, <a class="el" href="vector_8hpp_source.html#l01880">microla::Vec&lt; T, N &gt;::xzy()</a>, <a class="el" href="vector_8hpp_source.html#l01302">microla::Vec&lt; T, N &gt;::y()</a>, <a class="el" href="vector_8hpp_source.html#l01293">microla::Vec&lt; T, N &gt;::y()</a>, <a class="el" href="vector_8hpp_source.html#l01820">microla::Vec&lt; T, N &gt;::yx()</a>, <a class="el" href="vector_8hpp_source.html#l01890">microla::Vec&lt; T, N &gt;::yxz()</a>, <a class="el" href="vector_8hpp_source.html#l01850">microla::Vec&lt; T, N &gt;::yz()</a>, <a class="el" href="vector_8hpp_source.html#l01900">microla::Vec&lt; T, N &gt;::yzx()</a>, <a class="el" href="vector_8hpp_source.html#l01321">microla::Vec&lt; T, N &gt;::z()</a>, <a class="el" href="vector_8hpp_source.html#l01312">microla::Vec&lt; T, N &gt;::z()</a>, <a class="el" href="vector_8hpp_source.html#l01860">microla::Vec&lt; T, N &gt;::zx()</a>, <a class="el" href="vector_8hpp_source.html#l01910">microla::Vec&lt; T, N &gt;::zxy()</a>, <a class="el" href="vector_8hpp_source.html#l01870">microla::Vec&lt; T, N &gt;::zy()</a>, and <a class="el" href="vector_8hpp_source.html#l01920">microla::Vec&lt; T, N &gt;::zyx()</a>.</p>
 
 </div>
 </div>
@@ -4915,7 +4859,7 @@ template&lt;typename T  = float, std::size_t N = 3&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacemicrola.html">microla</a></li><li class="navelem"><a class="el" href="classmicrola_1_1Vec.html">Vec</a></li>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Tue Dec 29 2026 17:58:52 for MicroLA by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

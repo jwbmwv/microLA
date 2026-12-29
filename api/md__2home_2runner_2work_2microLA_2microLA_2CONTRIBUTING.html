@@ -124,7 +124,6 @@ Prerequisites</h2>
 <ul>
 <li>C++20 or later compiler (GCC 10+, Clang 10+, MSVC 2019 16.11+, IAR EWARM 9.30+)</li>
 <li>CMake 3.25 or later for the shipped preset-driven flow (3.13.1+ for manual library configuration)</li>
-<li><a href="README.md#microutil-dependency">microUtil core setup</a> for CMake and snippet verification</li>
 <li>Ninja, Bash, and Git for the shared contributor workflow</li>
 </ul>
 <h2><a class="anchor" id="setting-up-development-environment"></a>
@@ -174,17 +173,16 @@ Shared contributor commands</h2>
 <p>Pull requests must report exact validation commands, compiler, configuration, and skipped checks. Preserve existing CI job identifiers and specialized validation. Follow the <a class="el" href="md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html">release contract</a> for version, packaging, and compatibility requirements; hosted tests are not hardware proof.</p>
 <p>MicroLA enforces a baseline set of automated static-analysis checks. The full baseline and the deviation process are documented in <code><a class="el" href="COMPLIANCE_8md.html">COMPLIANCE.md</a></code>.</p>
 <ul>
-<li>CI runs the <code>.clang-tidy</code> policy against the public umbrella header and examples. GoogleTest sources use <code>tests/.clang-tidy</code> with warnings treated as errors.</li>
+<li>CI runs the <code>.clang-tidy</code> policy against the public umbrella header and the shipped examples.</li>
 <li>CI runs <code>cppcheck</code> (<code>warning,performance,portability</code>) with <code>--force</code> so the header set is checked across more preprocessor configurations.</li>
 <li><code>clang-format</code> is enforced via <code>scripts/format.sh --check</code> and CI formatting checks.</li>
 </ul>
 <p>Common local validation commands:</p>
 <div class="fragment"><div class="line">./scripts/format.sh --check</div>
-<div class="line">cmake --preset static-analysis -DMICROLA_LINEAR_BUILD_TESTS=ON -DMICROLA_USE_SYSTEM_GTEST=ON</div>
+<div class="line">cmake --preset static-analysis</div>
 <div class="line">BUILD_DIR=build/static-analysis \</div>
 <div class="line">TIDY_INCLUDE_REGEX=&#39;.*/examples/.*[.](cpp|c)$&#39; \</div>
 <div class="line">./scripts/tidy.sh --config-file=&quot;$PWD/.clang-tidy&quot; --header-filter=&#39;^$&#39; --warnings-as-errors=&#39;*&#39;</div>
-<div class="line">BUILD_DIR=build/static-analysis CLANG_TIDY=clang-tidy-18 TIDY_INCLUDE_REGEX=&#39;/tests/google/&#39; bash scripts/tidy.sh --warnings-as-errors=&#39;*&#39;</div>
 </div><!-- fragment --><p>If a rule requires an exception, include a short justification in the PR, add an inline comment next to the deviation, and record the deviation in <code><a class="el" href="COMPLIANCE_8md.html">COMPLIANCE.md</a></code>.</p>
 <hr  />
 <h1><a class="anchor" id="pull-request-process"></a>
@@ -408,7 +406,7 @@ Code Documentation (Doxygen)</h2>
 </div><!-- fragment --><p>This generates temporary hosted, safe-mode/NEON, and embedded XML inventories, including private/static helpers and allocating overloads, and fails for missing documentation or an empty inventory. It does not compile platform-specific code or check the semantic accuracy of prose. Existing XML can also be checked with <code>python3 scripts/check_doxygen.py path/to/xml</code>.</p>
 <p>Example:</p>
 <div class="fragment"><div class="line"> </div>
-<div class="line"><span class="keyword">constexpr</span> T dot(<span class="keyword">const</span> Vec&lt;T, N&gt;&amp; other)<span class="keyword"> const</span></div>
+<div class="line">MICROLA_CONSTEXPR T dot(<span class="keyword">const</span> Vec&lt;T, N&gt;&amp; other)<span class="keyword"> const</span></div>
 <div class="line"><span class="keyword"></span>{</div>
 <div class="line">    <span class="comment">// Implementation</span></div>
 <div class="line">}</div>
@@ -433,8 +431,14 @@ Example Code</h2>
 <div class="line">    <span class="keyword">using namespace </span><a class="code hl_namespace" href="namespacemicrola.html">microla</a>;</div>
 <div class="line"> </div>
 <div class="line">    <a class="code hl_class" href="classmicrola_1_1Vec.html">Vec3f</a> v(1, 2, 3);</div>
-<div class="line">    <span class="keywordflow">return</span> v.length() &gt; 0.0F ? 0 : 1;</div>
+<div class="line">    <span class="keywordtype">float</span> len = v.norm();</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// ❌ Incomplete fragment</span></div>
+<div class="line"><a class="code hl_class" href="classmicrola_1_1Vec.html">Vec3f</a> v(1, 2, 3);</div>
+<div class="line"><span class="keywordtype">float</span> len = v.norm();</div>
 <div class="ttc" id="aclassmicrola_1_1Vec_html"><div class="ttname"><a href="classmicrola_1_1Vec.html">microla::Vec&lt; float, 3 &gt;</a></div></div>
 <div class="ttc" id="amicrola_8hpp_html"><div class="ttname"><a href="microla_8hpp.html">microla.hpp</a></div><div class="ttdoc">Main header for MicroLA - header-only linear algebra library.</div></div>
 <div class="ttc" id="anamespacemicrola_html"><div class="ttname"><a href="namespacemicrola.html">microla</a></div><div class="ttdef"><b>Definition</b> <a href="compiler__features_8hpp_source.html#l00155">compiler_features.hpp:156</a></div></div>
@@ -657,7 +661,7 @@ Recognition</h1>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Tue Dec 29 2026 17:58:51 for MicroLA by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

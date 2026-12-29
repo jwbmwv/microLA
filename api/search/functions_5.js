@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['factor_0',['factor',['../classmicrola_1_1LUSolver.html#abacc211fee0ab585a82b5c3e66417196',1,'microla::LUSolver::factor()'],['../classmicrola_1_1CholeskySolver.html#aa42ef7783a573338744e0e302fdf1f46',1,'microla::CholeskySolver::factor()'],['../classmicrola_1_1detail_1_1RightSolver.html#a02fa2b15998dc4f768dac60ce262bd33',1,'microla::detail::RightSolver::factor(const Mat&lt; T, N, N &gt; &amp;a) noexcept -&gt; bool']]],
+  ['factor_0',['factor',['../classmicrola_1_1detail_1_1RightSolver.html#a02fa2b15998dc4f768dac60ce262bd33',1,'microla::detail::RightSolver']]],
   ['factor_5fchecked_1',['factor_checked',['../classmicrola_1_1detail_1_1RightSolver.html#aa2fd5c9d80df5db9e78396ab683a9fa6',1,'microla::detail::RightSolver']]],
   ['fill_2',['fill',['../classmicrola_1_1MatrixView.html#a13da93515b0f3177f373075bf58682f7',1,'microla::MatrixView::fill()'],['../classmicrola_1_1VectorView.html#af356fa70724cad548ce0cedab20a7e55',1,'microla::VectorView::fill()'],['../namespacemicrola_1_1simd.html#a1c5961d1f2154df1c7a3a5930ecbae54',1,'microla::simd::fill(T *dst, std::size_t n, T value) noexcept']]],
   ['fill_5fdouble_3',['fill_double',['../namespacemicrola_1_1simd.html#a95fb8f9a9f64d7503928f53999f784b8',1,'microla::simd']]],

@@ -11,10 +11,10 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="structmicrola_1_1fusion_1_1detail_1_1SampleTraits_3_01Imu6Sample_3_01T_01_4_01_4.html" target="_top" xlink:title="Access 6&#45;axis samples with a zero placeholder for the absent magnetometer.">
+<g id="a_Node000000"><a xlink:href="structmicrola_1_1fusion_1_1detail_1_1SampleTraits_3_01Imu9Sample_3_01T_01_4_01_4.html" target="_top" xlink:title="Access all three channels of a 9&#45;axis sample.">
 <polygon fill="white" stroke="#666666" points="158,-41 0,-41 0,0 158,0 158,-41"/>
 <text text-anchor="start" x="8" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00">microla::fusion::detail</text>
-<text text-anchor="start" x="8" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">::SampleTraits&lt; Imu6Sample</text>
+<text text-anchor="start" x="8" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">::SampleTraits&lt; Imu9Sample</text>
 <text text-anchor="middle" x="79" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; T &gt; &gt;</text>
 </a>
 </g>
