@@ -12,13 +12,29 @@ concurrency:
 jobs:
   linux-bench:
     permissions:
-      actions: read
       contents: read
     name: Linux benchmarks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Select reference headers
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          ref=${PR_BASE:-origin/main}
+          if [[ "$GITHUB_REF" == refs/heads/main && -z "$PR_BASE" ]]; then
+            ref=${BEFORE:-HEAD^}
+            if [[ "$ref" == 0000000000000000000000000000000000000000 ]]; then ref=HEAD^; fi
+            if ! git cat-file -e "$ref^{commit}" 2>/dev/null; then git fetch origin "$ref"; fi
+          fi
+          mkdir -p "$RUNNER_TEMP/reference"
+          git archive "$ref" include | tar -x -C "$RUNNER_TEMP/reference"
+          echo "BASE_SHA=$(git rev-parse "$ref")" >> "$GITHUB_ENV"
 
       - uses: ./.github/actions/setup-microutil
 
@@ -28,7 +44,7 @@ jobs:
           sudo apt-get install -y build-essential cmake ninja-build
 
       - name: Configure
-        run: cmake --preset benchmark-ci
+        run: cmake --preset benchmark-ci -DMICROLA_BASELINE_INCLUDE="$RUNNER_TEMP/reference/include"
 
       - name: Build
         run: cmake --build --preset benchmark-ci --parallel 2
@@ -36,6 +52,8 @@ jobs:
       - name: Capture benchmark environment
         run: |
           {
+            echo "baseline=$BASE_SHA"
+            echo "current=$GITHUB_SHA"
             echo "runner.os=${{ runner.os }}"
             echo "runner.arch=${{ runner.arch }}"
             echo
@@ -49,29 +67,32 @@ jobs:
             lscpu
           } > build/benchmark-ci/benchmarks/benchmark-environment.txt
 
-      - name: Run benchmarks and collect JSON
+      - name: Run paired benchmarks
+        run: python3 scripts/run_paired_benchmarks.py build/benchmark-ci/benchmarks results
+
+      - name: Compare paired results
+        shell: bash
         run: |
-          mkdir -p build/benchmark-ci/benchmarks/results
-          BENCHES=(bench_matrix_multiply bench_simd bench_vector_ops bench_constexpr bench_quaternion bench_algorithms bench_geometry bench_large_matrices bench_safe_math bench_matrix_param bench_kalman bench_sensor_fusion bench_memory_threaded)
-          for b in "${BENCHES[@]}"; do
-            echo "Running $b"
-            ./build/benchmark-ci/benchmarks/$b --benchmark_min_time=0.01s --benchmark_format=json --benchmark_out=build/benchmark-ci/benchmarks/results/${b}_results.json
-          done
+          python3 scripts/compare_benchmarks.py --paired --baseline results/baseline --current results/current --threshold 1.05 | tee results/comparison.txt
+
+      - name: Publish comparison
+        if: always() && hashFiles('results/comparison.txt') != ''
+        run: |
+          {
+            echo "### Benchmark comparison against $BASE_SHA"
+            echo '```'
+            cat results/comparison.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload benchmark results
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: benchmark-results
           path: |
-            build/benchmark-ci/benchmarks/results/
+            results/
             build/benchmark-ci/benchmarks/benchmark-environment.txt
-
-      - name: Compare against baseline
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          python3 scripts/fetch_benchmark_baseline.py --workflow benchmarks.yml --artifact benchmark-results --branch main --output-dir baseline
-          python3 scripts/compare_benchmarks.py --baseline baseline --current build/benchmark-ci/benchmarks/results --threshold 1.05 --bootstrap
 
   windows-build:
     name: Windows build & tests

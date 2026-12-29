@@ -16,6 +16,8 @@ static void bm_quaternion_multiply(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(q1);
+        benchmark::DoNotOptimize(q2);
         Quaternion<float> result = q1 * q2;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -32,6 +34,9 @@ static void bm_quaternion_slerp(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(q1);
+        benchmark::DoNotOptimize(q2);
+        benchmark::DoNotOptimize(t);
         Quaternion<float> result = q1.slerp(q2, t);
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -47,6 +52,8 @@ static void bm_quaternion_rotate_vector(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(q);
+        benchmark::DoNotOptimize(v);
         Vec<float, 3> result = q * v;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -61,6 +68,7 @@ static void bm_quaternion_to_matrix(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(q);
         auto mat = q.to_matrix();
         benchmark::DoNotOptimize(mat);
         benchmark::ClobberMemory();
@@ -75,6 +83,7 @@ static void bm_quaternion_conjugate(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(q);
         Quaternion<float> result = q.conjugate();
         benchmark::DoNotOptimize(result);
     }
@@ -88,6 +97,7 @@ static void bm_quaternion_normalize(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(q);
         Quaternion<float> result = q.normalized();
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -103,6 +113,8 @@ static void bm_quaternion_angle_to(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(q1);
+        benchmark::DoNotOptimize(q2);
         float angle = q1.angle_to(q2);
         benchmark::DoNotOptimize(angle);
     }
@@ -118,6 +130,9 @@ static void bm_quaternion_from_euler(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(roll);
+        benchmark::DoNotOptimize(pitch);
+        benchmark::DoNotOptimize(yaw);
         Quaternion<float> q = Quaternion<float>::from_euler(roll, pitch, yaw);
         benchmark::DoNotOptimize(q);
         benchmark::ClobberMemory();
@@ -133,6 +148,8 @@ static void bm_quaternion_from_two_vectors(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(from);
+        benchmark::DoNotOptimize(to);
         Quaternion<float> q = Quaternion<float>::from_two_vectors(from, to);
         benchmark::DoNotOptimize(q);
         benchmark::ClobberMemory();

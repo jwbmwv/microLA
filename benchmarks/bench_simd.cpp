@@ -16,6 +16,8 @@ static void bm_vec3_dot_product(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         float result = a.dot(b);
         benchmark::DoNotOptimize(result);
     }
@@ -29,6 +31,8 @@ static void bm_vec3_cross_product(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         Vec<float, 3> result = a.cross(b);
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -42,6 +46,7 @@ static void bm_vec3_normalize(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(v);
         Vec<float, 3> result = v.normalized();
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -56,6 +61,8 @@ static void bm_vec3_addition(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         Vec<float, 3> result = a + b;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -70,6 +77,8 @@ static void bm_vec3_scalar_multiply(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(v);
+        benchmark::DoNotOptimize(scalar);
         Vec<float, 3> result = v * scalar;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -85,6 +94,8 @@ static void bm_vec4_dot_product(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         float result = a.dot(b);
         benchmark::DoNotOptimize(result);
     }
@@ -98,6 +109,8 @@ static void bm_vec4_addition(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         Vec<float, 4> result = a + b;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -117,6 +130,7 @@ static void bm_vec3_array_sum(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(vectors);
         Vec<float, 3> sum = Vec<float, 3>::zero();
         for (const auto& vector : vectors)
         {
@@ -129,29 +143,32 @@ static void bm_vec3_array_sum(benchmark::State& state)
 BENCHMARK(bm_vec3_array_sum);
 
 // Benchmark quaternion operations (can use SIMD)
-static void bm_quaternion_multiply(benchmark::State& state)
+static void bm_simd_quaternion_multiply(benchmark::State& state)
 {
     Quaternion<float> q1{0.707F, 0.0F, 0.707F, 0.0F};
     Quaternion<float> q2{0.707F, 0.707F, 0.0F, 0.0F};
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(q1);
+        benchmark::DoNotOptimize(q2);
         Quaternion<float> result = q1 * q2;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
     }
 }
-BENCHMARK(bm_quaternion_multiply);
+BENCHMARK(bm_simd_quaternion_multiply);
 
-static void bm_quaternion_normalize(benchmark::State& state)
+static void bm_simd_quaternion_normalize(benchmark::State& state)
 {
     Quaternion<float> q{1.0F, 1.0F, 1.0F, 1.0F};
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(q);
         Quaternion<float> result = q.normalized();
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
     }
 }
-BENCHMARK(bm_quaternion_normalize);
+BENCHMARK(bm_simd_quaternion_normalize);

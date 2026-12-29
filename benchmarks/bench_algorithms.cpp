@@ -253,6 +253,7 @@ static void bm_pseudoinverse_4x3(benchmark::State& state)
 }
 BENCHMARK(bm_pseudoinverse_4x3);
 
+#ifndef MICROLA_BENCH_NO_LU
 // Compare refactoring for every right-hand side with reusing a single factor.
 template<bool Reuse>
 static void bm_solve_3x3(benchmark::State& state)
@@ -286,5 +287,7 @@ static void bm_solve_3x3(benchmark::State& state)
 }
 BENCHMARK_TEMPLATE(bm_solve_3x3, false);
 BENCHMARK_TEMPLATE(bm_solve_3x3, true);
+
+#endif
 
 BENCHMARK_MAIN();

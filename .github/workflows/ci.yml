@@ -671,88 +671,13 @@ jobs:
           fi
 
   benchmark-regression:
-    name: Benchmark Regression Detection
+    name: Benchmark validation tests
     runs-on: ubuntu-latest
     permissions:
-      actions: read
       contents: read
-
     steps:
       - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0  # Need history for comparison
-      - uses: ./.github/actions/setup-microutil
-
-      - name: Install Dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y cmake ninja-build g++ python3 python3-pip
-          pip3 install pandas
-
-      - name: Build Benchmarks
-        run: |
-          cmake --preset benchmark-ci
-          cmake --build --preset benchmark-ci --parallel 2
-
-      - name: Run Benchmarks
-        run: |
-          cd build/benchmark-ci/benchmarks
-          ./bench_matrix_multiply --benchmark_format=json > bench_matrix_multiply.json
-          ./bench_vector_ops --benchmark_format=json > bench_vector_ops.json
-          ./bench_simd --benchmark_format=json > bench_simd.json
-          ./bench_constexpr --benchmark_format=json > bench_constexpr.json
-          ./bench_quaternion --benchmark_format=json > bench_quaternion.json
-          ./bench_algorithms --benchmark_format=json > bench_algorithms.json
-          ./bench_geometry --benchmark_format=json > bench_geometry.json
-          ./bench_large_matrices --benchmark_format=json > bench_large_matrices.json
-          ./bench_sensor_fusion --benchmark_format=json > bench_sensor_fusion.json
-
-          python3 << 'EOF'
-          import json
-          import glob
-          import os
-
-          merged = {"benchmarks": []}
-          for path in sorted(glob.glob("bench_*.json")):
-              if not os.path.exists(path):
-                  continue
-              with open(path) as f:
-                  data = json.load(f)
-              merged["benchmarks"].extend(data.get("benchmarks", []))
-
-          with open("current_results.json", "w") as f:
-              json.dump(merged, f)
-          EOF
-
-      - name: Test benchmark validation
-        run: python3 tests/test_compare_benchmarks.py
-
-      - name: Fetch Baseline From Latest Main CI Run
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          GITHUB_API_URL: ${{ github.api_url }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_RUN_ID: ${{ github.run_id }}
-        run: |
-          python3 scripts/fetch_benchmark_baseline.py \
-            --workflow ci.yml \
-            --artifact benchmark-baseline \
-            --branch main \
-            --output-dir baseline
-
-      - name: Compare Results
-        run: |
-          mkdir current
-          cp build/benchmark-ci/benchmarks/current_results.json current/
-          python3 scripts/compare_benchmarks.py --baseline baseline --current current --bootstrap --threshold 1.20
-
-      - name: Upload Current as Baseline
-        if: github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v4
-        with:
-          name: benchmark-baseline
-          path: build/benchmark-ci/benchmarks/current_results.json
-          retention-days: 90
+      - run: python3 tests/test_compare_benchmarks.py
 
   format-check:
     name: Code Format Check

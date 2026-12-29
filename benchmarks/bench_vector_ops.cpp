@@ -16,6 +16,7 @@ static void bm_vec3_length(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(v);
         float len = v.length();
         benchmark::DoNotOptimize(len);
     }
@@ -29,6 +30,7 @@ static void bm_vec3_length_squared(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(v);
         float len2 = v.length_squared();
         benchmark::DoNotOptimize(len2);
     }
@@ -43,6 +45,8 @@ static void bm_vec3_distance(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         float dist = a.distance(b);
         benchmark::DoNotOptimize(dist);
     }
@@ -58,6 +62,9 @@ static void bm_vec3_lerp(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
+        benchmark::DoNotOptimize(t);
         Vec<float, 3> result = a.lerp(b, t);
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -73,6 +80,8 @@ static void bm_vec3_reflect(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(incident);
+        benchmark::DoNotOptimize(normal);
         Vec<float, 3> result = incident.reject(normal);
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -88,6 +97,8 @@ static void bm_vec3_project(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(v);
+        benchmark::DoNotOptimize(onto);
         Vec<float, 3> result = v.project(onto);
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -104,6 +115,9 @@ static void bm_vec3_clamp(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(v);
+        benchmark::DoNotOptimize(min_v);
+        benchmark::DoNotOptimize(max_v);
         Vec<float, 3> result = v.clamp(min_v, max_v);
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -121,6 +135,8 @@ static void bm_vec3_angle(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         float angle = a.angle(b);
         benchmark::DoNotOptimize(angle);
     }
@@ -135,6 +151,8 @@ static void bm_vec3_component_wise_multiply(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         Vec<float, 3> result{a[0] * b[0], a[1] * b[1], a[2] * b[2]};
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -149,6 +167,7 @@ static void bm_vec3_safe_normalize(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(v);
         Vec<float, 3> result = v.normalized();
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -168,6 +187,7 @@ static void bm_vec3_batch_normalize(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(vectors);
         for (auto& vector : vectors)
         {
             vector = vector.normalized();

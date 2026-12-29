@@ -126,16 +126,41 @@ Lower times are better. Compare SIMD vs non-SIMD builds to see optimization bene
 
 ## Checking for regressions
 
-Compare Google Benchmark JSON from matching hardware and compiler settings.
-The validator searches both directories recursively, converts timing units to
-nanoseconds and uses the median for repeated measurements.
+Linux CI builds the current benchmark sources twice on one runner with the
+same compiler, flags and dependencies. Pull requests use the base commit's
+headers. Branch builds use `origin/main`, pushes to main use its previous tip,
+and manual runs on main use the first parent. The two LU benchmarks run only
+on the candidate when the reference lacks `LUSolver`.
+
+To reproduce a branch comparison on Linux, start at the repository root
+with microUtil installed. Use a fresh output directory for each run.
 
 ```bash
-python3 scripts/compare_benchmarks.py --baseline baseline --current results --threshold 1.05
+work=$(mktemp -d)
+git archive origin/main include | tar -x -C "$work"
+cmake --preset benchmark-ci -B "$work/build" -DMICROLA_BASELINE_INCLUDE="$work/include"
+cmake --build "$work/build" --parallel 2
+python3 scripts/run_paired_benchmarks.py "$work/build/benchmarks" "$work/results"
+python3 scripts/compare_benchmarks.py --paired --baseline "$work/results/baseline" --current "$work/results/current" --threshold 1.05
 ```
 
-Exit 1 means invalid or missing measurements. Exit 2 means at least one
-measurement exceeded the threshold. With `--bootstrap` and no baseline
-directory, only the current results are validated.
+Five rounds alternate which revision runs first. Each suite runs on one
+logical CPU except the memory and threading suite. The minimum time is
+0.1 seconds per case unless the benchmark specifies an iteration count.
+The comparator groups samples by suite filename, benchmark name and metric.
+It compares CPU time in nanoseconds and uses elapsed time for the manually
+threaded matrix benchmark.
+
+The report uses the median of the five candidate/reference ratios. CI exits
+with code 2 when a case exceeds the 5% slowdown threshold in **all five**
+rounds. A median above the threshold with fewer than five exceedances is
+reported as variable for investigation. This rule can miss intermittent
+slowdowns. New cases are listed separately. Missing reference measurements
+in the candidate, inconsistent rounds and invalid samples cause exit 1.
+Raw data and the comparison are in the `benchmark-results` artifact.
+
+For a single comparison, omit `--paired` and pass two directories with
+matching suite filenames. This compares medians directly. Only this mode
+supports `--bootstrap` to validate candidate data without a baseline.
 
 Measure SIMD gains on the target. Use the `bm_solve_3x3` filter on `bench_algorithms` to compare fresh and reused LU factorizations.
