@@ -128,8 +128,8 @@ $(document).ready(function(){initNavTree('resource__checks_8hpp_source.html','')
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    std::size_t count{};</div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    std::size_t bytes{};</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    std::size_t aligned{};</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">return</span> !micro::util::checked_mul(rows, cols, count) &amp;&amp; !micro::util::checked_size_bytes&lt;T&gt;(count, bytes) &amp;&amp;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>           !micro::util::checked_align_up(bytes, <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(<a class="code hl_define" href="compiler__features_8hpp.html#a6b2f444db65dcb2471aed72c6b6171a5">MICROLA_DATA_ALIGNMENT</a>), aligned) &amp;&amp;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">return</span> !microutil::checked_mul(rows, cols, count) &amp;&amp; !microutil::checked_size_bytes&lt;T&gt;(count, bytes) &amp;&amp;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>           !microutil::checked_align_up(bytes, <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(<a class="code hl_define" href="compiler__features_8hpp.html#a6b2f444db65dcb2471aed72c6b6171a5">MICROLA_DATA_ALIGNMENT</a>), aligned) &amp;&amp;</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>           (actual == bytes || actual == aligned);</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>}</div>
 </div>

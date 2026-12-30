@@ -152,7 +152,7 @@ $(document).ready(function(){initNavTree('checked__arithmetic_8hpp_source.html',
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="namespacemicrola.html#a9ecfce23256f18786a196ea535435912">   78</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacemicrola.html#a9ecfce23256f18786a196ea535435912">checked_add</a>(<span class="keyword">const</span> Storage&amp; a, <span class="keyword">const</span> Storage&amp; b, Storage&amp; out) <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">bool</span></div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>{</div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacemicrola_1_1detail.html#a450898c6fe1901a6853826acaf962aa4">detail::checked_elements</a>(a, b, out, [](<span class="keyword">auto</span> left, <span class="keyword">auto</span> right, <span class="keyword">auto</span>&amp; value)</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>                                    { <span class="keywordflow">return</span> micro::util::checked_add(left, right, value); });</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>                                    { <span class="keywordflow">return</span> microutil::checked_add(left, right, value); });</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>}</div>
 </div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
@@ -162,7 +162,7 @@ $(document).ready(function(){initNavTree('checked__arithmetic_8hpp_source.html',
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="namespacemicrola.html#af1b36d839725036a2c8850ac8ad86e3a">   94</a></span>[[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacemicrola.html#af1b36d839725036a2c8850ac8ad86e3a">checked_sub</a>(<span class="keyword">const</span> Storage&amp; a, <span class="keyword">const</span> Storage&amp; b, Storage&amp; out) <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">bool</span></div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>{</div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacemicrola_1_1detail.html#a450898c6fe1901a6853826acaf962aa4">detail::checked_elements</a>(a, b, out, [](<span class="keyword">auto</span> left, <span class="keyword">auto</span> right, <span class="keyword">auto</span>&amp; value)</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>                                    { <span class="keywordflow">return</span> micro::util::checked_sub(left, right, value); });</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>                                    { <span class="keywordflow">return</span> microutil::checked_sub(left, right, value); });</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>}</div>
 </div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
@@ -174,7 +174,7 @@ $(document).ready(function(){initNavTree('checked__arithmetic_8hpp_source.html',
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    Accumulator sum{};</div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; N; ++i)</div>
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    {</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <span class="keywordflow">if</span> (micro::util::checked_mul_add(<span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(a[i]), <span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(b[i]), sum, sum))</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <span class="keywordflow">if</span> (microutil::checked_mul_add(<span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(a[i]), <span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(b[i]), sum, sum))</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        {</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        }</div>
@@ -198,7 +198,7 @@ $(document).ready(function(){initNavTree('checked__arithmetic_8hpp_source.html',
 <div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>            <span class="keywordflow">for</span> (std::size_t k = 0; k &lt; C; ++k)</div>
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>            {</div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>                <span class="keyword">auto</span>&amp; sum = result(i, j);</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>                <span class="keywordflow">if</span> (micro::util::checked_mul_add(<span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(a(i, k)), <span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(b(k, j)),</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>                <span class="keywordflow">if</span> (microutil::checked_mul_add(<span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(a(i, k)), <span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(b(k, j)),</div>
 <div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                                                 sum, sum))</div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>                {</div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>                    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
@@ -222,7 +222,7 @@ $(document).ready(function(){initNavTree('checked__arithmetic_8hpp_source.html',
 <div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    {</div>
 <div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>        <span class="keywordflow">for</span> (std::size_t j = 0; j &lt; C; ++j)</div>
 <div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        {</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>            <span class="keywordflow">if</span> (micro::util::checked_mul_add(<span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(a(i, j)), <span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(b[j]),</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>            <span class="keywordflow">if</span> (microutil::checked_mul_add(<span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(a(i, j)), <span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(b[j]),</div>
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>                                             result[i], result[i]))</div>
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>            {</div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>

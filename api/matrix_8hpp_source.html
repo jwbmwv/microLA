@@ -367,8 +367,8 @@ $(document).ready(function(){initNavTree('matrix_8hpp_source.html',''); initResi
 <div class="foldopen" id="foldopen00360" data-start="{" data-end="}">
 <div class="line"><a id="l00360" name="l00360"></a><span class="lineno"><a class="line" href="classmicrola_1_1Mat.html#a8166284395ee7de654d021aa48a7188a">  360</a></span>    [[nodiscard]] <span class="keyword">auto</span> <a class="code hl_function" href="classmicrola_1_1Mat.html#a8166284395ee7de654d021aa48a7188a">block</a>(std::size_t start_row, std::size_t start_col) <span class="keyword">const</span> -&gt; <a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;T, BR, BC&gt;</a></div>
 <div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    {</div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        assert(micro::util::range_within(start_row, BR, R) &amp;&amp; <span class="stringliteral">&quot;Block exceeds matrix row bounds&quot;</span>);</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        assert(micro::util::range_within(start_col, BC, C) &amp;&amp; <span class="stringliteral">&quot;Block exceeds matrix column bounds&quot;</span>);</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        assert(microutil::range_within(start_row, BR, R) &amp;&amp; <span class="stringliteral">&quot;Block exceeds matrix row bounds&quot;</span>);</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        assert(microutil::range_within(start_col, BC, C) &amp;&amp; <span class="stringliteral">&quot;Block exceeds matrix column bounds&quot;</span>);</div>
 <div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span> </div>
 <div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        <a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;T, BR, BC&gt;</a> result;</div>
 <div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::is_same_v&lt;T, float&gt;)</div>
@@ -397,8 +397,8 @@ $(document).ready(function(){initNavTree('matrix_8hpp_source.html',''); initResi
 <div class="foldopen" id="foldopen00396" data-start="{" data-end="}">
 <div class="line"><a id="l00396" name="l00396"></a><span class="lineno"><a class="line" href="classmicrola_1_1Mat.html#addddebadad9d4ed12d1722fe89e80acf">  396</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classmicrola_1_1Mat.html#addddebadad9d4ed12d1722fe89e80acf">set_block</a>(std::size_t start_row, std::size_t start_col, <span class="keyword">const</span> <a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;T, BR, BC&gt;</a>&amp; block_data)</div>
 <div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>    {</div>
-<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>        assert(micro::util::range_within(start_row, BR, R) &amp;&amp; <span class="stringliteral">&quot;Block exceeds matrix row bounds&quot;</span>);</div>
-<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>        assert(micro::util::range_within(start_col, BC, C) &amp;&amp; <span class="stringliteral">&quot;Block exceeds matrix column bounds&quot;</span>);</div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>        assert(microutil::range_within(start_row, BR, R) &amp;&amp; <span class="stringliteral">&quot;Block exceeds matrix row bounds&quot;</span>);</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>        assert(microutil::range_within(start_col, BC, C) &amp;&amp; <span class="stringliteral">&quot;Block exceeds matrix column bounds&quot;</span>);</div>
 <div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span> </div>
 <div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (std::is_same_v&lt;T, float&gt;)</div>
 <div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>        {</div>
