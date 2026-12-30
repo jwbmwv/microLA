@@ -8,6 +8,11 @@ using namespace microla;
 using namespace microla::safe;
 
 // Test safe_divide
+TEST(SafeMath, SafeDivideBelowEpsilon)
+{
+    EXPECT_FLOAT_EQ(safe_divide(1.0F, 1e-8F, -1.0F), 1e8F);
+}
+
 TEST(SafeMath, SafeDivideSignedOverflow)
 {
     EXPECT_EQ(safe_divide(std::numeric_limits<int>::min(), -1, 42), 42);

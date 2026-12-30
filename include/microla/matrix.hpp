@@ -2324,7 +2324,7 @@ public:
         {
             *converged = false;
         }
-        if (data == scratch.work.data)
+        if (&data[0] == &scratch.work.data[0])
         {
             return std::make_tuple(u, s, v);
         }

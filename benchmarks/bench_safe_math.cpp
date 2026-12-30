@@ -12,7 +12,8 @@ static void bm_safe_divide_edge_cases(benchmark::State& state)
     {
         float a = 1.0F;
         alternate = !alternate;
-        float b = alternate ? 0.0F : 1e-8F;
+        // Exercise a real division even on revisions that reject sub-epsilon divisors.
+        float b = alternate ? 0.0F : 2.0F * std::numeric_limits<float>::epsilon();
         benchmark::DoNotOptimize(a);
         benchmark::DoNotOptimize(b);
         float r = safe::safe_divide(a, b, -1.0F);

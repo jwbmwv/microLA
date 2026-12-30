@@ -285,6 +285,17 @@ constexpr auto is_well_conditioned(T /*unused*/, T /*unused*/ = T(1e6)) noexcept
 template<typename T>
 constexpr auto saturating_add(T a, T b) noexcept -> T
 {
+#if defined(__GNUC__) || defined(__clang__)
+    if constexpr (std::is_signed_v<T> && std::is_integral_v<T>)
+    {
+        T sum{};
+        if (__builtin_add_overflow(a, b, &sum))
+        {
+            return a < 0 ? std::numeric_limits<T>::min() : std::numeric_limits<T>::max();
+        }
+        return sum;
+    }
+#endif
     if constexpr (requires { micro::util::add_sat(a, b); })
     {
         return micro::util::add_sat(a, b);
