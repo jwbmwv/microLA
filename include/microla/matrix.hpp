@@ -14,6 +14,7 @@
 #include "vector.hpp"
 #include "high_precision.hpp"
 
+#include <microutil/range.hpp>
 #include <array>
 #include <cstdint>
 #include <cmath>
@@ -344,8 +345,8 @@ public:
     template<std::size_t BR, std::size_t BC>
     [[nodiscard]] auto block(std::size_t start_row, std::size_t start_col) const -> Mat<T, BR, BC>
     {
-        assert(start_row + BR <= R && "Block exceeds matrix row bounds");
-        assert(start_col + BC <= C && "Block exceeds matrix column bounds");
+        assert(micro::util::range_within(start_row, BR, R) && "Block exceeds matrix row bounds");
+        assert(micro::util::range_within(start_col, BC, C) && "Block exceeds matrix column bounds");
 
         Mat<T, BR, BC> result;
         if constexpr (std::is_same_v<T, float>)
@@ -380,8 +381,8 @@ public:
     template<std::size_t BR, std::size_t BC>
     void set_block(std::size_t start_row, std::size_t start_col, const Mat<T, BR, BC>& block_data)
     {
-        assert(start_row + BR <= R && "Block exceeds matrix row bounds");
-        assert(start_col + BC <= C && "Block exceeds matrix column bounds");
+        assert(micro::util::range_within(start_row, BR, R) && "Block exceeds matrix row bounds");
+        assert(micro::util::range_within(start_col, BC, C) && "Block exceeds matrix column bounds");
 
         if constexpr (std::is_same_v<T, float>)
         {
@@ -1303,6 +1304,29 @@ public:
         return result;
     }
 
+    /// @brief Multiply by the transpose of another matrix without storing that transpose.
+    /// @tparam K Number of rows in the right operand.
+    /// @param other Matrix whose rows form the right-hand columns.
+    /// @return This matrix times the transpose of other.
+    template<std::size_t K>
+    [[nodiscard]] constexpr auto multiply_transpose(const Mat<T, K, C>& other) const noexcept -> Mat<T, R, K>
+    {
+        Mat<T, R, K> result;
+        for (std::size_t row = 0; row < R; ++row)
+        {
+            for (std::size_t col = 0; col < K; ++col)
+            {
+                T sum{};
+                for (std::size_t inner = 0; inner < C; ++inner)
+                {
+                    sum += data[row * C + inner] * other.data[col * C + inner];
+                }
+                result.data[row * K + col] = sum;
+            }
+        }
+        return result;
+    }
+
     /// @brief Matrix-vector multiplication operator
     /// @tparam VecSize Size of the vector (must equal C)
     /// @param vec The vector to multiply with
@@ -1973,11 +1997,27 @@ public:
     /// @note Matrix must be symmetric and positive-definite for this decomposition to succeed.
     [[nodiscard]] auto cholesky() const noexcept -> std::optional<Mat>
     {
+        Mat lower;
+        if (!cholesky_checked(lower))
+        {
+            return std::nullopt;
+        }
+        return lower;
+    }
+#endif  // !MICROLA_EMBEDDED
+
+    /// @brief Compute the lower Cholesky factor without optional storage.
+    /// @param out Lower triangular factor. May alias the input.
+    /// @return Whether factorization succeeded.
+    /// @retval true The factor was written.
+    /// @retval false Input or factor was invalid and out is unchanged.
+    [[nodiscard]] auto cholesky_checked(Mat& out) const noexcept -> bool
+    {
         static_assert(R == C, "Cholesky decomposition is only defined for square matrices.");
 
         if (!is_finite())
         {
-            return std::nullopt;
+            return false;
         }
         T scale = T(0);
         for (const T value : data)
@@ -1986,7 +2026,7 @@ public:
         }
         if (scale == T(0))
         {
-            return std::nullopt;
+            return false;
         }
         for (std::size_t row = 0; row < R; ++row)
         {
@@ -1995,7 +2035,7 @@ public:
                 if (std::abs((*this)(row, col) / scale - (*this)(col, row) / scale) >
                     T(100) * std::numeric_limits<T>::epsilon())
                 {
-                    return std::nullopt;
+                    return false;
                 }
             }
         }
@@ -2020,7 +2060,7 @@ public:
                     // Check for positive-definiteness
                     if (!(diag_val > T(0)) || !std::isfinite(diag_val))
                     {
-                        return std::nullopt;
+                        return false;
                     }
 
                     l(j, j) = std::sqrt(diag_val);
@@ -2038,9 +2078,13 @@ public:
             }
         }
 
-        return l.is_finite() ? std::optional<Mat>(l) : std::nullopt;
+        if (!l.is_finite())
+        {
+            return false;
+        }
+        out = l;
+        return true;
     }
-#endif  // !MICROLA_EMBEDDED
 
     /// @details Uses iterative QR decomposition to compute eigenvalues.
     ///          Only available for square matrices (R == C).
@@ -2875,7 +2919,6 @@ auto Mat<T, R, C>::solve(const Mat<T, R, K>& b, Mat<T, R, K>& out) const noexcep
     return solver.factor(*this) && solver.solve(b, out);
 }
 
-#ifndef MICROLA_EMBEDDED
 /// @brief Reusable Cholesky factorization for symmetric positive-definite systems.
 /// @tparam T Floating-point scalar.
 /// @tparam N Order of the coefficient matrix.
@@ -2883,7 +2926,8 @@ template<typename T, std::size_t N>
     requires std::is_floating_point_v<T>
 class CholeskySolver
 {
-    std::optional<Mat<T, N, N>> lower_;
+    Mat<T, N, N> lower_{};
+    bool ready_ = false;
 
 public:
     /// @brief Factor A = L L^T. Failure clears any previous factor.
@@ -2893,8 +2937,8 @@ public:
     /// @retval false The matrix was rejected and previous factors are invalid.
     [[nodiscard]] auto factor(const Mat<T, N, N>& a) noexcept -> bool
     {
-        lower_ = a.cholesky();
-        return lower_.has_value();
+        ready_ = a.cholesky_checked(lower_);
+        return ready_;
     }
 
     /// @brief Solve A x = b by substitution. Failure leaves out unchanged.
@@ -2905,11 +2949,11 @@ public:
     /// @retval false Factorization or substitution failed and out is unchanged.
     [[nodiscard]] auto solve(const Vec<T, N>& b, Vec<T, N>& out) const noexcept -> bool
     {
-        if (!lower_)
+        if (!ready_)
         {
             return false;
         }
-        const auto& l = *lower_;
+        const auto& l = lower_;
         using Work = detail::hi_t<T>;
         std::array<Work, N> x{};
         for (std::size_t i = 0; i < N; ++i)
@@ -2972,7 +3016,6 @@ public:
         return true;
     }
 };
-#endif
 
 // ============================================================================
 // Identity Matrix Helper

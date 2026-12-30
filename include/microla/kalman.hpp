@@ -6,6 +6,7 @@
 /// @author James Baldwin
 
 #pragma once
+#include <numeric>
 
 #include "matrix.hpp"
 #include "vector.hpp"
@@ -67,7 +68,7 @@ public:
             return;
         }
         const StateVec predicted_state = F * x;
-        const StateMat predicted_covariance = F * P * F.transpose() + Q;
+        const StateMat predicted_covariance = (F * P).multiply_transpose(F) + Q;
         if (predicted_state.is_finite() && predicted_covariance.is_finite())
         {
             x = predicted_state;
@@ -88,7 +89,7 @@ public:
             return;
         }
         const StateVec predicted_state = F * x + B * u;
-        const StateMat predicted_covariance = F * P * F.transpose() + Q;
+        const StateMat predicted_covariance = (F * P).multiply_transpose(F) + Q;
         if (predicted_state.is_finite() && predicted_covariance.is_finite())
         {
             x = predicted_state;
@@ -117,7 +118,7 @@ public:
         MeasVec y = z - H * x;
 
         // Solve K * S = P * H^T without multiplying by a rounded inverse.
-        StateToMeasMat k = P * H.transpose();
+        StateToMeasMat k = P.multiply_transpose(H);
         detail::RightSolver<T, MeasDim> solver;
         if (!solver.factor_checked(H * k + R) || !solver.solve_right(k))
         {
@@ -131,11 +132,19 @@ public:
         // P = (I - K*H) * P * (I - K*H)^T + K * R * K^T
         StateMat i = StateMat::identity();
         StateMat ikh = i - k * H;
-        StateMat next_covariance = ikh * P * ikh.transpose() + k * R * k.transpose();
+        StateMat next_covariance = (ikh * P).multiply_transpose(ikh) + (k * R).multiply_transpose(k);
 
         // Enforce covariance symmetry
         // Symmetrize: P = (P + P^T) / 2
-        next_covariance = (next_covariance + next_covariance.transpose()) * static_cast<T>(0.5);
+        for (std::size_t row = 0; row < StateDim; ++row)
+        {
+            for (std::size_t col = row + 1; col < StateDim; ++col)
+            {
+                const T mean = std::midpoint(next_covariance(row, col), next_covariance(col, row));
+                next_covariance(row, col) = mean;
+                next_covariance(col, row) = mean;
+            }
+        }
         if (!next_state.is_finite() || !next_covariance.is_finite())
         {
             return false;
@@ -160,7 +169,7 @@ public:
             return false;
         }
         MeasVec y = z - H * x;
-        StateToMeasMat k = P * H.transpose();
+        StateToMeasMat k = P.multiply_transpose(H);
         detail::RightSolver<T, MeasDim> solver;
         if (!solver.factor_checked(H * k + R) || !solver.solve_right(k))
         {
@@ -292,8 +301,11 @@ public:
     [[nodiscard]] auto compute_innovation(const MeasVec& z) const noexcept -> MeasVec { return z - H * x; }
 
     /// @brief Compute innovation covariance
-    /// @return H * P * H.transpose() + R, without changing the filter.
-    [[nodiscard]] auto compute_innovation_covariance() const noexcept -> MeasMat { return H * (P * H.transpose()) + R; }
+    /// @return H * P.multiply_transpose(H) + R, without changing the filter.
+    [[nodiscard]] auto compute_innovation_covariance() const noexcept -> MeasMat
+    {
+        return H * (P.multiply_transpose(H)) + R;
+    }
 
     /// @brief Compute normalized innovation squared (NIS) for measurement validation
     /// @param z Measurement vector to evaluate.

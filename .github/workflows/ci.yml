@@ -152,6 +152,13 @@ jobs:
       - name: Compile target smoke and report static resources
         run: cmake --build --preset ${{ matrix.preset }} --parallel 2
 
+      - name: Measure Cortex-M3 execution and stack watermark
+        if: matrix.preset == 'arm-cortex-m3-compile'
+        run: |
+          sudo apt-get install -y qemu-system-arm
+          MICROUTIL_INCLUDE="$RUNNER_TEMP/microutil-install/include" bash scripts/measure_cortex_m3.sh build/arm-cortex-m3-compile
+          cat build/arm-cortex-m3-compile/measurements.txt >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload target resource report
         if: always()
         uses: actions/upload-artifact@v4
@@ -159,6 +166,7 @@ jobs:
           name: ${{ matrix.preset }}-resources
           path: |
             build/${{ matrix.preset }}/microla-target-resource-report.txt
+            build/${{ matrix.preset }}/measurements.txt
             build/${{ matrix.preset }}/CMakeFiles/microla_target_smoke.dir/**/*.su
           if-no-files-found: warn
           retention-days: 30

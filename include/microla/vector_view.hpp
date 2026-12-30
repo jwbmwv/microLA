@@ -8,6 +8,7 @@
 
 #pragma once
 
+#include <microutil/checked.hpp>
 #include <cstdint>
 #include <cassert>
 #include "vector.hpp"
@@ -16,6 +17,24 @@
 
 namespace microla
 {
+
+namespace detail
+{
+/// @brief Validate a nonempty strided view without wrapping the last index.
+/// @param first First element index.
+/// @param count Number of elements.
+/// @param stride Step in parent elements.
+/// @param capacity Parent element count.
+/// @return Whether every referenced element fits.
+/// @retval true The last index is representable and in bounds.
+/// @retval false The view is empty, wraps or exceeds the parent.
+constexpr auto strided_range_fits(std::size_t first, std::size_t count, std::size_t stride,
+                                  std::size_t capacity) noexcept -> bool
+{
+    std::size_t last{};
+    return count != 0 && !micro::util::checked_mul_add(count - 1, stride, first, last) && last < capacity;
+}
+}  // namespace detail
 
 /// @brief Mutable non-owning view of strided parent vector storage.
 /// @tparam T Parent-storage element type.
@@ -42,7 +61,8 @@ public:
 #ifdef MICROLA_DEBUG
         assert(N > 0);
         assert(start_index < parent_size && "VectorView: start_index out of bounds");
-        assert(start_index + (N - 1) * stride < parent_size && "VectorView: view exceeds parent bounds");
+        assert(detail::strided_range_fits(start_index, N, stride, parent_size) &&
+               "VectorView: view exceeds parent bounds");
 #endif
     }
 
@@ -185,7 +205,8 @@ public:
 #ifdef MICROLA_DEBUG
         assert(N > 0);
         assert(start_index < parent_size && "ConstVectorView: start_index out of bounds");
-        assert(start_index + (N - 1) * stride < parent_size && "ConstVectorView: view exceeds parent bounds");
+        assert(detail::strided_range_fits(start_index, N, stride, parent_size) &&
+               "ConstVectorView: view exceeds parent bounds");
 #endif
     }
 

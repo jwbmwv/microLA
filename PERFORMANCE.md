@@ -721,3 +721,28 @@ cmake .. -DCMAKE_TOOLCHAIN_FILE=arm-none-eabi.cmake \
 ---
 
 **Date**: May 31, 2026
+
+## Cortex-M3 execution and resource measurements
+
+With the Arm GNU embedded toolchain, newlib and QEMU system ARM installed,
+run the following from the repository root. Point `MICROUTIL_INCLUDE` to the
+directory containing `microutil/`.
+
+```bash
+MICROUTIL_INCLUDE=/path/to/include bash scripts/measure_cortex_m3.sh
+```
+
+The Cortex-M3 CI job publishes `measurements.txt` with the per-function
+compiler stack report. The script builds one linked probe with `-Os` and
+reports its section sizes in bytes. Flash payload includes text and initialized
+data. The BSS column includes the reserved 32 KiB probe stack. Each workload
+runs on a freshly painted process stack. The watermark estimates the deepest
+write, which can miss untouched frame space or writes matching the paint
+pattern. The main stack and interrupt handlers are outside that measurement.
+
+The probe runs two IMU samples for each estimator and one 3×3 Cholesky
+factorization with eight solves. It checks orientation plausibility and the
+last solve residual. The reported SysTick counts include the call wrapper
+under QEMU instruction counting. Compare runs with the same emulator,
+compiler and workload. These simulated ticks do not estimate physical CPU
+cycles or establish real-time deadlines.

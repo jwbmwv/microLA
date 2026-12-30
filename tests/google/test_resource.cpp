@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <gtest/gtest.h>
+#include <limits>
 #include "../../include/microla/resource_checks.hpp"
 #include "../../include/microla/vector.hpp"
 #include "../../include/microla/matrix.hpp"
@@ -243,4 +244,13 @@ TEST(ResourceChecks, NoPadding)
     EXPECT_EQ(sizeof(Quaternion<double>), padded_size<double>(4));
     EXPECT_EQ(sizeof(Mat3f), padded_size<float>(9));
     EXPECT_EQ(sizeof(Mat4f), padded_size<float>(16));
+}
+
+TEST(ResourceChecks, CheckedLayoutArithmetic)
+{
+    constexpr auto limit = std::numeric_limits<std::size_t>::max();
+    static_assert(!layout_detail::valid_storage<float>(limit, 2, 0));
+    static_assert(!layout_detail::valid_storage<float>(1, limit, 0));
+    static_assert(layout_detail::valid_storage<float>(1, 3, sizeof(Vec<float, 3>)));
+    static_assert(layout_detail::valid_storage<double>(2, 3, sizeof(Mat<double, 2, 3>)));
 }

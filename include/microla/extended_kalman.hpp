@@ -101,7 +101,7 @@ public:
         {
             return;
         }
-        const StateMat predicted_covariance = jacobian * P * jacobian.transpose() + Q;
+        const StateMat predicted_covariance = (jacobian * P).multiply_transpose(jacobian) + Q;
         if (predicted_covariance.is_finite())
         {
             x = predicted_state;
@@ -144,7 +144,7 @@ public:
         }
 
         // Solve K * S = P * H^T for the gain.
-        StateToMeasMat k = P * h.transpose();
+        StateToMeasMat k = P.multiply_transpose(h);
         detail::RightSolver<T, MeasDim> solver;
         if (!solver.factor_checked(h * k + R) || !solver.solve_right(k))
         {
@@ -187,7 +187,7 @@ public:
         {
             return false;
         }
-        StateToMeasMat k = P * h.transpose();
+        StateToMeasMat k = P.multiply_transpose(h);
         detail::RightSolver<T, MeasDim> solver;
         if (!solver.factor_checked(h * k + R) || !solver.solve_right(k))
         {
@@ -198,7 +198,7 @@ public:
         // Joseph form covariance update
         StateMat i = StateMat::identity();
         StateMat ikh = i - k * h;
-        const StateMat next_covariance = ikh * P * ikh.transpose() + k * R * k.transpose();
+        const StateMat next_covariance = (ikh * P).multiply_transpose(ikh) + (k * R).multiply_transpose(k);
         if (!next_state.is_finite() || !next_covariance.is_finite())
         {
             return false;
@@ -311,7 +311,7 @@ public:
         const MeasVec y = compute_innovation(z);
         const MeasToStateMat h = H_jacobian(x);
         detail::RightSolver<T, MeasDim> solver;
-        if (!y.is_finite() || !h.is_finite() || !solver.factor_checked(h * (P * h.transpose()) + R))
+        if (!y.is_finite() || !h.is_finite() || !solver.factor_checked(h * (P.multiply_transpose(h)) + R))
         {
             return std::numeric_limits<T>::infinity();
         }

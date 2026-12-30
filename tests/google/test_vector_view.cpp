@@ -3,6 +3,7 @@
 /// @brief Google tests for VectorView and ConstVectorView
 
 #include <gtest/gtest.h>
+#include <limits>
 #include <microla/microla.hpp>
 
 using namespace microla;
@@ -74,4 +75,14 @@ TEST(VectorViewTest, FillWorks)
     EXPECT_FLOAT_EQ(parent[0], 3.14F);
     EXPECT_FLOAT_EQ(parent[1], 3.14F);
     EXPECT_FLOAT_EQ(parent[2], 3.14F);
+}
+
+TEST(VectorViewTest, StridedRangeRejectsOverflow)
+{
+    constexpr auto limit = std::numeric_limits<std::size_t>::max();
+    static_assert(microla::detail::strided_range_fits(1, 3, 2, 6));
+    static_assert(!microla::detail::strided_range_fits(1, 3, 2, 5));
+    static_assert(!microla::detail::strided_range_fits(2, 2, limit, 6));
+    static_assert(!microla::detail::strided_range_fits(0, 3, limit / 2 + 1, 6));
+    static_assert(!microla::detail::strided_range_fits(0, 0, 1, 6));
 }

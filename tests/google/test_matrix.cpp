@@ -983,7 +983,6 @@ TEST(LinearSolve, PivotReuseAliasingAndFailure)
     EXPECT_EQ(before, rhs);
 }
 
-#ifndef MICROLA_EMBEDDED
 TEST(LinearSolve, CholeskyReuseAndInvalidation)
 {
     using Matrix = microla::Mat<double, 2, 2>;
@@ -1001,7 +1000,6 @@ TEST(LinearSolve, CholeskyReuseAndInvalidation)
     EXPECT_FALSE(solver.solve(b, b));
     EXPECT_DOUBLE_EQ(b[0], 1.);
 }
-#endif
 
 TEST(LinearSolve, RectangularRightHandSideIsCommittedOnlyOnSuccess)
 {
@@ -1016,10 +1014,32 @@ TEST(LinearSolve, RectangularRightHandSideIsCommittedOnlyOnSuccess)
     Batch out = expected;
     EXPECT_FALSE(a.solve(rhs, out));
     EXPECT_EQ(out, expected);
-#ifndef MICROLA_EMBEDDED
     microla::CholeskySolver<double, 2> solver;
     ASSERT_TRUE(solver.factor(a));
     EXPECT_FALSE(solver.solve(rhs, out));
     EXPECT_EQ(out, expected);
-#endif
+}
+
+TEST(MatrixRegressionTest, RectangularTransposeProduct)
+{
+    const Mat<double, 2, 3> left{{2., 3., 4.}, {5., 6., 7.}};
+    const Mat<double, 4, 3> right{{1., -2., 0.}, {3., 2., 1.}, {4., 5., 6.}, {7., 8., -9.}};
+    EXPECT_EQ(left.multiply_transpose(right), left * right.transpose());
+    EXPECT_EQ(left.multiply_transpose(left), left * left.transpose());
+}
+
+TEST(LinearSolve, CheckedCholeskySupportsAliasingAndRejectsInvalidInput)
+{
+    using Matrix = Mat<float, 2, 2>;
+    Matrix coefficients{{4.F, 2.F}, {2.F, 5.F}};
+    const Matrix original = coefficients;
+    ASSERT_TRUE(coefficients.cholesky_checked(coefficients));
+    EXPECT_EQ(coefficients.multiply_transpose(coefficients), original);
+    const Matrix factor = coefficients;
+    Matrix invalid{{1.F, 2.F}, {2.F, 1.F}};
+    EXPECT_FALSE(invalid.cholesky_checked(coefficients));
+    EXPECT_EQ(coefficients, factor);
+    invalid(0, 1) = std::numeric_limits<float>::infinity();
+    EXPECT_FALSE(invalid.cholesky_checked(coefficients));
+    EXPECT_EQ(coefficients, factor);
 }

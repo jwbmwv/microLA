@@ -1378,3 +1378,18 @@ TEST(SensorFusionTest, InconsistentRightHingeAxisIsRejected)
     EXPECT_TRUE(has_flag(result.primary.flags, StatusFlag::configuration_invalid));
     EXPECT_TRUE(has_flag(result.primary.flags, StatusFlag::output_not_supported));
 }
+
+TEST(SensorFusionRegression, StructuredResetMatchesDenseProduct)
+{
+    Mat<double, 6, 6> covariance;
+    for (std::size_t index = 0; index < 36; ++index)
+    {
+        covariance.data[index] = static_cast<double>(index) - 7.5;
+    }
+    const Mat<double, 3, 3> rotation{{1., 0.25, -0.5}, {-0.125, 1., 0.5}, {0.25, -0.25, 1.}};
+    auto full = Mat<double, 6, 6>::identity();
+    full.set_block(0, 0, rotation);
+    const auto reference = full * covariance * full.transpose();
+    microla::fusion::detail::reset_attitude_covariance(covariance, rotation);
+    EXPECT_EQ(covariance, reference);
+}

@@ -11,6 +11,7 @@
 #include "vector.hpp"
 #include "matrix.hpp"
 #include "quaternion.hpp"
+#include <microutil/alignment.hpp>
 #include <type_traits>
 #include <cstddef>
 
@@ -20,6 +21,28 @@ namespace microla
 namespace resource_checks
 {
 #endif
+
+namespace layout_detail
+{
+/// @brief Check raw and aligned layout sizes without wrapping byte counts.
+/// @tparam T Element type.
+/// @param rows Number of rows.
+/// @param cols Number of columns.
+/// @param actual Observed object size in bytes.
+/// @return Whether the layout is representable and matches.
+/// @retval true Raw or aligned size matches.
+/// @retval false Arithmetic overflow or unexpected layout.
+template<typename T>
+constexpr auto valid_storage(std::size_t rows, std::size_t cols, std::size_t actual) noexcept -> bool
+{
+    std::size_t count{};
+    std::size_t bytes{};
+    std::size_t aligned{};
+    return !micro::util::checked_mul(rows, cols, count) && !micro::util::checked_size_bytes<T>(count, bytes) &&
+           !micro::util::checked_align_up(bytes, static_cast<std::size_t>(MICROLA_DATA_ALIGNMENT), aligned) &&
+           (actual == bytes || actual == aligned);
+}
+}  // namespace layout_detail
 
 // ==================== Memory Layout Validation ====================
 
@@ -36,9 +59,7 @@ struct VecLayoutCheck
     static_assert(std::is_standard_layout_v<VecType>, "Vec must be standard layout for DMA compatibility");
 
     // Vec should have minimal padding (size is either exact or rounded up to the active data alignment)
-    static_assert(sizeof(VecType) == sizeof(T) * N ||
-                      sizeof(VecType) == ((sizeof(T) * N + MICROLA_DATA_ALIGNMENT - 1) &
-                                          ~static_cast<std::size_t>(MICROLA_DATA_ALIGNMENT - 1)),
+    static_assert(layout_detail::valid_storage<T>(1, N, sizeof(VecType)),
                   "Vec has unexpected padding - check alignment settings");
 
 #ifdef MICROLA_STACK_SIZE_LIMIT
@@ -63,12 +84,12 @@ struct MatLayoutCheck
     static_assert(std::is_standard_layout_v<MatType>, "Mat must be standard layout for DMA compatibility");
 
 #ifdef MICROLA_STACK_SIZE_LIMIT
-    static_assert(sizeof(T) * R * C <= MICROLA_STACK_SIZE_LIMIT,
+    static_assert(sizeof(MatType) <= MICROLA_STACK_SIZE_LIMIT,
                   "Matrix size exceeds MICROLA_STACK_SIZE_LIMIT - consider reducing dimensions");
 #endif
 
     // Verify contiguous row-major storage
-    static_assert(sizeof(MatType) >= sizeof(T) * R * C, "Matrix storage is too small for elements");
+    static_assert(layout_detail::valid_storage<T>(R, C, sizeof(MatType)), "Unexpected matrix storage size");
 };
 
 /// @brief Validate Quaternion<T> memory layout for DMA compatibility
@@ -89,10 +110,7 @@ struct QuaternionLayoutCheck
 #endif
 
     // Verify expected size (4 components + alignment padding up to MICROLA_DATA_ALIGNMENT)
-    static_assert(sizeof(QuatType) == sizeof(T) * 4 ||
-                      sizeof(QuatType) == ((sizeof(T) * 4 + MICROLA_DATA_ALIGNMENT - 1) &
-                                           ~static_cast<std::size_t>(MICROLA_DATA_ALIGNMENT - 1)),
-                  "Quaternion has unexpected size");
+    static_assert(layout_detail::valid_storage<T>(1, 4, sizeof(QuatType)), "Quaternion has unexpected size");
 };
 
 // ==================== Common Type Validation ====================

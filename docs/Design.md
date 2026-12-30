@@ -520,7 +520,7 @@ multiple columns. For repeated solves, call `LUSolver<T, N>::factor(a)` once
 on a solver instance and reuse its `solve(b, out)`. A failed factorization
 invalidates the solver. Solves return false on failure and preserve the output,
 which may alias the right-hand side. The internal factorization requires
-`N * N * sizeof(T) < 16384`. For symmetric positive-definite matrices, the non-embedded `CholeskySolver<T, N>` offers the same factor and solve interface. The separate `lu()` decomposition requires
+`N * N * sizeof(T) < 16384`. For symmetric positive-definite matrices, `CholeskySolver<T, N>` offers the same factor and solve interface. The separate `lu()` decomposition requires
 floating-point coefficients to represent fractional multipliers.
 `pseudoinverse_checked` reports SVD convergence failures.
 

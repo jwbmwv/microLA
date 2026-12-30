@@ -645,7 +645,7 @@ Each solve accepts a vector or a matrix with one right-hand side per column.
 The output can alias the input and remains unchanged on failure. A failed
 factorization invalidates the previous factors. LU requires
 `N * N * sizeof(T) < 16384`. For symmetric positive-definite matrices,
-non-embedded builds also provide `CholeskySolver<T, N>` with the same interface.
+both embedded and hosted builds provide `CholeskySolver<T, N>` with the same interface.
 
 ## Requirements
 

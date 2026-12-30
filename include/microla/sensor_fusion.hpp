@@ -1297,6 +1297,31 @@ inline auto matrix_determinant_is_invertible(const Mat<T, 3, 3>& matrix) noexcep
     return std::abs(matrix.determinant()) > std::numeric_limits<T>::epsilon();
 }
 
+/// @brief Apply diag(G, I) P diag(G, I)^T, staging one column or row at a time.
+/// @tparam T Floating-point covariance scalar.
+/// @param covariance State covariance updated in place.
+/// @param reset Attitude reset block G.
+template<typename T>
+void reset_attitude_covariance(Mat<T, 6, 6>& covariance, const Mat<T, 3, 3>& reset) noexcept
+{
+    for (std::size_t col = 0; col < 6; ++col)
+    {
+        const auto rotated = reset * Vec<T, 3>(covariance(0, col), covariance(1, col), covariance(2, col));
+        for (std::size_t row = 0; row < 3; ++row)
+        {
+            covariance(row, col) = rotated[row];
+        }
+    }
+    for (std::size_t row = 0; row < 6; ++row)
+    {
+        const auto rotated = reset * Vec<T, 3>(covariance(row, 0), covariance(row, 1), covariance(row, 2));
+        for (std::size_t col = 0; col < 3; ++col)
+        {
+            covariance(row, col) = rotated[col];
+        }
+    }
+}
+
 }  // namespace detail
 
 /// @tparam T Floating-point type for sensor values, timestamps, and calculations.
@@ -2453,20 +2478,26 @@ public:
         const Vec<T, 3> predicted_body = orientation_.rotate_inverse(reference_world);
         const Vec<T, 3> residual = measured_body - predicted_body;
 
-        Mat<T, 3, 6> h = Mat<T, 3, 6>::zero();
-        const Mat<T, 3, 3> predicted_hat = detail::skew(predicted_body);
-        for (std::size_t row = 0; row < 3; ++row)
+        // H = [skew(predicted_body), 0], R = variance * I.
+        const auto h = detail::skew(predicted_body);
+        Mat<T, 6, 3> k;
+        for (std::size_t row = 0; row < 6; ++row)
         {
             for (std::size_t col = 0; col < 3; ++col)
             {
-                h(row, col) = predicted_hat(row, col);
+                for (std::size_t inner = 0; inner < 3; ++inner)
+                {
+                    k(row, col) += covariance_(row, inner) * h(col, inner);
+                }
             }
         }
-
-        const Mat<T, 3, 3> r = detail::diagonal_covariance(variance);
-        Mat<T, 6, 3> k = covariance_ * h.transpose();
+        auto innovation = h * k.template block<3, 3>(0, 0);
+        for (std::size_t index = 0; index < 3; ++index)
+        {
+            innovation(index, index) += variance;
+        }
         microla::detail::RightSolver<T, 3> solver;
-        if (!solver.factor_checked(h * k + r))
+        if (!solver.factor_checked(innovation))
         {
             return false;
         }
@@ -2504,9 +2535,18 @@ public:
             return false;
         }
 
-        const Mat<T, 6, 6> i = Mat<T, 6, 6>::identity();
-        const Mat<T, 6, 6> ikh = i - k * h;
-        const Mat<T, 6, 6> joseph_covariance = ikh * covariance_ * ikh.transpose() + k * r * k.transpose();
+        auto ikh = Mat<T, 6, 6>::identity();
+        const auto kh = k * h;
+        for (std::size_t row = 0; row < 6; ++row)
+        {
+            for (std::size_t col = 0; col < 3; ++col)
+            {
+                ikh(row, col) -= kh(row, col);
+            }
+        }
+        // Retain Joseph form and scale before the dot product, as in K R K^T.
+        auto candidate_covariance = (ikh * covariance_).multiply_transpose(ikh);
+        candidate_covariance += (k * variance).multiply_transpose(k);
         T skew_coefficient;
         T square_coefficient;
         if (angle_squared < static_cast<T>(1e-4))
@@ -2523,15 +2563,7 @@ public:
         const Mat<T, 3, 3> correction_hat = detail::skew(delta_theta);
         const Mat<T, 3, 3> attitude_reset = Mat<T, 3, 3>::identity() - correction_hat * skew_coefficient +
                                             correction_hat * correction_hat * square_coefficient;
-        Mat<T, 6, 6> reset = Mat<T, 6, 6>::identity();
-        for (std::size_t row = 0; row < 3; ++row)
-        {
-            for (std::size_t col = 0; col < 3; ++col)
-            {
-                reset(row, col) = attitude_reset(row, col);
-            }
-        }
-        Mat<T, 6, 6> candidate_covariance = reset * joseph_covariance * reset.transpose();
+        detail::reset_attitude_covariance(candidate_covariance, attitude_reset);
         for (std::size_t row = 0; row < 6; ++row)
         {
             if (candidate_covariance(row, row) < T(0))

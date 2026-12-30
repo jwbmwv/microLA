@@ -634,3 +634,14 @@ TEST(ExtendedKalmanFilterTest, TypeAliases)
     EXPECT_FLOAT_EQ(ekf2d.get_state(0), 0.0F);
     EXPECT_FLOAT_EQ(ekf6d.get_state(0), 0.0F);
 }
+
+TEST(KalmanFilterTest, SymmetrizationPreservesLargeFiniteCovariance)
+{
+    KalmanFilter<double, 2, 1> filter;
+    const double large = std::numeric_limits<double>::max() * 0.75;
+    const Mat<double, 2, 2> covariance{{large, large}, {large, large}};
+    filter.set_covariance(covariance);
+    filter.set_measurement_matrix(Mat<double, 1, 2>::zero());
+    ASSERT_TRUE(filter.update(Vec<double, 1>::zero()));
+    EXPECT_EQ(filter.get_covariance(), covariance);
+}
