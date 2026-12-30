@@ -25,7 +25,13 @@ static void bm_identity_runtime(benchmark::State& state)
 {
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
-        SquareMat<float, 4> identity = SquareMat<float, 4>::identity();
+        float one = 1.F;
+        benchmark::DoNotOptimize(one);
+        SquareMat<float, 4> identity;
+        for (std::size_t i = 0; i < 4; ++i)
+        {
+            identity(i, i) = one;
+        }
         benchmark::DoNotOptimize(identity);
         benchmark::ClobberMemory();
     }
@@ -49,15 +55,17 @@ static void bm_zero_vector_runtime(benchmark::State& state)
 {
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
-        Vec<float, 3> zero = Vec<float, 3>::zero();
+        float value = 0.F;
+        benchmark::DoNotOptimize(value);
+        Vec<float, 3> zero(value, value, value);
         benchmark::DoNotOptimize(zero);
         benchmark::ClobberMemory();
     }
 }
 BENCHMARK(bm_zero_vector_runtime);
 
-// Benchmark compile-time rotation matrix (special angles)
-static void bm_rotation_compile_time(benchmark::State& state)
+// Benchmark rotation with a constant input angle
+static void bm_rotation_constant_angle(benchmark::State& state)
 {
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
@@ -66,15 +74,16 @@ static void bm_rotation_compile_time(benchmark::State& state)
         benchmark::ClobberMemory();
     }
 }
-BENCHMARK(bm_rotation_compile_time);
+BENCHMARK(bm_rotation_constant_angle);
 
 // Benchmark runtime rotation matrix
 static void bm_rotation_runtime(benchmark::State& state)
 {
-    const float angle = 1.5707963F;  // 90 degrees in radians
+    float angle = 1.5707963F;  // 90 degrees in radians
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(angle);
         auto rot = SquareMat<float, 2>::rotation(angle);
         benchmark::DoNotOptimize(rot);
         benchmark::ClobberMemory();
@@ -89,7 +98,7 @@ static void bm_rotation_lookup_table(benchmark::State& state)
         SquareMat<float, 2>::rotation(0.0F), SquareMat<float, 2>::rotation(1.5708F),
         SquareMat<float, 2>::rotation(3.14159F), SquareMat<float, 2>::rotation(4.71239F)};
 
-    int idx = 0;
+    unsigned idx = 0;
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
         auto rot = rotations[idx % 4];

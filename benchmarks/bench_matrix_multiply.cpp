@@ -72,6 +72,8 @@ static void bm_matrix3x3_multiply_float(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         SquareMat<float, 3> result = a * b;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -94,6 +96,8 @@ static void bm_matrix4x4_multiply_float(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         SquareMat<float, 4> result = a * b;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -116,6 +120,8 @@ static void bm_matrix4x4_multiply_double(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         SquareMat<double, 4> result = a * b;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -135,6 +141,9 @@ static void bm_matrix3x3_chain_multiply(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
+        benchmark::DoNotOptimize(c);
         SquareMat<float, 3> result = a * b * c;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -157,6 +166,8 @@ static void bm_matrix4x4_vector_multiply(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(m);
+        benchmark::DoNotOptimize(v);
         Vec<float, 4> result = m * v;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -178,6 +189,7 @@ static void bm_matrix4x4_transpose(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(m);
         SquareMat<float, 4> result = m.transpose();
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -201,6 +213,7 @@ static void bm_matrix3x3_determinant(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(m);
         float det = m.determinant();
         benchmark::DoNotOptimize(det);
     }
@@ -223,6 +236,7 @@ static void bm_matrix3x3_inverse(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(m);
         SquareMat<float, 3> inv = m.inverse();
         benchmark::DoNotOptimize(inv);
         benchmark::ClobberMemory();

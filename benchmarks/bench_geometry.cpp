@@ -19,6 +19,8 @@ static void bm_ray_plane_intersection(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(ray);
+        benchmark::DoNotOptimize(plane);
         auto result = plane.intersect(ray);
         benchmark::DoNotOptimize(result);
     }
@@ -32,6 +34,8 @@ static void bm_ray_plane_parallel(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(ray);
+        benchmark::DoNotOptimize(plane);
         auto result = plane.intersect(ray);
         benchmark::DoNotOptimize(result);
     }
@@ -47,6 +51,8 @@ static void bm_ray_aabb_hit(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(ray);
+        benchmark::DoNotOptimize(box);
         auto result = box.intersect(ray);
         benchmark::DoNotOptimize(result);
     }
@@ -60,6 +66,8 @@ static void bm_ray_aabb_miss(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(ray);
+        benchmark::DoNotOptimize(box);
         auto result = box.intersect(ray);
         benchmark::DoNotOptimize(result);
     }
@@ -75,6 +83,8 @@ static void bm_ray_sphere_hit(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(ray);
+        benchmark::DoNotOptimize(sphere);
         auto result = sphere.intersect(ray);
         benchmark::DoNotOptimize(result);
     }
@@ -88,6 +98,8 @@ static void bm_ray_sphere_miss(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(ray);
+        benchmark::DoNotOptimize(sphere);
         auto result = sphere.intersect(ray);
         benchmark::DoNotOptimize(result);
     }
@@ -101,6 +113,8 @@ static void bm_ray_sphere_inside(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(ray);
+        benchmark::DoNotOptimize(sphere);
         auto result = sphere.intersect(ray);
         benchmark::DoNotOptimize(result);
     }
@@ -117,6 +131,8 @@ static void bm_ray_triangle_hit(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(ray);
+        benchmark::DoNotOptimize(tri);
         auto result = intersect(ray, tri);
         benchmark::DoNotOptimize(result);
     }
@@ -131,6 +147,8 @@ static void bm_ray_triangle_miss(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(ray);
+        benchmark::DoNotOptimize(tri);
         auto result = intersect(ray, tri);
         benchmark::DoNotOptimize(result);
     }
@@ -147,6 +165,8 @@ static void bm_frustum_contains_point_inside(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(frustum);
+        benchmark::DoNotOptimize(point);
         bool result = frustum.contains(point);
         benchmark::DoNotOptimize(result);
     }
@@ -161,6 +181,8 @@ static void bm_frustum_contains_sphere(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(frustum);
+        benchmark::DoNotOptimize(sphere);
         bool result = frustum.contains(sphere);
         benchmark::DoNotOptimize(result);
     }
@@ -175,6 +197,8 @@ static void bm_frustum_intersects_aabb(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(frustum);
+        benchmark::DoNotOptimize(box);
         bool result = frustum.intersects(box);
         benchmark::DoNotOptimize(result);
     }
@@ -190,6 +214,8 @@ static void bm_aabb_contains_point(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(box);
+        benchmark::DoNotOptimize(point);
         bool result = box.contains(point);
         benchmark::DoNotOptimize(result);
     }
@@ -203,6 +229,8 @@ static void bm_aabb_merge(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(box1);
+        benchmark::DoNotOptimize(box2);
         AABB<float> result = box1.merge(box2);
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -217,6 +245,8 @@ static void bm_sphere_contains_point(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(sphere);
+        benchmark::DoNotOptimize(point);
         bool result = sphere.contains(point);
         benchmark::DoNotOptimize(result);
     }
@@ -230,6 +260,8 @@ static void bm_sphere_intersects(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(sphere1);
+        benchmark::DoNotOptimize(sphere2);
         bool result = sphere1.intersects(sphere2);
         benchmark::DoNotOptimize(result);
     }

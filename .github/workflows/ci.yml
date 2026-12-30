@@ -124,12 +124,16 @@ jobs:
       matrix:
         include:
           - preset: arm-cortex-m0plus-compile
+            cpu: m0plus
             toolchain_package: gcc-arm-none-eabi
           - preset: arm-cortex-m3-compile
+            cpu: m3
             toolchain_package: gcc-arm-none-eabi
           - preset: arm-cortex-m4f-compile
+            cpu: m4f
             toolchain_package: gcc-arm-none-eabi
           - preset: arm-cortex-m7f-compile
+            cpu: m7f
             toolchain_package: gcc-arm-none-eabi
           - preset: aarch64-compile
             toolchain_package: g++-aarch64-linux-gnu
@@ -152,12 +156,18 @@ jobs:
       - name: Compile target smoke and report static resources
         run: cmake --build --preset ${{ matrix.preset }} --parallel 2
 
-      - name: Measure Cortex-M3 execution and stack watermark
-        if: matrix.preset == 'arm-cortex-m3-compile'
+      - name: Measure Cortex-M execution and stack watermark
+        if: matrix.cpu && matrix.cpu != 'm0plus'
         run: |
           sudo apt-get install -y qemu-system-arm
-          MICROUTIL_INCLUDE="$RUNNER_TEMP/microutil-install/include" bash scripts/measure_cortex_m3.sh build/arm-cortex-m3-compile
-          cat build/arm-cortex-m3-compile/measurements.txt >> "$GITHUB_STEP_SUMMARY"
+          MICROUTIL_INCLUDE="$RUNNER_TEMP/microutil-install/include" bash scripts/measure_cortex_m.sh "${{ matrix.cpu }}" "build/${{ matrix.preset }}"
+
+      - name: Check Cortex-M resource budgets
+        if: matrix.cpu
+        shell: bash
+        run: |
+          dir="build/${{ matrix.preset }}"
+          python3 scripts/check_target_budgets.py "${{ matrix.cpu }}" "$dir" | tee "$dir/budgets.txt" "$GITHUB_STEP_SUMMARY"
 
       - name: Upload target resource report
         if: always()
@@ -167,6 +177,7 @@ jobs:
           path: |
             build/${{ matrix.preset }}/microla-target-resource-report.txt
             build/${{ matrix.preset }}/measurements.txt
+            build/${{ matrix.preset }}/budgets.txt
             build/${{ matrix.preset }}/CMakeFiles/microla_target_smoke.dir/**/*.su
           if-no-files-found: warn
           retention-days: 30
@@ -686,6 +697,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: python3 tests/test_compare_benchmarks.py
+      - run: python3 tests/test_target_budgets.py
 
   format-check:
     name: Code Format Check

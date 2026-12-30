@@ -722,17 +722,20 @@ cmake .. -DCMAKE_TOOLCHAIN_FILE=arm-none-eabi.cmake \
 
 **Date**: May 31, 2026
 
-## Cortex-M3 execution and resource measurements
+## Cortex-M execution and resource measurements
 
 With the Arm GNU embedded toolchain, newlib and QEMU system ARM installed,
 run the following from the repository root. Point `MICROUTIL_INCLUDE` to the
 directory containing `microutil/`.
 
 ```bash
-MICROUTIL_INCLUDE=/path/to/include bash scripts/measure_cortex_m3.sh
+export MICROUTIL_INCLUDE=/path/to/include
+bash scripts/measure_cortex_m.sh m3
+bash scripts/measure_cortex_m.sh m4f
+bash scripts/measure_cortex_m.sh m7f
 ```
 
-The Cortex-M3 CI job publishes `measurements.txt` with the per-function
+The Cortex-M3, M4F and M7F CI jobs publish `measurements.txt` with the per-function
 compiler stack report. The script builds one linked probe with `-Os` and
 reports its section sizes in bytes. Flash payload includes text and initialized
 data. The BSS column includes the reserved 32 KiB probe stack. Each workload
@@ -746,3 +749,53 @@ last solve residual. The reported SysTick counts include the call wrapper
 under QEMU instruction counting. Compare runs with the same emulator,
 compiler and workload. These simulated ticks do not estimate physical CPU
 cycles or establish real-time deadlines.
+
+### CI regression budgets
+
+The limits in `scripts/check_target_budgets.py` apply to the repository's
+smoke workloads. They allow headroom above Arm GNU 13.2.1 measurements for
+compiler variation. Review a size or stack increase before adjusting a limit.
+Values are in bytes.
+
+| Target | Smoke object text + data | Largest compiler frame | Linked probe text + data |
+|---|---:|---:|---:|
+| Cortex-M0+ | 20,480 | 1,408 | Compile only |
+| Cortex-M3 | 20,480 | 1,408 | 33,792 |
+| Cortex-M4F | 21,504 | 1,408 | 30,720 |
+| Cortex-M7F | 21,504 | 1,408 | 30,720 |
+
+Each simulated target also checks stack watermarks of 1,536 bytes for Mahony,
+3,584 for the MEKF and 448 for the Cholesky workload. The compiler reports
+individual frames, while the watermarks include nested calls. The smoke object
+and linked probe use different build settings. In particular, the M4F and M7F
+probes use hardware floating-point instructions with the softfp calling
+convention for their assembly stack switch.
+
+To check an existing target build, run the probe into the preset directory
+and then check the reports. For M0+ only the compiler report is required.
+
+```bash
+bash scripts/measure_cortex_m.sh m4f build/arm-cortex-m4f-compile
+python3 scripts/check_target_budgets.py m4f build/arm-cortex-m4f-compile
+```
+
+The checker exits with status 1 for missing or invalid data and 2 for
+exceeded budgets. CI archives the reports and budget summary.
+
+### Physical Cortex-M probes
+
+The following commands build standalone images for NUCLEO-F446RE and
+NUCLEO-F746ZG. They do not program a board.
+
+```bash
+bash scripts/measure_cortex_m.sh nucleo_f446re
+bash scripts/measure_cortex_m.sh nucleo_f746zg
+```
+
+Each ELF is under `build/cortex-<target>-measure/probe.elf`. Use only on
+a matching development board with a debugger configured for semihosting
+before starting the image. Loading the image into flash replaces existing
+firmware. The probe assumes reset clock and cache settings, enables the FPU,
+and counts core-clock SysTick ticks around the workload including the stack
+switch. Output uses `core_cycles` for physical targets. Record the board,
+clock, cache settings and compiler version with repeated measurements.

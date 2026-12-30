@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-/* QEMU lm3s6965evb. */
+/* Common subset of target memory. STM32 flash is mapped at 0x08000000. */
 ENTRY(reset)
 MEMORY {
-  FLASH (rx) : ORIGIN = 0, LENGTH = 256K
+  FLASH (rx) : ORIGIN = DEFINED(stm32_flash) ? 0x08000000 : 0, LENGTH = 256K
   RAM (rw) : ORIGIN = 0x20000000, LENGTH = 64K
 }
 SECTIONS {

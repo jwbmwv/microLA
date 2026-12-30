@@ -13,6 +13,8 @@ using namespace microla;
         M B = M::identity();                                             \
         for (auto _ : state) /* NOLINT(readability-identifier-length) */ \
         {                                                                \
+            benchmark::DoNotOptimize(A);                                 \
+            benchmark::DoNotOptimize(B);                                 \
             M C = A * B;                                                 \
             benchmark::DoNotOptimize(C);                                 \
         }                                                                \
@@ -35,6 +37,7 @@ static void bm_matrix_view_block_access(benchmark::State& state)
     M4 full = M4::identity();
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(full);
         // Top-left 4x4 view
         MatrixView<float, 4, 4> v(full.data_ptr(), 8, 0, 0);
         float sum = 0.0F;

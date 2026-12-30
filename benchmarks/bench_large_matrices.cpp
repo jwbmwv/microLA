@@ -26,6 +26,8 @@ static void bm_matrix5x5_multiply(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         SquareMat<float, 5> result = a * b;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -46,6 +48,7 @@ static void bm_matrix5x5_transpose(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(m);
         SquareMat<float, 5> result = m.transpose();
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -72,6 +75,8 @@ static void bm_matrix5x5_vector_multiply(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(m);
+        benchmark::DoNotOptimize(v);
         Vec<float, 5> result = m * v;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -96,6 +101,8 @@ static void bm_matrix8x8_multiply(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         SquareMat<float, 8> result = a * b;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -116,6 +123,7 @@ static void bm_matrix8x8_transpose(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(m);
         SquareMat<float, 8> result = m.transpose();
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -140,6 +148,8 @@ static void bm_matrix10x10_multiply(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         SquareMat<float, 10> result = a * b;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -160,6 +170,7 @@ static void bm_matrix10x10_transpose(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(m);
         SquareMat<float, 10> result = m.transpose();
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -186,6 +197,8 @@ static void bm_matrix10x10_vector_multiply(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(m);
+        benchmark::DoNotOptimize(v);
         Vec<float, 10> result = m * v;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();
@@ -209,6 +222,7 @@ static void bm_matrix10x10_sequential_access(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(m);
         float sum = 0.0F;
         for (uint32_t i = 0; i < 10; ++i)
         {
@@ -243,6 +257,7 @@ static void bm_matrix10x10_random_access(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(m);
         float sum = 0.0F;
         for (unsigned int idx : indices)
         {
@@ -269,6 +284,7 @@ static void bm_matrix10x10_column_major_access(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(m);
         float sum = 0.0F;
         // Access column-by-column (potentially cache-unfriendly for row-major storage)
         for (uint32_t j = 0; j < 10; ++j)
@@ -296,6 +312,8 @@ static void bm_vector_large_dot_product(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         float result = a.dot(b);
         benchmark::DoNotOptimize(result);
     }
@@ -314,6 +332,8 @@ static void bm_vector_large_addition(benchmark::State& state)
 
     for (auto _ : state)  // NOLINT(readability-identifier-length)
     {
+        benchmark::DoNotOptimize(a);
+        benchmark::DoNotOptimize(b);
         Vec<float, 100> result = a + b;
         benchmark::DoNotOptimize(result);
         benchmark::ClobberMemory();

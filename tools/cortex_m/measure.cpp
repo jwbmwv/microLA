@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Bare-metal QEMU probe. Run a single workload on a painted process stack.
+// Bare-metal Cortex-M probe. Run a single workload on a painted process stack.
 #include <microla/matrix.hpp>
 #include <cstdint>
 
@@ -49,6 +49,10 @@ void print_number(Word value)
 }
 }  // namespace
 
+// The wrapper uses the base AAPCS (float in r0), including on FPU targets.
+#ifdef __ARM_PCS_VFP
+#error "Build this probe with soft or softfp argument passing"
+#endif
 // Enter and leave process stack without accessing the caller's main stack.
 asm(".syntax unified\n.thumb\n.thumb_func\n"
     "probe_call:\n"
@@ -84,7 +88,11 @@ static auto measure(const char* name, Probe function) -> bool
     semihost(4, name);
     semihost(4, " stack_watermark_bytes=");
     print_number((count - untouched) * 4);
+#ifdef MICROLA_BOARD_PROBE
+    semihost(4, " core_cycles=");
+#else
     semihost(4, " simulated_ticks=");
+#endif
     print_number(ticks);
     semihost(4, "\n");
     return !wrapped && ticks > 0 && untouched > 0 && result > 0.99F && result <= 1.001F;
@@ -92,6 +100,12 @@ static auto measure(const char* name, Probe function) -> bool
 
 extern "C" [[noreturn]] void reset()
 {
+#if defined(__ARM_FP) && __ARM_FP
+    // Permit CP10 and CP11 before the first floating-point instruction.
+    auto* const cpacr = reinterpret_cast<volatile Word*>(0xe000ed88U);
+    *cpacr = *cpacr | (0xfU << 20);
+    asm volatile("dsb\nisb" ::: "memory");
+#endif
     auto source = data_load;
     for (auto dest = data_start; dest != data_end; ++dest)
         *dest = *source++;

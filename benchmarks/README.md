@@ -64,7 +64,13 @@ cmake --build --preset benchmark
 
 ### 3. Constexpr vs Runtime (`bench_constexpr.cpp`)
 
-- Compile-time vs runtime initialization
+Constant-input cases measure the cost of materializing a value the compiler
+can precompute. The runtime identity and zero cases use opaque scalar inputs.
+The rotation benchmarks distinguish a constant angle, a runtime angle and a
+lookup. Sub-nanosecond results reflect loop throughput and compiler barriers.
+They do not measure single-operation latency.
+
+- Constant materialization versus runtime initialization
 - Identity matrix creation
 - Zero vector creation
 - Special angle rotations
