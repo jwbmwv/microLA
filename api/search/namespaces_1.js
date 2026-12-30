@@ -14,5 +14,6 @@ var searchData=
   ['microla_3a_3aresource_5fchecks_11',['resource_checks',['../namespacemicrola_1_1resource__checks.html',1,'microla']]],
   ['microla_3a_3aresource_5fchecks_3a_3alayout_5fdetail_12',['layout_detail',['../namespacemicrola_1_1resource__checks_1_1layout__detail.html',1,'microla::resource_checks']]],
   ['microla_3a_3asafe_13',['safe',['../namespacemicrola_1_1safe.html',1,'microla']]],
-  ['microla_3a_3asimd_14',['simd',['../namespacemicrola_1_1simd.html',1,'microla']]]
+  ['microla_3a_3asafe_3a_3adetail_14',['detail',['../namespacemicrola_1_1safe_1_1detail.html',1,'microla::safe']]],
+  ['microla_3a_3asimd_15',['simd',['../namespacemicrola_1_1simd.html',1,'microla']]]
 ];

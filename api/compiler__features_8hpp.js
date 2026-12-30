@@ -5,6 +5,7 @@ var compiler__features_8hpp =
     [ "MICROLA_CACHE_ALIGNED", "compiler__features_8hpp.html#a773aa931a730bc634354692073508001", null ],
     [ "MICROLA_CACHE_LINE_SIZE", "compiler__features_8hpp.html#a75f4b01ababd3b5d41f708e445baf938", null ],
     [ "MICROLA_COMPILER_BARRIER", "compiler__features_8hpp.html#aa0bf02e5d12d934a80530c26265382ef", null ],
+    [ "MICROLA_COMPILER_FEATURES_HPP", "compiler__features_8hpp.html#ad95f19425e0aabd410cb4d7b5d6fb8bf", null ],
     [ "MICROLA_CONSTANT_TIME", "compiler__features_8hpp.html#a646a65d9ca17d1b274d06738899a5794", null ],
     [ "MICROLA_CONSTEVAL", "compiler__features_8hpp.html#ac8f2c6ba45aeb9a3d0f5114592a49a2e", null ],
     [ "MICROLA_CONSTEXPR20", "compiler__features_8hpp.html#afe31fe5f842269616b57dfa5f59f244e", null ],

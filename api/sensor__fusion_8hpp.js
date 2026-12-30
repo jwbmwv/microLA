@@ -27,6 +27,7 @@ var sensor__fusion_8hpp =
     [ "microla::fusion::detail::MagMeasurementEvaluation< T >", "structmicrola_1_1fusion_1_1detail_1_1MagMeasurementEvaluation.html", "structmicrola_1_1fusion_1_1detail_1_1MagMeasurementEvaluation" ],
     [ "microla::fusion::OrientationEstimator< T, Config >", "classmicrola_1_1fusion_1_1OrientationEstimator.html", "classmicrola_1_1fusion_1_1OrientationEstimator" ],
     [ "microla::fusion::RelativeAngleEstimator< T, LeftConfig, RightConfig, RelativeConfig >", "classmicrola_1_1fusion_1_1RelativeAngleEstimator.html", "classmicrola_1_1fusion_1_1RelativeAngleEstimator" ],
+    [ "MICROLA_SENSOR_FUSION_HPP", "sensor__fusion_8hpp.html#af6ed4b76769405e3fb27070364c73339", null ],
     [ "SampleTypeT", "sensor__fusion_8hpp.html#a837c15faef6196a930dee2952e7529a7", null ],
     [ "StatusFlags", "sensor__fusion_8hpp.html#afb8c4c62a6e8d4d3ba5d6e24a00579ab", null ],
     [ "FusionBackend", "sensor__fusion_8hpp.html#afb38897281bff670c80ebd586e03053a", [

@@ -1,5 +1,15 @@
 var NAVTREEINDEX5 =
 {
+"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#prerequisites":[22,2,0],
+"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#project-ai-generation-context":[22,12,0],
+"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#pull-request-process":[22,3],
+"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#pull-request-process-1":[22,8],
+"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#recognition":[22,13],
+"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#review-process":[22,10],
+"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#review-response-times":[22,10,2],
+"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#running-tests-locally":[22,6,4],
+"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#setting-up-development-environment":[22,2,1],
+"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#shared-contributor-commands":[22,2,3],
 "md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#simd-code-guidelines":[22,5,4],
 "md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#simd-equivalence-testing":[22,6,3],
 "md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#table-of-contents":[22,0],
@@ -239,15 +249,5 @@ var NAVTREEINDEX5 =
 "md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#additional-resources-1":[30,10],
 "md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#allocation-sensitive-matrix-diagnostics":[30,9],
 "md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#autotoc_md4x4-transform-assembly":[30,6],
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#collision-detection":[30,7],
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#contributing-recipes":[30,11],
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#ekf-best-practices":[30,5,3],
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#embedded-c20-checklist":[30,1],
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#example-1-constant-turn-rate-and-velocity-ctrv-model":[30,5,0],
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#example-2-range-bearing-tracking-radarsonar":[30,5,1],
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#example-3-attitude-estimation-with-quaternions":[30,5,2],
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#extended-kalman-filtering":[30,5],
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#imu-sensor-fusion":[30,2],
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#interpolation-1":[30,8],
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#kalman-filtering-1":[30,4]
+"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#collision-detection":[30,7]
 };

@@ -4,6 +4,7 @@ var vector_8hpp =
     [ "microla::detail::make_index_sequence_impl< N, Is >", "structmicrola_1_1detail_1_1make__index__sequence__impl.html", null ],
     [ "microla::detail::make_index_sequence_impl< 0, Is... >", "structmicrola_1_1detail_1_1make__index__sequence__impl_3_010_00_01Is_8_8_8_01_4.html", "structmicrola_1_1detail_1_1make__index__sequence__impl_3_010_00_01Is_8_8_8_01_4" ],
     [ "microla::Vec< T, N >", "classmicrola_1_1Vec.html", "classmicrola_1_1Vec" ],
+    [ "MICROLA_VECTOR_HPP", "vector_8hpp.html#aa44deb653c18f4c004a214cc4e41608c", null ],
     [ "make_index_sequence", "vector_8hpp.html#a8c76d1a1b4a97a48e94b205e71ca1909", null ],
     [ "Vec2d", "vector_8hpp.html#af17c6d21aa0b01b01dc3f9f9b80044b6", null ],
     [ "Vec2f", "vector_8hpp.html#ac72d644d68da6907884b40c71972cf26", null ],

@@ -55,21 +55,7 @@ var namespacemicrola =
       [ "ulp_distance", "namespacemicrola_1_1numerical.html#a3e00c3b1861048f22d20897c90f37658", null ]
     ] ],
     [ "resource_checks", "namespacemicrola_1_1resource__checks.html", "namespacemicrola_1_1resource__checks" ],
-    [ "safe", "namespacemicrola_1_1safe.html", [
-      [ "assert_finite", "namespacemicrola_1_1safe.html#a87fd4e96a4865d5ddf9d21fed7b41970", null ],
-      [ "check_bounds", "namespacemicrola_1_1safe.html#ace9b8f523bac43ab3f647ebda572dd73", null ],
-      [ "is_finite", "namespacemicrola_1_1safe.html#ab3efc1f5900d39d90facff8d6426ca77", null ],
-      [ "is_nan", "namespacemicrola_1_1safe.html#afcb68544e8434d98f11e8d450c4d8189", null ],
-      [ "is_well_conditioned", "namespacemicrola_1_1safe.html#a96ef77ab56ea5a1af12e8295dd9d7217", null ],
-      [ "safe_acos", "namespacemicrola_1_1safe.html#ab49d7cc3e3cf9d80e1b65ec5987d8153", null ],
-      [ "safe_asin", "namespacemicrola_1_1safe.html#ac6e50154fdbd5be49f759b1f48a77be5", null ],
-      [ "safe_divide", "namespacemicrola_1_1safe.html#a653aaf61e12c40bda54056a441c4dccd", null ],
-      [ "safe_reciprocal", "namespacemicrola_1_1safe.html#ac0871121fa783f3b1922cbe8c3bea057", null ],
-      [ "safe_sqrt", "namespacemicrola_1_1safe.html#a6c162f9d7ad2e432cb478cdad2922d24", null ],
-      [ "saturating_add", "namespacemicrola_1_1safe.html#ae21df2fbc8a3917e7ec97642624df4a3", null ],
-      [ "saturating_mul", "namespacemicrola_1_1safe.html#a56672acabc7ce8a1da9a9eaafff5064c", null ],
-      [ "saturating_sub", "namespacemicrola_1_1safe.html#a8f2e88ddecd9e1a2fac496bf1d34ebb8", null ]
-    ] ],
+    [ "safe", "namespacemicrola_1_1safe.html", "namespacemicrola_1_1safe" ],
     [ "simd", "namespacemicrola_1_1simd.html", [
       [ "add4", "namespacemicrola_1_1simd.html#a32b3fe488aeeee4a0670d020cf8075c7", null ],
       [ "copy4_float", "namespacemicrola_1_1simd.html#acb747b8cf705f2dba7068baba1996ac8", null ],
@@ -111,6 +97,7 @@ var namespacemicrola =
     [ "Vec", "classmicrola_1_1Vec.html", "classmicrola_1_1Vec" ],
     [ "VectorView", "classmicrola_1_1VectorView.html", "classmicrola_1_1VectorView" ],
     [ "Version", "structmicrola_1_1Version.html", "structmicrola_1_1Version" ],
+    [ "version_info", "structmicrola_1_1version__info.html", "structmicrola_1_1version__info" ],
     [ "Arithmetic", "conceptmicrola_1_1Arithmetic.html", null ],
     [ "FloatingPoint", "conceptmicrola_1_1FloatingPoint.html", null ],
     [ "Integral", "conceptmicrola_1_1Integral.html", null ],
@@ -171,6 +158,7 @@ var namespacemicrola =
     [ "reciprocal_condition", "namespacemicrola.html#a23c32431856033e354add6f2301be5a7", null ],
     [ "saturate", "namespacemicrola.html#a730a34881de8ed98ca86f71ffb6863c0", null ],
     [ "solve_refined", "namespacemicrola.html#adc0105f5a1c2f7a1b5579af10660e685", null ],
+    [ "version", "namespacemicrola.html#a192e91775a5e7ad7a1b428f1528a3de4", null ],
     [ "version_at_least", "namespacemicrola.html#a50a7918306e28d4f65532cd504f9cc1e", null ],
     [ "wrap_pi", "namespacemicrola.html#af035e5fdeae03e53cc57198caae85e75", null ],
     [ "wrap_two_pi", "namespacemicrola.html#aa7577db4fd03c4bea77fa82442a9cc83", null ]

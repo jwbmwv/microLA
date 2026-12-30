@@ -6,6 +6,7 @@ var geometry_8hpp =
     [ "microla::geometry::Sphere< T >", "structmicrola_1_1geometry_1_1Sphere.html", "structmicrola_1_1geometry_1_1Sphere" ],
     [ "microla::geometry::Triangle< T >", "structmicrola_1_1geometry_1_1Triangle.html", "structmicrola_1_1geometry_1_1Triangle" ],
     [ "microla::geometry::Frustum< T >", "structmicrola_1_1geometry_1_1Frustum.html", "structmicrola_1_1geometry_1_1Frustum" ],
+    [ "MICROLA_GEOMETRY_HPP", "geometry_8hpp.html#a7a7a16e9b09c722e1bcb9c41abd8e30d", null ],
     [ "AABBd", "geometry_8hpp.html#a253249502c3f93dc6a1a456133584c8a", null ],
     [ "AABBf", "geometry_8hpp.html#aa7d7e7de61ff37dae75e272728ac987b", null ],
     [ "Frustumd", "geometry_8hpp.html#a2eee7794f29f5d45da70bfe2254a0145", null ],

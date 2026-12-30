@@ -788,14 +788,14 @@ var NAVTREEINDEX =
 "classmicrola_1_1Mat.html#a55aca8641f50aff0df8b3e0e8c0f7f3b",
 "classmicrola_1_1Quaternion.html#a8728db2c366a5689565e31d25e99caf6",
 "classmicrola_1_1Vec.html#adedb13e737230855ec2aaab0a03b5b11",
-"functions_func_p.html",
-"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#simd-code-guidelines",
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#planar-robot-kinematics",
-"namespacemicrola.html#a2eba22d1be2943faee59faaa0742bda2",
-"namespacemicrola_1_1numerical.html#a6e8fe138e34de1d0cd8bf67c947fee91",
-"structmicrola_1_1Version.html#aaa2423de30572bb0df2f2f12cbf002f1",
-"structmicrola_1_1fusion_1_1OrientationEstimate.html#ade203bb5116374d810d6e72bbebec965",
-"structmicrola_1_1geometry_1_1Ray.html#aba38bfcc49bd9f898f766c2c119a854f"
+"functions_func_k.html",
+"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#prerequisites",
+"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#contributing-recipes",
+"namespacemembers_vars.html",
+"namespacemicrola_1_1memory__info.html#a6803d9829af832e81bcf9859a3a31eb5",
+"solvers_8hpp.html",
+"structmicrola_1_1fusion_1_1OrientationConfigBase.html#afe39c614fd370e6002f6cae2dcf1be76",
+"structmicrola_1_1geometry_1_1Plane.html#a46c7720ceb7ae4ab490a4952f86d5b27"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

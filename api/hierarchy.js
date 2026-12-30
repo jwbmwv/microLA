@@ -85,5 +85,8 @@ var hierarchy =
     [ "microla::resource_checks::VecLayoutCheck< T, N >", "structmicrola_1_1resource__checks_1_1VecLayoutCheck.html", null ],
     [ "microla::resource_checks::VecSizeInfo< T, N >", "structmicrola_1_1resource__checks_1_1VecSizeInfo.html", null ],
     [ "microla::VectorView< T, N >", "classmicrola_1_1VectorView.html", null ],
-    [ "microla::Version", "structmicrola_1_1Version.html", null ]
+    [ "microla::Version", "structmicrola_1_1Version.html", null ],
+    [ "microutil::version_info", null, [
+      [ "microla::version_info", "structmicrola_1_1version__info.html", null ]
+    ] ]
 ];

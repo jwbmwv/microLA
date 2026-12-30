@@ -1,5 +1,6 @@
 var simd__helpers_8hpp =
 [
+    [ "MICROLA_SIMD_HELPERS_HPP", "simd__helpers_8hpp.html#a53cc6c85bec64e65d502e179a01a1041", null ],
     [ "add4", "simd__helpers_8hpp.html#a32b3fe488aeeee4a0670d020cf8075c7", null ],
     [ "copy4_float", "simd__helpers_8hpp.html#acb747b8cf705f2dba7068baba1996ac8", null ],
     [ "copy_n", "simd__helpers_8hpp.html#aec41bc5b18a2bdc182350af2240bac79", null ],

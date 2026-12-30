@@ -210,8 +210,8 @@ Compilation time too long (&gt;60 seconds)</h2>
 <div class="line"><span class="comment">// source.cpp</span></div>
 <div class="line"><span class="preprocessor">#include &lt;<a class="code" href="vector_8hpp.html">microla/vector.hpp</a>&gt;</span></div>
 <div class="line"><span class="comment">// Implementation here</span></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html"><div class="ttname"><a href="classmicrola_1_1Vec.html">microla::Vec</a></div><div class="ttdoc">Fixed-size vector used by matrix/vector operations.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l00131">vector.hpp:132</a></div></div>
-<div class="ttc" id="anamespacemicrola_html"><div class="ttname"><a href="namespacemicrola.html">microla</a></div><div class="ttdef"><b>Definition</b> <a href="checked__arithmetic_8hpp_source.html#l00011">checked_arithmetic.hpp:12</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html"><div class="ttname"><a href="classmicrola_1_1Vec.html">microla::Vec</a></div><div class="ttdoc">Fixed-size vector used by matrix/vector operations.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l00134">vector.hpp:135</a></div></div>
+<div class="ttc" id="anamespacemicrola_html"><div class="ttname"><a href="namespacemicrola.html">microla</a></div><div class="ttdef"><b>Definition</b> <a href="checked__arithmetic_8hpp_source.html#l00015">checked_arithmetic.hpp:16</a></div></div>
 <div class="ttc" id="avector_8hpp_html"><div class="ttname"><a href="vector_8hpp.html">vector.hpp</a></div><div class="ttdoc">Generic vector class Vec&lt;T,N&gt; with full operator support.</div></div>
 </div><!-- fragment --><ol type="1">
 <li><b>Split large files</b>:</li>
@@ -273,7 +273,7 @@ Error: "multiple definition of 'microla::constants::pi'"</h2>
 <div class="line">}</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespaceconstants_html"><div class="ttname"><a href="namespaceconstants.html">constants</a></div><div class="ttdoc">Mathematical constants for common calculations.</div></div>
-<div class="ttc" id="anamespacemicrola_1_1constants_html_a6a1d6abf3b2646a9b1265db5dfa343ee"><div class="ttname"><a href="namespacemicrola_1_1constants.html#a6a1d6abf3b2646a9b1265db5dfa343ee">microla::constants::pi</a></div><div class="ttdeci">constexpr detail::ConstantProxy&lt; T, detail::pi_value&lt; T &gt; &gt; pi</div><div class="ttdoc">Pi (π) - Ratio of circle's circumference to diameter.</div><div class="ttdef"><b>Definition</b> <a href="constants_8hpp_source.html#l00225">constants.hpp:225</a></div></div>
+<div class="ttc" id="anamespacemicrola_1_1constants_html_a6a1d6abf3b2646a9b1265db5dfa343ee"><div class="ttname"><a href="namespacemicrola_1_1constants.html#a6a1d6abf3b2646a9b1265db5dfa343ee">microla::constants::pi</a></div><div class="ttdeci">constexpr detail::ConstantProxy&lt; T, detail::pi_value&lt; T &gt; &gt; pi</div><div class="ttdoc">Pi (π) - Ratio of circle's circumference to diameter.</div><div class="ttdef"><b>Definition</b> <a href="constants_8hpp_source.html#l00228">constants.hpp:228</a></div></div>
 </div><!-- fragment --><p>Do not suppress duplicate definitions with linker overrides. Fix inconsistent declarations, duplicate definitions, or mixed build configuration instead.</p>
 <hr  />
 <h2><a class="anchor" id="error-undefined-reference-to-__aeabi_uldivmod-arm-cortex-m"></a>
@@ -304,7 +304,7 @@ Segmentation fault / Access violation</h2>
 <div class="line"><span class="comment">// ✅ Use bounds-checked access in debug builds</span></div>
 <div class="line"><span class="preprocessor">#define MICROLA_DEBUG</span></div>
 <div class="line"><span class="keywordtype">float</span> x = v.<a class="code hl_function" href="classmicrola_1_1Vec.html#a66ac4b34ba3d642a41a1078bc5914f08">at</a>(5);  <span class="comment">// Triggers assertion</span></div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_a66ac4b34ba3d642a41a1078bc5914f08"><div class="ttname"><a href="classmicrola_1_1Vec.html#a66ac4b34ba3d642a41a1078bc5914f08">microla::Vec::at</a></div><div class="ttdeci">auto at(std::size_t index) noexcept -&gt; T &amp;</div><div class="ttdoc">Bounds-checked element access.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l00329">vector.hpp:329</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_a66ac4b34ba3d642a41a1078bc5914f08"><div class="ttname"><a href="classmicrola_1_1Vec.html#a66ac4b34ba3d642a41a1078bc5914f08">microla::Vec::at</a></div><div class="ttdeci">auto at(std::size_t index) noexcept -&gt; T &amp;</div><div class="ttdoc">Bounds-checked element access.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l00332">vector.hpp:332</a></div></div>
 </div><!-- fragment --><ol type="1">
 <li><b>Uninitialized matrix</b>:</li>
 </ol>
@@ -347,7 +347,7 @@ NaN (Not-a-Number) propagation</h2>
 <div class="line"><span class="keywordflow">if</span> (vec.length() &gt; std::numeric_limits&lt;float&gt;::epsilon()) {</div>
 <div class="line">    Vec3f normalized = vec.<a class="code hl_function" href="classmicrola_1_1Vec.html#aded023c517385c0133facdd871bfbdeb">normalized</a>();</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_aded023c517385c0133facdd871bfbdeb"><div class="ttname"><a href="classmicrola_1_1Vec.html#aded023c517385c0133facdd871bfbdeb">microla::Vec::normalized</a></div><div class="ttdeci">auto normalized() const noexcept -&gt; Vec</div><div class="ttdoc">Normalized vector.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01225">vector.hpp:1225</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_aded023c517385c0133facdd871bfbdeb"><div class="ttname"><a href="classmicrola_1_1Vec.html#aded023c517385c0133facdd871bfbdeb">microla::Vec::normalized</a></div><div class="ttdeci">auto normalized() const noexcept -&gt; Vec</div><div class="ttdoc">Normalized vector.</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01228">vector.hpp:1228</a></div></div>
 </div><!-- fragment --><hr  />
 <h2><a class="anchor" id="incorrect-rotation-results"></a>
 Incorrect rotation results</h2>

@@ -135,7 +135,7 @@ Stronger claims (MISRA / AUTOSAR / certified tools)</h1>
 Getting started (local)</h1>
 <p>Install tools and run locally:</p>
 <div class="fragment"><div class="line">sudo apt-get install clang-tidy-18 cppcheck clang-format-18</div>
-<div class="line">cmake --preset static-analysis -DMICROLA_LINEAR_BUILD_TESTS=ON -DMICROLA_USE_SYSTEM_GTEST=ON</div>
+<div class="line">cmake --preset static-analysis -DMICROLA_BUILD_TESTS=ON -DMICROLA_USE_SYSTEM_GTEST=ON</div>
 <div class="line">CLANG_TIDY=clang-tidy-18 \</div>
 <div class="line">BUILD_DIR=build/static-analysis \</div>
 <div class="line">TIDY_INCLUDE_REGEX=&#39;.*/examples/.*[.](cpp|c)$&#39; \</div>

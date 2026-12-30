@@ -180,7 +180,7 @@ Shared contributor commands</h2>
 </ul>
 <p>Common local validation commands:</p>
 <div class="fragment"><div class="line">./scripts/format.sh --check</div>
-<div class="line">cmake --preset static-analysis -DMICROLA_LINEAR_BUILD_TESTS=ON -DMICROLA_USE_SYSTEM_GTEST=ON</div>
+<div class="line">cmake --preset static-analysis -DMICROLA_BUILD_TESTS=ON -DMICROLA_USE_SYSTEM_GTEST=ON</div>
 <div class="line">BUILD_DIR=build/static-analysis \</div>
 <div class="line">TIDY_INCLUDE_REGEX=&#39;.*/examples/.*[.](cpp|c)$&#39; \</div>
 <div class="line">./scripts/tidy.sh --config-file=&quot;$PWD/.clang-tidy&quot; --header-filter=&#39;^$&#39; --warnings-as-errors=&#39;*&#39;</div>
@@ -437,7 +437,7 @@ Example Code</h2>
 <div class="line">}</div>
 <div class="ttc" id="aclassmicrola_1_1Vec_html"><div class="ttname"><a href="classmicrola_1_1Vec.html">microla::Vec&lt; float, 3 &gt;</a></div></div>
 <div class="ttc" id="amicrola_8hpp_html"><div class="ttname"><a href="microla_8hpp.html">microla.hpp</a></div><div class="ttdoc">Main header for MicroLA - header-only linear algebra library.</div></div>
-<div class="ttc" id="anamespacemicrola_html"><div class="ttname"><a href="namespacemicrola.html">microla</a></div><div class="ttdef"><b>Definition</b> <a href="checked__arithmetic_8hpp_source.html#l00011">checked_arithmetic.hpp:12</a></div></div>
+<div class="ttc" id="anamespacemicrola_html"><div class="ttname"><a href="namespacemicrola.html">microla</a></div><div class="ttdef"><b>Definition</b> <a href="checked__arithmetic_8hpp_source.html#l00015">checked_arithmetic.hpp:16</a></div></div>
 </div><!-- fragment --><hr  />
 <h1><a class="anchor" id="pull-request-process-1"></a>
 Pull Request Process</h1>
@@ -650,7 +650,8 @@ Recognition</h1>
 <li><b>README.md</b> - Contributors section</li>
 <li><b>Git history</b> - All commits preserved</li>
 </ul>
-<p>Thank you for contributing to MicroLA! 🎉 </p>
+<p>Thank you for contributing to MicroLA! 🎉</p>
+<p>When updating microUtil, set the new commit in <code>.github/microutil-revision</code> and update the west manifests, package recipes, and installation examples. Run <code>python3 scripts/check_microutil_revision.py</code> to check the revision references. Refresh the Conan and vcpkg checksums from the new source archive. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

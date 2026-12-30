@@ -1,5 +1,6 @@
 var numerical__stability_8hpp =
 [
+    [ "MICROLA_NUMERICAL_STABILITY_HPP", "numerical__stability_8hpp.html#a2a46efc13d597ca26b35cbd9649f5eab", null ],
     [ "approx_equal", "numerical__stability_8hpp.html#a63f937eea582bddc37903fea9f3e13ef", null ],
     [ "condition_number_2x2", "numerical__stability_8hpp.html#aef7e0c318c2405b6f20b48f01f094041", null ],
     [ "epsilon", "numerical__stability_8hpp.html#a13039ad72f1c307e15c1ab684341659b", null ],

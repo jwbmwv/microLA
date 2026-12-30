@@ -3,6 +3,7 @@ var microla_8hpp =
     [ "microla::Arithmetic", "conceptmicrola_1_1Arithmetic.html", null ],
     [ "microla::FloatingPoint", "conceptmicrola_1_1FloatingPoint.html", null ],
     [ "microla::Integral", "conceptmicrola_1_1Integral.html", null ],
+    [ "MICROLA_MICROLA_HPP", "microla_8hpp.html#ad1a61cd7fc7b0d5c09251867d1db8e62", null ],
     [ "angle_distance", "microla_8hpp.html#ad2e830ed98b357937eccb4c130b4649d", null ],
     [ "angle_remainder", "microla_8hpp.html#a3489a47685dfa6fdcc25155312544d67", null ],
     [ "clamp", "microla_8hpp.html#af51e4f3918074d6d5e6f2431f556a860", null ],

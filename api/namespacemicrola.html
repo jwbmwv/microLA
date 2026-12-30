@@ -173,6 +173,9 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structmicrola_1_1Version.html">Version</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structmicrola_1_1Version.html" title="Version information structure.">Version</a> information structure.  <a href="structmicrola_1_1Version.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structmicrola_1_1version__info.html">version_info</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Numeric version components and the library's version string.  <a href="structmicrola_1_1version__info.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="concepts" name="concepts"></a>
 Concepts</h2></td></tr>
@@ -366,6 +369,8 @@ requires std::is_floating_point_v&lt;T&gt;</td></tr>
 <tr class="memitem:a0504f39e16ff72e0ea4a525a5fde20b3"><td class="memTemplItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacemicrola.html#a0504f39e16ff72e0ea4a525a5fde20b3">operator*</a> (T scalar, const <a class="el" href="classmicrola_1_1Vec.html">Vec</a>&lt; T, N &gt; &amp;v) noexcept -&gt; <a class="el" href="classmicrola_1_1Vec.html">Vec</a>&lt; T, N &gt;</td></tr>
 <tr class="memdesc:a0504f39e16ff72e0ea4a525a5fde20b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scalar multiplication (commutative).  <br /></td></tr>
 <tr class="separator:a0504f39e16ff72e0ea4a525a5fde20b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a192e91775a5e7ad7a1b428f1528a3de4" id="r_a192e91775a5e7ad7a1b428f1528a3de4"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structmicrola_1_1version__info.html">version_info</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacemicrola.html#a192e91775a5e7ad7a1b428f1528a3de4">version</a> () noexcept</td></tr>
+<tr class="separator:a192e91775a5e7ad7a1b428f1528a3de4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afa6ed30cda1db6698daa597eb0803de0" id="r_afa6ed30cda1db6698daa597eb0803de0"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacemicrola.html#afa6ed30cda1db6698daa597eb0803de0">get_version_string</a> ()</td></tr>
 <tr class="memdesc:afa6ed30cda1db6698daa597eb0803de0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the library version as a string.  <br /></td></tr>
 <tr class="separator:afa6ed30cda1db6698daa597eb0803de0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -399,7 +404,7 @@ template&lt;typename T  = float&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="extended__kalman_8hpp_source.html#l00327">327</a> of file <a class="el" href="extended__kalman_8hpp_source.html">extended_kalman.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extended__kalman_8hpp_source.html#l00330">330</a> of file <a class="el" href="extended__kalman_8hpp_source.html">extended_kalman.hpp</a>.</p>
 
 </div>
 </div>
@@ -425,7 +430,7 @@ template&lt;typename T  = float&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="extended__kalman_8hpp_source.html#l00332">332</a> of file <a class="el" href="extended__kalman_8hpp_source.html">extended_kalman.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extended__kalman_8hpp_source.html#l00335">335</a> of file <a class="el" href="extended__kalman_8hpp_source.html">extended_kalman.hpp</a>.</p>
 
 </div>
 </div>
@@ -451,7 +456,7 @@ template&lt;typename T  = float&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="extended__kalman_8hpp_source.html#l00337">337</a> of file <a class="el" href="extended__kalman_8hpp_source.html">extended_kalman.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="extended__kalman_8hpp_source.html#l00340">340</a> of file <a class="el" href="extended__kalman_8hpp_source.html">extended_kalman.hpp</a>.</p>
 
 </div>
 </div>
@@ -477,7 +482,7 @@ template&lt;typename T  = float&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.html#l00336">336</a> of file <a class="el" href="kalman_8hpp_source.html">kalman.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.html#l00340">340</a> of file <a class="el" href="kalman_8hpp_source.html">kalman.hpp</a>.</p>
 
 </div>
 </div>
@@ -503,7 +508,7 @@ template&lt;typename T  = float&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.html#l00341">341</a> of file <a class="el" href="kalman_8hpp_source.html">kalman.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.html#l00345">345</a> of file <a class="el" href="kalman_8hpp_source.html">kalman.hpp</a>.</p>
 
 </div>
 </div>
@@ -529,7 +534,7 @@ template&lt;typename T  = float&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.html#l00346">346</a> of file <a class="el" href="kalman_8hpp_source.html">kalman.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.html#l00350">350</a> of file <a class="el" href="kalman_8hpp_source.html">kalman.hpp</a>.</p>
 
 </div>
 </div>
@@ -555,7 +560,7 @@ template&lt;typename T  = float&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.html#l00351">351</a> of file <a class="el" href="kalman_8hpp_source.html">kalman.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="kalman_8hpp_source.html#l00355">355</a> of file <a class="el" href="kalman_8hpp_source.html">kalman.hpp</a>.</p>
 
 </div>
 </div>
@@ -571,7 +576,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03213">3213</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03216">3216</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -587,7 +592,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03202">3202</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03205">3205</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -603,7 +608,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03216">3216</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03219">3219</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -619,7 +624,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03205">3205</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03208">3208</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -635,7 +640,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03217">3217</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03220">3220</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -651,7 +656,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03206">3206</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03209">3209</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -667,7 +672,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03214">3214</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03217">3217</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -683,7 +688,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03203">3203</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03206">3206</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -699,7 +704,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03218">3218</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03221">3221</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -715,7 +720,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03207">3207</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03210">3210</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -731,7 +736,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03219">3219</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03222">3222</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -747,7 +752,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03208">3208</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03211">3211</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -763,7 +768,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03215">3215</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03218">3218</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -779,7 +784,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03204">3204</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03207">3207</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -795,7 +800,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03220">3220</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03223">3223</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -811,7 +816,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03209">3209</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03212">3212</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -827,7 +832,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03221">3221</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03224">3224</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -843,7 +848,7 @@ template&lt;typename T  = float&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03210">3210</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03213">3213</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -871,7 +876,7 @@ template&lt;typename T , std::size_t Rows, std::size_t Cols = Rows&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="solvers_8hpp_source.html#l00414">414</a> of file <a class="el" href="solvers_8hpp_source.html">solvers.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solvers_8hpp_source.html#l00417">417</a> of file <a class="el" href="solvers_8hpp_source.html">solvers.hpp</a>.</p>
 
 </div>
 </div>
@@ -889,7 +894,7 @@ template&lt;typename T , std::size_t Rows, std::size_t Cols = Rows&gt; </div>
 
 <p>Alias for Quaternion&lt;float&gt; </p>
 
-<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l01210">1210</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l01213">1213</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
 
 </div>
 </div>
@@ -917,7 +922,7 @@ template&lt;typename T , std::size_t N&gt; </div>
 </dl>
 <p>Convenience alias for creating square matrices where rows == cols </p>
 
-<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03195">3195</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="matrix_8hpp_source.html#l03198">3198</a> of file <a class="el" href="matrix_8hpp_source.html">matrix.hpp</a>.</p>
 
 </div>
 </div>
@@ -933,7 +938,7 @@ template&lt;typename T , std::size_t N&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02041">2041</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02044">2044</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 </div>
 </div>
@@ -949,7 +954,7 @@ template&lt;typename T , std::size_t N&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02036">2036</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02039">2039</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 </div>
 </div>
@@ -965,7 +970,7 @@ template&lt;typename T , std::size_t N&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02046">2046</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02049">2049</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 </div>
 </div>
@@ -981,7 +986,7 @@ template&lt;typename T , std::size_t N&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02051">2051</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02054">2054</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 </div>
 </div>
@@ -997,7 +1002,7 @@ template&lt;typename T , std::size_t N&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02042">2042</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02045">2045</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 </div>
 </div>
@@ -1013,7 +1018,7 @@ template&lt;typename T , std::size_t N&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02037">2037</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02040">2040</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 </div>
 </div>
@@ -1029,7 +1034,7 @@ template&lt;typename T , std::size_t N&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02047">2047</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02050">2050</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 </div>
 </div>
@@ -1045,7 +1050,7 @@ template&lt;typename T , std::size_t N&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02052">2052</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02055">2055</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 </div>
 </div>
@@ -1061,7 +1066,7 @@ template&lt;typename T , std::size_t N&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02043">2043</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02046">2046</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 </div>
 </div>
@@ -1077,7 +1082,7 @@ template&lt;typename T , std::size_t N&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02038">2038</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02041">2041</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 </div>
 </div>
@@ -1093,7 +1098,7 @@ template&lt;typename T , std::size_t N&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02048">2048</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02051">2051</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 </div>
 </div>
@@ -1109,7 +1114,7 @@ template&lt;typename T , std::size_t N&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02053">2053</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02056">2056</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 </div>
 </div>
@@ -1167,9 +1172,9 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Shortest angular distance in range [-pi, pi] </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="microla_8hpp_source.html#l00193">193</a> of file <a class="el" href="microla_8hpp_source.html">microla.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="microla_8hpp_source.html#l00197">197</a> of file <a class="el" href="microla_8hpp_source.html">microla.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="microla_8hpp_source.html#l00154">wrap_pi()</a>.</p>
+<p class="reference">References <a class="el" href="microla_8hpp_source.html#l00158">wrap_pi()</a>.</p>
 
 </div>
 </div>
@@ -1235,9 +1240,9 @@ requires std::is_floating_point_v&lt;T&gt;</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Relative backward error, zero for the zero system, infinity for invalid inputs. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="solve__quality_8hpp_source.html#l00098">98</a> of file <a class="el" href="solve__quality_8hpp_source.html">solve_quality.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solve__quality_8hpp_source.html#l00101">101</a> of file <a class="el" href="solve__quality_8hpp_source.html">solve_quality.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="solve__quality_8hpp_source.html#l00029">microla::detail::scaled_residual()</a>.</p>
+<p class="reference">References <a class="el" href="solve__quality_8hpp_source.html#l00032">microla::detail::scaled_residual()</a>.</p>
 
 </div>
 </div>
@@ -1309,9 +1314,9 @@ requires <a class="el" href="namespacemicrola_1_1detail.html#a2b5d496802b957edc8
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="checked__arithmetic_8hpp_source.html#l00078">78</a> of file <a class="el" href="checked__arithmetic_8hpp_source.html">checked_arithmetic.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checked__arithmetic_8hpp_source.html#l00082">82</a> of file <a class="el" href="checked__arithmetic_8hpp_source.html">checked_arithmetic.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="checked__arithmetic_8hpp_source.html#l00053">microla::detail::checked_elements()</a>.</p>
+<p class="reference">References <a class="el" href="checked__arithmetic_8hpp_source.html#l00057">microla::detail::checked_elements()</a>.</p>
 
 </div>
 </div>
@@ -1385,7 +1390,7 @@ requires detail::LosslessAccumulator&lt;Accumulator, T&gt;</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="checked__arithmetic_8hpp_source.html#l00113">113</a> of file <a class="el" href="checked__arithmetic_8hpp_source.html">checked_arithmetic.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checked__arithmetic_8hpp_source.html#l00117">117</a> of file <a class="el" href="checked__arithmetic_8hpp_source.html">checked_arithmetic.hpp</a>.</p>
 
 </div>
 </div>
@@ -1461,7 +1466,7 @@ requires detail::LosslessAccumulator&lt;Accumulator, T&gt;</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="checked__arithmetic_8hpp_source.html#l00141">141</a> of file <a class="el" href="checked__arithmetic_8hpp_source.html">checked_arithmetic.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checked__arithmetic_8hpp_source.html#l00145">145</a> of file <a class="el" href="checked__arithmetic_8hpp_source.html">checked_arithmetic.hpp</a>.</p>
 
 </div>
 </div>
@@ -1536,7 +1541,7 @@ requires detail::LosslessAccumulator&lt;Accumulator, T&gt;</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="checked__arithmetic_8hpp_source.html#l00178">178</a> of file <a class="el" href="checked__arithmetic_8hpp_source.html">checked_arithmetic.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checked__arithmetic_8hpp_source.html#l00182">182</a> of file <a class="el" href="checked__arithmetic_8hpp_source.html">checked_arithmetic.hpp</a>.</p>
 
 </div>
 </div>
@@ -1608,9 +1613,9 @@ requires <a class="el" href="namespacemicrola_1_1detail.html#a2b5d496802b957edc8
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="checked__arithmetic_8hpp_source.html#l00094">94</a> of file <a class="el" href="checked__arithmetic_8hpp_source.html">checked_arithmetic.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="checked__arithmetic_8hpp_source.html#l00098">98</a> of file <a class="el" href="checked__arithmetic_8hpp_source.html">checked_arithmetic.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="checked__arithmetic_8hpp_source.html#l00053">microla::detail::checked_elements()</a>.</p>
+<p class="reference">References <a class="el" href="checked__arithmetic_8hpp_source.html#l00057">microla::detail::checked_elements()</a>.</p>
 
 </div>
 </div>
@@ -1674,9 +1679,9 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Clamped value </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="microla_8hpp_source.html#l00206">206</a> of file <a class="el" href="microla_8hpp_source.html">microla.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="microla_8hpp_source.html#l00210">210</a> of file <a class="el" href="microla_8hpp_source.html">microla.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="geometry_8hpp_source.html#l00460">microla::geometry::Sphere&lt; T &gt;::intersects()</a>, <a class="el" href="geometry_8hpp_source.html#l00574">microla::geometry::intersects()</a>, and <a class="el" href="microla_8hpp_source.html#l00216">saturate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="geometry_8hpp_source.html#l00463">microla::geometry::Sphere&lt; T &gt;::intersects()</a>, <a class="el" href="geometry_8hpp_source.html#l00577">microla::geometry::intersects()</a>, and <a class="el" href="microla_8hpp_source.html#l00220">saturate()</a>.</p>
 
 </div>
 </div>
@@ -1722,7 +1727,7 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Angle in radians </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="microla_8hpp_source.html#l00094">94</a> of file <a class="el" href="microla_8hpp_source.html">microla.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="microla_8hpp_source.html#l00098">98</a> of file <a class="el" href="microla_8hpp_source.html">microla.hpp</a>.</p>
 
 </div>
 </div>
@@ -1752,9 +1757,9 @@ template&lt;typename T &gt; </div>
 <p>Get the library version as a number. </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="structmicrola_1_1Version.html" title="Version information structure.">Version</a> number </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00081">81</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00097">97</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="version_8hpp_source.html#l00057">microla::Version::number()</a>.</p>
+<p class="reference">References <a class="el" href="version_8hpp_source.html#l00073">microla::Version::number()</a>.</p>
 
 </div>
 </div>
@@ -1784,9 +1789,9 @@ template&lt;typename T &gt; </div>
 <p>Get the library version as a string. </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="structmicrola_1_1Version.html" title="Version information structure.">Version</a> string </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00074">74</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00090">90</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="version_8hpp_source.html#l00053">microla::Version::string()</a>.</p>
+<p class="reference">References <a class="el" href="version_8hpp_source.html#l00069">microla::Version::string()</a>.</p>
 
 </div>
 </div>
@@ -1843,7 +1848,7 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The result. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l01204">1204</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="quaternion_8hpp_source.html#l01207">1207</a> of file <a class="el" href="quaternion_8hpp_source.html">quaternion.hpp</a>.</p>
 
 </div>
 </div>
@@ -1901,7 +1906,7 @@ template&lt;typename T , std::size_t N&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The result vector. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02026">2026</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector_8hpp_source.html#l02029">2029</a> of file <a class="el" href="vector_8hpp_source.html">vector.hpp</a>.</p>
 
 </div>
 </div>
@@ -1947,7 +1952,7 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Angle in degrees </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="microla_8hpp_source.html#l00104">104</a> of file <a class="el" href="microla_8hpp_source.html">microla.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="microla_8hpp_source.html#l00108">108</a> of file <a class="el" href="microla_8hpp_source.html">microla.hpp</a>.</p>
 
 </div>
 </div>
@@ -2007,7 +2012,7 @@ requires std::is_floating_point_v&lt;T&gt;</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Value in [0,1]. Zero indicates invalid data, failed solves or unrepresentable conditioning. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="solve__quality_8hpp_source.html#l00116">116</a> of file <a class="el" href="solve__quality_8hpp_source.html">solve_quality.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solve__quality_8hpp_source.html#l00119">119</a> of file <a class="el" href="solve__quality_8hpp_source.html">solve_quality.hpp</a>.</p>
 
 </div>
 </div>
@@ -2053,9 +2058,9 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Value clamped to [0, 1] </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="microla_8hpp_source.html#l00216">216</a> of file <a class="el" href="microla_8hpp_source.html">microla.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="microla_8hpp_source.html#l00220">220</a> of file <a class="el" href="microla_8hpp_source.html">microla.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="microla_8hpp_source.html#l00206">clamp()</a>.</p>
+<p class="reference">References <a class="el" href="microla_8hpp_source.html#l00210">clamp()</a>.</p>
 
 </div>
 </div>
@@ -2150,7 +2155,36 @@ requires std::is_floating_point_v&lt;T&gt;</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="solve__quality_8hpp_source.html#l00177">177</a> of file <a class="el" href="solve__quality_8hpp_source.html">solve_quality.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solve__quality_8hpp_source.html#l00180">180</a> of file <a class="el" href="solve__quality_8hpp_source.html">solve_quality.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a192e91775a5e7ad7a1b428f1528a3de4" name="a192e91775a5e7ad7a1b428f1528a3de4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a192e91775a5e7ad7a1b428f1528a3de4">&#9670;&#160;</a></span>version()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr <a class="el" href="structmicrola_1_1version__info.html">version_info</a> microla::version </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00055">55</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="version_8hpp_source.html#l00016">MICROLA_VERSION_MAJOR</a>, <a class="el" href="version_8hpp_source.html#l00019">MICROLA_VERSION_MINOR</a>, and <a class="el" href="version_8hpp_source.html#l00022">MICROLA_VERSION_PATCH</a>.</p>
 
 </div>
 </div>
@@ -2212,9 +2246,9 @@ requires std::is_floating_point_v&lt;T&gt;</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00093">93</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="version_8hpp_source.html#l00109">109</a> of file <a class="el" href="version_8hpp_source.html">version.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="version_8hpp_source.html#l00026">MICROLA_VERSION_IS_PRERELEASE</a>, <a class="el" href="version_8hpp_source.html#l00011">MICROLA_VERSION_MAJOR</a>, <a class="el" href="version_8hpp_source.html#l00014">MICROLA_VERSION_MINOR</a>, <a class="el" href="version_8hpp_source.html#l00039">MICROLA_VERSION_NUMBER</a>, and <a class="el" href="version_8hpp_source.html#l00017">MICROLA_VERSION_PATCH</a>.</p>
+<p class="reference">References <a class="el" href="version_8hpp_source.html#l00031">MICROLA_VERSION_IS_PRERELEASE</a>, <a class="el" href="version_8hpp_source.html#l00016">MICROLA_VERSION_MAJOR</a>, <a class="el" href="version_8hpp_source.html#l00019">MICROLA_VERSION_MINOR</a>, <a class="el" href="version_8hpp_source.html#l00044">MICROLA_VERSION_NUMBER</a>, and <a class="el" href="version_8hpp_source.html#l00022">MICROLA_VERSION_PATCH</a>.</p>
 
 </div>
 </div>
@@ -2260,11 +2294,11 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Angle wrapped to [-pi, pi] </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="microla_8hpp_source.html#l00154">154</a> of file <a class="el" href="microla_8hpp_source.html">microla.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="microla_8hpp_source.html#l00158">158</a> of file <a class="el" href="microla_8hpp_source.html">microla.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="microla_8hpp_source.html#l00116">microla::detail::angle_remainder()</a>.</p>
+<p class="reference">References <a class="el" href="microla_8hpp_source.html#l00120">microla::detail::angle_remainder()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="microla_8hpp_source.html#l00193">angle_distance()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="microla_8hpp_source.html#l00197">angle_distance()</a>.</p>
 
 </div>
 </div>
@@ -2310,9 +2344,9 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Angle wrapped to [0, 2*pi] </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="microla_8hpp_source.html#l00173">173</a> of file <a class="el" href="microla_8hpp_source.html">microla.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="microla_8hpp_source.html#l00177">177</a> of file <a class="el" href="microla_8hpp_source.html">microla.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="microla_8hpp_source.html#l00116">microla::detail::angle_remainder()</a>.</p>
+<p class="reference">References <a class="el" href="microla_8hpp_source.html#l00120">microla::detail::angle_remainder()</a>.</p>
 
 </div>
 </div>

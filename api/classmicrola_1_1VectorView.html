@@ -140,7 +140,7 @@ class microla::VectorView&lt; T, N &gt;</div><p>Mutable non-owning view of strid
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00043">43</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00046">46</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a4c5b1089fac88cf1331da110db3c400e" name="a4c5b1089fac88cf1331da110db3c400e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4c5b1089fac88cf1331da110db3c400e">&#9670;&#160;</a></span>VectorView()</h2>
@@ -202,9 +202,9 @@ template&lt;typename T , std::size_t N&gt; </div>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>The view does not take ownership of <code>data</code>. The caller must ensure that the parent storage outlives this view. When <code>MICROLA_DEBUG</code> is defined, runtime bounds checks are performed. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00058">58</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00061">61</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="vector__view_8hpp_source.html#l00178">microla::VectorView&lt; T, N &gt;::stride()</a>, and <a class="el" href="vector__view_8hpp_source.html#l00031">microla::detail::strided_range_fits()</a>.</p>
+<p class="reference">References <a class="el" href="vector__view_8hpp_source.html#l00181">microla::VectorView&lt; T, N &gt;::stride()</a>, and <a class="el" href="vector__view_8hpp_source.html#l00034">microla::detail::strided_range_fits()</a>.</p>
 
 </div>
 </div>
@@ -243,9 +243,9 @@ template&lt;typename T , std::size_t N&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00150">150</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00153">153</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="simd__helpers_8hpp_source.html#l00055">microla::simd::fill_float()</a>.</p>
+<p class="reference">References <a class="el" href="simd__helpers_8hpp_source.html#l00058">microla::simd::fill_float()</a>.</p>
 
 </div>
 </div>
@@ -285,7 +285,7 @@ template&lt;typename T , std::size_t N&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Const reference to the underlying element in the parent buffer. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00089">89</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00092">92</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
 
 </div>
 </div>
@@ -325,7 +325,7 @@ template&lt;typename T , std::size_t N&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference to the underlying element in the parent buffer. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00075">75</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00078">78</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
 
 </div>
 </div>
@@ -363,9 +363,9 @@ template&lt;typename T , std::size_t N&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00102">102</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00105">105</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="simd__helpers_8hpp_source.html#l00119">microla::simd::copy_n_float()</a>.</p>
+<p class="reference">References <a class="el" href="simd__helpers_8hpp_source.html#l00122">microla::simd::copy_n_float()</a>.</p>
 
 </div>
 </div>
@@ -397,7 +397,7 @@ template&lt;typename T , std::size_t N&gt; </div>
 <p>Number of elements in the view (compile-time constant <code>N</code>). </p>
 <dl class="section return"><dt>Returns</dt><dd>Compile-time element count N. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00172">172</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00175">175</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
 
 </div>
 </div>
@@ -429,9 +429,9 @@ template&lt;typename T , std::size_t N&gt; </div>
 <p>Stride (in parent elements) between successive elements in the view. </p>
 <dl class="section return"><dt>Returns</dt><dd>Stored stride measured in parent-storage elements. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00178">178</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00181">181</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="vector__view_8hpp_source.html#l00058">microla::VectorView&lt; T, N &gt;::VectorView()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="vector__view_8hpp_source.html#l00061">microla::VectorView&lt; T, N &gt;::VectorView()</a>.</p>
 
 </div>
 </div>
@@ -464,9 +464,9 @@ template&lt;typename T , std::size_t N&gt; </div>
 <p>Produce an owning <code><a class="el" href="classmicrola_1_1Vec.html" title="Fixed-size vector used by matrix/vector operations.">Vec</a></code> copy of the view's values. </p>
 <dl class="section return"><dt>Returns</dt><dd>A <code><a class="el" href="classmicrola_1_1Vec.html" title="Fixed-size vector used by matrix/vector operations.">Vec</a>&lt;T, N&gt;</code> containing the values referenced by the view. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00125">125</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="vector__view_8hpp_source.html#l00128">128</a> of file <a class="el" href="vector__view_8hpp_source.html">vector_view.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="simd__helpers_8hpp_source.html#l00119">microla::simd::copy_n_float()</a>, and <a class="el" href="vector_8hpp_source.html#l00149">microla::Vec&lt; T, N &gt;::data</a>.</p>
+<p class="reference">References <a class="el" href="simd__helpers_8hpp_source.html#l00122">microla::simd::copy_n_float()</a>, and <a class="el" href="vector_8hpp_source.html#l00152">microla::Vec&lt; T, N &gt;::data</a>.</p>
 
 </div>
 </div>

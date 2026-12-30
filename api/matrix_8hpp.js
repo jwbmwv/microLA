@@ -7,6 +7,7 @@ var matrix_8hpp =
     [ "microla::LUSolver< T, N >", "classmicrola_1_1LUSolver.html", "classmicrola_1_1LUSolver" ],
     [ "microla::CholeskySolver< T, N >", "classmicrola_1_1CholeskySolver.html", "classmicrola_1_1CholeskySolver" ],
     [ "microla::IdentityHelper< T, R, C, Enable >", "structmicrola_1_1IdentityHelper.html", "structmicrola_1_1IdentityHelper" ],
+    [ "MICROLA_MATRIX_HPP", "matrix_8hpp.html#a39f9f345b097328fe108d57cf0fc2c62", null ],
     [ "Mat2d", "matrix_8hpp.html#ae39e2956aefb52b5042d333d5cbf77b6", null ],
     [ "Mat2f", "matrix_8hpp.html#a361cd2c92c1dc67f79735e54fe97f628", null ],
     [ "Mat2x3d", "matrix_8hpp.html#a394cf2da86f134d428b04865dfa75d65", null ],

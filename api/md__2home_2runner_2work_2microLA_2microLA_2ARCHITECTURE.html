@@ -125,7 +125,7 @@ Design Philosophy</h1>
 <div class="line"><span class="keywordtype">float</span> result_x = a.y * b.z - a.z * b.y;</div>
 <div class="line"><span class="keywordtype">float</span> result_y = a.z * b.x - a.x * b.z;</div>
 <div class="line"><span class="keywordtype">float</span> result_z = a.x * b.y - a.y * b.x;</div>
-<div class="ttc" id="aclassmicrola_1_1Vec_html_aae3ac1e8153dc726a84aed26ce716516"><div class="ttname"><a href="classmicrola_1_1Vec.html#aae3ac1e8153dc726a84aed26ce716516">microla::Vec::cross</a></div><div class="ttdeci">constexpr auto cross(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Cross product (only for 3D vectors).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01135">vector.hpp:1135</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Vec_html_aae3ac1e8153dc726a84aed26ce716516"><div class="ttname"><a href="classmicrola_1_1Vec.html#aae3ac1e8153dc726a84aed26ce716516">microla::Vec::cross</a></div><div class="ttdeci">constexpr auto cross(const Vec &amp;other) const noexcept -&gt; Vec</div><div class="ttdoc">Cross product (only for 3D vectors).</div><div class="ttdef"><b>Definition</b> <a href="vector_8hpp_source.html#l01138">vector.hpp:1138</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="autotoc_md2-embedded-first"></a>
 2. &lt;strong&gt;Embedded-First&lt;/strong&gt;</h2>
 <p>Designed for resource-constrained systems:</p><ul>
@@ -429,7 +429,7 @@ SIMD Intrinsics Wrapper Pattern</h2>
 <div class="line">        <span class="keywordflow">return</span> result;</div>
 <div class="line">    }</div>
 <div class="line"><span class="preprocessor">#endif</span></div>
-<div class="ttc" id="anamespacemicrola_html_a854c5469ebcdad6af358305f0c1e2e3f"><div class="ttname"><a href="namespacemicrola.html#a854c5469ebcdad6af358305f0c1e2e3f">microla::operator*</a></div><div class="ttdeci">constexpr auto operator*(T scalar, const Quaternion&lt; T &gt; &amp;q) noexcept -&gt; Quaternion&lt; T &gt;</div><div class="ttdoc">Scalar multiplication (commutative).</div><div class="ttdef"><b>Definition</b> <a href="quaternion_8hpp_source.html#l01204">quaternion.hpp:1204</a></div></div>
+<div class="ttc" id="anamespacemicrola_html_a854c5469ebcdad6af358305f0c1e2e3f"><div class="ttname"><a href="namespacemicrola.html#a854c5469ebcdad6af358305f0c1e2e3f">microla::operator*</a></div><div class="ttdeci">constexpr auto operator*(T scalar, const Quaternion&lt; T &gt; &amp;q) noexcept -&gt; Quaternion&lt; T &gt;</div><div class="ttdoc">Scalar multiplication (commutative).</div><div class="ttdef"><b>Definition</b> <a href="quaternion_8hpp_source.html#l01207">quaternion.hpp:1207</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="platform-detection-macros"></a>
 Platform Detection Macros</h2>
 <div class="fragment"><div class="line"><span class="comment">// compiler_features.hpp</span></div>
@@ -547,7 +547,7 @@ SIMD-Friendly Alignment</h2>
 <div class="line"> </div>
 <div class="line"><span class="comment">// ARM NEON: Load 4 floats at once</span></div>
 <div class="line">float32x4_t vec = vld1q_f32(&amp;data[0]);</div>
-<div class="ttc" id="acompiler__features_8hpp_html_a6b2f444db65dcb2471aed72c6b6171a5"><div class="ttname"><a href="compiler__features_8hpp.html#a6b2f444db65dcb2471aed72c6b6171a5">MICROLA_DATA_ALIGNMENT</a></div><div class="ttdeci">#define MICROLA_DATA_ALIGNMENT</div><div class="ttdef"><b>Definition</b> <a href="compiler__features_8hpp_source.html#l00305">compiler_features.hpp:305</a></div></div>
+<div class="ttc" id="acompiler__features_8hpp_html_a6b2f444db65dcb2471aed72c6b6171a5"><div class="ttname"><a href="compiler__features_8hpp.html#a6b2f444db65dcb2471aed72c6b6171a5">MICROLA_DATA_ALIGNMENT</a></div><div class="ttdeci">#define MICROLA_DATA_ALIGNMENT</div><div class="ttdef"><b>Definition</b> <a href="compiler__features_8hpp_source.html#l00308">compiler_features.hpp:308</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="structure-layout"></a>
 Structure Layout</h2>
 <div class="fragment"><div class="line"><span class="comment">// Vec&lt;float, 3&gt;: 12 bytes</span></div>
@@ -567,7 +567,7 @@ Structure Layout</h2>
 <div class="line">{</div>
 <div class="line">    <span class="keywordtype">float</span> x, y, z, w;  <span class="comment">// [x, y, z, w] layout (constructor takes w, x, y, z)</span></div>
 <div class="line">};</div>
-<div class="ttc" id="anamespacemicrola_html_a7f7c7056e20930b13bec78cc8bb5c558"><div class="ttname"><a href="namespacemicrola.html#a7f7c7056e20930b13bec78cc8bb5c558">microla::Quatf</a></div><div class="ttdeci">Quaternion&lt; float &gt; Quatf</div><div class="ttdoc">Alias for Quaternion&lt;float&gt;</div><div class="ttdef"><b>Definition</b> <a href="quaternion_8hpp_source.html#l01210">quaternion.hpp:1210</a></div></div>
+<div class="ttc" id="anamespacemicrola_html_a7f7c7056e20930b13bec78cc8bb5c558"><div class="ttname"><a href="namespacemicrola.html#a7f7c7056e20930b13bec78cc8bb5c558">microla::Quatf</a></div><div class="ttdeci">Quaternion&lt; float &gt; Quatf</div><div class="ttdoc">Alias for Quaternion&lt;float&gt;</div><div class="ttdef"><b>Definition</b> <a href="quaternion_8hpp_source.html#l01213">quaternion.hpp:1213</a></div></div>
 </div><!-- fragment --><hr  />
 <h1><a class="anchor" id="compile-time-computation"></a>
 Compile-Time Computation</h1>
@@ -576,7 +576,7 @@ constexpr Functions</h2>
 <div class="fragment"><div class="line"><span class="comment">// Exact quarter-turn coefficients are usable in C++20.</span></div>
 <div class="line"><span class="keyword">constexpr</span> <a class="code hl_class" href="classmicrola_1_1Mat.html">microla::Mat3f</a> rot90{0, -1, 0, 1, 0, 0, 0, 0, 1};</div>
 <div class="line"><span class="keyword">static_assert</span>(rot90(0, 1) == -1);</div>
-<div class="ttc" id="aclassmicrola_1_1Mat_html"><div class="ttname"><a href="classmicrola_1_1Mat.html">microla::Mat</a></div><div class="ttdoc">Generic matrix class template with fixed dimensions at compile time.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00134">matrix.hpp:135</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html"><div class="ttname"><a href="classmicrola_1_1Mat.html">microla::Mat</a></div><div class="ttdoc">Generic matrix class template with fixed dimensions at compile time.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00137">matrix.hpp:138</a></div></div>
 </div><!-- fragment --><h2><a class="anchor" id="template-metaprogramming-1"></a>
 Template Metaprogramming</h2>
 <div class="fragment"><div class="line"><span class="comment">// Compile-time factorial</span></div>
@@ -615,7 +615,7 @@ Template Metaprogramming</h2>
 <div class="line">        <span class="keywordflow">return</span> result;</div>
 <div class="line">    }</div>
 <div class="line">}</div>
-<div class="ttc" id="anamespacemicrola_html_a686065fa9f75df7b2d2f390913c1d1c0"><div class="ttname"><a href="namespacemicrola.html#a686065fa9f75df7b2d2f390913c1d1c0">microla::Mat4f</a></div><div class="ttdeci">Mat&lt; float, 4, 4 &gt; Mat4f</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l03204">matrix.hpp:3204</a></div></div>
+<div class="ttc" id="anamespacemicrola_html_a686065fa9f75df7b2d2f390913c1d1c0"><div class="ttname"><a href="namespacemicrola.html#a686065fa9f75df7b2d2f390913c1d1c0">microla::Mat4f</a></div><div class="ttdeci">Mat&lt; float, 4, 4 &gt; Mat4f</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l03207">matrix.hpp:3207</a></div></div>
 </div><!-- fragment --><hr  />
 <h1><a class="anchor" id="safety-architecture"></a>
 Safety Architecture</h1>
@@ -715,7 +715,7 @@ Matrix Views (Planned)</h2>
 Selected constexpr math (C++26, library-dependent)</h2>
 <div class="fragment"><div class="line"><span class="comment">// Enabled when __cpp_lib_constexpr_cmath &gt;= 202306L</span></div>
 <div class="line"><span class="keyword">constexpr</span> <span class="keyword">auto</span> rotation = <a class="code hl_function" href="classmicrola_1_1Mat.html#a93aab342b8bb0834e17792dd0c9ebb2f">microla::Mat&lt;float, 3, 3&gt;::rotation_z</a>(0.25F);</div>
-<div class="ttc" id="aclassmicrola_1_1Mat_html_a93aab342b8bb0834e17792dd0c9ebb2f"><div class="ttname"><a href="classmicrola_1_1Mat.html#a93aab342b8bb0834e17792dd0c9ebb2f">microla::Mat::rotation_z</a></div><div class="ttdeci">static MICROLA_CONSTEXPR_TRIG auto rotation_z(T angle) -&gt; Mat</div><div class="ttdoc">Creates a 3D rotation matrix around the Z-axis.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l01710">matrix.hpp:1710</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html_a93aab342b8bb0834e17792dd0c9ebb2f"><div class="ttname"><a href="classmicrola_1_1Mat.html#a93aab342b8bb0834e17792dd0c9ebb2f">microla::Mat::rotation_z</a></div><div class="ttdeci">static MICROLA_CONSTEXPR_TRIG auto rotation_z(T angle) -&gt; Mat</div><div class="ttdoc">Creates a 3D rotation matrix around the Z-axis.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l01713">matrix.hpp:1713</a></div></div>
 </div><!-- fragment --><p>This gate enables selected trigonometric APIs at compile time. It does not make the entire matrix, geometry, or sensor-fusion API constexpr.</p>
 <h2><a class="anchor" id="simd-abstraction-layer"></a>
 SIMD Abstraction Layer</h2>

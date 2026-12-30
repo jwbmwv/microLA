@@ -9,6 +9,7 @@ var resource__checks_8hpp =
     [ "microla::resource_checks::VecDMACheck< T, N >", "structmicrola_1_1resource__checks_1_1VecDMACheck.html", null ],
     [ "microla::resource_checks::MatDMACheck< T, R, C >", "structmicrola_1_1resource__checks_1_1MatDMACheck.html", null ],
     [ "microla::resource_checks::QuaternionDMACheck< T >", "structmicrola_1_1resource__checks_1_1QuaternionDMACheck.html", null ],
+    [ "MICROLA_RESOURCE_CHECKS_HPP", "resource__checks_8hpp.html#a10d7979a403f650f36d883d341f63018", null ],
     [ "Mat2fCheck", "resource__checks_8hpp.html#a783fd029341318ab36952f3c0044d23f", null ],
     [ "Mat3fCheck", "resource__checks_8hpp.html#a5728f003523e694bcdca9b28c27e5fdd", null ],
     [ "Mat4fCheck", "resource__checks_8hpp.html#a8d545fa7f3982e153bedfe6ed49ace4b", null ],

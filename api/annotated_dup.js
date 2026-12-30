@@ -82,6 +82,7 @@ var annotated_dup =
       [ "Quaternion", "classmicrola_1_1Quaternion.html", "classmicrola_1_1Quaternion" ],
       [ "Vec", "classmicrola_1_1Vec.html", "classmicrola_1_1Vec" ],
       [ "VectorView", "classmicrola_1_1VectorView.html", "classmicrola_1_1VectorView" ],
-      [ "Version", "structmicrola_1_1Version.html", "structmicrola_1_1Version" ]
+      [ "Version", "structmicrola_1_1Version.html", "structmicrola_1_1Version" ],
+      [ "version_info", "structmicrola_1_1version__info.html", "structmicrola_1_1version__info" ]
     ] ]
 ];

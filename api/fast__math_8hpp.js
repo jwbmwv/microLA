@@ -1,5 +1,6 @@
 var fast__math_8hpp =
 [
+    [ "MICROLA_FAST_MATH_HPP", "fast__math_8hpp.html#a5542f2b12c7f9474fd5370f92020149d", null ],
     [ "abs", "fast__math_8hpp.html#a4bfcd9d25eb99367efebcca5f8723cba", null ],
     [ "atan2", "fast__math_8hpp.html#af30492e05cc9306402daa298c7649202", null ],
     [ "cos", "fast__math_8hpp.html#add80dc06092a4302c08c02964f337ac1", null ],

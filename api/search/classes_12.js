@@ -8,5 +8,6 @@ var searchData=
   ['veclayoutcheck_5',['VecLayoutCheck',['../structmicrola_1_1resource__checks_1_1VecLayoutCheck.html',1,'microla::resource_checks']]],
   ['vecsizeinfo_6',['VecSizeInfo',['../structmicrola_1_1resource__checks_1_1VecSizeInfo.html',1,'microla::resource_checks']]],
   ['vectorview_7',['VectorView',['../classmicrola_1_1VectorView.html',1,'microla']]],
-  ['version_8',['Version',['../structmicrola_1_1Version.html',1,'microla']]]
+  ['version_8',['Version',['../structmicrola_1_1Version.html',1,'microla']]],
+  ['version_5finfo_9',['version_info',['../structmicrola_1_1version__info.html',1,'microla']]]
 ];

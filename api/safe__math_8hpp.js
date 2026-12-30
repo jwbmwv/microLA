@@ -1,5 +1,7 @@
 var safe__math_8hpp =
 [
+    [ "MICROLA_SAFE_MATH_HPP", "safe__math_8hpp.html#af7e4156b2580415d2a80a361501c3150", null ],
+    [ "saturation_integer_t", "safe__math_8hpp.html#a30de88447884d5864ba928f73467e99c", null ],
     [ "assert_finite", "safe__math_8hpp.html#a87fd4e96a4865d5ddf9d21fed7b41970", null ],
     [ "check_bounds", "safe__math_8hpp.html#ace9b8f523bac43ab3f647ebda572dd73", null ],
     [ "is_finite", "safe__math_8hpp.html#ab3efc1f5900d39d90facff8d6426ca77", null ],

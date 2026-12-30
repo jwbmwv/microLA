@@ -728,7 +728,7 @@ Reproducing Results</h1>
 <div class="fragment"><div class="line"># Build benchmarks</div>
 <div class="line">cd microla</div>
 <div class="line">mkdir build &amp;&amp; cd build</div>
-<div class="line">cmake .. -DMICROLA_LINEAR_BUILD_BENCHMARKS=ON -DCMAKE_BUILD_TYPE=Release</div>
+<div class="line">cmake .. -DMICROLA_BUILD_BENCHMARKS=ON -DCMAKE_BUILD_TYPE=Release</div>
 <div class="line">make -j$(nproc)</div>
 <div class="line"> </div>
 <div class="line"># Run all benchmarks</div>
@@ -883,7 +883,7 @@ Conclusion</h1>
 Reproducing Benchmarks</h2>
 <div class="fragment"><div class="line"># Desktop/ARM64 build</div>
 <div class="line">cmake .. -DCMAKE_BUILD_TYPE=Release \</div>
-<div class="line">         -DMICROLA_LINEAR_BUILD_BENCHMARKS=ON \</div>
+<div class="line">         -DMICROLA_BUILD_BENCHMARKS=ON \</div>
 <div class="line">         -DMICROLA_ENABLE_NEON=ON  # or SSE/AVX</div>
 <div class="line"> </div>
 <div class="line"># Cortex-M7 with CMSIS-DSP</div>

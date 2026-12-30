@@ -2,6 +2,7 @@ var checked__arithmetic_8hpp =
 [
     [ "microla::detail::IntegerScalar", "conceptmicrola_1_1detail_1_1IntegerScalar.html", null ],
     [ "microla::detail::LosslessAccumulator", "conceptmicrola_1_1detail_1_1LosslessAccumulator.html", null ],
+    [ "MICROLA_CHECKED_ARITHMETIC_HPP", "checked__arithmetic_8hpp.html#ad9323d7648d83e2d85f5005b9d643137", null ],
     [ "checked_add", "checked__arithmetic_8hpp.html#a9ecfce23256f18786a196ea535435912", null ],
     [ "checked_dot", "checked__arithmetic_8hpp.html#a17fea55799cd00d8a89e56b837c6fb68", null ],
     [ "checked_elements", "checked__arithmetic_8hpp.html#a450898c6fe1901a6853826acaf962aa4", null ],
