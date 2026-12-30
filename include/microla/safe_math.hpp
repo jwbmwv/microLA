@@ -101,7 +101,11 @@ constexpr auto safe_divide(T numerator, T denominator, T default_value = T(0)) n
     static_assert(std::is_arithmetic_v<T>, "safe_divide requires arithmetic type");
     if constexpr (std::is_floating_point_v<T>)
     {
-        if (denominator == T(0)) [[unlikely]]
+        // An ordered magnitude comparison accepts both signed zeros and leaves NaNs to propagate.
+        // std::abs is not guaranteed constexpr until C++23.
+        const bool zero =
+            std::is_constant_evaluated() ? denominator == T(0) : std::islessequal(std::abs(denominator), T(0));
+        if (zero) [[unlikely]]
         {
             return default_value;
         }

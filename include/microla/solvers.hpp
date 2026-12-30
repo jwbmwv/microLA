@@ -297,7 +297,7 @@ public:
     /// left outputs unchanged.
     [[nodiscard]] auto unpack(Mat<T, Rows, Cols>& q, Mat<T, Cols, Cols>& r) const noexcept -> bool
     {
-        if (!ready_ || q.data == r.data)
+        if (!ready_ || &q.data[0] == &r.data[0])
         {
             return false;
         }

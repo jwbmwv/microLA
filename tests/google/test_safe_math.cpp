@@ -8,6 +8,12 @@ using namespace microla;
 using namespace microla::safe;
 
 // Test safe_divide
+TEST(SafeMath, SafeDivideSpecialDenominators)
+{
+    static_assert(safe_divide(1.0F, -0.0F, 42.0F) == 42.0F);
+    EXPECT_TRUE(std::isnan(safe_divide(1.0F, std::numeric_limits<float>::quiet_NaN(), 42.0F)));
+}
+
 TEST(SafeMath, SafeDivideBelowEpsilon)
 {
     EXPECT_FLOAT_EQ(safe_divide(1.0F, 1e-8F, -1.0F), 1e8F);
