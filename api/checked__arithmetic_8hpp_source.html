@@ -199,7 +199,7 @@ $(document).ready(function(){initNavTree('checked__arithmetic_8hpp_source.html',
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>            {</div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>                <span class="keyword">auto</span>&amp; sum = result(i, j);</div>
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>                <span class="keywordflow">if</span> (microutil::checked_mul_add(<span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(a(i, k)), <span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(b(k, j)),</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                                                 sum, sum))</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                                               sum, sum))</div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>                {</div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>                    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>                }</div>
@@ -222,8 +222,8 @@ $(document).ready(function(){initNavTree('checked__arithmetic_8hpp_source.html',
 <div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    {</div>
 <div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>        <span class="keywordflow">for</span> (std::size_t j = 0; j &lt; C; ++j)</div>
 <div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        {</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>            <span class="keywordflow">if</span> (microutil::checked_mul_add(<span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(a(i, j)), <span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(b[j]),</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>                                             result[i], result[i]))</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>            <span class="keywordflow">if</span> (microutil::checked_mul_add(<span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(a(i, j)), <span class="keyword">static_cast&lt;</span>Accumulator<span class="keyword">&gt;</span>(b[j]), result[i],</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>                                           result[i]))</div>
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>            {</div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>            }</div>
