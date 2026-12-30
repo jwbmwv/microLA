@@ -54,6 +54,7 @@
 #include "microla/vector.hpp"
 #include "microla/matrix.hpp"
 #include "microla/solvers.hpp"
+#include "microla/solve_quality.hpp"
 #include "microla/checked_arithmetic.hpp"
 #include "microla/matrix_view.hpp"
 #include "microla/vector_view.hpp"

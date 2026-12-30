@@ -5,6 +5,7 @@
 #include "matrix.hpp"
 #include <concepts>
 #include <iterator>
+#include <limits>
 #include <microutil/checked.hpp>
 
 namespace microla
@@ -15,6 +16,14 @@ namespace detail
 /// @tparam T Candidate element type.
 template<typename T>
 concept IntegerScalar = std::integral<T> && !std::same_as<T, bool>;
+
+/// @brief Require lossless widening for both input operands.
+/// @tparam Accumulator Output and intermediate integer type.
+/// @tparam T Input integer type.
+template<typename Accumulator, typename T>
+concept LosslessAccumulator = IntegerScalar<Accumulator> && IntegerScalar<T> &&
+                              (std::numeric_limits<Accumulator>::digits >= std::numeric_limits<T>::digits) &&
+                              (!std::is_signed_v<T> || std::is_signed_v<Accumulator>);
 
 template<typename>
 inline constexpr bool integer_storage = false;
@@ -90,21 +99,23 @@ template<typename Storage>
 
 /// @brief Compute an integer dot product with checked products and partial
 /// sums.
-/// @tparam T Integer element and accumulator type.
+/// @tparam T Input element type.
+/// @tparam Accumulator Output type able to represent every T value.
 /// @tparam N Vector dimension.
 /// @param a Left vector.
 /// @param b Right vector.
 /// @param out Scalar result.
-/// @return Whether every intermediate fits T.
+/// @return Whether every intermediate fits Accumulator.
 /// @retval true The scalar result was written.
 /// @retval false Overflow left out unchanged.
-template<detail::IntegerScalar T, std::size_t N>
-[[nodiscard]] constexpr auto checked_dot(const Vec<T, N>& a, const Vec<T, N>& b, T& out) noexcept -> bool
+template<detail::IntegerScalar Accumulator, std::size_t N, detail::IntegerScalar T>
+    requires detail::LosslessAccumulator<Accumulator, T>
+[[nodiscard]] constexpr auto checked_dot(const Vec<T, N>& a, const Vec<T, N>& b, Accumulator& out) noexcept -> bool
 {
-    T sum{};
+    Accumulator sum{};
     for (std::size_t i = 0; i < N; ++i)
     {
-        if (micro::util::checked_mul_add(a[i], b[i], sum, sum))
+        if (micro::util::checked_mul_add(static_cast<Accumulator>(a[i]), static_cast<Accumulator>(b[i]), sum, sum))
         {
             return false;
         }
@@ -114,21 +125,23 @@ template<detail::IntegerScalar T, std::size_t N>
 }
 
 /// @brief Multiply integer matrices with checked products and partial sums.
-/// @tparam T Integer element and accumulator type.
+/// @tparam T Input element type.
+/// @tparam Accumulator Output type able to represent every T value.
 /// @tparam R Output rows.
 /// @tparam C Inner dimension.
 /// @tparam K Output columns.
 /// @param a Left matrix.
 /// @param b Right matrix.
 /// @param out Result, allowed to alias either input when shapes match.
-/// @return Whether every intermediate fits T.
+/// @return Whether every intermediate fits Accumulator.
 /// @retval true The entire product was written.
 /// @retval false Overflow left out unchanged.
-template<detail::IntegerScalar T, std::size_t R, std::size_t C, std::size_t K>
+template<detail::IntegerScalar Accumulator, std::size_t R, std::size_t C, std::size_t K, detail::IntegerScalar T>
+    requires detail::LosslessAccumulator<Accumulator, T>
 [[nodiscard]] constexpr auto checked_multiply(const Mat<T, R, C>& a, const Mat<T, C, K>& b,
-                                              Mat<T, R, K>& out) noexcept -> bool
+                                              Mat<Accumulator, R, K>& out) noexcept -> bool
 {
-    Mat<T, R, K> result;
+    Mat<Accumulator, R, K> result;
     for (std::size_t i = 0; i < R; ++i)
     {
         for (std::size_t j = 0; j < K; ++j)
@@ -136,7 +149,8 @@ template<detail::IntegerScalar T, std::size_t R, std::size_t C, std::size_t K>
             for (std::size_t k = 0; k < C; ++k)
             {
                 auto& sum = result(i, j);
-                if (micro::util::checked_mul_add(a(i, k), b(k, j), sum, sum))
+                if (micro::util::checked_mul_add(static_cast<Accumulator>(a(i, k)), static_cast<Accumulator>(b(k, j)),
+                                                 sum, sum))
                 {
                     return false;
                 }
@@ -149,25 +163,28 @@ template<detail::IntegerScalar T, std::size_t R, std::size_t C, std::size_t K>
 
 /// @brief Multiply an integer matrix by a vector with checked products and
 /// partial sums.
-/// @tparam T Integer element and accumulator type.
+/// @tparam T Input element type.
+/// @tparam Accumulator Output type able to represent every T value.
 /// @tparam R Output dimension.
 /// @tparam C Input dimension.
 /// @param a Left matrix.
 /// @param b Right vector.
 /// @param out Result, allowed to alias b when shapes match.
-/// @return Whether every intermediate fits T.
+/// @return Whether every intermediate fits Accumulator.
 /// @retval true The entire product was written.
 /// @retval false Overflow left out unchanged.
-template<detail::IntegerScalar T, std::size_t R, std::size_t C>
+template<detail::IntegerScalar Accumulator, std::size_t R, std::size_t C, detail::IntegerScalar T>
+    requires detail::LosslessAccumulator<Accumulator, T>
 [[nodiscard]] constexpr auto checked_multiply(const Mat<T, R, C>& a, const Vec<T, C>& b,
-                                              Vec<T, R>& out) noexcept -> bool
+                                              Vec<Accumulator, R>& out) noexcept -> bool
 {
-    Vec<T, R> result;
+    Vec<Accumulator, R> result;
     for (std::size_t i = 0; i < R; ++i)
     {
         for (std::size_t j = 0; j < C; ++j)
         {
-            if (micro::util::checked_mul_add(a(i, j), b[j], result[i], result[i]))
+            if (micro::util::checked_mul_add(static_cast<Accumulator>(a(i, j)), static_cast<Accumulator>(b[j]),
+                                             result[i], result[i]))
             {
                 return false;
             }

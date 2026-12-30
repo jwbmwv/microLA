@@ -2283,6 +2283,9 @@ public:
 #ifndef MICROLA_EMBEDDED
     /// @brief Reusable SVD scratch space. Give each simultaneous decomposition its own instance.
     using SVDWorkspace = detail::JacobiStorage<T, std::max(R, C), std::min(R, C)>;
+    /// @brief Query caller-owned Jacobi scratch storage.
+    /// @return Workspace bytes excluding output factors and transpose temporaries.
+    [[nodiscard]] static constexpr auto svd_workspace_bytes() noexcept -> std::size_t { return sizeof(SVDWorkspace); }
 #endif
 
     /// @brief Performs Singular Value Decomposition (SVD) using Jacobi algorithm
@@ -2306,7 +2309,7 @@ public:
     }
 
     /// @brief Compute a Jacobi SVD using caller-owned working buffers.
-    /// @param scratch Workspace overwritten by the decomposition. Must not overlap the input.
+    /// @param scratch Jacobi storage. An aliased input is rejected before any scratch writes.
     /// @param maxIterations Maximum number of Jacobi sweeps.
     /// @param tolerance Relative convergence tolerance.
     /// @param converged Optional convergence indicator.
@@ -2320,6 +2323,10 @@ public:
         if (converged != nullptr)
         {
             *converged = false;
+        }
+        if (data == scratch.work.data)
+        {
+            return std::make_tuple(u, s, v);
         }
         if constexpr (R < C)
         {

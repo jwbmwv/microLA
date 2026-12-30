@@ -7,12 +7,47 @@
 #include <array>
 #include <cmath>
 #include <limits>
+#include <numeric>
+#include <cstdint>
+#include <microutil/range.hpp>
+#include <microutil/alignment.hpp>
 #include <type_traits>
 
 namespace microla
 {
 namespace detail
 {
+/// @brief Check both workspace element and byte counts before instantiating storage.
+/// @tparam Work Intermediate scalar.
+/// @tparam Rows Elements per column.
+/// @tparam K Right-hand sides.
+/// @return Workspace length in elements.
+template<typename Work, std::size_t Rows, std::size_t K>
+consteval auto workspace_extent() -> std::size_t
+{
+    static_assert(K > 0 && Rows > 0 && Rows <= std::numeric_limits<std::size_t>::max() / K);
+    static_assert(
+        []
+        {
+            std::size_t bytes{};
+            return !micro::util::checked_size_bytes<Work>(Rows * K, bytes);
+        }(),
+        "Solver workspace size overflows size_t");
+    return Rows * K;
+}
+
+/// @brief Swaps and numerical rank for optional QR column pivoting.
+/// @tparam Cols Column count.
+template<std::size_t Cols>
+struct ColumnPivots
+{
+    std::array<std::size_t, Cols> swaps{};
+    std::size_t rank{};
+};
+struct NoColumnPivots
+{
+};
+
 /// @brief Stage complete solutions in caller storage so aliasing and failure are safe.
 /// @tparam T Input and output scalar.
 /// @tparam Rows Input rows.
@@ -26,10 +61,20 @@ namespace detail
 /// @param solve Operation replacing a column with its solution.
 /// @return Whether all solutions were committed.
 /// @retval true Output written.
-/// @retval false Nonrepresentable result left output unchanged.
+/// @retval false Scratch overlap or nonrepresentable result left output unchanged.
 template<typename T, std::size_t Rows, std::size_t Cols, std::size_t K, typename Work, typename Solve>
 auto solve_columns(const T* rhs, T* out, std::array<Work, Rows * K>& scratch, Solve solve) noexcept -> bool
 {
+    const auto overlaps = [&scratch](const T* data, std::size_t count)
+    {
+        return micro::util::ranges_overlap<std::uintptr_t>(reinterpret_cast<std::uintptr_t>(scratch.data()),
+                                                           sizeof(Work) * scratch.size(),
+                                                           reinterpret_cast<std::uintptr_t>(data), sizeof(T) * count);
+    };
+    if (overlaps(rhs, Rows * K) || overlaps(out, Cols * K))
+    {
+        return false;
+    }
     for (std::size_t col = 0; col < K; ++col)
     {
         auto* column = scratch.data() + Rows * col;
@@ -61,7 +106,8 @@ auto solve_columns(const T* rhs, T* out, std::array<Work, Rows * K>& scratch, So
 /// @tparam T Floating-point element type.
 /// @tparam Rows Number of observations.
 /// @tparam Cols Number of unknowns, at most Rows.
-template<typename T, std::size_t Rows, std::size_t Cols = Rows>
+/// @tparam Pivot Enable column pivoting and rank diagnostics.
+template<typename T, std::size_t Rows, std::size_t Cols = Rows, bool Pivot = false>
     requires(std::is_floating_point_v<T> && Rows >= Cols && Cols > 0)
 class QRSolver
 {
@@ -69,6 +115,7 @@ class QRSolver
     // Strict lower triangle stores reflector tails. The leading entries are one.
     Mat<Work, Rows, Cols> qr_{};
     std::array<Work, Cols> tau_{};
+    [[no_unique_address]] std::conditional_t<Pivot, detail::ColumnPivots<Cols>, detail::NoColumnPivots> pivots_{};
     Work scale_{};
     bool ready_ = false;
 
@@ -115,9 +162,38 @@ class QRSolver
             }
             column[i] = value / qr_(i, i);
         }
+        if constexpr (Pivot)
+        {
+            for (std::size_t i = Cols; i-- > 0;)
+            {
+                std::swap(column[i], column[pivots_.swaps[i]]);
+            }
+        }
     }
 
 public:
+    /// @brief Number of accepted pivots from the latest factorization attempt.
+    /// @return Numerical rank or zero before factorization or for invalid input.
+    [[nodiscard]] auto rank() const noexcept -> std::size_t
+        requires Pivot
+    {
+        return pivots_.rank;
+    }
+
+    /// @brief Map each factored column to the original column of A.
+    /// @return Indices p satisfying A[:,p] = Q R after successful factorization.
+    [[nodiscard]] auto permutation() const noexcept -> std::array<std::size_t, Cols>
+        requires Pivot
+    {
+        std::array<std::size_t, Cols> order{};
+        std::iota(order.begin(), order.end(), std::size_t{0});
+        for (std::size_t i = 0; i < pivots_.rank; ++i)
+        {
+            std::swap(order[i], order[pivots_.swaps[i]]);
+        }
+        return order;
+    }
+
     /// @brief Factor A after normalization by its largest absolute entry.
     /// @param a Finite square or tall coefficient matrix.
     /// @param tolerance Relative cutoff for normalized triangular pivots.
@@ -129,6 +205,10 @@ public:
                               T tolerance = std::numeric_limits<T>::epsilon() * static_cast<T>(Rows)) noexcept -> bool
     {
         ready_ = false;
+        if constexpr (Pivot)
+        {
+            pivots_.rank = 0;
+        }
         if (!a.is_finite() || !(tolerance >= T(0)) || !std::isfinite(tolerance))
         {
             return false;
@@ -148,14 +228,38 @@ public:
         }
         for (std::size_t k = 0; k < Cols; ++k)
         {
+            // Recompute trailing norms to avoid drift from subtractive norm downdates.
             Work norm = 0;
-            for (std::size_t i = k; i < Rows; ++i)
+            std::size_t best = k;
+            const std::size_t end = Pivot ? Cols : k + 1;
+            for (std::size_t j = k; j < end; ++j)
             {
-                norm = std::hypot(norm, qr_(i, k));
+                Work candidate = 0;
+                for (std::size_t i = k; i < Rows; ++i)
+                {
+                    candidate = std::hypot(candidate, qr_(i, j));
+                }
+                if (candidate > norm)
+                {
+                    norm = candidate;
+                    best = j;
+                }
             }
             if (!(norm > tolerance))
             {
                 return false;
+            }
+            if constexpr (Pivot)
+            {
+                pivots_.swaps[k] = best;
+                pivots_.rank = k + 1;
+                if (best != k)
+                {
+                    for (std::size_t i = 0; i < Rows; ++i)
+                    {
+                        std::swap(qr_(i, k), qr_(i, best));
+                    }
+                }
             }
             const Work beta = -std::copysign(norm, qr_(k, k));
             const Work first = qr_(k, k) - beta;
@@ -184,8 +288,7 @@ public:
         return true;
     }
 
-    /// @brief Extract thin orthogonal and upper triangular factors satisfying A =
-    /// Q R.
+    /// @brief Export thin Q and upper triangular R for A or its column permutation.
     /// @param q Orthonormal columns, distinct from r.
     /// @param r Upper triangular factor in original units.
     /// @return Whether both factors were exported.
@@ -230,7 +333,16 @@ public:
     /// @brief Temporary storage for K right-hand sides. Contents are overwritten.
     /// @tparam K Number of right-hand sides.
     template<std::size_t K = 1>
-    using Workspace = std::array<Work, Rows * K>;
+    using Workspace = std::array<Work, detail::workspace_extent<Work, Rows, K>()>;
+
+    /// @brief Storage required for an explicit solve workspace.
+    /// @tparam K Right-hand sides.
+    /// @return Workspace size in bytes, excluding factors and outputs.
+    template<std::size_t K = 1>
+    [[nodiscard]] static constexpr auto workspace_bytes() noexcept -> std::size_t
+    {
+        return sizeof(Workspace<K>);
+    }
 
     /// @brief Solve least squares using caller storage.
     /// @param b Input right-hand side or columns.
@@ -293,6 +405,13 @@ public:
         return solve(b, out, scratch);
     }
 };
+
+/// @brief Column-pivoted Householder QR with rank detection.
+/// @tparam T Floating-point type.
+/// @tparam Rows Number of observations.
+/// @tparam Cols Number of unknowns.
+template<typename T, std::size_t Rows, std::size_t Cols = Rows>
+using PivotedQRSolver = QRSolver<T, Rows, Cols, true>;
 
 /// @brief Symmetric indefinite LDLT with symmetric permutations and 1x1 or 2x2
 /// pivots.
@@ -502,7 +621,16 @@ public:
     /// @brief Temporary storage for K right-hand sides. Contents are overwritten.
     /// @tparam K Number of right-hand sides.
     template<std::size_t K = 1>
-    using Workspace = std::array<Work, N * K>;
+    using Workspace = std::array<Work, detail::workspace_extent<Work, N, K>()>;
+
+    /// @brief Storage required for an explicit solve workspace.
+    /// @tparam K Right-hand sides.
+    /// @return Workspace size in bytes, excluding factors and outputs.
+    template<std::size_t K = 1>
+    [[nodiscard]] static constexpr auto workspace_bytes() noexcept -> std::size_t
+    {
+        return sizeof(Workspace<K>);
+    }
 
     /// @brief Solve the symmetric system using caller storage.
     /// @param b Input right-hand side or columns.

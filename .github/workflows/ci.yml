@@ -13,6 +13,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  numerical-accuracy:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        extended: [0, 1]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup-microutil
+      - name: Compare solvers with exact reference solutions
+        run: |
+          g++ -std=c++20 -O2 -Iinclude -isystem "$RUNNER_TEMP/microutil-install/include" \
+            -DMICROLA_USE_LONG_DOUBLE_INTERMEDIATES=${{ matrix.extended }} \
+            tests/numerical_accuracy.cpp -o "$RUNNER_TEMP/accuracy"
+          python3 scripts/check_numerical_accuracy.py "$RUNNER_TEMP/accuracy"
+
   build-test:
     name: ${{ matrix.os }} - ${{ matrix.compiler }} - C++20
     runs-on: ${{ matrix.os }}

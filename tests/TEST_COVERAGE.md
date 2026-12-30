@@ -64,3 +64,40 @@ claim that every target has executed on physical hardware.
 - Use this file for the current lane-by-lane status.
 - Use `tests/google/TEST_STATUS.md` for the host-test surface summary.
 - Use `tests/TEST_COMPLETENESS_REPORT.md` for a higher-level assessment of what is and is not covered.
+
+## Numerical accuracy regression gate
+
+Linux CI runs the following commands with both 0 and 1 for
+`MICROLA_USE_LONG_DOUBLE_INTERMEDIATES`. Set `MICROUTIL_INCLUDE` to the
+installed microUtil include directory.
+
+```bash
+g++ -std=c++20 -O2 -Iinclude -isystem "$MICROUTIL_INCLUDE" \
+    -DMICROLA_USE_LONG_DOUBLE_INTERMEDIATES=0 tests/numerical_accuracy.cpp -o /tmp/accuracy
+python3 scripts/check_numerical_accuracy.py /tmp/accuracy
+```
+
+Seed 314159 generates 10,000 symmetric 3×3 systems with reciprocal infinity
+condition at least 0.01. Every fourth case has a zero diagonal. Each system
+also gains two rows for a 5×3 least-squares test. Inputs cycle through common
+scales of 2⁻⁶⁰, 1 and 2⁶⁰. Python computes adjugates and determinants with
+exact integers, using normal equations only for the independent least-squares
+reference. It rounds the final ratios and separately evaluates residuals
+from the returned vectors using double products and `math.fsum`.
+
+Limits are multiples of the output type's machine epsilon. Forward errors
+use relative infinity norms. The last two rows allow for residual rounding.
+
+| Metric | float | double |
+|---|---:|---:|
+| LU forward error | 2 | 64 |
+| LDLT forward error | 2 | 96 |
+| Refined LU forward error | 2 | 32 |
+| Pivoted QR forward error | 2 | 384 |
+| Relative reciprocal condition error | 2 | 64 |
+| Worst square solve backward error | 2 | 6 |
+| Absolute discrepancy in reported refined backward error | 1 | 1 |
+| Increase in backward error after refinement | 1 | 1 |
+
+These limits apply to this corpus. Near-singular and deficient systems require
+separate tests for tolerance and failure behavior.

@@ -650,6 +650,9 @@ both embedded and hosted builds provide `CholeskySolver<T, N>` with the same int
 For full-column-rank least squares, use `QRSolver<T, Rows, Cols>`. For
 symmetric indefinite systems, use `LDLTSolver<T, N>`. Both support reusable
 factors and optional caller-supplied workspace in embedded and hosted builds.
+Use `PivotedQRSolver` for column pivoting and numerical rank detection.
+For square systems, `reciprocal_condition` and `solve_refined` reuse existing
+factors. Measure solution quality with `backward_error`.
 See the [solver examples and numerical contracts](docs/API_Documentation.md#least-squares-and-symmetric-systems)
 and [checked integer operations](docs/API_Documentation.md#checked-integer-operations).
 

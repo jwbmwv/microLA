@@ -607,6 +607,44 @@ normalized units. The default is the element type's machine epsilon times the
 row count. LDLT also uses this tolerance for symmetry checking. The cutoff
 is a numerical safeguard and does not estimate the condition number.
 
+`PivotedQRSolver<T, Rows, Cols>` selects the largest remaining column norm
+at each step. After dividing A by its largest absolute entry, it counts
+pivots strictly above the tolerance. Read `rank()` even when `factor`
+returns false for deficient rank. Solving and unpacking require full column
+rank. For `p = solver.permutation()`, column j of Q R is column p[j] of A.
+Solutions are returned in the original variable order.
+
+### Square solve diagnostics
+
+Include `<microla/microla.hpp>` and pass the same A used to factor the solver.
+The functions cannot detect mismatched factors.
+
+```cpp
+#include <microla/microla.hpp>
+
+int main() {
+    microla::Mat<double, 2, 2> a{{4., 1.}, {1., 3.}};
+    microla::Vec<double, 2> b{1., 2.}, x;
+    microla::LUSolver<double, 2> lu;
+    if (!lu.factor(a) || !microla::solve_refined(a, lu, b, x)) {
+        return 1;
+    }
+    return microla::reciprocal_condition(a, lu) > 0. &&
+           microla::backward_error(a, b, x) < 1e-12 ? 0 : 1;
+}
+```
+
+- `backward_error(a,b,x)` returns ‖b − Ax‖ / (‖A‖ ‖x‖ + ‖b‖) using
+  infinity norms, zero for a zero denominator and infinity for nonfinite inputs.
+- `reciprocal_condition(a,solver)` estimates 1 / (‖A‖ ‖A⁻¹‖) using N
+  scaled basis solves and linear auxiliary storage. Zero signals failure or
+  a value too small to represent. Small values indicate sensitivity to perturbations.
+- `solve_refined(a,solver,b,out,max_steps,target)` starts with an ordinary
+  solve and attempts up to three corrections by default. It stops at the
+  target (default zero) or when the measured backward error stops improving.
+  Success means a solution was produced. Check its error separately.
+  Failure preserves out, which may alias b.
+
 ### Caller-owned workspaces
 
 The two-argument `solve(b, out)` uses local scratch storage. Pass a
@@ -614,12 +652,14 @@ The two-argument `solve(b, out)` uses local scratch storage. Pass a
 right-hand sides. It holds the number of input rows times K intermediate
 scalars. K defaults to one. Use separate workspaces for concurrent calls.
 Place the solver and workspace outside the call stack when stack space is
-limited. Use `sizeof` on the chosen types for target-specific byte counts.
+limited. Use `Solver::workspace_bytes<K>()` for QR and LDLT scratch sizes.
+Scratch overlapping the input or output causes the solve to fail before writing.
 
 Hosted `Mat::svd(scratch, maxIterations, tolerance, &converged)` accepts a
 `Mat<T, R, C>::SVDWorkspace` as the first argument. It stores the Jacobi work
 matrix, magnitudes and orthogonal completion vector. It can be reused for the
-transposed shape. Keep it separate from the input. The returned U, S and V
+transposed shape. Use `Mat<T, R, C>::svd_workspace_bytes()` for its size.
+Overlapping the input reports nonconvergence without modifying scratch. The returned U, S and V
 matrices and any transpose temporaries still require storage. Existing calls
 without a workspace retain local storage.
 
@@ -639,8 +679,11 @@ matching integer element types other than bool, `microla::checked_add` and
 `microla::checked_sub` accept two vectors or two matrices. Use
 `microla::checked_dot` for vectors and `microla::checked_multiply` for
 matrix-vector and matrix-matrix products. The third argument receives the
-result. All functions return true on success. Any product or partial sum
-outside the element type's range aborts the operation with false and leaves
+result. For dot and matrix products, the output scalar selects the accumulator
+and must cover the input type’s entire range. For example, passing a
+`std::int64_t` result to `checked_dot` with two `std::int32_t` vectors
+widens both operands before multiplication. All functions return true on
+success. Any product or partial sum outside the accumulator’s range aborts the operation with false and leaves
 the result unchanged, even if later terms would cancel the overflow.
 
 ### Additional Operations

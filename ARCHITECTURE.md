@@ -84,7 +84,8 @@ microla.hpp (main header)
 ├── simd_helpers.hpp         # Platform-agnostic SIMD wrappers
 ├── vector.hpp               # Generic Vec<T,N>
 ├── matrix.hpp               # Generic Mat<T,R,C> and SquareMat<T,N>
-├── solvers.hpp              # Reusable QR and pivoted LDLT
+├── solvers.hpp              # Reusable QR, column-pivoted QR and pivoted LDLT
+├── solve_quality.hpp        # Backward error, reciprocal condition and refinement
 ├── checked_arithmetic.hpp   # Checked integer products, addition and subtraction
 ├── quaternion.hpp           # Quaternion<T>
 ├── matrix_view.hpp          # Non-owning matrix views

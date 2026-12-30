@@ -33,6 +33,7 @@ file(GLOB_RECURSE TEST_SOURCES
     "google/test_vector.cpp"
     "google/test_matrix.cpp"
     "google/test_solvers.cpp"
+    "google/test_solve_quality.cpp"
     "google/test_quaternion.cpp"
     "google/test_geometry.cpp"
     "google/test_integration.cpp"
