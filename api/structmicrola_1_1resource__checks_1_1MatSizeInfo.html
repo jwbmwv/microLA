@@ -138,7 +138,7 @@ struct microla::resource_checks::MatSizeInfo&lt; T, R, C &gt;</div><p>Report <a 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00146">146</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00164">164</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a92ca2545748fd98e799b7a05c4c9d3cb" name="a92ca2545748fd98e799b7a05c4c9d3cb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a92ca2545748fd98e799b7a05c4c9d3cb">&#9670;&#160;</a></span>actual_size()</h2>
@@ -168,9 +168,9 @@ template&lt;typename T , std::size_t R, std::size_t C&gt; </div>
 <p>Query the complete owning matrix size. </p>
 <dl class="section return"><dt>Returns</dt><dd>sizeof(Mat&lt;T,R,C&gt;), including alignment padding, in bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00162">162</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00180">180</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="resource__checks_8hpp_source.html#l00168">microla::resource_checks::MatSizeInfo&lt; T, R, C &gt;::padding()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="resource__checks_8hpp_source.html#l00186">microla::resource_checks::MatSizeInfo&lt; T, R, C &gt;::padding()</a>.</p>
 
 </div>
 </div>
@@ -202,7 +202,7 @@ template&lt;typename T , std::size_t R, std::size_t C&gt; </div>
 <p>Query the owning matrix's alignment requirement. </p>
 <dl class="section return"><dt>Returns</dt><dd>alignof(Mat&lt;T,R,C&gt;), in bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00165">165</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00183">183</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 
 </div>
 </div>
@@ -234,7 +234,7 @@ template&lt;typename T , std::size_t R, std::size_t C&gt; </div>
 <p>Query the column count. </p>
 <dl class="section return"><dt>Returns</dt><dd>The number of matrix columns C. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00156">156</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00174">174</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 
 </div>
 </div>
@@ -266,7 +266,7 @@ template&lt;typename T , std::size_t R, std::size_t C&gt; </div>
 <p>Query the size of one matrix entry. </p>
 <dl class="section return"><dt>Returns</dt><dd>sizeof(T), in bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00150">150</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00168">168</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 
 </div>
 </div>
@@ -298,9 +298,9 @@ template&lt;typename T , std::size_t R, std::size_t C&gt; </div>
 <p>Query the storage overhead beyond the entry payload. </p>
 <dl class="section return"><dt>Returns</dt><dd>The difference between complete object and payload sizes, in bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00168">168</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00186">186</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="resource__checks_8hpp_source.html#l00162">microla::resource_checks::MatSizeInfo&lt; T, R, C &gt;::actual_size()</a>, and <a class="el" href="resource__checks_8hpp_source.html#l00159">microla::resource_checks::MatSizeInfo&lt; T, R, C &gt;::theoretical_size()</a>.</p>
+<p class="reference">References <a class="el" href="resource__checks_8hpp_source.html#l00180">microla::resource_checks::MatSizeInfo&lt; T, R, C &gt;::actual_size()</a>, and <a class="el" href="resource__checks_8hpp_source.html#l00177">microla::resource_checks::MatSizeInfo&lt; T, R, C &gt;::theoretical_size()</a>.</p>
 
 </div>
 </div>
@@ -332,7 +332,7 @@ template&lt;typename T , std::size_t R, std::size_t C&gt; </div>
 <p>Query the row count. </p>
 <dl class="section return"><dt>Returns</dt><dd>The number of matrix rows R. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00153">153</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00171">171</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 
 </div>
 </div>
@@ -364,9 +364,9 @@ template&lt;typename T , std::size_t R, std::size_t C&gt; </div>
 <p>Query the row-major payload size without object padding. </p>
 <dl class="section return"><dt>Returns</dt><dd>R times C times sizeof(T), in bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00159">159</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00177">177</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="resource__checks_8hpp_source.html#l00168">microla::resource_checks::MatSizeInfo&lt; T, R, C &gt;::padding()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="resource__checks_8hpp_source.html#l00186">microla::resource_checks::MatSizeInfo&lt; T, R, C &gt;::padding()</a>.</p>
 
 </div>
 </div>
@@ -379,7 +379,7 @@ template&lt;typename T , std::size_t R, std::size_t C&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacemicrola.html">microla</a></li><li class="navelem"><a class="el" href="namespacemicrola_1_1resource__checks.html">resource_checks</a></li><li class="navelem"><a class="el" href="structmicrola_1_1resource__checks_1_1MatSizeInfo.html">MatSizeInfo</a></li>
-    <li class="footer">Generated on Tue Dec 29 2026 17:58:52 for MicroLA by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

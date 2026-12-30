@@ -1,7 +1,10 @@
 <map id="microla::fusion::AccelSample&lt; T &gt;" name="microla::fusion::AccelSample&lt; T &gt;">
 <area shape="rect" id="Node000001" title="Accelerometer&#45;only sample." alt="" coords="5,181,255,207"/>
-<area shape="rect" id="Node000002" href="$classmicrola_1_1Vec.html" title=" " alt="" coords="52,93,208,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,133,133,181,127,181,127,133"/>
-<area shape="rect" id="Node000003" href="$classmicrola_1_1Vec.html" title="Fixed&#45;size vector used by matrix/vector operations." alt="" coords="51,5,209,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="133,45,133,93,127,93,127,45"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="124,5,163,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,44,123,94,123,142,130,181,124,181,118,142,118,93,131,43"/>
+<area shape="rect" id="Node000003" href="$classmicrola_1_1Vec.html" title=" " alt="" coords="223,93,379,119"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="176,34,281,91,278,95,174,39"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="267,127,154,183,152,179,264,122"/>
+<area shape="rect" id="Node000004" href="$classmicrola_1_1Vec.html" title="Fixed&#45;size vector used by matrix/vector operations." alt="" coords="221,5,380,31"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="303,45,303,93,298,93,298,45"/>
 </map>

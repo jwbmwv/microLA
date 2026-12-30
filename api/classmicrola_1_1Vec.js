@@ -27,6 +27,7 @@ var classmicrola_1_1Vec =
     [ "data_ptr", "classmicrola_1_1Vec.html#a6d4d850a6aba5f6247f3049f1412c22c", null ],
     [ "distance", "classmicrola_1_1Vec.html#a3647ad5f6734b1804fcc47c2c5f3c268", null ],
     [ "dot", "classmicrola_1_1Vec.html#a9d08ad633c1acce43d4df9af323a500c", null ],
+    [ "dot_as", "classmicrola_1_1Vec.html#a44d7782d0f54fecc12cf35520fc999c9", null ],
     [ "elem_mult", "classmicrola_1_1Vec.html#a5ca3e963c3580c1a9f14fe8b887a3e8a", null ],
     [ "end", "classmicrola_1_1Vec.html#a124c37b98cf90e6d15311c5860ff37fa", null ],
     [ "end", "classmicrola_1_1Vec.html#a2c665fcd329a42bef86879f61febddf5", null ],

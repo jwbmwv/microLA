@@ -1,0 +1,18 @@
+<map id="microla::detail::JacobiStorage&lt; T, Long, Short &gt;" name="microla::detail::JacobiStorage&lt; T, Long, Short &gt;">
+<area shape="rect" id="Node000001" title="Jacobi scratch buffers shared by a matrix and its transpose." alt="" coords="179,284,392,324"/>
+<area shape="rect" id="Node000002" href="$classmicrola_1_1Mat.html" title=" " alt="" coords="8,181,179,221"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,225,251,282,248,286,140,230"/>
+<area shape="rect" id="Node000003" href="$classmicrola_1_1Mat.html" title="Generic matrix class template with fixed dimensions at compile time." alt="" coords="5,93,181,119"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="96,132,96,181,91,181,91,132"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="203,189,367,214"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="288,228,288,284,283,284,283,228"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="394,5,433,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="381,29,354,38,325,51,298,70,277,95,269,118,270,144,283,188,277,189,265,145,264,118,272,92,294,66,322,47,352,33,380,24"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="352,93,475,119"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="416,45,416,93,411,93,411,45"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="391,189,553,214"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="447,26,468,37,486,53,504,79,514,103,515,128,508,158,498,176,486,190,482,187,494,173,503,156,510,128,509,104,499,81,482,56,465,41,445,31"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="363,126,330,145,308,167,294,190,289,187,304,164,326,141,360,121"/>
+<area shape="poly" id="edge9_Node000007_Node000006" title=" " alt="" coords="418,132,426,156,440,173,456,187,453,191,436,177,422,159,413,133"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="442,223,373,262,326,286,324,281,371,258,440,219"/>
+</map>

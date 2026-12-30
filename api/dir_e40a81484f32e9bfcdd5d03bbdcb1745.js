@@ -1,5 +1,6 @@
 var dir_e40a81484f32e9bfcdd5d03bbdcb1745 =
 [
+    [ "checked_arithmetic.hpp", "checked__arithmetic_8hpp.html", "checked__arithmetic_8hpp" ],
     [ "compiler_features.hpp", "compiler__features_8hpp.html", "compiler__features_8hpp" ],
     [ "constants.hpp", "constants_8hpp.html", "constants_8hpp" ],
     [ "extended_kalman.hpp", "extended__kalman_8hpp.html", "extended__kalman_8hpp" ],
@@ -16,6 +17,8 @@ var dir_e40a81484f32e9bfcdd5d03bbdcb1745 =
     [ "safe_math.hpp", "safe__math_8hpp.html", "safe__math_8hpp" ],
     [ "sensor_fusion.hpp", "sensor__fusion_8hpp.html", "sensor__fusion_8hpp" ],
     [ "simd_helpers.hpp", "simd__helpers_8hpp.html", "simd__helpers_8hpp" ],
+    [ "solve_quality.hpp", "solve__quality_8hpp.html", "solve__quality_8hpp" ],
+    [ "solvers.hpp", "solvers_8hpp.html", "solvers_8hpp" ],
     [ "vector.hpp", "vector_8hpp.html", "vector_8hpp" ],
     [ "vector_view.hpp", "vector__view_8hpp.html", "vector__view_8hpp" ],
     [ "version.hpp", "version_8hpp.html", "version_8hpp" ]

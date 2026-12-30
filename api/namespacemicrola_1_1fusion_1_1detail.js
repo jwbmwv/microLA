@@ -32,6 +32,7 @@ var namespacemicrola_1_1fusion_1_1detail =
     [ "output_requires_heading", "namespacemicrola_1_1fusion_1_1detail.html#a7b03099612d5d67ea3b1321ac05648ad", null ],
     [ "project_onto_plane", "namespacemicrola_1_1fusion_1_1detail.html#af5852e0fad00db8442ec8f8ea7a12f2f", null ],
     [ "quality_from_confidence", "namespacemicrola_1_1fusion_1_1detail.html#a9ddb2edb6df6334bec4a846f18da7d2f", null ],
+    [ "reset_attitude_covariance", "namespacemicrola_1_1fusion_1_1detail.html#a5fa92e1c9869f8bfe5c2a5eb2befd731", null ],
     [ "saturate", "namespacemicrola_1_1fusion_1_1detail.html#a23787c6b77d536ee1638477582ded548", null ],
     [ "shortest_angle_from_quaternion", "namespacemicrola_1_1fusion_1_1detail.html#ac39c343181c140cb6a0e90a01b0064ac", null ],
     [ "skew", "namespacemicrola_1_1fusion_1_1detail.html#a5b30b0310baa3bf033b87bafab3f8441", null ],

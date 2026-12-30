@@ -247,14 +247,12 @@ $(document).ready(function(){initNavTree('compiler__features_8hpp_source.html','
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="compiler__features_8hpp.html#a1a4386ad69e638a1ceaf695af1f72175">  152</a></span><span class="preprocessor">#define MICROLA_CONSTEXPR_TRIG</span></div>
 <div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
-<div class="foldopen" id="foldopen00155" data-start="{" data-end="}">
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="namespacemicrola.html">  155</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacemicrola.html">microla</a></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacemicrola.html">microla</a></div>
 <div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>{</div>
-<div class="foldopen" id="foldopen00157" data-start="{" data-end="}">
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="namespacemicrola_1_1detail.html">  157</a></span><span class="keyword">namespace </span>detail</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span><span class="keyword">namespace </span>detail</div>
 <div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>{</div>
 <div class="foldopen" id="foldopen00163" data-start="{" data-end="}">
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="namespacemicrola_1_1detail.html#afcf0708009a869aa37b5af49b1cf1beb">  163</a></span><a class="code hl_define" href="compiler__features_8hpp.html#ac8f2c6ba45aeb9a3d0f5114592a49a2e">MICROLA_CONSTEVAL</a> <span class="keyword">inline</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacemicrola_1_1detail.html#afcf0708009a869aa37b5af49b1cf1beb">stack_size_limit_is_valid</a>() noexcept -&gt; <span class="keywordtype">bool</span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="namespacemicrola_1_1detail.html#afcf0708009a869aa37b5af49b1cf1beb">  163</a></span><a class="code hl_define" href="compiler__features_8hpp.html#ac8f2c6ba45aeb9a3d0f5114592a49a2e">MICROLA_CONSTEVAL</a> <span class="keyword">inline</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacemicrola_1_1detail.html#afcf0708009a869aa37b5af49b1cf1beb">stack_size_limit_is_valid</a>() <a class="code hl_variable" href="namespacemicrola_1_1detail.html#a2b5d496802b957edc82c3b83bd7d7913">noexcept</a> -&gt; <span class="keywordtype">bool</span></div>
 <div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>{</div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keywordflow">return</span> <a class="code hl_define" href="compiler__features_8hpp.html#a75175b11b474180dbe366e39412ecbf0">MICROLA_STACK_SIZE_LIMIT</a> &gt; 0;</div>
 <div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>}</div>
@@ -262,9 +260,7 @@ $(document).ready(function(){initNavTree('compiler__features_8hpp_source.html','
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
 <div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="keyword">static_assert</span>(<a class="code hl_function" href="namespacemicrola_1_1detail.html#afcf0708009a869aa37b5af49b1cf1beb">stack_size_limit_is_valid</a>(), <span class="stringliteral">&quot;MICROLA_STACK_SIZE_LIMIT must be greater than 0&quot;</span>);</div>
 <div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>}  <span class="comment">// namespace detail</span></div>
-</div>
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>}  <span class="comment">// namespace microla</span></div>
-</div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
 <div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span><span class="comment">// ==================== Embedded System Extensions ====================</span></div>
 <div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
@@ -427,14 +423,14 @@ $(document).ready(function(){initNavTree('compiler__features_8hpp_source.html','
 <div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span> </div>
 <div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> To, <span class="keyword">typename</span> From&gt;</div>
 <div class="foldopen" id="foldopen00333" data-start="{" data-end="}">
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno"><a class="line" href="namespacemicrola_1_1detail.html#a73f124c47af02a8cdcc8afcb2c5d4c11">  333</a></span><span class="keyword">inline</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacemicrola_1_1detail.html#a73f124c47af02a8cdcc8afcb2c5d4c11">bit_cast_memcpy</a>(<span class="keyword">const</span> From&amp; src) <span class="keyword">noexcept</span> -&gt; To</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno"><a class="line" href="namespacemicrola_1_1detail.html#a73f124c47af02a8cdcc8afcb2c5d4c11">  333</a></span><span class="keyword">inline</span> <span class="keyword">auto</span> <a class="code hl_function" href="namespacemicrola_1_1detail.html#a73f124c47af02a8cdcc8afcb2c5d4c11">bit_cast_memcpy</a>(<span class="keyword">const</span> <a class="code hl_variable" href="namespacemicrola_1_1detail.html#a2b5d496802b957edc82c3b83bd7d7913">From</a>&amp; <a class="code hl_variable" href="namespacemicrola_1_1detail.html#a2b5d496802b957edc82c3b83bd7d7913">src</a>) <span class="keyword">noexcept</span> -&gt; <a class="code hl_variable" href="namespacemicrola_1_1detail.html#a2b5d496802b957edc82c3b83bd7d7913">To</a></div>
 <div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>{</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    <span class="keyword">static_assert</span>(<span class="keyword">sizeof</span>(To) == <span class="keyword">sizeof</span>(From), <span class="stringliteral">&quot;bit_cast requires same size types&quot;</span>);</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    <span class="keyword">static_assert</span>(<span class="keyword">sizeof</span>(<a class="code hl_variable" href="namespacemicrola_1_1detail.html#a2b5d496802b957edc82c3b83bd7d7913">To</a>) == <span class="keyword">sizeof</span>(<a class="code hl_variable" href="namespacemicrola_1_1detail.html#a2b5d496802b957edc82c3b83bd7d7913">From</a>), <span class="stringliteral">&quot;bit_cast requires same size types&quot;</span>);</div>
 <div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    <span class="keyword">static_assert</span>(std::is_trivially_copyable_v&lt;To&gt;, <span class="stringliteral">&quot;To must be trivially copyable&quot;</span>);</div>
 <div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    <span class="keyword">static_assert</span>(std::is_trivially_copyable_v&lt;From&gt;, <span class="stringliteral">&quot;From must be trivially copyable&quot;</span>);</div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    To dst;</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    std::memcpy(&amp;dst, &amp;src, <span class="keyword">sizeof</span>(To));</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="keywordflow">return</span> dst;</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    <a class="code hl_variable" href="namespacemicrola_1_1detail.html#a2b5d496802b957edc82c3b83bd7d7913">To</a> <a class="code hl_variable" href="namespacemicrola_1_1detail.html#a2b5d496802b957edc82c3b83bd7d7913">dst</a>;</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    std::memcpy(&amp;<a class="code hl_variable" href="namespacemicrola_1_1detail.html#a2b5d496802b957edc82c3b83bd7d7913">dst</a>, &amp;<a class="code hl_variable" href="namespacemicrola_1_1detail.html#a2b5d496802b957edc82c3b83bd7d7913">src</a>, <span class="keyword">sizeof</span>(<a class="code hl_variable" href="namespacemicrola_1_1detail.html#a2b5d496802b957edc82c3b83bd7d7913">To</a>));</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacemicrola_1_1detail.html#a2b5d496802b957edc82c3b83bd7d7913">dst</a>;</div>
 <div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>}</div>
 </div>
 <div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>}  <span class="comment">// namespace detail</span></div>
@@ -472,16 +468,17 @@ $(document).ready(function(){initNavTree('compiler__features_8hpp_source.html','
 <div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="acompiler__features_8hpp_html_a75175b11b474180dbe366e39412ecbf0"><div class="ttname"><a href="compiler__features_8hpp.html#a75175b11b474180dbe366e39412ecbf0">MICROLA_STACK_SIZE_LIMIT</a></div><div class="ttdeci">#define MICROLA_STACK_SIZE_LIMIT</div><div class="ttdef"><b>Definition</b> <a href="compiler__features_8hpp_source.html#l00059">compiler_features.hpp:59</a></div></div>
 <div class="ttc" id="acompiler__features_8hpp_html_ac8f2c6ba45aeb9a3d0f5114592a49a2e"><div class="ttname"><a href="compiler__features_8hpp.html#ac8f2c6ba45aeb9a3d0f5114592a49a2e">MICROLA_CONSTEVAL</a></div><div class="ttdeci">#define MICROLA_CONSTEVAL</div><div class="ttdef"><b>Definition</b> <a href="compiler__features_8hpp_source.html#l00113">compiler_features.hpp:113</a></div></div>
+<div class="ttc" id="anamespacemicrola_1_1detail_html_a2b5d496802b957edc82c3b83bd7d7913"><div class="ttname"><a href="namespacemicrola_1_1detail.html#a2b5d496802b957edc82c3b83bd7d7913">microla::detail::integer_storage</a></div><div class="ttdeci">constexpr bool integer_storage</div><div class="ttdef"><b>Definition</b> <a href="checked__arithmetic_8hpp_source.html#l00029">checked_arithmetic.hpp:29</a></div></div>
 <div class="ttc" id="anamespacemicrola_1_1detail_html_a73f124c47af02a8cdcc8afcb2c5d4c11"><div class="ttname"><a href="namespacemicrola_1_1detail.html#a73f124c47af02a8cdcc8afcb2c5d4c11">microla::detail::bit_cast_memcpy</a></div><div class="ttdeci">auto bit_cast_memcpy(const From &amp;src) noexcept -&gt; To</div><div class="ttdoc">Copy an object representation into a same-sized trivially copyable type.</div><div class="ttdef"><b>Definition</b> <a href="compiler__features_8hpp_source.html#l00333">compiler_features.hpp:333</a></div></div>
 <div class="ttc" id="anamespacemicrola_1_1detail_html_afcf0708009a869aa37b5af49b1cf1beb"><div class="ttname"><a href="namespacemicrola_1_1detail.html#afcf0708009a869aa37b5af49b1cf1beb">microla::detail::stack_size_limit_is_valid</a></div><div class="ttdeci">consteval auto stack_size_limit_is_valid() noexcept -&gt; bool</div><div class="ttdoc">Check that the configured per-type storage limit is positive.</div><div class="ttdef"><b>Definition</b> <a href="compiler__features_8hpp_source.html#l00163">compiler_features.hpp:163</a></div></div>
-<div class="ttc" id="anamespacemicrola_html"><div class="ttname"><a href="namespacemicrola.html">microla</a></div><div class="ttdef"><b>Definition</b> <a href="compiler__features_8hpp_source.html#l00155">compiler_features.hpp:156</a></div></div>
+<div class="ttc" id="anamespacemicrola_html"><div class="ttname"><a href="namespacemicrola.html">microla</a></div><div class="ttdef"><b>Definition</b> <a href="checked__arithmetic_8hpp_source.html#l00011">checked_arithmetic.hpp:12</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_e40a81484f32e9bfcdd5d03bbdcb1745.html">microla</a></li><li class="navelem"><a class="el" href="compiler__features_8hpp.html">compiler_features.hpp</a></li>
-    <li class="footer">Generated on Tue Dec 29 2026 17:58:51 for MicroLA by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

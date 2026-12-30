@@ -1,40 +1,49 @@
 <map id="microla/vector.hpp" name="microla/vector.hpp">
-<area shape="rect" id="Node000001" title="Generic vector class Vec&lt;T,N&gt; with full operator support." alt="" coords="555,5,698,31"/>
-<area shape="rect" id="Node000002" href="$extended__kalman_8hpp.html" title="Extended Kalman filter for nonlinear systems." alt="" coords="839,152,1057,177"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="692,32,755,50,821,76,886,114,935,150,932,154,884,119,819,81,754,55,690,37"/>
-<area shape="rect" id="Node000003" href="$microla_8hpp.html" title="Main header for MicroLA &#45; header&#45;only linear algebra library." alt="" coords="521,299,673,324"/>
-<area shape="poly" id="edge22_Node000001_Node000003" title=" " alt="" coords="712,21,951,40,1056,56,1092,66,1112,77,1129,103,1133,129,1127,154,1113,178,1092,200,1066,220,1006,253,944,271,856,287,674,307,673,301,855,281,943,266,1004,248,1063,215,1088,196,1109,174,1122,152,1128,129,1124,105,1109,81,1091,71,1055,61,951,46,712,26"/>
-<area shape="rect" id="Node000004" href="$geometry_8hpp.html" title="Geometric primitives and utilities for collision detection and ray tracing." alt="" coords="55,372,219,397"/>
-<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="542,24,386,34,297,43,210,57,131,75,66,99,42,113,23,128,12,145,8,164,8,239,11,262,19,283,48,320,83,349,116,369,113,374,80,353,44,323,15,285,6,263,3,240,3,163,7,143,19,124,39,108,64,94,129,70,209,51,297,38,386,28,541,19"/>
+<area shape="rect" id="Node000001" title="Generic vector class Vec&lt;T,N&gt; with full operator support." alt="" coords="1002,5,1145,31"/>
+<area shape="rect" id="Node000002" href="$extended__kalman_8hpp.html" title="Extended Kalman filter for nonlinear systems." alt="" coords="1285,152,1504,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1138,32,1202,50,1268,76,1333,114,1382,150,1379,154,1330,119,1266,81,1200,55,1137,37"/>
+<area shape="rect" id="Node000003" href="$microla_8hpp.html" title="Main header for MicroLA &#45; header&#45;only linear algebra library." alt="" coords="783,299,935,324"/>
+<area shape="poly" id="edge28_Node000001_Node000003" title=" " alt="" coords="1159,21,1398,40,1503,56,1539,66,1559,77,1575,100,1584,123,1586,146,1581,169,1571,191,1557,213,1516,253,1485,266,1429,277,1270,293,1089,304,935,310,935,305,1088,299,1269,288,1428,271,1483,261,1513,248,1552,209,1566,189,1576,167,1580,146,1579,124,1571,102,1556,81,1537,71,1502,61,1397,46,1158,26"/>
+<area shape="rect" id="Node000004" href="$geometry_8hpp.html" title="Geometric primitives and utilities for collision detection and ray tracing." alt="" coords="78,372,242,397"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="988,25,728,36,566,47,402,61,250,80,124,103,75,117,38,132,16,147,8,164,8,239,11,263,21,285,35,304,53,322,94,350,132,370,130,374,91,355,50,326,31,308,16,287,6,264,3,240,3,163,12,144,36,127,73,112,123,98,249,75,402,56,566,42,728,31,988,19"/>
 <area shape="rect" id="Node000005" href="$kalman_8hpp.html" title="Standard Kalman filter implementation for embedded systems." alt="" coords="43,152,194,177"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="542,32,430,51,309,81,214,118,141,154,138,150,212,114,307,76,429,46,541,27"/>
-<area shape="rect" id="Node000006" href="$matrix_8hpp.html" title="Generic matrix class Mat&lt;T,R,C&gt; with full operator support." alt="" coords="320,79,467,104"/>
-<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="577,37,432,81,430,76,576,32"/>
-<area shape="rect" id="Node000008" href="$quaternion_8hpp.html" title="Quaternion class for 3D rotations with SIMD optimizations." alt="" coords="540,152,713,177"/>
-<area shape="poly" id="edge23_Node000001_Node000008" title=" " alt="" coords="629,45,629,152,624,152,624,45"/>
-<area shape="rect" id="Node000009" href="$resource__checks_8hpp.html" title="Compile&#45;time resource usage validation for embedded systems." alt="" coords="703,225,913,251"/>
-<area shape="poly" id="edge24_Node000001_Node000009" title=" " alt="" coords="653,38,706,87,763,150,788,190,805,224,801,226,784,193,759,154,703,90,650,42"/>
-<area shape="rect" id="Node000010" href="$sensor__fusion_8hpp.html" title="Relative sensor&#45;fusion utilities for angle estimation between two entities." alt="" coords="434,225,627,251"/>
-<area shape="poly" id="edge25_Node000001_Node000010" title=" " alt="" coords="606,43,564,90,545,120,531,153,527,172,526,191,530,224,525,225,521,192,521,171,525,151,540,118,560,87,602,39"/>
-<area shape="rect" id="Node000011" href="$vector__view_8hpp.html" title="Non&#45;owning vector views for subvector operations." alt="" coords="917,79,1099,104"/>
-<area shape="poly" id="edge26_Node000001_Node000011" title=" " alt="" coords="702,31,947,76,946,81,701,36"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="951,192,945,223,938,239,927,253,909,265,884,275,818,291,744,301,674,308,673,303,743,296,817,285,882,270,906,260,924,249,933,236,940,222,945,191"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="510,329,212,375,211,369,510,323"/>
-<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="127,190,141,221,151,236,164,248,191,262,228,273,323,290,427,300,521,305,521,311,427,305,322,295,227,278,189,267,161,253,147,240,136,224,122,192"/>
-<area shape="poly" id="edge8_Node000006_Node000002" title=" " alt="" coords="481,101,859,149,859,155,480,106"/>
-<area shape="poly" id="edge13_Node000006_Node000003" title=" " alt="" coords="393,118,392,148,396,183,405,218,423,249,444,268,468,282,522,300,520,305,466,287,441,272,419,252,400,220,390,184,387,148,388,118"/>
-<area shape="poly" id="edge9_Node000006_Node000004" title=" " alt="" coords="341,111,296,128,248,153,202,186,165,227,147,265,139,306,137,344,139,372,133,372,132,344,134,305,142,263,160,224,199,182,246,149,294,123,339,106"/>
-<area shape="poly" id="edge10_Node000006_Node000005" title=" " alt="" coords="337,110,164,154,162,149,335,105"/>
-<area shape="rect" id="Node000007" href="$matrix__view_8hpp.html" title="Non&#45;owning matrix views for submatrix operations." alt="" coords="175,225,358,251"/>
-<area shape="poly" id="edge11_Node000006_Node000007" title=" " alt="" coords="376,116,279,227,275,223,372,113"/>
-<area shape="poly" id="edge14_Node000006_Node000008" title=" " alt="" coords="444,105,590,149,588,154,443,110"/>
-<area shape="poly" id="edge20_Node000006_Node000009" title=" " alt="" coords="481,91,538,96,601,107,666,124,727,150,751,166,773,186,802,223,798,227,769,190,748,170,724,154,664,129,600,112,537,102,480,96"/>
-<area shape="poly" id="edge21_Node000006_Node000010" title=" " alt="" coords="416,112,522,223,518,227,412,116"/>
-<area shape="poly" id="edge12_Node000007_Node000003" title=" " alt="" coords="333,251,544,296,543,301,332,256"/>
-<area shape="poly" id="edge15_Node000008_Node000003" title=" " alt="" coords="638,190,644,220,641,251,627,279,611,300,607,297,623,276,636,250,639,220,633,191"/>
-<area shape="poly" id="edge16_Node000008_Node000009" title=" " alt="" coords="669,180,779,223,777,228,667,185"/>
-<area shape="poly" id="edge18_Node000008_Node000010" title=" " alt="" coords="602,188,548,227,545,223,599,183"/>
-<area shape="poly" id="edge17_Node000009_Node000003" title=" " alt="" coords="762,257,632,301,631,296,761,252"/>
-<area shape="poly" id="edge19_Node000010_Node000003" title=" " alt="" coords="553,259,588,297,585,300,549,263"/>
-<area shape="poly" id="edge27_Node000011_Node000003" title=" " alt="" coords="1039,110,1056,124,1069,141,1076,159,1072,178,1048,210,1022,228,953,253,881,276,806,292,674,309,673,303,805,286,879,271,951,248,1020,224,1045,207,1067,176,1070,160,1064,143,1052,128,1036,114"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="989,32,611,81,372,120,180,155,179,149,371,115,610,76,988,26"/>
+<area shape="rect" id="Node000006" href="$matrix_8hpp.html" title="Generic matrix class Mat&lt;T,R,C&gt; with full operator support." alt="" coords="623,79,769,104"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="1000,36,758,81,757,76,999,31"/>
+<area shape="rect" id="Node000009" href="$quaternion_8hpp.html" title="Quaternion class for 3D rotations with SIMD optimizations." alt="" coords="987,152,1160,177"/>
+<area shape="poly" id="edge29_Node000001_Node000009" title=" " alt="" coords="1076,45,1076,152,1071,152,1071,45"/>
+<area shape="rect" id="Node000010" href="$resource__checks_8hpp.html" title="Compile&#45;time resource usage validation for embedded systems." alt="" coords="1243,225,1453,251"/>
+<area shape="poly" id="edge30_Node000001_Node000010" title=" " alt="" coords="1100,37,1335,223,1331,227,1097,41"/>
+<area shape="rect" id="Node000011" href="$sensor__fusion_8hpp.html" title="Relative sensor&#45;fusion utilities for angle estimation between two entities." alt="" coords="974,225,1167,251"/>
+<area shape="poly" id="edge31_Node000001_Node000011" title=" " alt="" coords="1052,43,1011,90,992,120,977,153,974,165,977,176,989,192,1004,204,1037,223,1035,228,1001,209,985,195,972,179,969,165,972,151,987,118,1007,87,1048,39"/>
+<area shape="rect" id="Node000014" href="$vector__view_8hpp.html" title="Non&#45;owning vector views for subvector operations." alt="" coords="1364,79,1545,104"/>
+<area shape="poly" id="edge32_Node000001_Node000014" title=" " alt="" coords="1148,31,1393,76,1392,81,1147,36"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1429,182,1450,197,1466,214,1474,233,1473,243,1467,253,1440,267,1390,278,1245,295,1078,305,935,311,935,305,1078,300,1245,290,1389,273,1438,262,1464,249,1468,241,1469,234,1462,217,1446,201,1426,187"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="769,324,243,378,242,372,769,319"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="132,188,155,221,169,236,187,248,235,266,300,281,378,291,464,299,638,307,782,308,782,313,638,312,464,304,378,296,299,286,233,272,184,253,166,240,150,224,128,191"/>
+<area shape="poly" id="edge10_Node000006_Node000002" title=" " alt="" coords="783,99,1285,150,1285,155,783,104"/>
+<area shape="poly" id="edge15_Node000006_Node000003" title=" " alt="" coords="647,111,586,135,527,168,506,187,493,207,491,227,502,249,520,263,547,274,620,291,704,301,783,306,782,311,703,306,619,297,545,279,517,267,498,252,486,228,488,205,502,184,524,164,584,131,645,106"/>
+<area shape="poly" id="edge11_Node000006_Node000004" title=" " alt="" coords="609,104,436,125,355,139,297,155,233,180,210,198,188,227,171,265,163,306,162,372,156,372,157,306,165,264,183,224,206,194,231,176,295,149,354,134,435,120,609,98"/>
+<area shape="poly" id="edge12_Node000006_Node000005" title=" " alt="" coords="609,106,195,157,194,151,609,101"/>
+<area shape="rect" id="Node000007" href="$checked__arithmetic_8hpp.html" title="Checked fixed&#45;size integer arithmetic with transactional output." alt="" coords="513,225,743,251"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="687,118,636,226,631,224,682,116"/>
+<area shape="rect" id="Node000008" href="$matrix__view_8hpp.html" title="Non&#45;owning matrix views for submatrix operations." alt="" coords="767,225,950,251"/>
+<area shape="poly" id="edge13_Node000006_Node000008" title=" " alt="" coords="721,111,847,223,844,227,718,115"/>
+<area shape="poly" id="edge16_Node000006_Node000009" title=" " alt="" coords="770,104,1013,149,1012,155,769,109"/>
+<area shape="poly" id="edge22_Node000006_Node000010" title=" " alt="" coords="784,92,867,98,965,108,1070,125,1173,149,1327,223,1324,228,1171,155,1069,130,964,113,866,103,783,98"/>
+<area shape="poly" id="edge23_Node000006_Node000011" title=" " alt="" coords="740,107,1042,223,1040,228,738,112"/>
+<area shape="rect" id="Node000012" href="$solve__quality_8hpp.html" title="Normwise diagnostics and iterative refinement for factored square systems." alt="" coords="198,225,386,251"/>
+<area shape="poly" id="edge24_Node000006_Node000012" title=" " alt="" coords="609,98,528,104,443,115,368,131,339,142,319,154,307,170,299,189,294,225,289,224,294,188,302,167,316,150,337,137,366,126,442,109,528,99,609,93"/>
+<area shape="rect" id="Node000013" href="$solvers_8hpp.html" title="Reusable fixed&#45;storage QR and symmetric indefinite solvers." alt="" coords="330,152,481,177"/>
+<area shape="poly" id="edge26_Node000006_Node000013" title=" " alt="" coords="637,110,453,154,452,149,635,105"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="679,252,822,296,821,301,678,257"/>
+<area shape="poly" id="edge14_Node000008_Node000003" title=" " alt="" coords="861,264,861,299,856,299,856,264"/>
+<area shape="poly" id="edge17_Node000009_Node000003" title=" " alt="" coords="1122,180,1150,193,1175,210,1187,230,1187,241,1181,252,1164,266,1141,277,1078,293,1005,303,935,309,935,304,1004,298,1077,288,1139,272,1162,261,1177,249,1182,240,1182,231,1171,214,1148,198,1120,185"/>
+<area shape="poly" id="edge18_Node000009_Node000010" title=" " alt="" coords="1131,178,1304,223,1303,228,1130,183"/>
+<area shape="poly" id="edge20_Node000009_Node000011" title=" " alt="" coords="1075,191,1074,225,1068,225,1070,191"/>
+<area shape="poly" id="edge19_Node000010_Node000003" title=" " alt="" coords="1256,255,935,302,934,296,1256,250"/>
+<area shape="poly" id="edge21_Node000011_Node000003" title=" " alt="" coords="1025,257,894,301,892,296,1023,252"/>
+<area shape="poly" id="edge25_Node000012_Node000003" title=" " alt="" coords="397,250,783,298,782,303,396,255"/>
+<area shape="poly" id="edge27_Node000013_Node000003" title=" " alt="" coords="416,189,432,221,443,236,457,248,482,260,515,271,601,287,696,297,783,304,782,309,696,303,600,292,514,276,480,265,455,253,439,240,427,224,411,192"/>
+<area shape="poly" id="edge33_Node000014_Node000003" title=" " alt="" coords="1486,111,1504,129,1518,151,1522,166,1520,182,1511,214,1490,253,1459,265,1406,275,1255,292,1082,303,935,310,935,305,1082,298,1254,286,1405,270,1458,260,1486,249,1506,212,1515,181,1516,166,1514,153,1500,132,1482,115"/>
 </map>

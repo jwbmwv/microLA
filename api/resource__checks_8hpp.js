@@ -18,5 +18,6 @@ var resource__checks_8hpp =
     [ "Vec2fCheck", "resource__checks_8hpp.html#a4ac6da9e62ac004130b4b41bda5b22df", null ],
     [ "Vec3fCheck", "resource__checks_8hpp.html#a55aafad429543e9b01993befe170521f", null ],
     [ "Vec3fDMACheck", "resource__checks_8hpp.html#aeb5e0e47fe701531b98611dc45b436a7", null ],
-    [ "Vec4fCheck", "resource__checks_8hpp.html#ac198e5419bf2a024a55c4544db681c9f", null ]
+    [ "Vec4fCheck", "resource__checks_8hpp.html#ac198e5419bf2a024a55c4544db681c9f", null ],
+    [ "valid_storage", "resource__checks_8hpp.html#aa2373ab342d548cf43d0ccda05d82c1c", null ]
 ];

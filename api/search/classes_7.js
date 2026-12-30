@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['kalmanfilter_0',['KalmanFilter',['../classmicrola_1_1KalmanFilter.html',1,'microla']]]
+  ['jacobistorage_0',['JacobiStorage',['../structmicrola_1_1detail_1_1JacobiStorage.html',1,'microla::detail']]]
 ];

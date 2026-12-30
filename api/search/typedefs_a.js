@@ -11,5 +11,6 @@ var searchData=
   ['statetomeasmat_8',['statetomeasmat',['../classmicrola_1_1ExtendedKalmanFilter.html#a27fe2e849ffec1959e237581cbf6d4e1',1,'microla::ExtendedKalmanFilter::StateToMeasMat'],['../classmicrola_1_1KalmanFilter.html#afa70a37ef99342a1fdf65dbe095f84e7',1,'microla::KalmanFilter::StateToMeasMat']]],
   ['statetransitionfunc_9',['StateTransitionFunc',['../classmicrola_1_1ExtendedKalmanFilter.html#a52765856002d337f6e74bb1bc0809c5f',1,'microla::ExtendedKalmanFilter']]],
   ['statevec_10',['statevec',['../classmicrola_1_1ExtendedKalmanFilter.html#a9c5105f25e6c808934435a7385dd8c2b',1,'microla::ExtendedKalmanFilter::StateVec'],['../classmicrola_1_1KalmanFilter.html#a1fdaf7d2a96886afb0a399f1a239f356',1,'microla::KalmanFilter::StateVec']]],
-  ['statusflags_11',['StatusFlags',['../namespacemicrola_1_1fusion.html#afb8c4c62a6e8d4d3ba5d6e24a00579ab',1,'microla::fusion']]]
+  ['statusflags_11',['StatusFlags',['../namespacemicrola_1_1fusion.html#afb8c4c62a6e8d4d3ba5d6e24a00579ab',1,'microla::fusion']]],
+  ['svdworkspace_12',['SVDWorkspace',['../classmicrola_1_1Mat.html#a291ef115468cf0955341c06782d0b039',1,'microla::Mat']]]
 ];

@@ -107,6 +107,7 @@ var sensor__fusion_8hpp =
     [ "output_requires_heading", "sensor__fusion_8hpp.html#a7b03099612d5d67ea3b1321ac05648ad", null ],
     [ "project_onto_plane", "sensor__fusion_8hpp.html#af5852e0fad00db8442ec8f8ea7a12f2f", null ],
     [ "quality_from_confidence", "sensor__fusion_8hpp.html#a9ddb2edb6df6334bec4a846f18da7d2f", null ],
+    [ "reset_attitude_covariance", "sensor__fusion_8hpp.html#a5fa92e1c9869f8bfe5c2a5eb2befd731", null ],
     [ "saturate", "sensor__fusion_8hpp.html#a23787c6b77d536ee1638477582ded548", null ],
     [ "set_flag", "sensor__fusion_8hpp.html#a3d77115a64590b1d771b3690ae59398d", null ],
     [ "shortest_angle_from_quaternion", "sensor__fusion_8hpp.html#ac39c343181c140cb6a0e90a01b0064ac", null ],

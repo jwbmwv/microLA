@@ -1,22 +1,26 @@
 <map id="microla/fast_math.hpp" name="microla/fast_math.hpp">
-<area shape="rect" id="Node000001" title="Fast approximations for common math functions." alt="" coords="239,5,409,31"/>
-<area shape="rect" id="Node000002" href="$compiler__features_8hpp.html" title="Compiler feature detection and cross&#45;version C++ feature macros." alt="" coords="5,152,173,177"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="300,33,209,81,116,146,113,141,207,76,298,28"/>
-<area shape="rect" id="Node000005" href="$constants_8hpp.html" title="Mathematical constants with C++20&#45;C++26 optimizations." alt="" coords="221,79,334,104"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="319,32,295,69,290,66,314,30"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="435,152,501,177"/>
-<area shape="poly" id="edge11_Node000001_Node000006" title=" " alt="" coords="335,29,401,102,444,141,441,145,397,106,331,33"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="410,79,473,104"/>
-<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="344,28,412,69,409,74,341,33"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="155,225,247,251"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,175,173,215,170,220,106,180"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="56,225,123,251"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="92,178,92,212,87,212,87,178"/>
-<area shape="poly" id="edge9_Node000005_Node000002" title=" " alt="" coords="248,107,134,149,132,144,246,102"/>
-<area shape="poly" id="edge8_Node000005_Node000003" title=" " alt="" coords="270,106,238,153,212,213,207,211,234,151,266,103"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="309,102,425,144,423,149,307,107"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="248,152,307,177"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="280,104,280,138,275,138,275,104"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="331,152,410,177"/>
-<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="294,102,346,141,343,146,291,106"/>
+<area shape="rect" id="Node000001" title="Fast approximations for common math functions." alt="" coords="285,5,454,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,171,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="325,33,147,78,146,73,323,28"/>
+<area shape="rect" id="Node000003" href="$compiler__features_8hpp.html" title="Compiler feature detection and cross&#45;version C++ feature macros." alt="" coords="53,152,221,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="340,33,293,54,241,81,197,113,161,145,157,141,194,109,239,76,290,49,338,28"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="213,225,305,251"/>
+<area shape="poly" id="edge14_Node000001_Node000004" title=" " alt="" coords="352,33,326,53,302,80,286,113,274,149,263,212,258,211,269,148,281,111,298,77,322,49,348,29"/>
+<area shape="rect" id="Node000006" href="$constants_8hpp.html" title="Mathematical constants with C++20&#45;C++26 optimizations." alt="" coords="313,79,426,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="372,31,372,65,367,65,367,31"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="451,152,517,177"/>
+<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="388,29,414,50,441,77,461,108,476,138,471,140,457,110,437,80,411,54,385,33"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="541,152,600,177"/>
+<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="391,28,467,76,549,141,545,145,464,81,388,33"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="553,79,615,104"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="405,28,540,73,539,78,403,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="158,175,229,216,226,221,155,180"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="104,225,171,251"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="140,178,140,212,135,212,135,178"/>
+<area shape="poly" id="edge10_Node000006_Node000003" title=" " alt="" coords="333,107,189,151,187,145,331,101"/>
+<area shape="poly" id="edge9_Node000006_Node000004" title=" " alt="" coords="362,106,278,216,274,213,358,103"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="389,102,455,142,452,147,386,106"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="403,102,529,146,528,151,401,107"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="347,152,426,177"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="375,104,383,138,378,140,370,105"/>
 </map>

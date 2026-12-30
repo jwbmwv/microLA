@@ -1,0 +1,7 @@
+<map id="microla/checked_arithmetic.hpp" name="microla/checked_arithmetic.hpp">
+<area shape="rect" id="Node000001" title="Checked fixed&#45;size integer arithmetic with transactional output." alt="" coords="5,5,236,31"/>
+<area shape="rect" id="Node000002" href="$microla_8hpp.html" title="Main header for MicroLA &#45; header&#45;only linear algebra library." alt="" coords="45,79,197,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,44,123,79,118,79,118,44"/>
+<area shape="rect" id="Node000003" href="$geometry_8hpp.html" title="Geometric primitives and utilities for collision detection and ray tracing." alt="" coords="39,152,203,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="123,118,123,152,118,152,118,118"/>
+</map>

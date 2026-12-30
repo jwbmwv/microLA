@@ -134,7 +134,7 @@ struct microla::resource_checks::VecSizeInfo&lt; T, N &gt;</div><p>Report <a cla
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00119">119</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00137">137</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a80d361119f371188878061d04ca5bf90" name="a80d361119f371188878061d04ca5bf90"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a80d361119f371188878061d04ca5bf90">&#9670;&#160;</a></span>actual_size()</h2>
@@ -164,9 +164,9 @@ template&lt;typename T , std::size_t N&gt; </div>
 <p>Query the complete owning object size. </p>
 <dl class="section return"><dt>Returns</dt><dd>sizeof(Vec&lt;T,N&gt;), including alignment padding, in bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00132">132</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00150">150</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="resource__checks_8hpp_source.html#l00138">microla::resource_checks::VecSizeInfo&lt; T, N &gt;::padding()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="resource__checks_8hpp_source.html#l00156">microla::resource_checks::VecSizeInfo&lt; T, N &gt;::padding()</a>.</p>
 
 </div>
 </div>
@@ -198,7 +198,7 @@ template&lt;typename T , std::size_t N&gt; </div>
 <p>Query the owning type's alignment requirement. </p>
 <dl class="section return"><dt>Returns</dt><dd>alignof(Vec&lt;T,N&gt;), in bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00135">135</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00153">153</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 
 </div>
 </div>
@@ -230,7 +230,7 @@ template&lt;typename T , std::size_t N&gt; </div>
 <p>Query the vector dimension. </p>
 <dl class="section return"><dt>Returns</dt><dd>The number of vector components N. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00126">126</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00144">144</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 
 </div>
 </div>
@@ -262,7 +262,7 @@ template&lt;typename T , std::size_t N&gt; </div>
 <p>Query the size of one component. </p>
 <dl class="section return"><dt>Returns</dt><dd>sizeof(T), in bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00123">123</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00141">141</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 
 </div>
 </div>
@@ -294,9 +294,9 @@ template&lt;typename T , std::size_t N&gt; </div>
 <p>Query the storage overhead beyond the component payload. </p>
 <dl class="section return"><dt>Returns</dt><dd>The difference between complete object and payload sizes, in bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00138">138</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00156">156</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="resource__checks_8hpp_source.html#l00132">microla::resource_checks::VecSizeInfo&lt; T, N &gt;::actual_size()</a>, and <a class="el" href="resource__checks_8hpp_source.html#l00129">microla::resource_checks::VecSizeInfo&lt; T, N &gt;::theoretical_size()</a>.</p>
+<p class="reference">References <a class="el" href="resource__checks_8hpp_source.html#l00150">microla::resource_checks::VecSizeInfo&lt; T, N &gt;::actual_size()</a>, and <a class="el" href="resource__checks_8hpp_source.html#l00147">microla::resource_checks::VecSizeInfo&lt; T, N &gt;::theoretical_size()</a>.</p>
 
 </div>
 </div>
@@ -328,9 +328,9 @@ template&lt;typename T , std::size_t N&gt; </div>
 <p>Query the payload size without object padding. </p>
 <dl class="section return"><dt>Returns</dt><dd>N times sizeof(T), in bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00129">129</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="resource__checks_8hpp_source.html#l00147">147</a> of file <a class="el" href="resource__checks_8hpp_source.html">resource_checks.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="resource__checks_8hpp_source.html#l00138">microla::resource_checks::VecSizeInfo&lt; T, N &gt;::padding()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="resource__checks_8hpp_source.html#l00156">microla::resource_checks::VecSizeInfo&lt; T, N &gt;::padding()</a>.</p>
 
 </div>
 </div>
@@ -343,7 +343,7 @@ template&lt;typename T , std::size_t N&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacemicrola.html">microla</a></li><li class="navelem"><a class="el" href="namespacemicrola_1_1resource__checks.html">resource_checks</a></li><li class="navelem"><a class="el" href="structmicrola_1_1resource__checks_1_1VecSizeInfo.html">VecSizeInfo</a></li>
-    <li class="footer">Generated on Tue Dec 29 2026 17:58:52 for MicroLA by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

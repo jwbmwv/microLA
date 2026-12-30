@@ -1,5 +1,8 @@
 var namespacemicrola_1_1resource__checks =
 [
+    [ "layout_detail", "namespacemicrola_1_1resource__checks_1_1layout__detail.html", [
+      [ "valid_storage", "namespacemicrola_1_1resource__checks_1_1layout__detail.html#aa2373ab342d548cf43d0ccda05d82c1c", null ]
+    ] ],
     [ "MatDMACheck", "structmicrola_1_1resource__checks_1_1MatDMACheck.html", null ],
     [ "MatLayoutCheck", "structmicrola_1_1resource__checks_1_1MatLayoutCheck.html", "structmicrola_1_1resource__checks_1_1MatLayoutCheck" ],
     [ "MatSizeInfo", "structmicrola_1_1resource__checks_1_1MatSizeInfo.html", "structmicrola_1_1resource__checks_1_1MatSizeInfo" ],

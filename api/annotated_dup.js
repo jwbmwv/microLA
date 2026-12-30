@@ -7,9 +7,12 @@ var annotated_dup =
         ] ]
       ] ],
       [ "detail", "namespacemicrola_1_1detail.html", [
+        [ "ColumnPivots", "structmicrola_1_1detail_1_1ColumnPivots.html", "structmicrola_1_1detail_1_1ColumnPivots" ],
         [ "index_sequence", "structmicrola_1_1detail_1_1index__sequence.html", null ],
+        [ "JacobiStorage", "structmicrola_1_1detail_1_1JacobiStorage.html", "structmicrola_1_1detail_1_1JacobiStorage" ],
         [ "make_index_sequence_impl", "structmicrola_1_1detail_1_1make__index__sequence__impl.html", null ],
         [ "make_index_sequence_impl< 0, Is... >", "structmicrola_1_1detail_1_1make__index__sequence__impl_3_010_00_01Is_8_8_8_01_4.html", "structmicrola_1_1detail_1_1make__index__sequence__impl_3_010_00_01Is_8_8_8_01_4" ],
+        [ "NoColumnPivots", "structmicrola_1_1detail_1_1NoColumnPivots.html", null ],
         [ "RightSolver", "classmicrola_1_1detail_1_1RightSolver.html", "classmicrola_1_1detail_1_1RightSolver" ]
       ] ],
       [ "fusion", "namespacemicrola_1_1fusion.html", [
@@ -64,14 +67,18 @@ var annotated_dup =
         [ "VecLayoutCheck", "structmicrola_1_1resource__checks_1_1VecLayoutCheck.html", "structmicrola_1_1resource__checks_1_1VecLayoutCheck" ],
         [ "VecSizeInfo", "structmicrola_1_1resource__checks_1_1VecSizeInfo.html", "structmicrola_1_1resource__checks_1_1VecSizeInfo" ]
       ] ],
+      [ "CholeskySolver", "classmicrola_1_1CholeskySolver.html", "classmicrola_1_1CholeskySolver" ],
       [ "ConstMatrixView", "classmicrola_1_1ConstMatrixView.html", "classmicrola_1_1ConstMatrixView" ],
       [ "ConstVectorView", "classmicrola_1_1ConstVectorView.html", "classmicrola_1_1ConstVectorView" ],
       [ "ExtendedKalmanFilter", "classmicrola_1_1ExtendedKalmanFilter.html", "classmicrola_1_1ExtendedKalmanFilter" ],
       [ "IdentityHelper", "structmicrola_1_1IdentityHelper.html", "structmicrola_1_1IdentityHelper" ],
       [ "KalmanFilter", "classmicrola_1_1KalmanFilter.html", "classmicrola_1_1KalmanFilter" ],
+      [ "LDLTSolver", "classmicrola_1_1LDLTSolver.html", "classmicrola_1_1LDLTSolver" ],
+      [ "LUSolver", "classmicrola_1_1LUSolver.html", "classmicrola_1_1LUSolver" ],
       [ "Mat", "classmicrola_1_1Mat.html", "classmicrola_1_1Mat" ],
       [ "mat_traits", "structmicrola_1_1mat__traits.html", "structmicrola_1_1mat__traits" ],
       [ "MatrixView", "classmicrola_1_1MatrixView.html", "classmicrola_1_1MatrixView" ],
+      [ "QRSolver", "classmicrola_1_1QRSolver.html", "classmicrola_1_1QRSolver" ],
       [ "Quaternion", "classmicrola_1_1Quaternion.html", "classmicrola_1_1Quaternion" ],
       [ "Vec", "classmicrola_1_1Vec.html", "classmicrola_1_1Vec" ],
       [ "VectorView", "classmicrola_1_1VectorView.html", "classmicrola_1_1VectorView" ],

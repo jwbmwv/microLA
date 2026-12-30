@@ -144,9 +144,9 @@ class microla::MatrixView&lt; T, R, C &gt;</div><p>Non-owning view into a matrix
 <p><b>Example:</b> </p><div class="fragment"><div class="line"><a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 4, 4&gt;</a> M = <a class="code hl_function" href="classmicrola_1_1Mat.html#aa2c8ad85da9fb20a747e686ab1d64842">Mat&lt;float, 4, 4&gt;::identity</a>();</div>
 <div class="line"><span class="keyword">auto</span> topLeft = <a class="code hl_class" href="classmicrola_1_1MatrixView.html">MatrixView&lt;float, 2, 2&gt;</a>(M.<a class="code hl_variable" href="classmicrola_1_1Mat.html#a4205d9ae096ab5388e9e35ee64d58c38">data</a>, 4, 0, 0);  <span class="comment">// View 2x2 top-left block</span></div>
 <div class="line">topLeft.set(<a class="code hl_class" href="classmicrola_1_1Mat.html">Mat&lt;float, 2, 2&gt;</a>{{1, 2}, {3, 4}});  <span class="comment">// Modifies M</span></div>
-<div class="ttc" id="aclassmicrola_1_1Mat_html"><div class="ttname"><a href="classmicrola_1_1Mat.html">microla::Mat</a></div><div class="ttdoc">Generic matrix class template with fixed dimensions at compile time.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00119">matrix.hpp:120</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Mat_html_a4205d9ae096ab5388e9e35ee64d58c38"><div class="ttname"><a href="classmicrola_1_1Mat.html#a4205d9ae096ab5388e9e35ee64d58c38">microla::Mat::data</a></div><div class="ttdeci">T data[R *C]</div><div class="ttdoc">Raw data storage for matrix elements in row-major order.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00136">matrix.hpp:136</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1Mat_html_aa2c8ad85da9fb20a747e686ab1d64842"><div class="ttname"><a href="classmicrola_1_1Mat.html#aa2c8ad85da9fb20a747e686ab1d64842">microla::Mat::identity</a></div><div class="ttdeci">static constexpr auto identity() -&gt; Mat</div><div class="ttdoc">Creates an identity matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00226">matrix.hpp:226</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html"><div class="ttname"><a href="classmicrola_1_1Mat.html">microla::Mat</a></div><div class="ttdoc">Generic matrix class template with fixed dimensions at compile time.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00134">matrix.hpp:135</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html_a4205d9ae096ab5388e9e35ee64d58c38"><div class="ttname"><a href="classmicrola_1_1Mat.html#a4205d9ae096ab5388e9e35ee64d58c38">microla::Mat::data</a></div><div class="ttdeci">T data[R *C]</div><div class="ttdoc">Raw data storage for matrix elements in row-major order.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00151">matrix.hpp:151</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1Mat_html_aa2c8ad85da9fb20a747e686ab1d64842"><div class="ttname"><a href="classmicrola_1_1Mat.html#aa2c8ad85da9fb20a747e686ab1d64842">microla::Mat::identity</a></div><div class="ttdeci">static constexpr auto identity() -&gt; Mat</div><div class="ttdoc">Creates an identity matrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix_8hpp_source.html#l00241">matrix.hpp:241</a></div></div>
 <div class="ttc" id="aclassmicrola_1_1MatrixView_html"><div class="ttname"><a href="classmicrola_1_1MatrixView.html">microla::MatrixView</a></div><div class="ttdoc">Non-owning view into a matrix or submatrix.</div><div class="ttdef"><b>Definition</b> <a href="matrix__view_8hpp_source.html#l00167">matrix_view.hpp:168</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition at line <a class="el" href="matrix__view_8hpp_source.html#l00167">167</a> of file <a class="el" href="matrix__view_8hpp_source.html">matrix_view.hpp</a>.</p>
@@ -492,7 +492,7 @@ template&lt;typename T , std::size_t R, std::size_t C&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="matrix__view_8hpp_source.html#l00234">234</a> of file <a class="el" href="matrix__view_8hpp_source.html">matrix_view.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="simd__helpers_8hpp_source.html#l00119">microla::simd::copy_n_float()</a>, and <a class="el" href="matrix_8hpp_source.html#l00136">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
+<p class="reference">References <a class="el" href="simd__helpers_8hpp_source.html#l00119">microla::simd::copy_n_float()</a>, and <a class="el" href="matrix_8hpp_source.html#l00151">microla::Mat&lt; T, R, C &gt;::data</a>.</p>
 
 </div>
 </div>
@@ -505,7 +505,7 @@ template&lt;typename T , std::size_t R, std::size_t C&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacemicrola.html">microla</a></li><li class="navelem"><a class="el" href="classmicrola_1_1MatrixView.html">MatrixView</a></li>
-    <li class="footer">Generated on Tue Dec 29 2026 17:58:52 for MicroLA by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

@@ -68,6 +68,7 @@ var NAVTREE =
       [ "Quaternion<T>", "index.html#quaterniont", null ],
       [ "Version API", "index.html#version-api", null ]
     ] ],
+    [ "Solving linear systems", "index.html#solving-linear-systems", null ],
     [ "Requirements", "index.html#requirements", null ],
     [ "Building Examples and Tests", "index.html#building-examples-and-tests", null ],
     [ "Integration with Zephyr", "index.html#integration-with-zephyr", null ],
@@ -84,6 +85,7 @@ var NAVTREE =
     [ "Contributing", "index.html#contributing", null ],
     [ "Authors", "index.html#authors", null ],
     [ "Version", "index.html#version", null ],
+    [ "microUtil dependency", "index.html#microutil-dependency", null ],
     [ "Contributing to MicroLA", "md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html", [
       [ "Table of Contents", "md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#table-of-contents", null ],
       [ "Code of Conduct", "md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#code-of-conduct", null ],
@@ -241,8 +243,7 @@ var NAVTREE =
           [ "Tier 2: Embedded Linux/RTOS (ARM Cortex-A)", "md__2home_2runner_2work_2microLA_2microLA_2ARCHITECTURE.html#tier-2-embedded-linuxrtos-arm-cortex-a", null ],
           [ "Tier 3: Microcontrollers (ARM Cortex-M)", "md__2home_2runner_2work_2microLA_2microLA_2ARCHITECTURE.html#tier-3-microcontrollers-arm-cortex-m", null ]
         ] ],
-        [ "Compiler Compatibility", "md__2home_2runner_2work_2microLA_2microLA_2ARCHITECTURE.html#compiler-compatibility", null ],
-        [ "Compatibility Macros", "md__2home_2runner_2work_2microLA_2microLA_2ARCHITECTURE.html#compatibility-macros", null ]
+        [ "Compiler compatibility", "md__2home_2runner_2work_2microLA_2microLA_2ARCHITECTURE.html#compiler-compatibility", null ]
       ] ],
       [ "Type System", "md__2home_2runner_2work_2microLA_2microLA_2ARCHITECTURE.html#type-system", [
         [ "Scalar Type Requirements", "md__2home_2runner_2work_2microLA_2microLA_2ARCHITECTURE.html#scalar-type-requirements", null ],
@@ -361,6 +362,10 @@ var NAVTREE =
         [ "🚀 Use Case Fit", "md__2home_2runner_2work_2microLA_2microLA_2PERFORMANCE.html#autotoc_md-use-case-fit", null ],
         [ "📊 Performance Summary", "md__2home_2runner_2work_2microLA_2microLA_2PERFORMANCE.html#autotoc_md-performance-summary", null ],
         [ "Reproducing Benchmarks", "md__2home_2runner_2work_2microLA_2microLA_2PERFORMANCE.html#reproducing-benchmarks", null ]
+      ] ],
+      [ "Cortex-M execution and resource measurements", "md__2home_2runner_2work_2microLA_2microLA_2PERFORMANCE.html#cortex-m-execution-and-resource-measurements", [
+        [ "CI regression budgets", "md__2home_2runner_2work_2microLA_2microLA_2PERFORMANCE.html#ci-regression-budgets", null ],
+        [ "Physical Cortex-M probes", "md__2home_2runner_2work_2microLA_2microLA_2PERFORMANCE.html#physical-cortex-m-probes", null ]
       ] ]
     ] ],
     [ "Compliance and Static Analysis Baseline", "md__2home_2runner_2work_2microLA_2microLA_2COMPLIANCE.html", [
@@ -389,7 +394,7 @@ var NAVTREE =
         [ "PlantUML Diagram Generation", "md__2home_2runner_2work_2microLA_2microLA_2DOCUMENTATION__INDEX.html#plantuml-diagram-generation", null ],
         [ "Build System", "md__2home_2runner_2work_2microLA_2microLA_2DOCUMENTATION__INDEX.html#build-system", null ]
       ] ],
-      [ "📊 Documentation Statistics", "md__2home_2runner_2work_2microLA_2microLA_2DOCUMENTATION__INDEX.html#autotoc_md-documentation-statistics", null ],
+      [ "Verification", "md__2home_2runner_2work_2microLA_2microLA_2DOCUMENTATION__INDEX.html#verification", null ],
       [ "🔄 Maintenance", "md__2home_2runner_2work_2microLA_2microLA_2DOCUMENTATION__INDEX.html#autotoc_md-maintenance", [
         [ "Regular Updates", "md__2home_2runner_2work_2microLA_2microLA_2DOCUMENTATION__INDEX.html#regular-updates", null ],
         [ "Documentation Reviews", "md__2home_2runner_2work_2microLA_2microLA_2DOCUMENTATION__INDEX.html#documentation-reviews", null ]
@@ -399,7 +404,7 @@ var NAVTREE =
     [ "Linear Algebra Library Documentation", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html", [
       [ "Features", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#features-1", null ],
       [ "Including the Library", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#including-the-library", [
-        [ "Option 1: All-in-One Include", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#option-1-all-in-one-include", null ],
+        [ "Option 1: Umbrella header plus explicit extensions", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#option-1-umbrella-header-plus-explicit-extensions", null ],
         [ "Option 2: Modular Includes (Recommended for Faster Compilation)", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#option-2-modular-includes-recommended-for-faster-compilation", null ],
         [ "Header Organization", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#header-organization-1", null ]
       ] ],
@@ -436,6 +441,12 @@ var NAVTREE =
         [ "Utility Functions", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#utility-functions-1", null ]
       ] ],
       [ "SquareMat Class", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#squaremat-class", [
+        [ "Solving systems", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#solving-systems", null ],
+        [ "Least squares and symmetric systems", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#least-squares-and-symmetric-systems", null ],
+        [ "Square solve diagnostics", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#square-solve-diagnostics", null ],
+        [ "Caller-owned workspaces", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#caller-owned-workspaces", null ],
+        [ "Structured matrix products", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#structured-matrix-products", null ],
+        [ "Checked integer operations", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#checked-integer-operations", null ],
         [ "Additional Operations", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#additional-operations", null ],
         [ "3D Rotation Matrices", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#autotoc_md3d-rotation-matrices", null ],
         [ "Scale and Translation", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#scale-and-translation", null ]
@@ -479,7 +490,7 @@ var NAVTREE =
         [ "Accelerometer Angle Calculation", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#accelerometer-angle-calculation", null ],
         [ "Transformation Chain", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#transformation-chain", null ],
         [ "Linear Interpolation Animation", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#linear-interpolation-animation", null ],
-        [ "Working with POD Types", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#working-with-pod-types", null ]
+        [ "Working with contiguous element storage", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#working-with-contiguous-element-storage", null ]
       ] ],
       [ "Type Aliases", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#type-aliases-2", null ],
       [ "Build Requirements", "md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#build-requirements", null ],
@@ -511,7 +522,7 @@ var NAVTREE =
       [ "Compile-Time Rotations", "md__2home_2runner_2work_2microLA_2microLA_2docs_2Cpp__Standard__Optimizations.html#compile-time-rotations-1", null ],
       [ "Feature Macros", "md__2home_2runner_2work_2microLA_2microLA_2docs_2Cpp__Standard__Optimizations.html#feature-macros", null ],
       [ "Views And Future Features", "md__2home_2runner_2work_2microLA_2microLA_2docs_2Cpp__Standard__Optimizations.html#views-and-future-features", null ],
-      [ "Verification", "md__2home_2runner_2work_2microLA_2microLA_2docs_2Cpp__Standard__Optimizations.html#verification", null ]
+      [ "Verification", "md__2home_2runner_2work_2microLA_2microLA_2docs_2Cpp__Standard__Optimizations.html#verification-1", null ]
     ] ],
     [ "MicroLA Reconstruction Design", "md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html", [
       [ "1. Purpose and interpretation", "md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md1-purpose-and-interpretation", [
@@ -774,17 +785,17 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"classmicrola_1_1Mat.html#aa2c8ad85da9fb20a747e686ab1d64842",
-"classmicrola_1_1Vec.html#a1d54b6d227c704fae6244da7bbff40a1",
-"classmicrola_1_1fusion_1_1RelativeAngleEstimator.html#a887a71db7b241308e8752633ee2a5cc7",
-"index.html#quick-start",
-"md__2home_2runner_2work_2microLA_2microLA_2PERFORMANCE.html#vector-operations-1",
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#ownership-timing-and-isr-use",
-"namespacemicrola_1_1fast.html#ad24f510249bd8bbd90d2a619599c156f",
-"sensor__fusion_8hpp.html#a27402f11db50f46d277d33b2ff369d66a3d7daeda1d3dbc35add85cb0300cf658",
-"structmicrola_1_1fusion_1_1OrientationConfigBase.html#a06162ff3254a626f47411be3ecedf3e2",
-"structmicrola_1_1geometry_1_1AABB.html",
-"version_8hpp.html#a50a7918306e28d4f65532cd504f9cc1e"
+"classmicrola_1_1Mat.html#a55aca8641f50aff0df8b3e0e8c0f7f3b",
+"classmicrola_1_1Quaternion.html#a8728db2c366a5689565e31d25e99caf6",
+"classmicrola_1_1Vec.html#adedb13e737230855ec2aaab0a03b5b11",
+"functions_func_p.html",
+"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#simd-code-guidelines",
+"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#planar-robot-kinematics",
+"namespacemicrola.html#a2eba22d1be2943faee59faaa0742bda2",
+"namespacemicrola_1_1numerical.html#a6e8fe138e34de1d0cd8bf67c947fee91",
+"structmicrola_1_1Version.html#aaa2423de30572bb0df2f2f12cbf002f1",
+"structmicrola_1_1fusion_1_1OrientationEstimate.html#ade203bb5116374d810d6e72bbebec965",
+"structmicrola_1_1geometry_1_1Ray.html#aba38bfcc49bd9f898f766c2c119a854f"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

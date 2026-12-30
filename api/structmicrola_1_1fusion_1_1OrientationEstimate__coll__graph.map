@@ -1,7 +1,10 @@
 <map id="microla::fusion::OrientationEstimate&lt; T &gt;" name="microla::fusion::OrientationEstimate&lt; T &gt;">
-<area shape="rect" id="Node000001" title="Per&#45;entity orientation estimate with quality and drift metadata." alt="" coords="5,181,205,221"/>
-<area shape="rect" id="Node000002" href="$classmicrola_1_1Quaternion.html" title=" " alt="" coords="11,93,200,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,132,108,181,103,181,103,132"/>
-<area shape="rect" id="Node000003" href="$classmicrola_1_1Quaternion.html" title="A quaternion class for 3D rotations, templated on type T." alt="" coords="11,5,200,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="108,45,108,93,103,93,103,45"/>
+<area shape="rect" id="Node000001" title="Per&#45;entity orientation estimate with quality and drift metadata." alt="" coords="5,229,205,269"/>
+<area shape="rect" id="Node000002" href="$classmicrola_1_1Quaternion.html" title=" " alt="" coords="164,117,353,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="234,153,132,231,128,227,231,149"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="61,5,99,31"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="71,44,55,94,49,130,55,166,70,199,90,227,86,230,66,202,49,167,44,130,49,93,66,43"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="112,36,241,115,238,119,109,40"/>
+<area shape="rect" id="Node000004" href="$classmicrola_1_1Quaternion.html" title="A quaternion class for 3D rotations, templated on type T." alt="" coords="164,5,353,31"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="261,45,261,117,256,117,256,45"/>
 </map>

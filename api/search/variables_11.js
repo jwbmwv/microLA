@@ -11,5 +11,6 @@ var searchData=
   ['sqrt3_8',['sqrt3',['../namespacemicrola_1_1constants.html#a1b5f13153fe5d814f58001cf38b2afa5',1,'microla::constants']]],
   ['stationary_5faccel_5ferror_5fmax_9',['stationary_accel_error_max',['../structmicrola_1_1fusion_1_1OrientationConfigBase.html#a24f8f89e2b4572623642489e097a5642',1,'microla::fusion::OrientationConfigBase']]],
   ['stationary_5fgyro_5fnorm_5fmax_10',['stationary_gyro_norm_max',['../structmicrola_1_1fusion_1_1OrientationConfigBase.html#a0bbbd1b393969939aa9242fb6b01b8f5',1,'microla::fusion::OrientationConfigBase::stationary_gyro_norm_max'],['../structmicrola_1_1fusion_1_1HighDynamicsImu6MahonyConfig.html#a2f775a68098afe2cbb3c6a63ac36d757',1,'microla::fusion::HighDynamicsImu6MahonyConfig::stationary_gyro_norm_max'],['../structmicrola_1_1fusion_1_1HighDynamicsImu9MahonyConfig.html#acc50c733f9aa3bef1e4151056d9156e9',1,'microla::fusion::HighDynamicsImu9MahonyConfig::stationary_gyro_norm_max']]],
-  ['swing_5fangle_5frad_11',['swing_angle_rad',['../structmicrola_1_1fusion_1_1RelativeAngleResult.html#a4e4ca11c9f0f5b5008e028b0513bb104',1,'microla::fusion::RelativeAngleResult']]]
+  ['swaps_11',['swaps',['../structmicrola_1_1detail_1_1ColumnPivots.html#a537f83c5dbc66812ba20c1a560171df8',1,'microla::detail::ColumnPivots']]],
+  ['swing_5fangle_5frad_12',['swing_angle_rad',['../structmicrola_1_1fusion_1_1RelativeAngleResult.html#a4e4ca11c9f0f5b5008e028b0513bb104',1,'microla::fusion::RelativeAngleResult']]]
 ];
