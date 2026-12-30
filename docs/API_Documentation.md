@@ -55,6 +55,8 @@ using namespace microla;
 - **constants.hpp** - Mathematical constants (pi, e, sqrt2, golden_ratio, etc.) with C++20-C++26 optimizations - **independent**, can be used standalone
 - **vector.hpp** - Generic `Vec<T,N>` template, vector operations, and fixed-size aliases such as `Vec2f` and `Vec3f`
 - **matrix.hpp** - Generic `Mat<T,R,C>` and `SquareMat<T,N>` templates, fixed-size aliases, and transformation helpers
+- **solvers.hpp** - Reusable Householder QR and pivoted LDLT solvers
+- **checked_arithmetic.hpp** - Checked integer vector and matrix arithmetic using microUtil
 - **quaternion.hpp** - Quaternion rotations
 - **version.hpp** - Runtime version API
 
@@ -66,6 +68,10 @@ using namespace microla;
 - [Quaternion Class](#quaternion-class)
 - [Version API](#version-api)
 - [SIMD Optimizations](#simd-optimizations)
+- [Least squares and symmetric systems](#least-squares-and-symmetric-systems)
+- [Caller-owned workspaces](#caller-owned-workspaces)
+- [Structured matrix products](#structured-matrix-products)
+- [Checked integer operations](#checked-integer-operations)
 - [Common Patterns](#common-patterns)
 
 ---
@@ -557,6 +563,85 @@ Hosted `pseudoinverse_checked(out, tolerance, max_iterations)` rejects invalid
 inputs, failed convergence and nonfinite results. The default absolute cutoff
 is 1e-9 and the sweep limit is 100. The value overload throws on failure or
 returns zero with exceptions disabled.
+
+### Least squares and symmetric systems
+
+Include `<microla/solvers.hpp>` or `<microla/microla.hpp>`. The solver owns its
+factors inline. A failed `factor()` invalidates them. Each `solve()` returns
+`true` on success, checks for finite inputs and representable results, and
+preserves the output on failure. A matrix right-hand side holds one problem
+per column. The output may alias the right-hand side when their shapes match.
+
+`QRSolver<T, Rows, Cols>` uses compact Householder reflections to minimize
+`||A x - b||₂` without forming normal equations. The system must be square or
+tall and have full column rank. `unpack(q, r)` exports thin Q and square R
+into distinct outputs. Rank detection uses unpivoted triangular pivots.
+For rank-deficient or wide systems, consider the hosted pseudoinverse.
+
+```cpp
+#include <microla/solvers.hpp>
+#include <cmath>
+
+int main()
+{
+    const microla::Mat<double, 4, 2> design{{1., 0.}, {1., 1.}, {1., 2.}, {1., 3.}};
+    const microla::Vec<double, 4> samples(1., 2., 2., 4.);
+    microla::QRSolver<double, 4, 2> fit;
+    decltype(fit)::Workspace<> work{};
+    microla::Vec<double, 2> coefficients;
+    if (!fit.factor(design) || !fit.solve(samples, coefficients, work))
+        return 1;
+    return std::abs(coefficients[0] - 0.9) < 1e-10 &&
+           std::abs(coefficients[1] - 0.9) < 1e-10 ? 0 : 2;
+}
+```
+
+`LDLTSolver<T, N>` solves nonsingular symmetric systems, including indefinite
+ones. Symmetric permutations select 1×1 or 2×2 pivots. The lower triangle is
+authoritative after symmetry validation. For example, the matrix with rows
+`[0, 1]` and `[1, 0]` needs a 2×2 pivot.
+
+Both solvers divide coefficients by the largest absolute entry. The optional
+second argument to `factor` sets a finite nonnegative pivot cutoff in these
+normalized units. The default is the element type's machine epsilon times the
+row count. LDLT also uses this tolerance for symmetry checking. The cutoff
+is a numerical safeguard and does not estimate the condition number.
+
+### Caller-owned workspaces
+
+The two-argument `solve(b, out)` uses local scratch storage. Pass a
+`Solver::Workspace<K>` as the third argument to control its placement for K
+right-hand sides. It holds the number of input rows times K intermediate
+scalars. K defaults to one. Use separate workspaces for concurrent calls.
+Place the solver and workspace outside the call stack when stack space is
+limited. Use `sizeof` on the chosen types for target-specific byte counts.
+
+Hosted `Mat::svd(scratch, maxIterations, tolerance, &converged)` accepts a
+`Mat<T, R, C>::SVDWorkspace` as the first argument. It stores the Jacobi work
+matrix, magnitudes and orthogonal completion vector. It can be reused for the
+transposed shape. Keep it separate from the input. The returned U, S and V
+matrices and any transpose temporaries still require storage. Existing calls
+without a workspace retain local storage.
+
+### Structured matrix products
+
+For an R×C matrix A, `A.multiply_diagonal(d)` scales columns by C weights
+and `A.left_multiply_diagonal(d)` scales rows by R weights.
+`A.symmetric_product()` computes A Aᵀ. With C weights,
+`A.symmetric_product(d)` computes A diag(d) Aᵀ. Both compute one triangle
+and mirror it exactly. Floating-point rounding can differ from dense products.
+These operations use ordinary element arithmetic.
+
+### Checked integer operations
+
+Include `<microla/checked_arithmetic.hpp>` or the umbrella header. For
+matching integer element types other than bool, `microla::checked_add` and
+`microla::checked_sub` accept two vectors or two matrices. Use
+`microla::checked_dot` for vectors and `microla::checked_multiply` for
+matrix-vector and matrix-matrix products. The third argument receives the
+result. All functions return true on success. Any product or partial sum
+outside the element type's range aborts the operation with false and leaves
+the result unchanged, even if later terms would cancel the overflow.
 
 ### Additional Operations
 

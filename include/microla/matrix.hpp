@@ -73,9 +73,23 @@ class Mat;
 
 namespace detail
 {
+#ifndef MICROLA_EMBEDDED
+/// @brief Jacobi scratch buffers shared by a matrix and its transpose.
+/// @tparam T Element type.
+/// @tparam Long Larger matrix dimension.
+/// @tparam Short Smaller matrix dimension.
+template<typename T, std::size_t Long, std::size_t Short>
+struct JacobiStorage
+{
+    Mat<T, Long, Short> work;
+    std::array<T, Short> magnitudes;
+    std::array<T, Long> candidate;
+};
+#endif
+
 template<typename T, std::size_t N>
 class RightSolver;
-}
+}  // namespace detail
 
 /// \brief Type traits for Mat class
 /// \tparam T Scalar type
@@ -1304,6 +1318,81 @@ public:
         return result;
     }
 
+    /// @brief Scale columns without constructing a diagonal matrix.
+    /// @param diagonal Diagonal of the right factor.
+    /// @return This matrix times diag(diagonal).
+    [[nodiscard]] constexpr auto multiply_diagonal(const Vec<T, C>& diagonal) const noexcept -> Mat
+    {
+        Mat result;
+        for (std::size_t i = 0; i < R; ++i)
+        {
+            for (std::size_t j = 0; j < C; ++j)
+            {
+                result(i, j) = (*this)(i, j) * diagonal[j];
+            }
+        }
+        return result;
+    }
+
+    /// @brief Scale rows without constructing a diagonal matrix.
+    /// @param diagonal Diagonal of the left factor.
+    /// @return diag(diagonal) times this matrix.
+    [[nodiscard]] constexpr auto left_multiply_diagonal(const Vec<T, R>& diagonal) const noexcept -> Mat
+    {
+        Mat result;
+        for (std::size_t i = 0; i < R; ++i)
+        {
+            for (std::size_t j = 0; j < C; ++j)
+            {
+                result(i, j) = diagonal[i] * (*this)(i, j);
+            }
+        }
+        return result;
+    }
+
+    /// @brief Form a symmetric row Gram matrix, computing only one triangle.
+    /// @return This matrix times its transpose.
+    [[nodiscard]] constexpr auto symmetric_product() const noexcept -> Mat<T, R, R>
+    {
+        Mat<T, R, R> result;
+        for (std::size_t i = 0; i < R; ++i)
+        {
+            for (std::size_t j = 0; j <= i; ++j)
+            {
+                T sum{};
+                for (std::size_t k = 0; k < C; ++k)
+                {
+                    sum += (*this)(i, k) * (*this)(j, k);
+                }
+                result(i, j) = sum;
+                result(j, i) = sum;
+            }
+        }
+        return result;
+    }
+
+    /// @brief Form a weighted symmetric row Gram matrix without a dense diagonal.
+    /// @param diagonal Column weights, including signed or zero weights.
+    /// @return This matrix times diag(diagonal) times its transpose.
+    [[nodiscard]] constexpr auto symmetric_product(const Vec<T, C>& diagonal) const noexcept -> Mat<T, R, R>
+    {
+        Mat<T, R, R> result;
+        for (std::size_t i = 0; i < R; ++i)
+        {
+            for (std::size_t j = 0; j <= i; ++j)
+            {
+                T sum{};
+                for (std::size_t k = 0; k < C; ++k)
+                {
+                    sum += ((*this)(i, k) * diagonal[k]) * (*this)(j, k);
+                }
+                result(i, j) = sum;
+                result(j, i) = sum;
+            }
+        }
+        return result;
+    }
+
     /// @brief Multiply by the transpose of another matrix without storing that transpose.
     /// @tparam K Number of rows in the right operand.
     /// @param other Matrix whose rows form the right-hand columns.
@@ -2191,6 +2280,11 @@ public:
     }
 #endif  // !MICROLA_EMBEDDED
 
+#ifndef MICROLA_EMBEDDED
+    /// @brief Reusable SVD scratch space. Give each simultaneous decomposition its own instance.
+    using SVDWorkspace = detail::JacobiStorage<T, std::max(R, C), std::min(R, C)>;
+#endif
+
     /// @brief Performs Singular Value Decomposition (SVD) using Jacobi algorithm
     /// @param maxIterations Maximum number of iterations (default: 100)
     /// @param tolerance Convergence tolerance (default: 1e-9)
@@ -2207,6 +2301,19 @@ public:
     [[nodiscard]] auto svd(std::size_t maxIterations = 100, T tolerance = 1e-9,
                            bool* converged = nullptr) const -> std::tuple<Mat<T, R, R>, Mat<T, R, C>, Mat<T, C, C>>
     {
+        SVDWorkspace scratch;
+        return svd(scratch, maxIterations, tolerance, converged);
+    }
+
+    /// @brief Compute a Jacobi SVD using caller-owned working buffers.
+    /// @param scratch Workspace overwritten by the decomposition. Must not overlap the input.
+    /// @param maxIterations Maximum number of Jacobi sweeps.
+    /// @param tolerance Relative convergence tolerance.
+    /// @param converged Optional convergence indicator.
+    /// @return Factors U, S and V with A = U S V^T on convergence.
+    [[nodiscard]] auto svd(SVDWorkspace& scratch, std::size_t maxIterations = 100, T tolerance = 1e-9,
+                           bool* converged = nullptr) const -> std::tuple<Mat<T, R, R>, Mat<T, R, C>, Mat<T, C, C>>
+    {
         Mat<T, R, R> u = Mat<T, R, R>::identity();
         Mat<T, C, C> v = Mat<T, C, C>::identity();
         Mat<T, R, C> s;
@@ -2216,7 +2323,8 @@ public:
         }
         if constexpr (R < C)
         {
-            auto [transposed_u, transposed_s, transposed_v] = transpose().svd(maxIterations, tolerance, converged);
+            auto [transposed_u, transposed_s, transposed_v] =
+                transpose().svd(scratch, maxIterations, tolerance, converged);
             return std::make_tuple(transposed_v, transposed_s.transpose(), transposed_u);
         }
         else
@@ -2242,7 +2350,7 @@ public:
                 }
                 return std::make_tuple(u, s, v);
             }
-            Mat work;
+            auto& work = scratch.work;
             for (std::size_t index = 0; index < R * C; ++index)
             {
                 work.data[index] = data[index] / scale;
@@ -2299,7 +2407,8 @@ public:
                     break;
                 }
             }
-            std::array<T, C> magnitudes{};
+            auto& magnitudes = scratch.magnitudes;
+            magnitudes.fill(T(0));
             for (std::size_t column = 0; column < C; ++column)
             {
                 for (std::size_t row = 0; row < R; ++row)
@@ -2344,7 +2453,8 @@ public:
             {
                 for (std::size_t axis = 0; axis < R; ++axis)
                 {
-                    std::array<T, R> candidate{};
+                    auto& candidate = scratch.candidate;
+                    candidate.fill(T(0));
                     candidate[axis] = T(1);
                     for (int pass = 0; pass < 2; ++pass)
                     {
@@ -2793,6 +2903,32 @@ public:
         return true;
     }
 
+    /// @brief Solve one right-hand side directly in the working precision.
+    /// @param b Right-hand side.
+    /// @param out Solution vector. May alias b.
+    /// @return Whether the solution is representable.
+    /// @retval true The solution was committed.
+    /// @retval false The solution was invalid and out is unchanged.
+    [[nodiscard]] auto solve_vector(const Vec<T, N>& b, Vec<T, N>& out) const noexcept -> bool
+    {
+        Row rhs{};
+        std::copy_n(b.data, N, rhs.begin());
+        solve_scaled(rhs);
+        for (std::size_t i = 0; i < N; ++i)
+        {
+            rhs[i] /= scales[i];
+            if (!(std::abs(rhs[i]) <= max_result))
+            {
+                return false;
+            }
+        }
+        for (std::size_t i = 0; i < N; ++i)
+        {
+            out[i] = static_cast<T>(rhs[i]);
+        }
+        return true;
+    }
+
     /// @brief Replace B with X in X * A = B after successful factorization.
     /// @tparam Rows Number of right-hand sides.
     /// @param b Input and output storage; may be partially overwritten on failure.
@@ -2891,14 +3027,7 @@ public:
     /// @retval false Factorization or substitution failed and out is unchanged.
     [[nodiscard]] auto solve(const Vec<T, N>& b, Vec<T, N>& out) const noexcept -> bool
     {
-        Mat<T, 1, N> work;
-        std::copy_n(b.data, N, work.data);
-        if (!ready_ || !solver_.solve_right(work))
-        {
-            return false;
-        }
-        std::copy_n(work.data, N, out.data);
-        return true;
+        return ready_ && solver_.solve_vector(b, out);
     }
 };
 

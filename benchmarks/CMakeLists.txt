@@ -136,6 +136,9 @@ FetchContent_MakeAvailable(google_benchmark)
             benchmark::benchmark_main
     )
 
+add_executable(bench_structured bench_structured.cpp)
+target_link_libraries(bench_structured PRIVATE microla benchmark::benchmark benchmark::benchmark_main)
+
 message(STATUS "MicroLA benchmarks enabled with Google Benchmark 1.8.3")
 
 # Compile the same workloads and flags against a second header revision.
@@ -150,6 +153,9 @@ if(MICROLA_BASELINE_INCLUDE)
             target_link_libraries(base_${suite} PRIVATE microla benchmark::benchmark benchmark::benchmark_main)
         endif()
     endforeach()
+    if(NOT EXISTS "${MICROLA_BASELINE_INCLUDE}/microla/solvers.hpp")
+        target_compile_definitions(base_bench_structured PRIVATE MICROLA_BENCH_NO_REUSABLE_QR)
+    endif()
     if(NOT lu_class)
         target_compile_definitions(base_bench_algorithms PRIVATE MICROLA_BENCH_NO_LU)
     endif()

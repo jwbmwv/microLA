@@ -27,6 +27,7 @@ cmake --build --preset benchmark
 ./build/benchmark-native/benchmarks/bench_vector_ops
 ./build/benchmark-native/benchmarks/bench_quaternion
 ./build/benchmark-native/benchmarks/bench_algorithms
+./build/benchmark-native/benchmarks/bench_structured
 ./build/benchmark-native/benchmarks/bench_geometry
 ./build/benchmark-native/benchmarks/bench_large_matrices
 ./build/benchmark-native/benchmarks/bench_safe_math
@@ -170,3 +171,9 @@ matching suite filenames. This compares medians directly. Only this mode
 supports `--bootstrap` to validate candidate data without a baseline.
 
 Measure SIMD gains on the target. Use the `bm_solve_3x3` filter on `bench_algorithms` to compare fresh and reused LU factorizations.
+
+In `bench_structured`, filter on `bm_least_squares_4x3` to compare QR
+refactorization (false) with repeated solves (true). The
+`bm_weighted_gram_6x3` pair compares the dense diagonal product (false)
+with direct triangular accumulation (true). Both pairs require a revision
+with the reusable QR and structured product APIs.

@@ -647,6 +647,12 @@ factorization invalidates the previous factors. LU requires
 `N * N * sizeof(T) < 16384`. For symmetric positive-definite matrices,
 both embedded and hosted builds provide `CholeskySolver<T, N>` with the same interface.
 
+For full-column-rank least squares, use `QRSolver<T, Rows, Cols>`. For
+symmetric indefinite systems, use `LDLTSolver<T, N>`. Both support reusable
+factors and optional caller-supplied workspace in embedded and hosted builds.
+See the [solver examples and numerical contracts](docs/API_Documentation.md#least-squares-and-symmetric-systems)
+and [checked integer operations](docs/API_Documentation.md#checked-integer-operations).
+
 ## Requirements
 
 - **C++ Standard**: C++20 or later
