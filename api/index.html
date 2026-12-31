@@ -204,7 +204,7 @@ Direct Include</h2>
 <div class="ttc" id="akalman_8hpp_html"><div class="ttname"><a href="kalman_8hpp.html">kalman.hpp</a></div><div class="ttdoc">Standard Kalman filter implementation for embedded systems.</div></div>
 <div class="ttc" id="amatrix_8hpp_html"><div class="ttname"><a href="matrix_8hpp.html">matrix.hpp</a></div><div class="ttdoc">Generic matrix class Mat&lt;T,R,C&gt; with full operator support.</div></div>
 <div class="ttc" id="amicrola_8hpp_html"><div class="ttname"><a href="microla_8hpp.html">microla.hpp</a></div><div class="ttdoc">Main header for MicroLA - header-only linear algebra library.</div></div>
-<div class="ttc" id="anamespacemicrola_html"><div class="ttname"><a href="namespacemicrola.html">microla</a></div><div class="ttdef"><b>Definition</b> <a href="checked__arithmetic_8hpp_source.html#l00015">checked_arithmetic.hpp:16</a></div></div>
+<div class="ttc" id="anamespacemicrola_html"><div class="ttname"><a href="namespacemicrola.html">microla</a></div><div class="ttdef"><b>Definition</b> <a href="checked__arithmetic_8hpp_source.html#l00017">checked_arithmetic.hpp:18</a></div></div>
 <div class="ttc" id="anumerical__stability_8hpp_html"><div class="ttname"><a href="numerical__stability_8hpp.html">numerical_stability.hpp</a></div><div class="ttdoc">Numerical stability helpers and utilities.</div></div>
 <div class="ttc" id="aquaternion_8hpp_html"><div class="ttname"><a href="quaternion_8hpp.html">quaternion.hpp</a></div><div class="ttdoc">Quaternion class for 3D rotations with SIMD optimizations.</div></div>
 <div class="ttc" id="asafe__math_8hpp_html"><div class="ttname"><a href="safe__math_8hpp.html">safe_math.hpp</a></div><div class="ttdoc">Safe math operations with optional bounds checking for safety-critical systems.</div></div>
@@ -503,8 +503,8 @@ Sensor Fusion (&lt;tt&gt;sensor_fusion.cpp&lt;/tt&gt;)</h2>
 <div class="line">estimator.update_right(follower_sample);</div>
 <div class="line"><span class="keyword">auto</span> hinge = estimator.compute();</div>
 <div class="line"><span class="keyword">auto</span> tilt = estimator.compute_scalar(<a class="code hl_enumvalue" href="namespacemicrola_1_1fusion.html#a9eea5af4442bd551a96e07f35626b3eea6338070476044acf28980d43180a9546">microla::fusion::PrimaryScalarOutput::tilt_angle</a>);</div>
-<div class="ttc" id="aclassmicrola_1_1fusion_1_1RelativeAngleEstimator_html"><div class="ttname"><a href="classmicrola_1_1fusion_1_1RelativeAngleEstimator.html">microla::fusion::RelativeAngleEstimator</a></div><div class="ttdoc">Combine two entity orientations into time-aligned relative angles and diagnostics.</div><div class="ttdef"><b>Definition</b> <a href="sensor__fusion_8hpp_source.html#l02658">sensor_fusion.hpp:2659</a></div></div>
-<div class="ttc" id="aclassmicrola_1_1fusion_1_1RelativeAngleEstimator_html_a487afabd66eb80c186dae9bfbb407771"><div class="ttname"><a href="classmicrola_1_1fusion_1_1RelativeAngleEstimator.html#a487afabd66eb80c186dae9bfbb407771">microla::fusion::RelativeAngleEstimator::update_left</a></div><div class="ttdeci">void update_left(const LeftSample &amp;sample) noexcept</div><div class="ttdoc">Updates the left entity estimator.</div><div class="ttdef"><b>Definition</b> <a href="sensor__fusion_8hpp_source.html#l02679">sensor_fusion.hpp:2679</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1fusion_1_1RelativeAngleEstimator_html"><div class="ttname"><a href="classmicrola_1_1fusion_1_1RelativeAngleEstimator.html">microla::fusion::RelativeAngleEstimator</a></div><div class="ttdoc">Combine two entity orientations into time-aligned relative angles and diagnostics.</div><div class="ttdef"><b>Definition</b> <a href="sensor__fusion_8hpp_source.html#l02659">sensor_fusion.hpp:2660</a></div></div>
+<div class="ttc" id="aclassmicrola_1_1fusion_1_1RelativeAngleEstimator_html_a487afabd66eb80c186dae9bfbb407771"><div class="ttname"><a href="classmicrola_1_1fusion_1_1RelativeAngleEstimator.html#a487afabd66eb80c186dae9bfbb407771">microla::fusion::RelativeAngleEstimator::update_left</a></div><div class="ttdeci">void update_left(const LeftSample &amp;sample) noexcept</div><div class="ttdoc">Updates the left entity estimator.</div><div class="ttdef"><b>Definition</b> <a href="sensor__fusion_8hpp_source.html#l02680">sensor_fusion.hpp:2680</a></div></div>
 <div class="ttc" id="anamespacemicrola_1_1fusion_html_a9eea5af4442bd551a96e07f35626b3eea6338070476044acf28980d43180a9546"><div class="ttname"><a href="namespacemicrola_1_1fusion.html#a9eea5af4442bd551a96e07f35626b3eea6338070476044acf28980d43180a9546">microla::fusion::PrimaryScalarOutput::tilt_angle</a></div><div class="ttdeci">@ tilt_angle</div></div>
 </div><!-- fragment --><p>The maintained example shows compile-time policy selection, neutral-pose capture, drift-aware heading output, and runtime scalar-output override. See <a class="el" href="md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html">docs/SENSOR_FUSION.md</a> for the full configuration model.</p>
 <h2><a class="anchor" id="kalman-filtering-kalman_democpp"></a>
@@ -788,21 +788,9 @@ Using with IAR Embedded Workbench</h1>
 <div class="line">    <a class="code hl_class" href="classmicrola_1_1Vec.html">Vec&lt;float, 3&gt;</a> result = q.<a class="code hl_function" href="classmicrola_1_1Vec.html#a65f0e1875970711a9dffb076baba4ec7">rotate</a>(point);</div>
 <div class="line">}</div>
 </div><!-- fragment --><p>See <a class="el" href="md__2home_2runner_2work_2microLA_2microLA_2QUICKSTART.html">QUICKSTART.md</a> for detailed IAR integration instructions.</p>
-<h1><a class="anchor" id="ai-assisted-development"></a>
-AI-Assisted Development</h1>
-<p>This library was developed with assistance from <b>GitHub Copilot</b> using the <b>Claude Sonnet 4.5</b> model. The AI helped with:</p><ul>
-<li>Code generation and optimization</li>
-<li>Documentation and comments</li>
-<li>SIMD optimization implementation (NEON/CMSIS-DSP)</li>
-<li>Test coverage and examples</li>
-</ul>
 <h1><a class="anchor" id="license"></a>
 License</h1>
-<p>Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE) for full details.</p>
-<h2><a class="anchor" id="ai-generation-disclosure"></a>
-AI Generation Disclosure</h2>
-<p>This library was substantially generated with AI coding assistance. Copyright is asserted by James Baldwin in the creative selection, arrangement, specification, and curation of the work. No warranty is made regarding originality or non-infringement of AI-generated portions. See [NOTICE](NOTICE) for the full intellectual property disclosure.</p>
-<p>For safety-critical or regulated applications (IEC 61508, ISO 26262, DO-178C, FDA), users should independently audit the codebase and consult qualified IP counsel before deployment.</p>
+<p>First-party code is licensed exclusively under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution and AI_DISCLOSURE.md for information about AI-assisted development.</p>
 <h1><a class="anchor" id="contributing"></a>
 Contributing</h1>
 <p>Contributions are welcome! Please feel free to submit pull requests or open issues for bugs and feature requests.</p>
@@ -826,7 +814,44 @@ microUtil dependency</h1>
 <div class="line">export CMAKE_PREFIX_PATH=&quot;$PWD/build/microutil-install${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}&quot;</div>
 <div class="line">export CPLUS_INCLUDE_PATH=&quot;$PWD/build/microutil-install/include${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}&quot;</div>
 </div><!-- fragment --><p>The second environment variable lets GCC and Clang find microUtil when checking documentation examples outside CMake.</p>
-<p>Installed microLA CMake consumers also need the microUtil package. For Zephyr, include and enable the microUtil module (<code>CONFIG_MICROUTIL=y</code>); its optional ETL and mdspan integrations are not needed by microLA. </p>
+<p>Installed microLA CMake consumers also need the microUtil package. For Zephyr, include and enable the microUtil module (<code>CONFIG_MICROUTIL=y</code>); its optional ETL and mdspan integrations are not needed by microLA.</p>
+<h1><a class="anchor" id="optional-fixed-point-adapter"></a>
+Optional fixed-point adapter</h1>
+<p>Include <code>&lt;<a class="el" href="fixed__point_8hpp.html" title="Fixed-point matrix-vector arithmetic for microLA integer storage.">microla/fixed_point.hpp</a>&gt;</code> and link both <code>microfplib::microfplib</code> and <code>microla::microla</code>. Linking microLA alone requires only its usual microUtil core dependency.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="fixed__point_8hpp.html">microla/fixed_point.hpp</a>&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using </span>Sample = microfplib::fixed&lt;std::int16_t, 3&gt;;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">bool</span> calibrate(<a class="code hl_class" href="classmicrola_1_1Vec.html">microla::Vec&lt;std::int16_t, 2&gt;</a>&amp; output)</div>
+<div class="line">{</div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_class" href="classmicrola_1_1Mat.html">microla::Mat&lt;std::int16_t, 2, 2&gt;</a> calibration{1000, 0, 0, 1000};</div>
+<div class="line">    <span class="keyword">const</span> <a class="code hl_class" href="classmicrola_1_1Vec.html">microla::Vec&lt;std::int16_t, 2&gt;</a> input{125, -250};</div>
+<div class="line">    <span class="keywordflow">return</span> microla::fixed_point::try_multiply_raw&lt;Sample&gt;(calibration, input, output);</div>
+<div class="line">}</div>
+<div class="ttc" id="afixed__point_8hpp_html"><div class="ttname"><a href="fixed__point_8hpp.html">fixed_point.hpp</a></div><div class="ttdoc">Fixed-point matrix-vector arithmetic for microLA integer storage.</div></div>
+</div><!-- fragment --><p>The matrix, input, and output contain raw values at the same decimal scale. The adapter supports signed 8-, 16-, and 32-bit storage. It accumulates each row in a checked 64-bit integer, truncates toward zero once, and saturates the output to the storage range. On accumulator overflow it returns false and preserves the whole output vector. This adapter uses microLA's integer containers. Floating-point estimators do not accept this scalar type.</p>
+<p>The same function accepts signed binary formats up to 32 bits, including <code>microfplib::q16_16</code> with raw <code>std::int32_t</code> elements, plus <code>microfplib::q7</code>, <code>microfplib::q15</code>, and <code>microfplib::q31</code> as template arguments. Use raw <code>std::int8_t</code>, <code>std::int16_t</code>, and <code>std::int32_t</code> matrix and vector elements, respectively. For example, a Q15 coefficient of 0.5 is stored as 16384. Each row uses microFPlib's checked accumulator. The optional fourth argument selects rounding, which defaults to truncation toward zero. The result saturates to the Q format. On accumulator overflow the entire output stays unchanged. For Q31, every partial sum in each row must fit in a signed 64-bit integer. Two products of −1 times −1 in a row overflow that accumulator.</p>
+<p>The adapter also provides these operations in <code><a class="el" href="namespacemicrola_1_1fixed__point.html">microla::fixed_point</a></code>. Each takes raw integer containers. Checked operations preserve their destination on failure and support exact input/output aliasing.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Function   </th><th class="markdownTableHeadNone">Operation    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>try_multiply_as&lt;A,B,D&gt;</code>   </td><td class="markdownTableBodyNone">Matrix A times vector B with output format D    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>try_multiply_raw&lt;A,B,D&gt;</code>   </td><td class="markdownTableBodyNone">Matrix product, with B and D defaulting to A    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>try_magnitude_raw&lt;F&gt;</code>   </td><td class="markdownTableBodyNone">Euclidean length, saturated to a raw scalar    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>try_normalize_raw&lt;F&gt;</code>   </td><td class="markdownTableBodyNone">Unit vector, with zero length rejected    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>try_cross_raw&lt;F&gt;</code>   </td><td class="markdownTableBodyNone">Right-handed three-dimensional cross product    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>try_transform_raw&lt;F&gt;</code>   </td><td class="markdownTableBodyNone">Affine transform with translation in the last column    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>try_quaternion_multiply_raw&lt;F&gt;</code>   </td><td class="markdownTableBodyNone">Hamilton product of two (w,x,y,z) vectors   </td></tr>
+</table>
+<p>Mixed-format and matrix products use a checked 128-bit accumulator and round once per output. The vector geometry functions accept signed storage through 32 bits. Magnitude and normalization reject overflow of the unsigned 64-bit sum of squares. Normalization uses the full sum even when the magnitude would saturate. Quaternion multiplication does not automatically normalize the result.</p>
+<p>To test this adapter, configure with <code>-DMICROLA_BUILD_FIXED_POINT_TESTS=ON</code> and provide microFPlib in <code>CMAKE_PREFIX_PATH</code> or as a parent CMake target. </p>
 </div></div><!-- PageDoc -->
 </div><!-- contents -->
 </div><!-- doc-content -->

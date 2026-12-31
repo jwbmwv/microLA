@@ -5,6 +5,7 @@ var dir_e40a81484f32e9bfcdd5d03bbdcb1745 =
     [ "constants.hpp", "constants_8hpp.html", "constants_8hpp" ],
     [ "extended_kalman.hpp", "extended__kalman_8hpp.html", "extended__kalman_8hpp" ],
     [ "fast_math.hpp", "fast__math_8hpp.html", "fast__math_8hpp" ],
+    [ "fixed_point.hpp", "fixed__point_8hpp.html", "fixed__point_8hpp" ],
     [ "geometry.hpp", "geometry_8hpp.html", "geometry_8hpp" ],
     [ "high_precision.hpp", "high__precision_8hpp.html", "high__precision_8hpp" ],
     [ "kalman.hpp", "kalman_8hpp.html", "kalman_8hpp" ],

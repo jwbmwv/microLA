@@ -27,6 +27,7 @@ var namespacemicrola =
       [ "RSQRT_MAGIC_CONSTANT", "namespacemicrola_1_1fast.html#af2cf471089e0e6e2848035b27d4be602", null ],
       [ "SMOOTHSTEP_COEFF", "namespacemicrola_1_1fast.html#aedb0fc628af6144954e8de017d86d5fc", null ]
     ] ],
+    [ "fixed_point", "namespacemicrola_1_1fixed__point.html", "namespacemicrola_1_1fixed__point" ],
     [ "fusion", "namespacemicrola_1_1fusion.html", "namespacemicrola_1_1fusion" ],
     [ "geometry", "namespacemicrola_1_1geometry.html", "namespacemicrola_1_1geometry" ],
     [ "memory_info", "namespacemicrola_1_1memory__info.html", [

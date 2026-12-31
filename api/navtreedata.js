@@ -78,14 +78,12 @@ var NAVTREE =
       [ "Development Checks", "index.html#development-checks", null ]
     ] ],
     [ "Using with IAR Embedded Workbench", "index.html#using-with-iar-embedded-workbench", null ],
-    [ "AI-Assisted Development", "index.html#ai-assisted-development", null ],
-    [ "License", "index.html#license", [
-      [ "AI Generation Disclosure", "index.html#ai-generation-disclosure", null ]
-    ] ],
+    [ "License", "index.html#license", null ],
     [ "Contributing", "index.html#contributing", null ],
     [ "Authors", "index.html#authors", null ],
     [ "Version", "index.html#version", null ],
     [ "microUtil dependency", "index.html#microutil-dependency", null ],
+    [ "Optional fixed-point adapter", "index.html#optional-fixed-point-adapter", null ],
     [ "Contributing to MicroLA", "md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html", [
       [ "Table of Contents", "md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#table-of-contents", null ],
       [ "Code of Conduct", "md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#code-of-conduct", null ],
@@ -146,7 +144,8 @@ var NAVTREE =
         [ "AI Contribution Policy", "md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#ai-contribution-policy", null ],
         [ "No Warranty from Maintainers", "md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#no-warranty-from-maintainers", null ]
       ] ],
-      [ "Recognition", "md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#recognition", null ]
+      [ "Recognition", "md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#recognition", null ],
+      [ "Contribution licensing", "md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#contribution-licensing", null ]
     ] ],
     [ "MicroLA Quick Reference", "md__2home_2runner_2work_2microLA_2microLA_2QUICK__REFERENCE.html", [
       [ "Quick Links", "md__2home_2runner_2work_2microLA_2microLA_2QUICK__REFERENCE.html#quick-links", null ],
@@ -788,14 +787,14 @@ var NAVTREEINDEX =
 "classmicrola_1_1Mat.html#a55aca8641f50aff0df8b3e0e8c0f7f3b",
 "classmicrola_1_1Quaternion.html#a8728db2c366a5689565e31d25e99caf6",
 "classmicrola_1_1Vec.html#adedb13e737230855ec2aaab0a03b5b11",
-"functions_func_k.html",
-"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#prerequisites",
-"md__2home_2runner_2work_2microLA_2microLA_2docs_2COOKBOOK.html#contributing-recipes",
-"namespacemembers_vars.html",
-"namespacemicrola_1_1memory__info.html#a6803d9829af832e81bcf9859a3a31eb5",
-"solvers_8hpp.html",
-"structmicrola_1_1fusion_1_1OrientationConfigBase.html#afe39c614fd370e6002f6cae2dcf1be76",
-"structmicrola_1_1geometry_1_1Plane.html#a46c7720ceb7ae4ab490a4952f86d5b27"
+"functions_d.html",
+"md__2home_2runner_2work_2microLA_2microLA_2CONTRIBUTING.html#documentation-1",
+"md__2home_2runner_2work_2microLA_2microLA_2docs_2API__Documentation.html#utility-functions-1",
+"namespacemembers_h.html",
+"namespacemicrola_1_1fusion_1_1detail.html#ad90d4e9908726fa55a220d9cc6086dd4",
+"simd__helpers_8hpp.html#a53cc6c85bec64e65d502e179a01a1041",
+"structmicrola_1_1fusion_1_1OrientationConfigBase.html#a8cde7a5ee6c68119e6e26415f6d0dcbe",
+"structmicrola_1_1geometry_1_1Frustum.html#a61798c7bac01531933cd8ade5749e01e"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
