@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0-rc.1</span>
+   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0</span>
    </div>
    <div id="projectbrief">Header-only C++20 linear algebra library for embedded systems</div>
   </td>
@@ -144,7 +144,7 @@ Design Philosophy</h1>
 </ul>
 <h2><a class="anchor" id="autotoc_md4-units-and-dependency-discipline"></a>
 4. &lt;strong&gt;Units and Dependency Discipline&lt;/strong&gt;</h2>
-<p>The public CMake target links microUtil 0.1.x core. Safe integer arithmetic and scalar sign use its checked, saturating and numeric helpers where supported.</p>
+<p>The public CMake target links microUtil 1.0.x core. Safe integer arithmetic and scalar sign use its checked, saturating and numeric helpers where supported.</p>
 <ul>
 <li>Sensor-fusion APIs use explicit SI scalar conventions (seconds, rad/s, m/s^2, and consistent magnetic-field units)</li>
 <li><code>mp-units</code> is not a required dependency because the library stays header-only, compile-time-cost sensitive, and easy to integrate into existing embedded builds</li>

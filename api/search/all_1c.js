@@ -7,7 +7,7 @@ var searchData=
   ['qr_20decomposition_20householder_20reflections_4',['QR Decomposition (Householder Reflections)',['../md__2home_2runner_2work_2microLA_2microLA_2PERFORMANCE.html#qr-decomposition-householder-reflections',1,'']]],
   ['qr_20eigenvalues_20and_20allocation_20boundary_5',['QR eigenvalues and allocation boundary',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#qr-eigenvalues-and-allocation-boundary',1,'']]],
   ['qrsolver_6',['QRSolver',['../classmicrola_1_1QRSolver.html',1,'microla']]],
-  ['qualification_20gates_7',['1.0.0-rc.1 Qualification Gates',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md100-rc1-qualification-gates',1,'']]],
+  ['qualification_20gates_7',['1.0.0 Qualification Gates',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md100-qualification-gates',1,'']]],
   ['quality_8',['quality',['../structmicrola_1_1fusion_1_1OrientationEstimate.html#ade203bb5116374d810d6e72bbebec965',1,'microla::fusion::OrientationEstimate::quality'],['../structmicrola_1_1fusion_1_1ScalarAngleResult.html#aeb8c99357372b947b3161bba62013594',1,'microla::fusion::ScalarAngleResult::quality']]],
   ['quality_20assurance_9',['✅ Quality Assurance',['../md__2home_2runner_2work_2microLA_2microLA_2PERFORMANCE.html#autotoc_md-quality-assurance',1,'']]],
   ['quality_5ffrom_5fconfidence_10',['quality_from_confidence',['../namespacemicrola_1_1fusion_1_1detail.html#a9ddb2edb6df6334bec4a846f18da7d2f',1,'microla::fusion::detail']]],

@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0-rc.1</span>
+   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0</span>
    </div>
    <div id="projectbrief">Header-only C++20 linear algebra library for embedded systems</div>
   </td>
@@ -169,7 +169,7 @@ Shared contributor commands</h2>
 <div class="fragment"><div class="line">CLANG_FORMAT=clang-format-18 bash scripts/format.sh --check</div>
 <div class="line">BUILD_DIR=build/host-debug CLANG_TIDY=clang-tidy-18 bash scripts/tidy.sh</div>
 <div class="line">bash scripts/generate_docs.sh</div>
-</div><!-- fragment --><p>Omit <code>--check</code> to apply formatting. Each project retains its own source formatting and analysis policy; this is not a source-wide style migration. MicroLA's stricter umbrella-header and examples CI checks below remain intact.</p>
+</div><!-- fragment --><p>Omit <code>--check</code> to apply formatting. MicroLA defines its formatting and analysis settings in the repository. CI also checks the umbrella header and examples.</p>
 <p>Start at the <a class="el" href="md__2home_2runner_2work_2microLA_2microLA_2docs_2README.html">documentation index</a>. Documentation generation requires Doxygen 1.9.8+ and Graphviz and produces <code>docs/doxygen/html/index.html</code> and <code>docs/doxygen/doxygen-warnings.log</code>. Generation and missing-output failures are errors; existing warnings are reported separately, not promoted to a new documentation-coverage gate. Do not commit generated output.</p>
 <p>Pull requests must report exact validation commands, compiler, configuration, and skipped checks. Preserve existing CI job identifiers and specialized validation. Follow the <a class="el" href="md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html">release contract</a> for version, packaging, and compatibility requirements; hosted tests are not hardware proof.</p>
 <p>MicroLA enforces a baseline set of automated static-analysis checks. The full baseline and the deviation process are documented in <code><a class="el" href="COMPLIANCE_8md.html">COMPLIANCE.md</a></code>.</p>

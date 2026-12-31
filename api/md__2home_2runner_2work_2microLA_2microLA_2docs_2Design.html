@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0-rc.1</span>
+   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0</span>
    </div>
    <div id="projectbrief">Header-only C++20 linear algebra library for embedded systems</div>
   </td>
@@ -1234,7 +1234,7 @@ Frusta</h3>
 <td class="markdownTableBodyNone"><code>MICROLA_BUILD_DOCS</code>   </td><td class="markdownTableBodyNone">OFF; optional Doxygen   </td></tr>
 </table>
 <p>GCC/Clang no-exception/no-RTTI consumers receive <code>-fno-exceptions</code> and <code>-fno-rtti</code>; MSVC and IAR use their equivalents. Direct-header consumers must supply matching compiler flags themselves. AArch64 NEON uses architectural support; 32-bit Arm may need <code>-mfpu=neon</code>; reject non-Arm explicit NEON configuration.</p>
-<p>The precision definition propagates through the interface target. CMake requires a parent-provided <code>micro::core</code> or the microUtil 0.1.x package. Installed consumers also resolve this dependency. The root configuration requires CMake 3.13.1, tests require 3.14, microUtil source builds require 3.20, and the schema 6 presets require 3.25.</p>
+<p>The precision definition propagates through the interface target. CMake requires a parent-provided <code>micro::core</code> or the microUtil 1.0.x package. Installed consumers also resolve this dependency. The root configuration requires CMake 3.13.1, tests require 3.14, microUtil source builds require 3.20, and the schema 6 presets require 3.25.</p>
 <h2><a class="anchor" id="autotoc_md102-zephyr-and-package-managers"></a>
 10.2 Zephyr and package managers</h2>
 <ul>

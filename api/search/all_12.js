@@ -3,7 +3,7 @@ var searchData=
   ['g_20environments_0',['Freefall and Zero-G Environments',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#freefall-and-zero-g-environments',1,'']]],
   ['g_20impacts_20and_20extreme_20acceleration_1',['High-G Impacts and Extreme Acceleration',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#high-g-impacts-and-extreme-acceleration',1,'']]],
   ['gains_2',['Mahony backend gains',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#mahony-backend-gains',1,'']]],
-  ['gates_3',['gates',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md100-rc1-qualification-gates',1,'1.0.0-rc.1 Qualification Gates'],['../md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#validity-gates',1,'Validity gates']]],
+  ['gates_3',['gates',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md100-qualification-gates',1,'1.0.0 Qualification Gates'],['../md__2home_2runner_2work_2microLA_2microLA_2docs_2SENSOR__FUSION.html#validity-gates',1,'Validity gates']]],
   ['gates_20alignment_20and_20allocation_20policy_4',['9.5 Compiler gates, alignment, and allocation policy',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md95-compiler-gates-alignment-and-allocation-policy',1,'']]],
   ['gates_20and_20initialization_5',['7.3 Measurement gates and initialization',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md73-measurement-gates-and-initialization',1,'']]],
   ['gather4_5ffloat_6',['gather4_float',['../namespacemicrola_1_1simd.html#aad25e04da29ec67a45a0c79c4bb2d9f5',1,'microla::simd']]],

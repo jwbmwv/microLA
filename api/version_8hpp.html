@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0-rc.1</span>
+   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0</span>
    </div>
    <div id="projectbrief">Header-only C++20 linear algebra library for embedded systems</div>
   </td>
@@ -142,13 +142,13 @@ Macros</h2></td></tr>
 <tr class="memitem:a6a7149e2c8288d62a7f69f9b6c857b3c" id="r_a6a7149e2c8288d62a7f69f9b6c857b3c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="version_8hpp.html#a6a7149e2c8288d62a7f69f9b6c857b3c">MICROLA_VERSION_PATCH</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:a6a7149e2c8288d62a7f69f9b6c857b3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">MicroLA patch version number.  <br /></td></tr>
 <tr class="separator:a6a7149e2c8288d62a7f69f9b6c857b3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9e23bb0205f614d38db89bef7a4c6804" id="r_a9e23bb0205f614d38db89bef7a4c6804"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="version_8hpp.html#a9e23bb0205f614d38db89bef7a4c6804">MICROLA_VERSION_PRERELEASE</a>&#160;&#160;&#160;&quot;rc.1&quot;</td></tr>
+<tr class="memitem:a9e23bb0205f614d38db89bef7a4c6804" id="r_a9e23bb0205f614d38db89bef7a4c6804"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="version_8hpp.html#a9e23bb0205f614d38db89bef7a4c6804">MICROLA_VERSION_PRERELEASE</a>&#160;&#160;&#160;&quot;&quot;</td></tr>
 <tr class="memdesc:a9e23bb0205f614d38db89bef7a4c6804"><td class="mdescLeft">&#160;</td><td class="mdescRight">MicroLA SemVer prerelease identifier; empty for stable versions.  <br /></td></tr>
 <tr class="separator:a9e23bb0205f614d38db89bef7a4c6804"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a351431e87bee2ec9a3c5c14fc6b389dd" id="r_a351431e87bee2ec9a3c5c14fc6b389dd"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="version_8hpp.html#a351431e87bee2ec9a3c5c14fc6b389dd">MICROLA_VERSION_SUFFIX</a>&#160;&#160;&#160;&quot;-rc.1&quot;</td></tr>
+<tr class="memitem:a351431e87bee2ec9a3c5c14fc6b389dd" id="r_a351431e87bee2ec9a3c5c14fc6b389dd"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="version_8hpp.html#a351431e87bee2ec9a3c5c14fc6b389dd">MICROLA_VERSION_SUFFIX</a>&#160;&#160;&#160;&quot;&quot;</td></tr>
 <tr class="memdesc:a351431e87bee2ec9a3c5c14fc6b389dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">MicroLA SemVer suffix, including the leading hyphen; empty for stable versions.  <br /></td></tr>
 <tr class="separator:a351431e87bee2ec9a3c5c14fc6b389dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a852dfdc14ab88d420fb85642e347e541" id="r_a852dfdc14ab88d420fb85642e347e541"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="version_8hpp.html#a852dfdc14ab88d420fb85642e347e541">MICROLA_VERSION_IS_PRERELEASE</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memitem:a852dfdc14ab88d420fb85642e347e541" id="r_a852dfdc14ab88d420fb85642e347e541"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="version_8hpp.html#a852dfdc14ab88d420fb85642e347e541">MICROLA_VERSION_IS_PRERELEASE</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memdesc:a852dfdc14ab88d420fb85642e347e541"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this build is a prerelease.  <br /></td></tr>
 <tr class="separator:a852dfdc14ab88d420fb85642e347e541"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acb2151441cc8d4fd662932d436f50b47" id="r_acb2151441cc8d4fd662932d436f50b47"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="version_8hpp.html#acb2151441cc8d4fd662932d436f50b47">MICROLA_VERSION_STRINGIFY_IMPL</a>(value)&#160;&#160;&#160;#value</td></tr>
@@ -205,7 +205,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MICROLA_VERSION_IS_PRERELEASE&#160;&#160;&#160;1</td>
+          <td class="memname">#define MICROLA_VERSION_IS_PRERELEASE&#160;&#160;&#160;0</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -295,7 +295,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MICROLA_VERSION_PRERELEASE&#160;&#160;&#160;&quot;rc.1&quot;</td>
+          <td class="memname">#define MICROLA_VERSION_PRERELEASE&#160;&#160;&#160;&quot;&quot;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -379,7 +379,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MICROLA_VERSION_SUFFIX&#160;&#160;&#160;&quot;-rc.1&quot;</td>
+          <td class="memname">#define MICROLA_VERSION_SUFFIX&#160;&#160;&#160;&quot;&quot;</td>
         </tr>
       </table>
 </div><div class="memdoc">

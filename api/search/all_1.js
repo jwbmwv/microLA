@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['1_200_200_20rc_201_20qualification_20gates_0',['1.0.0-rc.1 Qualification Gates',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md100-rc1-qualification-gates',1,'']]],
+  ['1_200_200_20qualification_20gates_0',['1.0.0 Qualification Gates',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2RELEASE__CONTRACT.html#autotoc_md100-qualification-gates',1,'']]],
   ['1_201_20intended_20users_1',['1.1 Intended users',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md11-intended-users',1,'']]],
   ['1_202_20goals_20and_20non_20goals_2',['1.2 Goals and non-goals',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md12-goals-and-non-goals',1,'']]],
   ['1_203_20minimal_20compatibility_20check_3',['1.3 Minimal compatibility check',['../md__2home_2runner_2work_2microLA_2microLA_2docs_2Design.html#autotoc_md13-minimal-compatibility-check',1,'']]],

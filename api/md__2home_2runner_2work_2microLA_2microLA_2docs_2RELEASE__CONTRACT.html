@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0-rc.1</span>
+   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0</span>
    </div>
    <div id="projectbrief">Header-only C++20 linear algebra library for embedded systems</div>
   </td>
@@ -93,7 +93,7 @@ $(document).ready(function(){initNavTree('md__2home_2runner_2work_2microLA_2micr
   <div class="headertitle"><div class="title">MicroLA Release Contract</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="microla-release-contract"></a> This document defines the support boundary for MicroLA <code>1.0.0-rc.1</code>. The canonical version is the repository <code>VERSION</code> file; Conan, vcpkg, Doxygen, the runtime API, and installed CMake metadata must match it.</p>
+<div class="textblock"><p><a class="anchor" id="microla-release-contract"></a> This document defines the support boundary for MicroLA <code>1.0.0</code>. The canonical version is the repository <code>VERSION</code> file; Conan, vcpkg, Doxygen, the runtime API, and installed CMake metadata must match it.</p>
 <h1><a class="anchor" id="language-and-configuration"></a>
 Language and Configuration</h1>
 <ul>
@@ -107,9 +107,9 @@ Language and Configuration</h1>
 1.x API and Compatibility</h1>
 <p>The supported source API is the documented public surface in <code>include/microla/</code>, including the <code>microla::microla</code> CMake target and its documented configuration options. C++20 is the minimum language level. Within 1.x, existing documented source APIs and their observable contracts are preserved; removals require a deprecation period and a major-version change. Correctness fixes may change results that violated documented mathematical or state-transition contracts.</p>
 <p>MicroLA is header-only and does not promise binary ABI compatibility across compilers, standard libraries, architectures, SIMD settings, or alignment configuration. Public object sizes and alignment are configuration-dependent.</p>
-<h1><a class="anchor" id="autotoc_md100-rc1-qualification-gates"></a>
-1.0.0-rc.1 Qualification Gates</h1>
-<p>Host, package, emulation, and compile-only CI checks have passed. That is necessary but not sufficient for the stable 1.0.0 release. Before shipping the stable release, record evidence for the actual deployment configuration:</p>
+<h1><a class="anchor" id="autotoc_md100-qualification-gates"></a>
+1.0.0 Qualification Gates</h1>
+<p>Host, package, emulation, and compile-only checks cover software behavior. For deployment qualification, record evidence for the actual configuration:</p>
 <ul>
 <li>[ ] Name the board, MCU/SoC, sensor parts, clocking, compiler/version, flags, RTOS/runtime, and linker script.</li>
 <li>[ ] Link the application and measure flash, static RAM, stack/call-path and interrupt-nesting budgets against declared product limits.</li>
@@ -117,10 +117,10 @@ Language and Configuration</h1>
 <li>[ ] Run board-level startup, fault-injection, and sensor-fusion tests; retain raw sensor traces and replay them through the regression suite.</li>
 <li>[ ] Review the 1.x public API and compatibility policy against the candidate headers and package metadata.</li>
 </ul>
-<p>No physical target or deployed sensor configuration has been supplied or qualified in this workspace. The RC is a candidate for evaluation, not evidence that any particular board, sensor, timing budget, or whole-image memory budget is supported.</p>
+<p>Physical-device qualification depends on the board, sensors, timing budget, and whole-image memory budget for the deployment.</p>
 <h1><a class="anchor" id="package-consumers"></a>
 Package Consumers</h1>
-<p>Link <code>microla::microla</code> from <code>add_subdirectory</code> or <code>find_package(microla CONFIG REQUIRED)</code>. The target links <code>micro::core</code>. Install <a href="../README.md#microutil-dependency">microUtil 0.1.x</a> or provide the target from a parent project. The target forwards <code>MICROLA_USE_LONG_DOUBLE_INTERMEDIATES</code> (default ON; OFF in the embedded presets). Direct includes without this definition use <code>double</code>. The CMake install includes <code>LICENSE</code> and <code>NOTICE</code> under <code>share/doc/microla</code> by default.</p>
+<p>Link <code>microla::microla</code> from <code>add_subdirectory</code> or <code>find_package(microla CONFIG REQUIRED)</code>. The target links <code>micro::core</code>. Install <a href="../README.md#microutil-dependency">microUtil 1.0.x</a> or provide the target from a parent project. The target forwards <code>MICROLA_USE_LONG_DOUBLE_INTERMEDIATES</code> (default ON; OFF in the embedded presets). Direct includes without this definition use <code>double</code>. The CMake install includes <code>LICENSE</code> and <code>NOTICE</code> under <code>share/doc/microla</code> by default.</p>
 <p>Build packages from this checkout; these commands do not assume a registry release:</p>
 <div class="fragment"><div class="line"># Conan 2 with a configured profile; use CMakeDeps in the consuming project.</div>
 <div class="line">conan create packaging/conan/microutil --no-remote -s compiler.cppstd=20</div>
@@ -129,7 +129,7 @@ Package Consumers</h1>
 <div class="line"># Local vcpkg overlay in classic mode, run from the repository root.</div>
 <div class="line">vcpkg install microla --classic --overlay-ports=&quot;$PWD&quot; --overlay-ports=&quot;$PWD/packaging/vcpkg&quot;</div>
 </div><!-- fragment --><p>The checkout itself is a single vcpkg port. For a directory of overlay ports, place the checkout at <code>&lt;overlay-root&gt;/microla</code> and pass <code>--overlay-ports=&lt;overlay-root&gt;</code>, keeping the second overlay for microUtil as CI does. Both layouts build the same local sources.</p>
-<p>For <code>1.0.0-rc.1</code>, use unversioned <code>find_package(microla CONFIG REQUIRED)</code> and check the exported <code>microla_VERSION</code> or <code>&lt;<a class="el" href="version_8hpp.html" title="MicroLA version information and API.">microla/version.hpp</a>&gt;</code> string. CMake's <code>find_package</code> version argument accepts numeric versions, not SemVer prerelease strings; the RC package intentionally rejects version-qualified discovery so it cannot satisfy a request for stable <code>1.0.0</code>.</p>
+<p>Use <code>find_package(microla 1.0.0 CONFIG REQUIRED)</code> to request the stable package.</p>
 <p>The <a href="../tests/consumer">consumer test</a> checks package discovery, version, precision settings, arithmetic, an in-place linear solve and a checked inverse. CI covers default Conan and vcpkg packages on Linux, not every optional backend or triplet.</p>
 <h1><a class="anchor" id="ownership-timing-and-isr-use"></a>
 Ownership, Timing, and ISR Use</h1>

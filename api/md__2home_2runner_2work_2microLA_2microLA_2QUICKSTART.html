@@ -25,7 +25,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0-rc.1</span>
+   <div id="projectname">MicroLA<span id="projectnumber">&#160;1.0.0</span>
    </div>
    <div id="projectbrief">Header-only C++20 linear algebra library for embedded systems</div>
   </td>
@@ -99,7 +99,7 @@ Repository Structure</h1>
 <div class="fragment"><div class="line">microla/</div>
 <div class="line">├── README.md              # Main documentation</div>
 <div class="line">├── LICENSE                # Apache License 2.0</div>
-<div class="line">├── VERSION                # Version number (1.0.0-rc.1)</div>
+<div class="line">├── VERSION                # Version number (1.0.0)</div>
 <div class="line">├── CMakeLists.txt         # Main CMake configuration</div>
 <div class="line">├── .gitignore             # Git ignore rules</div>
 <div class="line">│</div>
@@ -179,7 +179,7 @@ Method 2: Zephyr Module</h2>
 <div class="line">  projects:</div>
 <div class="line">    - name: microutil</div>
 <div class="line">      url: https://github.com/jwbmwv/microUtil.git</div>
-<div class="line">      revision: 3c9f0ce4a012b834487a5a04adc5f6daebbbb170</div>
+<div class="line">      revision: ee45ebc8f232b4311cb294aaab656fc371484e06</div>
 <div class="line">      path: modules/lib/microutil</div>
 <div class="line">    - name: microla</div>
 <div class="line">      url: https://github.com/jwbmwv/microla.git</div>
@@ -197,7 +197,7 @@ Method 3: CMake FetchContent</h2>
 <div class="line">set(MICROUTIL_WITH_MDSPAN OFF CACHE BOOL &quot;&quot;)</div>
 <div class="line">FetchContent_Declare(microUtil</div>
 <div class="line">  GIT_REPOSITORY https://github.com/jwbmwv/microUtil.git</div>
-<div class="line">  GIT_TAG 3c9f0ce4a012b834487a5a04adc5f6daebbbb170</div>
+<div class="line">  GIT_TAG ee45ebc8f232b4311cb294aaab656fc371484e06</div>
 <div class="line">  GIT_SUBMODULES &quot;&quot;</div>
 <div class="line">)</div>
 <div class="line">FetchContent_MakeAvailable(microUtil)</div>
@@ -383,11 +383,11 @@ Requirements</h1>
 <li>CMake 3.13.1+ for manual library configuration; 3.25+ for presets</li>
 <li>Optional: ARM NEON (for Cortex-A/ARM64 optimization)</li>
 <li>Optional: CMSIS-DSP (for Cortex-M optimization)</li>
-<li>Optional: Zephyr RTOS (v4.3.0 in the root west manifest) (for Zephyr integration)</li>
+<li>Optional: Zephyr RTOS (v4.5.1 in the root west manifest) (for Zephyr integration)</li>
 </ul>
 <h1><a class="anchor" id="version-1"></a>
 Version</h1>
-<p>Current version: 1.0.0-rc.1 (see [VERSION](VERSION))</p>
+<p>Current version: 1.0.0 (see [VERSION](VERSION))</p>
 <h1><a class="anchor" id="license-1"></a>
 License</h1>
 <p>Apache License 2.0 - see [LICENSE](LICENSE) </p>
