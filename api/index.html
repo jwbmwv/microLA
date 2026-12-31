@@ -851,7 +851,7 @@ Optional fixed-point adapter</h1>
 <td class="markdownTableBodyNone"><code>try_quaternion_multiply_raw&lt;F&gt;</code>   </td><td class="markdownTableBodyNone">Hamilton product of two (w,x,y,z) vectors   </td></tr>
 </table>
 <p>Mixed-format and matrix products use a checked 128-bit accumulator and round once per output. The vector geometry functions accept signed storage through 32 bits. Magnitude and normalization reject overflow of the unsigned 64-bit sum of squares. Normalization uses the full sum even when the magnitude would saturate. Quaternion multiplication does not automatically normalize the result.</p>
-<p>To test this adapter, configure with <code>-DMICROLA_BUILD_FIXED_POINT_TESTS=ON</code> and provide microFPlib in <code>CMAKE_PREFIX_PATH</code> or as a parent CMake target. </p>
+<p>To test this adapter, configure with <code>-DMICROLA_BUILD_FIXED_POINT_TESTS=ON</code> and provide microFPlib 1.0.0 or a compatible 1.x release in <code>CMAKE_PREFIX_PATH</code>. A parent project can also provide the microFPlib target. </p>
 </div></div><!-- PageDoc -->
 </div><!-- contents -->
 </div><!-- doc-content -->
