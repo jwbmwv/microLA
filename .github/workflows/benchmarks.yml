@@ -1,0 +1,126 @@
+# SPDX-FileCopyrightText: 2026 James Baldwin
+# SPDX-License-Identifier: Apache-2.0
+
+name: Benchmarks and Build
+
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-bench:
+    permissions:
+      contents: read
+    name: Linux benchmarks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Select reference headers
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          ref=${PR_BASE:-origin/main}
+          if [[ "$GITHUB_REF" == refs/heads/main && -z "$PR_BASE" ]]; then
+            ref=${BEFORE:-HEAD^}
+            if [[ "$ref" == 0000000000000000000000000000000000000000 ]]; then ref=HEAD^; fi
+            if ! git cat-file -e "$ref^{commit}" 2>/dev/null; then git fetch origin "$ref"; fi
+          fi
+          mkdir -p "$RUNNER_TEMP/reference"
+          git archive "$ref" include | tar -x -C "$RUNNER_TEMP/reference"
+          echo "BASE_SHA=$(git rev-parse "$ref")" >> "$GITHUB_ENV"
+
+      - uses: ./.github/actions/setup-microutil
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build
+
+      - name: Configure
+        run: cmake --preset benchmark-ci -DMICROLA_BASELINE_INCLUDE="$RUNNER_TEMP/reference/include"
+
+      - name: Build
+        run: cmake --build --preset benchmark-ci --parallel 2
+
+      - name: Capture benchmark environment
+        run: |
+          {
+            echo "baseline=$BASE_SHA"
+            echo "current=$GITHUB_SHA"
+            echo "runner.os=${{ runner.os }}"
+            echo "runner.arch=${{ runner.arch }}"
+            echo
+            echo "Compiler:"
+            c++ --version
+            echo
+            echo "CMake:"
+            cmake --version
+            echo
+            echo "CPU:"
+            lscpu
+          } > build/benchmark-ci/benchmarks/benchmark-environment.txt
+
+      - name: Run paired benchmarks
+        run: python3 scripts/run_paired_benchmarks.py build/benchmark-ci/benchmarks results
+
+      - name: Compare paired results
+        shell: bash
+        run: |
+          python3 scripts/compare_benchmarks.py --paired --baseline results/baseline --current results/current --threshold 1.05 | tee results/comparison.txt
+
+      - name: Publish comparison
+        if: always() && hashFiles('results/comparison.txt') != ''
+        run: |
+          {
+            echo "### Benchmark comparison against $BASE_SHA"
+            echo '```'
+            cat results/comparison.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload benchmark results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: |
+            results/
+            build/benchmark-ci/benchmarks/benchmark-environment.txt
+
+  windows-build:
+    name: Windows build & tests
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - uses: ./.github/actions/setup-microutil
+
+      - name: Configure (MSVC)
+        shell: cmd
+        run: |
+          cmake -S . -B build -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DMICROLA_BUILD_TESTS=ON -DCMAKE_CXX_STANDARD=20
+
+      - name: Build (MSVC)
+        shell: cmd
+        run: cmake --build build --config Release --parallel 1
+
+      - name: Run tests
+        shell: bash
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Upload test logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs-windows
+          path: build/Testing/**

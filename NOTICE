@@ -1,0 +1,13 @@
+microLA
+Copyright 2026 James Baldwin
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+AI coding tools assisted with development.
+
+The documentation tool plantuml.jar is the MIT build of PlantUML 1.2025.10.
+See LICENSES/MIT.txt. Google Test (BSD-3-Clause) and Google Benchmark
+(Apache-2.0) are external test and benchmark dependencies.
+
+PlantUML 1.2025.10, MIT build for documentation
+Copyright (c) 2009-2024 Arnaud Roques
+https://plantuml.com/

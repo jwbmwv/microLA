@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 James Baldwin
+# SPDX-License-Identifier: Apache-2.0
+
+# West manifest for MicroLA Zephyr module
+# This manifest is used for CI testing with Zephyr RTOS
+
+manifest:
+  version: "0.13"
+
+  remotes:
+    - name: zephyrproject
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: microutil
+      url: https://github.com/jwbmwv/microUtil.git
+      revision: 87f18c85c121bd422fe64885ce106b8d82ab6b14
+      path: modules/lib/microutil
+
+    - name: zephyr
+      remote: zephyrproject
+      revision: v4.5.1
+      path: zephyr-rtos
+      import:
+        # Import only minimal dependencies needed for testing
+        name-allowlist:
+          - cmsis
+          - cmsis_6
+          - hal_nordic
+          - hal_ti
+
+  self:
+    path: .
