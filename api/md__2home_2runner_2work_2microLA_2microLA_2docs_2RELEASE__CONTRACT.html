@@ -120,7 +120,7 @@ Language and Configuration</h1>
 <p>Physical-device qualification depends on the board, sensors, timing budget, and whole-image memory budget for the deployment.</p>
 <h1><a class="anchor" id="package-consumers"></a>
 Package Consumers</h1>
-<p>Link <code>microla::microla</code> from <code>add_subdirectory</code> or <code>find_package(microla CONFIG REQUIRED)</code>. The target links <code>micro::core</code>. Install <a href="../README.md#microutil-dependency">microUtil 1.0.x</a> or provide the target from a parent project. The target forwards <code>MICROLA_USE_LONG_DOUBLE_INTERMEDIATES</code> (default ON; OFF in the embedded presets). Direct includes without this definition use <code>double</code>. The CMake install includes <code>LICENSE</code> and <code>NOTICE</code> under <code>share/doc/microla</code> by default.</p>
+<p>Link <code>microla::microla</code> from <code>add_subdirectory</code> or <code>find_package(microla CONFIG REQUIRED)</code>. The target links <code>micro::core</code>. Install <a href="../README.md#microutil-dependency">microUtil 1.x</a> or provide the target from a parent project. The target forwards <code>MICROLA_USE_LONG_DOUBLE_INTERMEDIATES</code> (default ON; OFF in the embedded presets). Direct includes without this definition use <code>double</code>. The CMake install includes <code>LICENSE</code> and <code>NOTICE</code> under <code>share/doc/microla</code> by default.</p>
 <p>Build packages from this checkout; these commands do not assume a registry release:</p>
 <div class="fragment"><div class="line"># Conan 2 with a configured profile; use CMakeDeps in the consuming project.</div>
 <div class="line">conan create packaging/conan/microutil --no-remote -s compiler.cppstd=20</div>

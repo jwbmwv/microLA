@@ -129,7 +129,7 @@ Quick Start</h1>
 As a Git Submodule</h2>
 <div class="fragment"><div class="line"># Add both dependencies to your project</div>
 <div class="line">git submodule add https://github.com/jwbmwv/microUtil.git external/microUtil</div>
-<div class="line">git submodule add https://github.com/jwbmwv/microla.git external/microla</div>
+<div class="line">git submodule add https://github.com/jwbmwv/microLA.git external/microla</div>
 <div class="line">git submodule update --init --recursive</div>
 </div><!-- fragment --><div class="fragment"><div class="line">set(MICROUTIL_WITH_ETL OFF CACHE BOOL &quot;&quot;)</div>
 <div class="line">set(MICROUTIL_WITH_MDSPAN OFF CACHE BOOL &quot;&quot;)</div>
@@ -156,10 +156,10 @@ As a Zephyr Module</h2>
 <div class="line">  projects:</div>
 <div class="line">    - name: microutil</div>
 <div class="line">      url: https://github.com/jwbmwv/microUtil.git</div>
-<div class="line">      revision: ee45ebc8f232b4311cb294aaab656fc371484e06</div>
+<div class="line">      revision: 87f18c85c121bd422fe64885ce106b8d82ab6b14</div>
 <div class="line">      path: modules/lib/microutil</div>
 <div class="line">    - name: microla</div>
-<div class="line">      url: https://github.com/jwbmwv/microla.git</div>
+<div class="line">      url: https://github.com/jwbmwv/microLA.git</div>
 <div class="line">      revision: main</div>
 <div class="line">      path: modules/lib/microla</div>
 </div><!-- fragment --><ol type="1">
@@ -692,7 +692,7 @@ Solving linear systems</h1>
 Requirements</h1>
 <ul>
 <li><b>C++ Standard</b>: C++20 or later</li>
-<li><b>Dependencies</b>: microUtil 1.0.x (version 1.0.0 or newer) (NEON/CMSIS-DSP optional for ARM targets)</li>
+<li><b>Dependencies</b>: microUtil 1.x (version 1.0.0 or newer) (NEON/CMSIS-DSP optional for ARM targets)</li>
 <li><b>Compiler Support</b>: GCC, Clang, MSVC, ARM Compiler 6, IAR Embedded Workbench for ARM</li>
 <li><b>Tested Platforms</b>:<ul>
 <li>ARM Cortex-A (with NEON)</li>
@@ -806,7 +806,7 @@ Version</h1>
 <p>Current Version: 1.0.0</p>
 <h1><a class="anchor" id="microutil-dependency"></a>
 microUtil dependency</h1>
-<p>microLA requires microUtil core 1.0.x. A parent project may provide <code>micro::core</code> before adding microLA. For standalone presets, run these commands from the microLA checkout with microUtil in a sibling directory. Building microUtil from source requires CMake 3.20 or newer.</p>
+<p>microLA requires microUtil core 1.x. A parent project may provide <code>micro::core</code> before adding microLA. For standalone presets, run these commands from the microLA checkout with microUtil in a sibling directory. Building microUtil from source requires CMake 3.20 or newer.</p>
 <div class="fragment"><div class="line">cmake -S ../microUtil -B build/microutil -DMICROUTIL_WITH_ETL=OFF \</div>
 <div class="line">  -DMICROUTIL_WITH_MDSPAN=OFF -DMICROUTIL_BUILD_TESTS=OFF \</div>
 <div class="line">  -DCMAKE_INSTALL_PREFIX=&quot;$PWD/build/microutil-install&quot;</div>

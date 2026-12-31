@@ -166,7 +166,7 @@ Usage Methods</h1>
 Method 1: Git Submodule (Generic Projects)</h2>
 <div class="fragment"><div class="line"># Add both libraries</div>
 <div class="line">git submodule add https://github.com/jwbmwv/microUtil.git external/microUtil</div>
-<div class="line">git submodule add https://github.com/jwbmwv/microla.git external/microla</div>
+<div class="line">git submodule add https://github.com/jwbmwv/microLA.git external/microla</div>
 </div><!-- fragment --><div class="fragment"><div class="line">set(MICROUTIL_WITH_ETL OFF CACHE BOOL &quot;&quot;)</div>
 <div class="line">set(MICROUTIL_WITH_MDSPAN OFF CACHE BOOL &quot;&quot;)</div>
 <div class="line">add_subdirectory(external/microUtil)</div>
@@ -179,10 +179,10 @@ Method 2: Zephyr Module</h2>
 <div class="line">  projects:</div>
 <div class="line">    - name: microutil</div>
 <div class="line">      url: https://github.com/jwbmwv/microUtil.git</div>
-<div class="line">      revision: ee45ebc8f232b4311cb294aaab656fc371484e06</div>
+<div class="line">      revision: 87f18c85c121bd422fe64885ce106b8d82ab6b14</div>
 <div class="line">      path: modules/lib/microutil</div>
 <div class="line">    - name: microla</div>
-<div class="line">      url: https://github.com/jwbmwv/microla.git</div>
+<div class="line">      url: https://github.com/jwbmwv/microLA.git</div>
 <div class="line">      revision: main</div>
 <div class="line">      path: modules/lib/microla</div>
 </div><!-- fragment --><p>Enable in <code>prj.conf</code>:</p>
@@ -197,13 +197,13 @@ Method 3: CMake FetchContent</h2>
 <div class="line">set(MICROUTIL_WITH_MDSPAN OFF CACHE BOOL &quot;&quot;)</div>
 <div class="line">FetchContent_Declare(microUtil</div>
 <div class="line">  GIT_REPOSITORY https://github.com/jwbmwv/microUtil.git</div>
-<div class="line">  GIT_TAG ee45ebc8f232b4311cb294aaab656fc371484e06</div>
+<div class="line">  GIT_TAG 87f18c85c121bd422fe64885ce106b8d82ab6b14</div>
 <div class="line">  GIT_SUBMODULES &quot;&quot;</div>
 <div class="line">)</div>
 <div class="line">FetchContent_MakeAvailable(microUtil)</div>
 <div class="line">FetchContent_Declare(</div>
 <div class="line">  microla</div>
-<div class="line">  GIT_REPOSITORY https://github.com/jwbmwv/microla.git</div>
+<div class="line">  GIT_REPOSITORY https://github.com/jwbmwv/microLA.git</div>
 <div class="line">  GIT_TAG main</div>
 <div class="line">)</div>
 <div class="line">FetchContent_MakeAvailable(microla)</div>
